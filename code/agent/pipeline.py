@@ -8,7 +8,7 @@ from . import report
 from .allocator import allocate, gate
 from .data import Store
 from .evidence import build
-from .language import compose, interpret, observe
+from .analyst import investigate
 from .llm import LLMClient
 from .spec import RequestSpec
 
@@ -17,27 +17,41 @@ COLUMNS = ["case_id", "allocations_json", "unallocated_budget_usd", "decision_me
            "creative_recommendations_json", "comparisons_json", "evidence_refs_json", "rationale"]
 
 
+class AgentIncomplete(RuntimeError):
+    """The LLM analyst did not finish a case (no final answer, or invalid output twice)."""
+
+
 def _plan_key(plan) -> list:
     return sorted((f.cell.ad, f.cell.scope, f.usd) for f in plan)
 
 
-def investigate(store: Store, llm: LLMClient, req: dict, trace: list) -> tuple:
-    """Round 0: rules-only spec. Round 1+: model reading of the question; re-plan only if it changes constraints."""
+def tool_hints(store: Store, ev) -> dict:
+    """Where extra evidence exists, so the analyst can decide which tools are worth calling."""
+    as_of = ev.req["as_of"]
+    return {
+        "completed_comparisons": sorted(ev.ab_tests),
+        "video_segments_for_ads": sorted({c.ad for c in ev.cells for d in c.deliveries if ev.segments.get(d)}),
+        "ads_with_media": sorted({c.ad for c in ev.cells if store.ads[c.ad]["media_path"] and c.ad_source == "campaign"}),
+        "peer_ads": [a["ad_id"] for a in ev.peer_ads],
+        "cells_with_superseded_snapshots": sorted({f"{c.ad}/{c.scope}" for c in ev.cells if c.superseded_reports}),
+        "cells_with_several_ad_limit_versions": sorted({f"{c.ad}/{c.scope}" for c in ev.cells
+            if len([r for r in store.limits_by.get((c.scope, c.ad), []) if r["reported_on"] <= as_of]) > 1}),
+        "cells_with_pending_results": sorted({f"{c.ad}/{c.scope}" for c in ev.cells
+            if "pending" in (c.outcome_status, c.sec_status)}),
+    }
+
+
+def baseline(store: Store, req: dict, trace: list) -> tuple:
+    """Deterministic baseline: cutoff-filtered evidence, rule-extracted constraints, certified plan."""
     from .spec import extract_rules
     ev = build(store, req)
     spec = extract_rules(req)
+    peer_brands = {a["brand"].lower() for a in ev.peer_ads}
+    if any(b and b in req["question"].lower() for b in peer_brands):   # data-driven, no hardcoded names
+        spec.wants_peer = True
     plan, left, cert = allocate(ev, spec)
     trace.append({"round": 0, "step": "baseline", "plan": _plan_key(plan), "certificate": cert,
                   "evidence_notes": ev.notes})
-    spec2, notes = interpret(llm, req)
-    trace.append({"round": 1, "step": "interpret", "notes": notes, "spec": spec2.model_dump()})
-    changed = (spec2.min_outcomes, spec2.unit_values, [s.model_dump() for s in spec2.shared_caps]) != \
-              (spec.min_outcomes, spec.unit_values, [s.model_dump() for s in spec.shared_caps])
-    spec = spec2
-    if changed:
-        plan, left, cert = allocate(ev, spec)
-        trace.append({"round": 1, "step": "re-plan", "reason": "question constraints changed",
-                      "plan": _plan_key(plan), "certificate": cert})
     return ev, spec, plan, left, cert
 
 
@@ -176,7 +190,7 @@ def facts_for(ev, spec, plan, left, comparisons, seg, observations) -> dict:
 
 def run_case(store: Store, llm: LLMClient, req: dict) -> tuple[dict, list]:
     trace: list = []
-    ev, spec, plan, left, cert = investigate(store, llm, req, trace)
+    ev, spec, plan, left, cert = baseline(store, req, trace)
     comparisons = report.analyzed_comparisons(store, ev)
 
     # Creative probe: only when the question asks about creative content.
@@ -199,16 +213,6 @@ def run_case(store: Store, llm: LLMClient, req: dict) -> tuple[dict, list]:
             extra_refs.append({"source_id": o["segment_report_id"],
                                "detail": f"Opening {seg['opening_window']}: {o['cta_clicks']} CTA clicks from "
                                          f"{o['playbacks_at_start']} playbacks."})
-            media = store.ads[best["cell"].ad]["media_path"]
-            obs = observe(llm, media, req["case_id"], s["segment_start_ms"], s["segment_end_ms"]) if media else None
-            if obs:
-                observations.append({"ad": best["cell"].ad, "window": seg["window"], **obs.model_dump()})
-        for f in plan[:2]:
-            ad = store.ads[f.cell.ad]
-            if ad["media_path"] and not ad["media_path"].endswith(".mp4"):
-                obs = observe(llm, ad["media_path"], req["case_id"])
-                if obs:
-                    observations.append({"ad": f.cell.ad, "window": "still image", **obs.model_dump()})
     trace.append({"step": "probes", "creative": bool(seg or observations), "comparisons": len(comparisons)})
 
     facts = facts_for(ev, spec, plan, left, comparisons, seg, observations)
@@ -216,7 +220,14 @@ def run_case(store: Store, llm: LLMClient, req: dict) -> tuple[dict, list]:
     relevant = {c.ad for c in ev.cells if c.ad_source == "campaign" and c.eligible == 1} | set(spec.named_ads)
     for ad in sorted(relevant & set(store.ads)):
         facts["ad_copy"][ad] = {"copy": store.ads[ad]["ad_copy"], "cta": store.ads[ad]["cta"]}
-    composition = compose(llm, req["case_id"], facts)
+    facts["available_tools_hint"] = tool_hints(store, ev)
+    trace.append({"step": "tool_hints", "hints": facts["available_tools_hint"]})
+    composition, plan, left, tools = investigate(store, llm, ev, spec, plan, left, facts, trace)
+    if composition is None and llm.mode != "offline":
+        # No silent substitution: a case the agent did not finish fails visibly and is rerun later.
+        raise AgentIncomplete(f"{req['case_id']}: the analyst did not return a final answer within the round limit")
+    observations = tools.observations
+    extra_refs += tools.extra_refs
 
     comparisons_out = []
     for comp in comparisons:
@@ -238,7 +249,7 @@ def run_case(store: Store, llm: LLMClient, req: dict) -> tuple[dict, list]:
                 row.update(varied=text.varied or row["varied"], held_fixed=text.held_fixed or row["held_fixed"],
                            finding=text.finding)
         comparisons_out.append(row)
-    feas = facts["test_feasibility"]
+    feas = tools.feasibility or facts["test_feasibility"]
     if composition:
         for t in composition.proposed_tests:
             comparisons_out.append({"status": "proposed", "comparison_id": None, "arms": t.arms,
@@ -277,7 +288,7 @@ def run_case(store: Store, llm: LLMClient, req: dict) -> tuple[dict, list]:
         "rationale": rationale,
     }
     problems = validate(store, ev, spec, row)
-    trace.append({"step": "validate", "problems": problems, "composed_by": "gemini" if composition else "template"})
+    trace.append({"step": "validate", "problems": problems, "composed_by": "agent" if composition else "template"})
     return row, trace
 
 

@@ -39,7 +39,7 @@ def probe(llm: LLMClient) -> int:
         provider = ref.split(":")[0]
         try:
             res = router.adapters[provider].generate(m["id"], "Answer with JSON.", ['Return {"ok": true}.'],
-                                                     Ping.model_json_schema(), 20, None)
+                                                     Ping.model_json_schema(), 400, None)
             print(f"OK    {ref:28s} {m['id']}  -> {res.text[:40]}")
         except Exception as exc:  # report and continue
             print(f"FAIL  {ref:28s} {m['id']}  -> {type(exc).__name__}: {str(exc)[:120]}")

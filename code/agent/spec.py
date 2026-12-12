@@ -38,8 +38,7 @@ class RequestSpec(BaseModel):
 CREATIVE = re.compile(r"timestamp|opening|segment|video|frame|playback|scene|image|still|photo|copy|wording|"
                       r"sentence|headline|caption|creative brief|crop|message", re.I)
 TEST = re.compile(r"\btest\b|experiment|comparison|\barms?\b|finished test|completed", re.I)
-PEER = re.compile(r"peer|competitor|benchmark|borrow|Meesho|Dunkin|Lindt|Ford Pro|Anker|Square|Best Buy|"
-                  r"New Balance|Gong cha|Pixel", re.I)
+PEER = re.compile(r"peer|competitor|benchmark|borrow|rival|another brand", re.I)  # brand names come from the data
 ORDER = re.compile(r"\border\b in which|spending order|sequence|reserve .* first|which .* first", re.I)
 
 

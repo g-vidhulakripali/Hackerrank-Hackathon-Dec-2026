@@ -143,18 +143,34 @@
         "tpm": null,
         "tpd": null
       },
-      "note": "Free hosted API, about 40 requests/min per account (unpublished; 35 used here). NVIDIA's API trial terms allow testing and evaluation use, not production.",
+      "note": "Free hosted API, about 40 requests/min per account (unpublished; 35 used here). Model lineup checked 2026-12-12 (Nemotron, GLM, Mistral Large). NVIDIA's API trial terms allow testing and evaluation use, not production.",
       "models": {
-        "gpt-oss-120b": {
-          "match": "^openai/gpt-oss-120b$",
+        "ultra": {
+          "match": "^nvidia/nemotron-3-ultra-550b",
           "caps": [
             "text"
           ],
           "quality": 3,
           "limits": {}
         },
-        "llama-70b": {
-          "match": "^meta/llama-3\\.3-70b-instruct$",
+        "mistral-large": {
+          "match": "^mistralai/mistral-large-4",
+          "caps": [
+            "text"
+          ],
+          "quality": 3,
+          "limits": {}
+        },
+        "lightning": {
+          "match": "^nvidia/nemotron-3\\.5-lightning",
+          "caps": [
+            "text"
+          ],
+          "quality": 2,
+          "limits": {}
+        },
+        "glm-flash": {
+          "match": "^z-ai/glm-5\\.3-flash",
           "caps": [
             "text"
           ],
@@ -162,7 +178,7 @@
           "limits": {}
         },
         "vision": {
-          "match": "^meta/llama-4-maverick|^meta/llama-3\\.2-90b-vision|^nvidia/.*-vl",
+          "match": "^nvidia/nemotron-3\\.5-super-vl|^meta/llama-4-maverick|^nvidia/.*-vl",
           "caps": [
             "text",
             "image"
@@ -260,9 +276,8 @@
       "min_quality": 1,
       "max_output_tokens": 700,
       "order": [
-        "groq:gpt-oss-20b",
-        "groq:qwen-27b",
-        "nvidia:llama-70b",
+        "nvidia:glm-flash",
+        "nvidia:lightning",
         "mistral:small",
         "openrouter:free-text",
         "gemini:flash-lite-3.1",
@@ -276,11 +291,10 @@
       "min_quality": 2,
       "max_output_tokens": 1800,
       "order": [
-        "groq:gpt-oss-120b",
-        "nvidia:gpt-oss-120b",
-        "groq:qwen-27b",
+        "nvidia:ultra",
+        "nvidia:mistral-large",
+        "nvidia:glm-flash",
         "mistral:medium",
-        "nvidia:llama-70b",
         "openrouter:free-text",
         "gemini:flash-lite-3.5",
         "gemini:flash-lite-3.1",
@@ -297,7 +311,6 @@
         "gemini:flash-lite-3.5",
         "gemini:flash-lite-3.1",
         "nvidia:vision",
-        "groq:vision",
         "mistral:small",
         "openrouter:free-vision",
         "gemini:flash-3.8"
@@ -310,11 +323,26 @@
       "min_quality": 2,
       "max_output_tokens": 600,
       "order": [
-        "nvidia:llama-70b",
-        "groq:qwen-27b",
-        "groq:gpt-oss-20b",
+        "nvidia:lightning",
+        "nvidia:glm-flash",
         "mistral:small",
         "gemini:flash-lite-3.1"
+      ]
+    },
+    "agent": {
+      "needs": [
+        "text"
+      ],
+      "min_quality": 2,
+      "max_output_tokens": 3000,
+      "order": [
+        "nvidia:ultra",
+        "nvidia:mistral-large",
+        "nvidia:glm-flash",
+        "openrouter:free-text",
+        "gemini:flash-lite-3.5",
+        "gemini:flash-lite-3.1",
+        "mistral:medium"
       ]
     }
   }

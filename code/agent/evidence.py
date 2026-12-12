@@ -18,10 +18,9 @@ from dataclasses import dataclass, field
 from .data import Store
 
 HIGH_AUTHORITY = ("signed", "final", "reconciled")
-LOW_AUTHORITY = ("operational dashboard", "rolling 14-day", "includes repeated")
+LOW_AUTHORITY = ("dashboard export", "rolling", "includes repeated", "at refresh time")
 TAINT_MARKERS = ("unlinked", "cannot be joined", "audience expansion", "never used the", "cannot clear",
-                 "overlap", "repeat shoppers", "still open", "not been signed off",
-                 "only households that responded", "open countertop", "legacy crm")
+                 "overlap", "repeat shoppers", "still open", "not been signed off", "only households that responded")
 CLEAN_MARKERS = ("one eligible assignment per subject", "disjoint subjects", "passed deduplication",
                  "eligibility was established before randomization")
 
