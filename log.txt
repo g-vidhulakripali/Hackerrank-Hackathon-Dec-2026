@@ -107,3 +107,58 @@ Context:
 tool=Claude Code (Claude desktop app, Code tab)
 model=claude-opus-5-5
 Branch main, worktree main. Scripts are exploratory analysis, not the final agent. Open: snapshot precedence rules, A/B pooling text classification, "planning deck labels this result" records, regex-based text constraints to be replaced by the interpreter.
+
+## [2026-12-12T17:17:05Z] LLM choice and reproducibility
+
+User Prompt:
+which llm are you planning to use? because I want a reproducible script
+
+Agent Response Summary:
+Checked current Claude models, prices and request controls (claude-api skill reference, cached 2026-11-03). Recommended Claude Opus 5.5 (claude-opus-5-5) as the single default model for the interpreter, cached text reads, creative analyst and composer, with effort set explicitly, adaptive thinking (it cannot be disabled on this model) and structured outputs. Corrected an earlier claim: temperature/top_p/top_k are rejected on this model, and there is no seed, so the API alone cannot make outputs bit-identical. Proposed reproducibility through design instead: all numbers and allocations come from deterministic code; every model response is stored in a committed record/replay cache keyed by a hash of model, prompt version and inputs, so rerunning the script replays the same outputs offline; pinned model ID, SDK version, prompts and effort; per-call trace with model, tokens and cache hits. Gave a rough cost range for a full run and cheaper options (Sonnet 5.5, Haiku 5.5) as the user's choice. No code written.
+
+Actions:
+- Loaded claude-api skill for current model IDs, pricing and sampling/thinking rules.
+- Checked local environment: anthropic Python SDK not installed; ant CLI not installed.
+- Appended this entry.
+
+Context:
+tool=Claude Code (Claude desktop app, Code tab)
+model=claude-opus-5-5
+Branch main, worktree main. Open question for user: model choice per role (all Opus 5.5 vs cheaper judge/classifier models).
+
+## [2026-12-12T17:17:40Z] Provider question: Gemini with an API key
+
+User Prompt:
+I would recommend we shall go with gemini llm with the api key what do you suggest? (sent mid-turn)
+
+Agent Response Summary:
+Searched for Gemini seed/temperature determinism. Found Vertex AI docs describing seed as best-effort only, and user reports of differing outputs with a fixed seed; no confirmation found in the Gemini Developer API reference. Advised that Gemini is a workable choice because the design keeps all numbers in deterministic code and uses the model only for text interpretation, creative reading and prose. Reproducibility comes from the record/replay response cache plus pinned model, SDK and prompt versions, whichever provider is used. Suggested keeping the provider behind one small client module, keeping the key in an environment variable, and confirming the exact Gemini model ID and SDK calls from Google's current docs before writing code. Asked the user to confirm the provider.
+
+Actions:
+- WebSearch (standard) on Gemini seed and determinism; sources cited in the response.
+- Appended this entry.
+
+Context:
+tool=Claude Code (Claude desktop app, Code tab)
+model=claude-opus-5-5
+Branch main, worktree main. Open: user to confirm provider and exact Gemini model; API key to be supplied via environment variable, never written to files or the log.
+
+## [2026-12-12T17:39:02Z] Gemini setup, D: drive installs, .gitignore, agent build (first version)
+
+User Prompt:
+"Yes, use Gemini". Follow-ups during the turn: "let me know where I should place the API key for accessing Gemini"; "what ever you install please only use D or E drive none other than that"; "add .venv in gitignore"; "And start building the agent"; "add .temp as well in gitignore"; "I will give you the API key so, you can check it".
+
+Agent Response Summary:
+Read Google's current Gemini docs through a web-fetch subagent (pages now redirect to aistudio.google.com; stable models listed include gemini-3.8-flash; Gemini 4 and 3.6+ ignore temperature; seed is optional and best-effort). Created a project virtual environment at .venv on D: and installed google-genai 3.9.0, scipy, numpy, opencv-python-headless and pillow with pip's cache disabled and temporary files on D:. A first install attempt was stopped after the drive instruction; it had already upgraded pip inside .venv, and pip's default cache on C: may hold that one pip download. Introspected the installed SDK (reads GEMINI_API_KEY; GenerateContentConfig has response_json_schema, seed, thinking_config; usage metadata token fields; VideoMetadata offsets). Added .gitignore (.venv/, .temp/, .tmp/, .env). Built the first agent version in code/: data loader, evidence builder (authority-ranked snapshots, effective-dated ad caps, clean-only A/B pooling), request spec with rule extraction, greedy allocator certified by MILP, Gemini client with stored-response replay and tracing, interpreter/creative/composer steps with deterministic fallbacks, deterministic report assembly, validator, and main.py. Offline run on 37 samples: allocations 37/37, unallocated 37/37, decision metric rows 270/270, evidence refs 734/752, analyzed comparisons 2/2, 0 validator problems. Offline run on 500 scored requests: 500 rows, all case_ids, correct header, LF only, 0 validator problems (written to code/offline_scored_run.csv, not the root output.csv). Advised the user not to paste the API key into chat because transcripts are exported into the submission; the key goes in a git-ignored .env or an environment variable.
+
+Actions:
+- Agent (web-fetch) on Gemini docs; pip installs into D:\...\.venv with PIP_NO_CACHE_DIR and TMP/TEMP on D:.
+- Created: .gitignore, code/requirements.txt, code/config/llm.json, code/main.py, code/agent/{__init__,data,evidence,spec,allocator,llm,language,report,pipeline}.py, code/analysis/compare_sample_run.py.
+- Fixed a broken line in the test-timing helper before the first run.
+- Runs: code/sample_run.csv and code/offline_scored_run.csv with traces under code/traces/.
+- No API key was received or stored; no live Gemini calls yet.
+
+Context:
+tool=Claude Code (Claude desktop app, Code tab)
+model=claude-opus-5-5
+Branch main, worktree main. Next: user places GEMINI_API_KEY in repo-root .env; live smoke test on two sample cases; full Gemini run on samples; evaluator and usage report; pricing values in code/config/llm.json.

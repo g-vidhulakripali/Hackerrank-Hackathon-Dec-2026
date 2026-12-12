@@ -1,0 +1,9 @@
+# Local Python virtual environment
+.venv/
+
+# Local temporary folders (kept on D: instead of the system temp on C:)
+.temp/
+.tmp/
+
+# Local secrets (Gemini API key); never commit
+.env

@@ -1,0 +1,13 @@
+{
+ "run_id": "20261212T183818",
+ "requests": 37,
+ "llm_mode": "offline",
+ "model": "gemini-3.8-flash",
+ "api_calls": 0,
+ "cache_hits": 0,
+ "input_tokens": 0,
+ "output_tokens": 0,
+ "thinking_tokens": 0,
+ "by_task": {},
+ "rows_with_problems": 0
+}
