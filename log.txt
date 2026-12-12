@@ -86,3 +86,24 @@ Context:
 tool=Claude Code (Claude desktop app, Code tab)
 model=claude-opus-5-5
 Branch main, worktree main. Open: optimizer comparison and investigation-trigger measurement scripts, then revised design write-up.
+
+## [2026-12-12T17:12:35Z] Refine architecture: investigation loop and allocation optimality (results)
+
+User Prompt:
+Continuation of the previous entry (same user turn). User messages in this turn: the pasted refinement request, "NO NO", "Create the same scripts as a start", "Also, update the log.txt".
+
+Agent Response Summary:
+Built four analysis scripts in code/analysis/ and ran them on the 37 samples and 500 scored requests. Greedy allocation reproduced all 37 worked allocations and unallocated amounts. An exact MILP (scipy HiGHS) matched greedy's objective in all 537 cases because ad caps, scope caps and the budget nest inside each other. Found three things the samples do not exercise: (1) ad-limit rows labelled "next release"/"next allocation window" have future effective dates and change 37 scored plans if applied, so the default rule is now effective_on <= as_of; (2) question text adds constraints (shared caps in 18, minimum outcomes in 40, per-ad unit values), and ignoring shared caps overspends them in 8 cases; (3) outcome snapshots supersede each other in 84 scored cases (changes 41 plans), and latest-wins is wrong where a signed reconciliation is followed by an operational dashboard export (case_164, case_323). Proposed: a bounded, detector-driven investigation loop (deterministic gap detectors, at most 3 rounds, model calls only for interpretation, cached text classification and creative inspection), and an allocator that keeps greedy for ordering and explanation but always certifies with the MILP, which also handles shared caps and whole-block choices.
+
+Actions:
+- Created code/analysis/evidence.py, check_greedy_samples.py, compare_optimizer.py, investigation_triggers.py.
+- check_greedy_samples.py: allocations 37/37, unallocated 37/37 under all three limit rules.
+- compare_optimizer.py: greedy optimal in 37/37 samples and 500/500 scored; budget binds in 354 scored cases (303 have caps equal to budget); 0 blended guardrail violations; 22/37 worked plans fund above the cheapest option (objective is total outcomes within caps, not lowest blended cost).
+- Changed the default ad-limit rule in evidence.py from latest_visible to effective_as_of after inspecting case_62, case_82, case_100.
+- investigation_triggers.py: scored rounds per case {1: 335, 2: 143, 3: 22}; model calls per case {2: 372, 3: 128} before caching.
+- Read-only ad hoc queries for shared-cap structure and snapshot definitions (166 distinct definition texts).
+
+Context:
+tool=Claude Code (Claude desktop app, Code tab)
+model=claude-opus-5-5
+Branch main, worktree main. Scripts are exploratory analysis, not the final agent. Open: snapshot precedence rules, A/B pooling text classification, "planning deck labels this result" records, regex-based text constraints to be replaced by the interpreter.
