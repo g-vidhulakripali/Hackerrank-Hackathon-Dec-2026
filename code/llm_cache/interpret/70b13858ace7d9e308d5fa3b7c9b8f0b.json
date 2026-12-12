@@ -1,0 +1,18 @@
+{
+ "task": "interpret",
+ "case_id": "case_04",
+ "key": "70b13858ace7d9e308d5fa3b7c9b8f0b",
+ "model": "gemini-3.8-flash",
+ "prompt_version": "v3",
+ "meta": {
+  "cache_hit": false,
+  "attempt": 1,
+  "latency_s": 48.25,
+  "model_version": "gemini-3.8-flash",
+  "input_tokens": 255,
+  "output_tokens": 116,
+  "thinking_tokens": 0,
+  "cached_input_tokens": 0
+ },
+ "response_text": "{\"asks\": [\"Choose the pickup ad using only today's evidence\", \"Check whether tomorrow's pending variant would beat it on cost per fulfilled order if that variant cleared the uninstall limit\"], \"wants_creative\": false, \"wants_test\": true, \"wants_peer\": false, \"wants_booking_order\": false, \"stress_extra_failures\": null, \"min_outcomes\": null, \"unit_values\": {}, \"shared_caps\": [], \"test_pricing\": null, \"named_ads\": []}"
+}

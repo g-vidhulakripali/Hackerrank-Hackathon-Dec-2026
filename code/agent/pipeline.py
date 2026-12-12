@@ -143,6 +143,17 @@ def run_case(store: Store, llm: GeminiClient, req: dict) -> tuple[dict, list]:
     comparisons_out = []
     for comp in comparisons:
         row = {k: v for k, v in comp.items() if k != "_arms"}
+        # Computed per-arm results so the finding can be checked (output_json.md: include spend and
+        # qualifying outcomes, or the counts behind a rate, when needed to check the result).
+        row["arm_results"] = [{
+            "arm_id": a["arm_id"], "ad_ids": a["ads"], "deliveries": a["deliveries"],
+            "excluded_deliveries": a["excluded"], "spend_usd": report.num(a["spend"]),
+            "qualifying_outcomes": a["outcomes"] if a["status"] == "confirmed" else None,
+            "primary_status": a["status"], "cost_per_outcome": report.num(a["cpo"]),
+            "secondary_numerator": a["num"] if a["sec_status"] == "confirmed" else None,
+            "secondary_denominator": a["den"] if a["sec_status"] == "confirmed" else None,
+            "secondary_rate_pct": report.num(a["rate"]), "secondary_status": a["sec_status"],
+            "meets_limit": a["meets"]} for a in comp["_arms"]]
         if composition:
             text = next((a for a in composition.analyzed if a.comparison_id == comp["comparison_id"]), None)
             if text:

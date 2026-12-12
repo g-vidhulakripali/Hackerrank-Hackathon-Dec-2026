@@ -85,6 +85,10 @@ class LLMUnavailable(RuntimeError):
     pass
 
 
+class QuotaExhausted(LLMUnavailable):
+    """The provider's quota is used up (e.g. a daily free-tier limit); retrying now cannot help."""
+
+
 class GeminiClient:
     def __init__(self, mode: str = "replay", config: dict | None = None, trace_path: Path | None = None):
         if mode not in ("replay", "refresh", "offline"):
@@ -184,6 +188,13 @@ class GeminiClient:
                 continue
             except Exception as exc:  # network or API error: back off and retry
                 last_err = exc
+                text = str(exc)
+                if "RESOURCE_EXHAUSTED" in text or " 429" in text or text.startswith("429"):
+                    if "PerDay" in text or "per day" in text.lower():
+                        self._record(task, case_id, key, {"cache_hit": False, "skipped": "daily quota exhausted"})
+                        raise QuotaExhausted(f"daily quota exhausted for {self.model}: {text[:300]}") from exc
+                    time.sleep(60)  # per-minute limit: wait for the window to reset
+                    continue
                 time.sleep(min(2 ** attempt, 20))
                 continue
             um = resp.usage_metadata

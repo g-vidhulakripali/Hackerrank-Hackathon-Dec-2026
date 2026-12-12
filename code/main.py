@@ -46,25 +46,35 @@ def main() -> int:
     llm = GeminiClient(mode=args.llm_mode, trace_path=trace_dir / "llm_calls.jsonl")
 
     def work(req):
-        row, trace = run_case(store, llm, req)
-        return req["case_id"], row, trace
+        try:
+            row, trace = run_case(store, llm, req)
+            return req["case_id"], row, trace, None
+        except Exception as exc:  # keep going; stored replies make a rerun resume where this stopped
+            return req["case_id"], None, [{"step": "error", "error": f"{type(exc).__name__}: {exc}"[:500]}], exc
 
-    results = {}
+    results, failures = {}, {}
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        for case_id, row, trace in pool.map(work, requests):
-            results[case_id] = (row, trace)
+        for case_id, row, trace, exc in pool.map(work, requests):
+            if exc is None:
+                results[case_id] = (row, trace)
+            else:
+                failures[case_id] = (trace, exc)
 
     with open(trace_dir / "cases.jsonl", "w", encoding="utf-8", newline="\n") as fh:
         for req in requests:
-            row, trace = results[req["case_id"]]
+            row, trace = results.get(req["case_id"], (None, failures.get(req["case_id"], ([],))[0]))
             fh.write(json.dumps({"case_id": req["case_id"], "trace": trace, "output": row},
                                 ensure_ascii=False, default=str) + "\n")
-    args.out.parent.mkdir(parents=True, exist_ok=True)
-    with open(args.out, "w", encoding="utf-8", newline="") as fh:
+    # A complete run writes --out; an incomplete one writes only a .partial.csv so output.csv is never
+    # a mix of model-written and fallback rows.
+    out_path = args.out if not failures else args.out.with_suffix(".partial.csv")
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    with open(out_path, "w", encoding="utf-8", newline="") as fh:
         writer = csv.DictWriter(fh, fieldnames=COLUMNS, lineterminator="\n")
         writer.writeheader()
         for req in requests:  # keep the request file's order
-            writer.writerow(to_csv_row(results[req["case_id"]][0]))
+            if req["case_id"] in results:
+                writer.writerow(to_csv_row(results[req["case_id"]][0]))
 
     usage = llm.usage
     summary = {"run_id": run_id, "requests": len(requests), "llm_mode": args.llm_mode, "model": llm.model,
@@ -73,9 +83,14 @@ def main() -> int:
                "by_task": usage.by_task,
                "rows_with_problems": sum(1 for r in results.values() for t in r[1]
                                          if t.get("step") == "validate" and t["problems"])}
+    summary["failed_cases"] = sorted(failures)
+    summary["failure_reasons"] = sorted({f"{type(e).__name__}: {str(e)[:160]}" for _, e in failures.values()})
     (trace_dir / "run_summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
     print(json.dumps(summary, indent=1))
-    print(f"wrote {args.out} and traces in {trace_dir}")
+    print(f"wrote {out_path} and traces in {trace_dir}")
+    if failures:
+        print(f"INCOMPLETE: {len(failures)} case(s) failed; rerun the same command to resume from stored replies.")
+        return 1
     return 0
 
 

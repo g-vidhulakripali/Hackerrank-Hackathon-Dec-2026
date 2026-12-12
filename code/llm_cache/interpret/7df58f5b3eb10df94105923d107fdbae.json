@@ -1,0 +1,18 @@
+{
+ "task": "interpret",
+ "case_id": "case_01",
+ "key": "7df58f5b3eb10df94105923d107fdbae",
+ "model": "gemini-3.8-flash",
+ "prompt_version": "v3",
+ "meta": {
+  "cache_hit": false,
+  "attempt": 1,
+  "latency_s": 9.23,
+  "model_version": "gemini-3.8-flash",
+  "input_tokens": 269,
+  "output_tokens": 163,
+  "thinking_tokens": 0,
+  "cached_input_tokens": 0
+ },
+ "response_text": "{\n  \"asks\": [\n    \"Divide the $180 budget using the completed Boston comparison and the Seattle reports visible at cutoff\",\n    \"Explain why the pending Seattle text result cannot change today's booking\",\n    \"Propose a single opening-shot test with a timestamp\"\n  ],\n  \"wants_creative\": true,\n  \"wants_test\": true,\n  \"wants_peer\": false,\n  \"wants_booking_order\": false,\n  \"stress_extra_failures\": null,\n  \"min_outcomes\": null,\n  \"unit_values\": {},\n  \"shared_caps\": [],\n  \"test_pricing\": null,\n  \"named_ads\": []\n}"
+}

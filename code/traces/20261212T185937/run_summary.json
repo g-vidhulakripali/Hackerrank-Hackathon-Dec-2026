@@ -1,0 +1,76 @@
+{
+ "run_id": "20261212T185937",
+ "requests": 37,
+ "llm_mode": "replay",
+ "model": "gemini-3.8-flash",
+ "api_calls": 0,
+ "cache_hits": 8,
+ "input_tokens": 4028,
+ "output_tokens": 1520,
+ "thinking_tokens": 2590,
+ "by_task": {
+  "interpret": {
+   "calls": 0,
+   "cache_hits": 5,
+   "input_tokens": 1274,
+   "output_tokens": 737,
+   "thinking_tokens": 0
+  },
+  "observe": {
+   "calls": 0,
+   "cache_hits": 2,
+   "input_tokens": 1258,
+   "output_tokens": 271,
+   "thinking_tokens": 0
+  },
+  "compose": {
+   "calls": 0,
+   "cache_hits": 1,
+   "input_tokens": 1496,
+   "output_tokens": 512,
+   "thinking_tokens": 2590
+  }
+ },
+ "rows_with_problems": 0,
+ "failed_cases": [
+  "case_01",
+  "case_02",
+  "case_03",
+  "case_04",
+  "case_05",
+  "case_06",
+  "case_07",
+  "case_08",
+  "case_09",
+  "case_10",
+  "case_11",
+  "case_12",
+  "case_13",
+  "case_14",
+  "case_15",
+  "case_16",
+  "case_17",
+  "case_18",
+  "case_19",
+  "case_20",
+  "case_21",
+  "case_22",
+  "case_23",
+  "case_24",
+  "case_25",
+  "case_26",
+  "case_27",
+  "case_28",
+  "case_29",
+  "case_30",
+  "case_31",
+  "case_33",
+  "case_34",
+  "case_35",
+  "case_636",
+  "case_637"
+ ],
+ "failure_reasons": [
+  "QuotaExhausted: daily quota exhausted for gemini-3.8-flash: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan "
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "task": "interpret",
+ "case_id": "case_02",
+ "key": "19c49693cdabffadd8142a1877cc6f44",
+ "model": "gemini-3.8-flash",
+ "prompt_version": "v3",
+ "meta": {
+  "cache_hit": false,
+  "attempt": 1,
+  "latency_s": 16.66,
+  "model_version": "gemini-3.8-flash",
+  "input_tokens": 250,
+  "output_tokens": 183,
+  "thinking_tokens": 0,
+  "cached_input_tokens": 0
+ },
+ "response_text": "{\n  \"asks\": [\n    \"Find the delivery those requests came from\",\n    \"Check whether that audience can be booked\",\n    \"Put together the New York and Chicago allocation with the $171 on hand\",\n    \"Show why the city name alone gives the wrong answer\",\n    \"Count each eligible wall-anchoring kit request once, after fulfillment confirms it\"\n  ],\n  \"wants_creative\": false,\n  \"wants_test\": false,\n  \"wants_peer\": false,\n  \"wants_booking_order\": false,\n  \"stress_extra_failures\": null,\n  \"min_outcomes\": null,\n  \"unit_values\": {},\n  \"shared_caps\": [],\n  \"test_pricing\": null,\n  \"named_ads\": []\n}"
+}

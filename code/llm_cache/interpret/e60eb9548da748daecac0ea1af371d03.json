@@ -1,0 +1,18 @@
+{
+ "task": "interpret",
+ "case_id": "case_03",
+ "key": "e60eb9548da748daecac0ea1af371d03",
+ "model": "gemini-3.8-flash",
+ "prompt_version": "v3",
+ "meta": {
+  "cache_hit": false,
+  "attempt": 1,
+  "latency_s": 61.51,
+  "model_version": "gemini-3.8-flash",
+  "input_tokens": 248,
+  "output_tokens": 118,
+  "thinking_tokens": 0,
+  "cached_input_tokens": 0
+ },
+ "response_text": "{\"asks\":[\"Work out the largest number of late orders that its reviewed cohort could tolerate under the limit\",\"Book the slot\",\"Account for the Twin Cities balance\",\"Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted\"],\"wants_creative\":true,\"wants_test\":false,\"wants_peer\":false,\"wants_booking_order\":true,\"stress_extra_failures\":null,\"min_outcomes\":null,\"unit_values\":{},\"shared_caps\":[],\"test_pricing\":null,\"named_ads\":[]}"
+}

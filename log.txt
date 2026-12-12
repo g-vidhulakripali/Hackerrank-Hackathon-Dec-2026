@@ -213,3 +213,22 @@ Context:
 tool=Claude Code (Claude desktop app, Code tab)
 model=claude-opus-5-5
 Branch main, worktree main. Open: provider decision; go-ahead for the live 37-sample run.
+
+## [2026-12-12T18:00:24Z] Live Gemini run on 37 samples: blocked by free-tier quota
+
+User Prompt:
+Yes, run Gemini
+
+Agent Response Summary:
+Started the live 37-sample run in the background and, meanwhile, wrote code/analysis/review_wording.py (side-by-side wording review that flags untraceable numbers) and the evaluator code/evaluation/main.py (independent recomputation from SQLite; evidence, reasoning and decision checks; one verdict per case). Added computed per-arm results (arm_results) to analyzed comparisons so findings can be checked. Evaluator on the earlier offline 500 run: PASS 257, WARN 243, FAIL 0 (warnings are template-wording coverage gaps, expected offline). The live run stopped: Gemini returned 429 RESOURCE_EXHAUSTED, "Generate content requests per day limit exceeded on Free Tier", limit 20 requests per day for gemini-3.8-flash, retry in about 14 hours. All 20 were used by the smoke tests and the first cases. Made the agent handle this cleanly: daily-quota errors stop retries immediately, per-minute limits wait 60 seconds, failed cases are recorded in traces, an incomplete run writes only <out>.partial.csv and exits non-zero, and a rerun resumes from stored replies. Rerun confirmed: 1 of 37 cases complete from stored replies (case_32), 36 blocked by quota. Told the user the free tier cannot support 500 requests (about 1,500 calls) and asked for a decision.
+
+Actions:
+- Created code/analysis/review_wording.py, code/evaluation/main.py.
+- Edited code/agent/pipeline.py (arm_results), code/agent/llm.py (QuotaExhausted, 429 handling), code/main.py (per-case error capture, partial output, exit code).
+- Runs: code/sample_run_live.log (crash), code/sample_run_live.partial.csv (rerun), traces under code/traces/.
+- Evaluator trial reports written to .tmp/ (git-ignored).
+
+Context:
+tool=Claude Code (Claude desktop app, Code tab)
+model=claude-opus-5-5
+Branch main, worktree main. Blocker: Gemini free tier (20 requests/day for gemini-3.8-flash). Options for user: enable billing on the Gemini API project, or switch to a Claude API key. Planned regardless: cut calls per case (fold the interpreter into the writing step when rules already cover the question).

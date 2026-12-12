@@ -1,0 +1,44 @@
+{"case_id": "case_04", "task": "interpret", "key": "70b13858ace7d9e308d5fa3b7c9b8f0b", "cache_hit": true, "attempt": 1, "latency_s": 48.25, "model_version": "gemini-3.8-flash", "input_tokens": 255, "output_tokens": 116, "thinking_tokens": 0, "cached_input_tokens": 0}
+{"case_id": "case_03", "task": "interpret", "key": "e60eb9548da748daecac0ea1af371d03", "cache_hit": true, "attempt": 1, "latency_s": 61.51, "model_version": "gemini-3.8-flash", "input_tokens": 248, "output_tokens": 118, "thinking_tokens": 0, "cached_input_tokens": 0}
+{"case_id": "case_02", "task": "interpret", "key": "19c49693cdabffadd8142a1877cc6f44", "cache_hit": true, "attempt": 1, "latency_s": 16.66, "model_version": "gemini-3.8-flash", "input_tokens": 250, "output_tokens": 183, "thinking_tokens": 0, "cached_input_tokens": 0}
+{"case_id": "case_01", "task": "interpret", "key": "7df58f5b3eb10df94105923d107fdbae", "cache_hit": true, "attempt": 1, "latency_s": 9.23, "model_version": "gemini-3.8-flash", "input_tokens": 269, "output_tokens": 163, "thinking_tokens": 0, "cached_input_tokens": 0}
+{"case_id": "case_01", "task": "observe", "key": "d3a36b9e587a8dbef45a39358b5a18f0", "cache_hit": true, "attempt": 1, "latency_s": 28.5, "model_version": "gemini-3.8-flash", "input_tokens": 143, "output_tokens": 94, "thinking_tokens": 0, "cached_input_tokens": 0}
+{"case_id": "case_04", "task": "compose", "key": "e7a85e88a7da214afe57e67a5f87bada", "cache_hit": false, "skipped": "daily quota exhausted"}
+{"case_id": "case_03", "task": "observe", "key": "4701e6075f384644bbd3d0dc189d2f2c", "cache_hit": false, "skipped": "daily quota exhausted"}
+{"case_id": "case_01", "task": "compose", "key": "606096341888e7c5d0b53073ab203a0c", "cache_hit": false, "skipped": "daily quota exhausted"}
+{"case_id": "case_02", "task": "compose", "key": "9eed3612a7b8a745eacf4b1605e56910", "cache_hit": false, "skipped": "daily quota exhausted"}
+{"case_id": "case_06", "task": "interpret", "key": "3807eb2d855732089868a475f2781634", "cache_hit": false, "skipped": "daily quota exhausted"}
+{"case_id": "case_05", "task": "interpret", "key": "2602aef18456b63abf92ceba3fd67300", "cache_hit": false, "skipped": "daily quota exhausted"}
+{"case_id": "case_07", "task": "interpret", "key": "6bb378539f50ce3b3281cf3ec6a2480a", "cache_hit": false, "skipped": "daily quota exhausted"}
+{"case_id": "case_09", "task": "interpret", "key": "957365d1e19fdb2b412d11feb6788d15", "cache_hit": false, "skipped": "daily quota exhausted"}
+{"case_id": "case_08", "task": "interpret", "key": "5df40ceec61b16959eaafcdf75d68f6a", "cache_hit": false, "skipped": "daily quota exhausted"}
+{"case_id": "case_11", "task": "interpret", "key": "5e4b84d01453d93960104d7b313d7068", "cache_hit": false, "skipped": "daily quota exhausted"}
+{"case_id": "case_12", "task": "interpret", "key": "4481ab3b2a8e2bef61ebb793851c1ccb", "cache_hit": false, "skipped": "daily quota exhausted"}
+{"case_id": "case_10", "task": "interpret", "key": "76722feb121e822bc33bbf3cf294f2cb", "cache_hit": false, "skipped": "daily quota exhausted"}
+{"case_id": "case_13", "task": "interpret", "key": "58985e2ff8b15832a0ac03cd709f5a6b", "cache_hit": false, "skipped": "daily quota exhausted"}
+{"case_id": "case_14", "task": "interpret", "key": "83a284747ee9e40f3f0d74ceedb38e00", "cache_hit": false, "skipped": "daily quota exhausted"}
+{"case_id": "case_15", "task": "interpret", "key": "3d6d6d1916f86b4760d7b6db2e5c5888", "cache_hit": false, "skipped": "daily quota exhausted"}
+{"case_id": "case_16", "task": "interpret", "key": "f24f61b07c6c375b4c15978d143c6fbf", "cache_hit": false, "skipped": "daily quota exhausted"}
+{"case_id": "case_17", "task": "interpret", "key": "88dc89fae4f33a0c58f1373ecbde39da", "cache_hit": false, "skipped": "daily quota exhausted"}
+{"case_id": "case_18", "task": "interpret", "key": "7dd20fd055def1fc42cda90085fb3237", "cache_hit": false, "skipped": "daily quota exhausted"}
+{"case_id": "case_19", "task": "interpret", "key": "b828f03772bbe6765bd45dcdb11a8f1f", "cache_hit": false, "skipped": "daily quota exhausted"}
+{"case_id": "case_20", "task": "interpret", "key": "e535311c6f9152f43fa4db978126e694", "cache_hit": false, "skipped": "daily quota exhausted"}
+{"case_id": "case_22", "task": "interpret", "key": "e4e232d86da3801170a22f247de4f39c", "cache_hit": false, "skipped": "daily quota exhausted"}
+{"case_id": "case_21", "task": "interpret", "key": "b5b9c91b7e00787f4b85b4e836ae7a84", "cache_hit": false, "skipped": "daily quota exhausted"}
+{"case_id": "case_23", "task": "interpret", "key": "57f3f33dd3aa7308b435de649da88abc", "cache_hit": false, "skipped": "daily quota exhausted"}
+{"case_id": "case_24", "task": "interpret", "key": "054d025a117f465d69894480dfddc58d", "cache_hit": false, "skipped": "daily quota exhausted"}
+{"case_id": "case_25", "task": "interpret", "key": "2fa146d5ab62c79fd739970becae8b86", "cache_hit": false, "skipped": "daily quota exhausted"}
+{"case_id": "case_27", "task": "interpret", "key": "8b1b748a3755f15c66b997430e972324", "cache_hit": false, "skipped": "daily quota exhausted"}
+{"case_id": "case_26", "task": "interpret", "key": "016adb697a3a9a9fbff570a171d2a003", "cache_hit": false, "skipped": "daily quota exhausted"}
+{"case_id": "case_28", "task": "interpret", "key": "28e131f788f3e08e59923991a1c3a476", "cache_hit": false, "skipped": "daily quota exhausted"}
+{"case_id": "case_32", "task": "interpret", "key": "e59d9920548d9c5b6350f7580d39c49b", "cache_hit": true, "attempt": 1, "latency_s": 29.34, "model_version": "gemini-3.8-flash", "input_tokens": 252, "output_tokens": 157, "thinking_tokens": 0, "cached_input_tokens": 0}
+{"case_id": "case_32", "task": "observe", "key": "a8aaaf2f4dc9087db713643ff3901316", "cache_hit": true, "attempt": 1, "latency_s": 21.55, "model_version": "gemini-3.8-flash", "input_tokens": 1115, "output_tokens": 177, "thinking_tokens": 0, "cached_input_tokens": 0}
+{"case_id": "case_32", "task": "compose", "key": "891feb1e1cb4c38fff358d9b78c28a7e", "cache_hit": true, "attempt": 1, "latency_s": 49.63, "model_version": "gemini-3.8-flash", "input_tokens": 1496, "output_tokens": 512, "thinking_tokens": 2590, "cached_input_tokens": 0}
+{"case_id": "case_29", "task": "interpret", "key": "a7c99b17ec258ae14703ac1075673c48", "cache_hit": false, "skipped": "daily quota exhausted"}
+{"case_id": "case_30", "task": "interpret", "key": "430f5c0f8f745c3f5e7753989ac99283", "cache_hit": false, "skipped": "daily quota exhausted"}
+{"case_id": "case_31", "task": "interpret", "key": "837d11de596a4c6a5c7156dcd7102dfd", "cache_hit": false, "skipped": "daily quota exhausted"}
+{"case_id": "case_33", "task": "interpret", "key": "cba660c769c672b2791d4d69dacd8d26", "cache_hit": false, "skipped": "daily quota exhausted"}
+{"case_id": "case_34", "task": "interpret", "key": "26465d162e23520bd937f1a6e442019d", "cache_hit": false, "skipped": "daily quota exhausted"}
+{"case_id": "case_35", "task": "interpret", "key": "d502e89670cc6f89c4b6daa611fb3656", "cache_hit": false, "skipped": "daily quota exhausted"}
+{"case_id": "case_636", "task": "interpret", "key": "a0788c0ced9ec3491b4c9a0b6b9e8264", "cache_hit": false, "skipped": "daily quota exhausted"}
+{"case_id": "case_637", "task": "interpret", "key": "99268230119665d958bafca102687992", "cache_hit": false, "skipped": "daily quota exhausted"}
