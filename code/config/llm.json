@@ -1,8 +1,9 @@
 {
   "provider": "gemini",
   "model": "gemini-3.8-flash",
-  "prompt_version": "v1",
+  "prompt_version": "v3",
   "thinking_level": "LOW",
+  "thinking_level_by_task": {"compose": "MEDIUM"},
   "seed": 20261212,
   "temperature": 0,
   "max_output_tokens": 8192,

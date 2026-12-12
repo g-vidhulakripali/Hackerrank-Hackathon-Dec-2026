@@ -1,0 +1,18 @@
+{
+ "task": "compose",
+ "case_id": "case_01",
+ "key": "9df0152c8f239d34d95a6feceb1c230e",
+ "model": "gemini-3.8-flash",
+ "prompt_version": "v1",
+ "meta": {
+  "cache_hit": false,
+  "attempt": 1,
+  "latency_s": 17.31,
+  "model_version": "gemini-3.8-flash",
+  "input_tokens": 1632,
+  "output_tokens": 584,
+  "thinking_tokens": 0,
+  "cached_input_tokens": 0
+ },
+ "response_text": "{\"rationale\":\"The $180 budget allocates $110 to ad_13 in Seattle and $55 to ad_12 in Boston, leaving $15 unallocated. In Seattle, ad_13 reaches its $110 scope cap with a $6 cost per outcome and a confirmed 3.33% secondary rate that meets the <= 10.0% limit, while ad_12 is pending until 2026-06-08. In Boston, ad_12 meets the secondary limit at 4% and is funded up to its $55 ad cap, whereas ad_13 is blocked for failing the secondary limit at 12%.\",\"analyzed\":[{\"comparison_id\":\"ab-test_01\",\"varied\":[\"The attachment changed from video to text only\"],\"held_fixed\":[\"copy\",\"CTA label\",\"offer\",\"audience\",\"placement\",\"delivery dates\",\"total arm spend\"],\"finding\":\"The attachment varied from video (ad_13) to text only (ad_12). Arm_01 (ad_13) reached 12 outcomes at $6 each with a 12% seven-day uninstall rate, failing the <= 10% limit. Arm_02 (ad_12) achieved 8 outcomes at $9 each with a 4% uninstall rate, meeting the limit. Because all other elements were held fixed, the format change can be credited.\"}],\"proposed_tests\":[{\"arms\":[\"ad_13 opening test arm A\",\"ad_13 opening test arm B\"],\"varied\":[\"Opening shot visual\"],\"held_fixed\":[\"Window 00:00–00:03\",\"ad copy\",\"CTA label 'Install Now'\",\"region Seattle\"],\"decision_rule\":\"Switch to the new opening shot if opening CTA clicks exceed 1.19 per 100 playbacks while keeping cost per outcome <= $6 and seven-day uninstall rate <= 10.0%.\"}],\"creative\":[{\"ad_variant_id\":\"ad_13\",\"element\":\"Opening shot\",\"reference\":\"00:00–00:03\",\"proposed_change\":\"Test placing the high-performing action from 00:03–00:04 into the 00:00–00:03 opening window.\",\"reason\":\"The 00:00–00:03 opening window yielded 1.19 CTA clicks per 100 playbacks, whereas 00:03–00:04 achieved 5.22 CTA clicks per 100 playbacks showing a person in a denim jacket holding car keys and using a smartphone.\",\"source_id\":\"video-segment_02\"}]}"
+}

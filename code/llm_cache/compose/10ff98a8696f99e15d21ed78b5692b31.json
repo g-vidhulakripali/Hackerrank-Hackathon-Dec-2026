@@ -1,0 +1,18 @@
+{
+ "task": "compose",
+ "case_id": "case_32",
+ "key": "10ff98a8696f99e15d21ed78b5692b31",
+ "model": "gemini-3.8-flash",
+ "prompt_version": "v1",
+ "meta": {
+  "cache_hit": false,
+  "attempt": 1,
+  "latency_s": 51.49,
+  "model_version": "gemini-3.8-flash",
+  "input_tokens": 1254,
+  "output_tokens": 437,
+  "thinking_tokens": 0,
+  "cached_input_tokens": 0
+ },
+ "response_text": "{\"rationale\":\"The plan allocates the entire $40 budget to ad_102 in Los Angeles. In completed testing at equal $36 spend, ad_102 delivered 18 fulfilled pickups at $2 per outcome compared to 12 outcomes at $3 for ad_101, yielding an observed difference of 6 additional pickups. Both variants meet the secondary limit with cancellation rates of 2% and 3% respectively, but ad_102 provides the lowest cost per outcome within the $40 scope cap.\",\"analyzed\":[{\"comparison_id\":\"ab-test_32\",\"varied\":[\"The product image changed in both cup composition and featured flavor\"],\"held_fixed\":[\"audience\",\"placement\",\"caption\",\"total arm spend\"],\"finding\":\"Arm 01 (ad_102) produced 18 outcomes at $2 per outcome with a 2% secondary rate, while arm 02 (ad_101) produced 12 outcomes at $3 per outcome with a 3% secondary rate. Both arms meet the <= 8% limit, but a single element cannot be credited because cup composition and featured flavor varied together.\"}],\"proposed_tests\":[{\"arms\":[\"arm_single_flavor_single_cup\",\"arm_single_flavor_multi_cup\"],\"varied\":[\"cup composition framing\"],\"held_fixed\":[\"featured flavor\",\"audience\",\"placement\",\"caption\",\"spend\"],\"decision_rule\":\"Switch future allocation to the multi-cup framing if it achieves a lower cost per outcome than the single-cup framing while maintaining a paid pickup cancellation rate <= 8%.\"}],\"creative\":[{\"ad_variant_id\":\"ad_102\",\"element\":\"product image layout\",\"reference\":\"two polaroid-style photos display components of a beverage\",\"proposed_change\":\"Isolate the cup composition framing across test variants while holding the featured flavor constant.\",\"reason\":\"Comparison ab-test_32 varied both cup composition and featured flavor, so the lift cannot be isolated to single-cup framing without controlling for flavor.\",\"source_id\":\"ab-test_32\"}]}"
+}

@@ -1,0 +1,18 @@
+{
+ "task": "observe",
+ "case_id": "case_01",
+ "key": "3d19099bdf2809473b58bfe90aea5e67",
+ "model": "gemini-3.8-flash",
+ "prompt_version": "v2",
+ "meta": {
+  "cache_hit": false,
+  "attempt": 1,
+  "latency_s": 26.31,
+  "model_version": "gemini-3.8-flash",
+  "input_tokens": 143,
+  "output_tokens": 94,
+  "thinking_tokens": 0,
+  "cached_input_tokens": 0
+ },
+ "response_text": "{\n  \"on_screen_text\": [\n    \"STARBUCKS REWARDS\",\n    \"[FUNKY MUSIC]\",\n    \"Order ahead in the app\"\n  ],\n  \"visual_description\": \"A person wearing a denim jacket holds car keys in one hand and uses a smartphone with green-painted nails in the other.\",\n  \"product_or_action_shown\": \"Ordering ahead using the Starbucks app\"\n}"
+}

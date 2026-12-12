@@ -1,0 +1,35 @@
+{
+ "run_id": "20261212T184822",
+ "requests": 1,
+ "llm_mode": "replay",
+ "model": "gemini-3.8-flash",
+ "api_calls": 3,
+ "cache_hits": 0,
+ "input_tokens": 2863,
+ "output_tokens": 846,
+ "thinking_tokens": 2590,
+ "by_task": {
+  "interpret": {
+   "calls": 1,
+   "cache_hits": 0,
+   "input_tokens": 252,
+   "output_tokens": 157,
+   "thinking_tokens": 0
+  },
+  "observe": {
+   "calls": 1,
+   "cache_hits": 0,
+   "input_tokens": 1115,
+   "output_tokens": 177,
+   "thinking_tokens": 0
+  },
+  "compose": {
+   "calls": 1,
+   "cache_hits": 0,
+   "input_tokens": 1496,
+   "output_tokens": 512,
+   "thinking_tokens": 2590
+  }
+ },
+ "rows_with_problems": 0
+}

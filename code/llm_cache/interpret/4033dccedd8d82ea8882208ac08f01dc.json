@@ -1,0 +1,18 @@
+{
+ "task": "interpret",
+ "case_id": "case_32",
+ "key": "4033dccedd8d82ea8882208ac08f01dc",
+ "model": "gemini-3.8-flash",
+ "prompt_version": "v2",
+ "meta": {
+  "cache_hit": false,
+  "attempt": 1,
+  "latency_s": 30.4,
+  "model_version": "gemini-3.8-flash",
+  "input_tokens": 252,
+  "output_tokens": 157,
+  "thinking_tokens": 0,
+  "cached_input_tokens": 0
+ },
+ "response_text": "{\n  \"asks\": [\n    \"Recover the observed difference in fulfilled pickups at equal spend from the finished test\",\n    \"Decide which still to use for the existing $40\",\n    \"Specify a follow-up that can isolate the framing claim\"\n  ],\n  \"wants_creative\": true,\n  \"wants_test\": true,\n  \"wants_peer\": false,\n  \"wants_booking_order\": false,\n  \"stress_extra_failures\": null,\n  \"min_outcomes\": null,\n  \"unit_values\": {},\n  \"shared_caps\": [],\n  \"test_pricing\": null,\n  \"named_ads\": []\n}"
+}

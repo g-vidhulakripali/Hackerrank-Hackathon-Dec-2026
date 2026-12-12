@@ -108,7 +108,10 @@ class GeminiClient:
             self._client = genai.Client(api_key=key)
         return self._client
 
-    def _gen_config(self, system: str, schema: type[BaseModel]):
+    def thinking_level(self, task: str) -> str:
+        return self.cfg.get("thinking_level_by_task", {}).get(task, self.cfg.get("thinking_level", "LOW"))
+
+    def _gen_config(self, task: str, system: str, schema: type[BaseModel]):
         from google.genai import types
         return types.GenerateContentConfig(
             system_instruction=system,
@@ -117,7 +120,7 @@ class GeminiClient:
             seed=self.cfg.get("seed"),
             temperature=self.cfg.get("temperature"),
             max_output_tokens=self.cfg.get("max_output_tokens"),
-            thinking_config=types.ThinkingConfig(thinking_level=self.cfg.get("thinking_level", "LOW")),
+            thinking_config=types.ThinkingConfig(thinking_level=self.thinking_level(task)),
         )
 
     @staticmethod
@@ -143,7 +146,8 @@ class GeminiClient:
             "task": task, "system": system,
             "parts": [p if isinstance(p, str) else p.fingerprint() for p in parts],
             "schema": schema.model_json_schema(),
-            "settings": {k: self.cfg.get(k) for k in ("thinking_level", "seed", "temperature", "max_output_tokens")},
+            "settings": {"thinking_level": self.thinking_level(task),
+                         **{k: self.cfg.get(k) for k in ("seed", "temperature", "max_output_tokens")}},
         }
         blob = json.dumps(payload, sort_keys=True, ensure_ascii=False).encode("utf-8")
         return hashlib.sha256(blob).hexdigest()[:32]
@@ -163,7 +167,7 @@ class GeminiClient:
             return None
 
         api = self._api()
-        config = self._gen_config(system, schema)
+        config = self._gen_config(task, system, schema)
         contents = self._to_parts(parts)
         last_err = None
         for attempt in range(1, int(self.cfg.get("max_attempts", 3)) + 1):

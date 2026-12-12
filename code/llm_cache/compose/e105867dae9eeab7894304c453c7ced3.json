@@ -1,0 +1,18 @@
+{
+ "task": "compose",
+ "case_id": "case_32",
+ "key": "e105867dae9eeab7894304c453c7ced3",
+ "model": "gemini-3.8-flash",
+ "prompt_version": "v2",
+ "meta": {
+  "cache_hit": false,
+  "attempt": 1,
+  "latency_s": 17.52,
+  "model_version": "gemini-3.8-flash",
+  "input_tokens": 1442,
+  "output_tokens": 654,
+  "thinking_tokens": 0,
+  "cached_input_tokens": 0
+ },
+ "response_text": "{\n  \"rationale\": \"At equal $36 spend in the finished test, ad_102 produced 18 fulfilled pickups compared to 12 for ad_101, an observed difference of 6 fulfilled pickups. The $40 budget is allocated to ad_102 in Los Angeles, which achieves the lowest cost per outcome at $2 while maintaining a 2% paid pickup cancellation rate within the 8% limit. A follow-up test is specified to isolate the single-cup framing claim from the featured flavor.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_32\",\n      \"varied\": [\n        \"The product image changed in both cup composition and featured flavor\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"caption\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"In arm_01 (ad_102), spend was $36 with 18 outcomes at $2 per outcome and a 2% secondary rate, meeting the <= 8% limit. In arm_02 (ad_101), spend was $36 with 12 outcomes at $3 per outcome and a 3% secondary rate, meeting the <= 8% limit. A single element cannot be credited because both cup composition and featured flavor varied.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_102 polaroid layout with Da Hong Pao tea\",\n        \"ad_102 polaroid layout with matcha tea\"\n      ],\n      \"varied\": [\n        \"featured flavor\"\n      ],\n      \"held_fixed\": [\n        \"Los Angeles audience\",\n        \"copy \\\"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\\\"\",\n        \"CTA\",\n        \"placement\",\n        \"polaroid cup composition\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Select the arm with the lower cost per outcome, provided its paid pickup cancellation rate remains <= 8% after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"element\": \"visual\",\n      \"reference\": \"two polaroid-style photos display components of a beverage\",\n      \"proposed_change\": \"Maintain the polaroid-style photos layout showing \\\"tea'ramisu Da Hong Pao Milk tea with Cap\\\" while testing variations to validate the framing claim.\",\n      \"reason\": \"ad_102 delivered 18 outcomes at $2 per outcome compared to 12 outcomes at $3 per outcome for ad_101.\",\n      \"source_id\": \"ab-test_32\"\n    }\n  ]\n}"
+}

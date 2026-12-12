@@ -1,0 +1,18 @@
+{
+ "task": "compose",
+ "case_id": "case_32",
+ "key": "891feb1e1cb4c38fff358d9b78c28a7e",
+ "model": "gemini-3.8-flash",
+ "prompt_version": "v3",
+ "meta": {
+  "cache_hit": false,
+  "attempt": 1,
+  "latency_s": 49.63,
+  "model_version": "gemini-3.8-flash",
+  "input_tokens": 1496,
+  "output_tokens": 512,
+  "thinking_tokens": 2590,
+  "cached_input_tokens": 0
+ },
+ "response_text": "{\"rationale\":\"At equal spend of $36 in ab-test_32, ad_102 generated 18 fulfilled pickups compared to 12 for ad_101, an observed difference of 6 fulfilled pickups. The entire $40 budget is allocated to ad_102 in Los Angeles because it delivered the lower cost per outcome of $2 while meeting the secondary limit with a 2% paid pickup cancellation rate. To validate the designer's claim, a follow-up test must isolate cup framing while holding the featured flavor fixed at Da Hong Pao.\",\"analyzed\":[{\"comparison_id\":\"ab-test_32\",\"varied\":[\"The product image changed in both cup composition and featured flavor\"],\"held_fixed\":[\"audience\",\"placement\",\"caption\",\"total arm spend\"],\"finding\":\"At $36 spend per arm, arm_01 (ad_102) produced 18 outcomes at $2 per outcome with a 2% cancellation rate, whereas arm_02 (ad_101) produced 12 outcomes at $3 per outcome with a 3% cancellation rate. Both arms met the <= 8% cancellation limit. Because cup composition and featured flavor were varied simultaneously, the lift cannot be attributed to a single element.\"}],\"proposed_tests\":[{\"arms\":[\"single-cup framing showing Da Hong Pao milk tea\",\"multi-cup framing showing Da Hong Pao milk tea\"],\"varied\":[\"cup composition framing\"],\"held_fixed\":[\"Los Angeles audience\",\"Da Hong Pao featured flavor\",\"copy: Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\",\"placement\",\"dates\",\"spend per arm ($36)\"],\"decision_rule\":\"Select the framing variant that delivers the lower cost per outcome, provided its paid pickup cancellation rate settles at or below 8%.\"}],\"creative\":[{\"ad_variant_id\":\"ad_102\",\"element\":\"on_screen_text\",\"reference\":\"tea'ramisu Da Hong Pao Milk tea with Cap\",\"proposed_change\":\"Maintain the on-screen text 'tea'ramisu Da Hong Pao Milk tea with Cap' and 'silky cap & cocoa dusting' in the single-cup framing arm.\",\"reason\":\"Ad variant ad_102 demonstrated winning performance at $2 cost per outcome and a 2% cancellation rate.\",\"source_id\":\"ad_102\"}]}"
+}

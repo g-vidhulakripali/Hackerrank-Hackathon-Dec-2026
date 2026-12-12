@@ -1,0 +1,18 @@
+{
+ "task": "compose",
+ "case_id": "case_01",
+ "key": "d0eae8718fd6165edc80fbb876fe9f04",
+ "model": "gemini-3.8-flash",
+ "prompt_version": "v2",
+ "meta": {
+  "cache_hit": false,
+  "attempt": 1,
+  "latency_s": 17.78,
+  "model_version": "gemini-3.8-flash",
+  "input_tokens": 1820,
+  "output_tokens": 752,
+  "thinking_tokens": 0,
+  "cached_input_tokens": 0
+ },
+ "response_text": "{\n  \"rationale\": \"Allocate $110 to ad_13 in Seattle and $55 to ad_12 in Boston, leaving $15 unallocated. Ad_13 in Seattle achieves the lowest cost per outcome of $6 while meeting the secondary seven-day uninstall limit with a 3.33% rate, capped by scope_29. Ad_12 in Boston is the only Boston option meeting the 10% secondary limit at a 4% uninstall rate and $9 per outcome, constrained by its $55 ad cap. The pending Seattle text ad (ad_12) expected on 2026-06-08 cannot change today's booking because the decision deadline is 2026-06-07 and only evidence available by the cutoff counts.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_01\",\n      \"varied\": [\n        \"The attachment changed from video to text only\"\n      ],\n      \"held_fixed\": [\n        \"copy\",\n        \"CTA label\",\n        \"offer\",\n        \"audience\",\n        \"placement\",\n        \"delivery dates\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"In arm_01 (ad_13), $72 spend generated 12 qualifying outcomes at $6 per outcome with a 12% seven-day uninstall rate (3 of 25), failing the <= 10% limit. In arm_02 (ad_12), $72 spend generated 8 qualifying outcomes at $9 per outcome with a 4% seven-day uninstall rate (1 of 25), meeting the limit. Because the attachment format was the only factor varied, it can be isolated as the cause of the metric differences.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current opening 00:00–00:03\",\n        \"opens with the 00:03–00:04 phone shot\"\n      ],\n      \"varied\": [\n        \"opening video segment\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Select the opening shot that yields the lower cost per outcome, provided its seven-day uninstall rate settles at or below 10.0%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"element\": \"opening visual\",\n      \"reference\": \"00:03–00:04\",\n      \"proposed_change\": \"Move the 00:03–00:04 scene showing 'STARBUCKS REWARDS' and 'Order ahead in the app' to the ad opening.\",\n      \"reason\": \"The 00:03–00:04 window generated 5.22 CTA clicks per 100 playbacks compared to 1.19 in the 00:00–00:03 window.\",\n      \"source_id\": \"video-segment_02\"\n    }\n  ]\n}"
+}

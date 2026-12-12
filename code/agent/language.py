@@ -120,9 +120,19 @@ Rules:
 - Answer every ask listed in the fact sheet, briefly and concretely.
 - For each completed comparison, explain what changed, how both metrics moved per arm, which arms meet the
   secondary limit, and whether a single element can be credited (only if the comparison isolates it).
-- Propose a test only if the asks call for one or more evidence would change the decision: state the arms,
-  what varies, what stays fixed, and the primary and secondary result that would switch the plan.
-- Creative recommendations must cite a timestamp, image detail or exact copy line from the fact sheet.
+- Propose a test only if the asks call for one or more evidence would change the decision. Name each arm by
+  what the viewer sees (for example "current opening 00:00-00:03" versus "opens with the 00:03-00:04 phone
+  shot"). "varied" lists only the element under test. "held_fixed" lists the audience or region, copy, CTA,
+  offer, placement, dates and spend per arm that stay the same. The decision_rule must switch on the primary
+  metric (the client's objective) and require the secondary metric to stay within its limit after both arms
+  settle. Engagement figures such as CTA clicks may explain why the test is worth running but never decide it.
+- When a completed comparison changed several elements and the question asks about one of them (a "claim"
+  about one element), the follow-up test varies exactly that element and holds the other changed elements
+  fixed at the winning arm's version.
+- Creative recommendations must cite a timestamp window, image detail or exact copy line from the fact sheet.
+  When creative_observations include on-screen text, quote it verbatim in proposed_change or reference.
+- The rationale answers the asks in order. When a result is pending or arrives after the cutoff, say that it
+  cannot change today's booking because only evidence available by the cutoff counts.
 - Plain, short sentences. No marketing hype."""
 
 

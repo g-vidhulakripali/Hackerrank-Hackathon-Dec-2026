@@ -1,0 +1,18 @@
+{
+ "task": "observe",
+ "case_id": "case_32",
+ "key": "2a2393f19b404cae2f06d035d696d8a6",
+ "model": "gemini-3.8-flash",
+ "prompt_version": "v1",
+ "meta": {
+  "cache_hit": false,
+  "attempt": 3,
+  "latency_s": 45.32,
+  "model_version": "gemini-3.8-flash",
+  "input_tokens": 1115,
+  "output_tokens": 177,
+  "thinking_tokens": 0,
+  "cached_input_tokens": 0
+ },
+ "response_text": "{\n  \"on_screen_text\": [\n    \"CHAGEE\",\n    \"layered, creamy, indulgent\",\n    \"silky cap & cocoa dusting\",\n    \"Da Hong Pao tea\",\n    \"tiramisu base\",\n    \"tea'ramisu Da Hong Pao Milk tea with Cap\"\n  ],\n  \"visual_description\": \"On a textured white background, two polaroid-style photos display components of a beverage. The main photo highlights a cup of CHAGEE milk tea topped with cocoa powder, labeled with arrows pointing to the silky cap and tiramisu base, while a smaller photo shows the swirling liquid pattern of Da Hong Pao tea.\",\n  \"product_or_action_shown\": \"tea'ramisu Da Hong Pao Milk tea with Cap by CHAGEE\"\n}"
+}
