@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_534",
+ "key": "181e81bfd59cbf7736d6d0612fefe24b",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1304,
+  "output_tokens": 416,
+  "thinking_tokens": 0,
+  "latency_s": 1.8,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates $120 to ad_131 in Texas to maximize verified first sandbox campaign publications. This ad achieved a lower cost per outcome of $7.54 compared to $9.70 for ad_132, while maintaining a secondary failure rate of 8.33%, which is within the 10% limit. Ad_131 is the optimal choice for this objective.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: Texas\",\n        \"scope: scope_1331\",\n        \"spend_usd: 678.9\"\n      ],\n      \"finding\": \"Ad_131 achieved a lower cost per outcome of $7.54 versus $9.70 for ad_132. Both arms met the secondary failure rate limit of 10%, with ad_131 at 8.33% and ad_132 at 7.69%. Ad_131 is credited for the superior cost efficiency.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"element\": \"copy\",\n      \"reference\": \"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\",\n      \"proposed_change\": \"Maintain current copy as it successfully drives verified sandbox publications within the cost objective.\",\n      \"reason\": \"Ad_131 outperformed ad_132 in cost per outcome while remaining under the secondary failure rate limit.\",\n      \"source_id\": \"ad_131\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_210",
+ "key": "154b9c25ef7f62cb9d297eb2514db804",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1196,
+  "output_tokens": 498,
+  "thinking_tokens": 0,
+  "latency_s": 1.55,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The current budget plan prioritizes ad_136 for its confirmed outcomes, while ad_135 remains pending. Both ads meet the secondary limit of 12% for first exercise test failure rates. No changes to the booking can be made today as ad_135 results are pending and the cutoff date has not passed.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_135_vs_ad_136_scope_427\",\n      \"varied\": [\n        \"ad_copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad_136 has confirmed outcomes with a secondary failure rate of 10.47%, while ad_135 is pending with a 10.16% rate. Both remain under the 12% limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_135\",\n        \"ad_136\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"cta\",\n        \"spend_usd\"\n      ],\n      \"decision_rule\": \"Select the ad with the lowest cost_per_outcome provided the first_exercise_test_failure_rate remains <= 12%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.\",\n      \"proposed_change\": \"Update copy to focus on the specific action of submitting a review after passing tests.\",\n      \"reason\": \"The current copy does not explicitly mention the submission process required for the success event.\",\n      \"source_id\": \"ad_135\"\n    }\n  ]\n}"
+}

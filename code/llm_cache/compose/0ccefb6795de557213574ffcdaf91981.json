@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_312",
+ "key": "0ccefb6795de557213574ffcdaf91981",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1132,
+  "output_tokens": 500,
+  "thinking_tokens": 0,
+  "latency_s": 1.71,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates the remaining 145 USD to ad_67, which achieved a lower cost per outcome of 4.75 USD compared to 7.13 USD for ad_68. Both ads meet the secondary limit of 8 percent for stock-related cancellation rates. This allocation maximizes fulfilled orders within the established constraints.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_67_vs_ad_68\",\n      \"varied\": [\n        \"ad_copy\",\n        \"region\"\n      ],\n      \"held_fixed\": [\n        \"cta\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"ad_67 achieved 21.04 outcomes per 100 USD while ad_68 achieved 14.03 outcomes per 100 USD. Both arms meet the secondary limit, with ad_67 at 5.56 percent and ad_68 at 6.35 percent. No single element can be credited as multiple variables differ.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_67 copy\",\n        \"ad_68 copy\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"cta\",\n        \"spend_usd\",\n        \"placement\",\n        \"dates\"\n      ],\n      \"decision_rule\": \"The arm with the lower cost per outcome wins, provided the secondary stock-related cancellation rate remains below 8 percent.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\",\n      \"proposed_change\": \"Maintain current copy as it is associated with the lower cost per outcome.\",\n      \"reason\": \"This copy is part of the higher-performing ad variant.\",\n      \"source_id\": \"ad_67\"\n    }\n  ]\n}"
+}

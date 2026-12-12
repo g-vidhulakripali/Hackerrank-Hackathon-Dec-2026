@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_77",
+ "key": "04faaa9e0464ea9b1a5b02b144cadb4b",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1486,
+  "output_tokens": 592,
+  "thinking_tokens": 0,
+  "latency_s": 1.66,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad_158 is funded with $120.00 under the scope cap to achieve the lowest cost per outcome of $4.45, meeting the objective of minimizing cost per outcome while keeping the secondary failed guide delivery rate at 7.14%, well within the <= 8% limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_77\",\n      \"varied\": [\n        \"The CTA changed from “Learn more” to “See Details”\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"arm_01 (ad_46): $720.12 spend, 78 qualifying outcomes, $9.23 per outcome; 7.14% failed guide delivery rate (36 of 504), meets the <= 8% limit. arm_02 (ad_158): $720.12 spend, 162 qualifying outcomes, $4.45 per outcome; 7.14% failed guide delivery rate (48 of 672), meets the <= 8% limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_46 with Learn more\",\n        \"ad_46 with See Details\"\n      ],\n      \"varied\": [\n        \"The CTA changed from “Learn more” to “See Details”\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"total arm spend\"\n      ],\n      \"decision_rule\": \"Select the arm with the lowest cost per outcome, provided its failed guide delivery rate stays below or equal to 8%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_158\",\n      \"element\": \"cta\",\n      \"reference\": \"See Details\",\n      \"proposed_change\": \"See Details\",\n      \"reason\": \"Ad_158 uses the CTA “See Details” and achieves 162 outcomes at $4.45 per outcome.\",\n      \"source_id\": \"ad_158\"\n    }\n  ]\n}"
+}

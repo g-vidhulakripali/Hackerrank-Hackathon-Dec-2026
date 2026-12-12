@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_499",
+ "key": "1c964ed6c007a8d4273a7e1012974ff6",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1179,
+  "output_tokens": 492,
+  "thinking_tokens": 0,
+  "latency_s": 1.98,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $160 to ad_41 in California, as it achieved a lower cost per outcome of $4.44 compared to $6.22 for ad_42. Both ads meet the secondary limit of 10% for the eligible_fold8_return_rate. Ad_41 is the optimal choice for retained switcher orders within the current scope cap.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"case_499\",\n      \"varied\": [\n        \"ad_copy\",\n        \"region\"\n      ],\n      \"held_fixed\": [\n        \"CTA\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad_41 achieved a cost per outcome of $4.44 and a secondary rate of 7.94%, while ad_42 resulted in $6.22 and 4.88%. Both arms meet the secondary limit. No single element can be credited due to multiple variations.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_41 copy\",\n        \"ad_42 copy\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: California\",\n        \"CTA: Learn More\",\n        \"spend: $160\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome wins, provided the eligible_fold8_return_rate remains below 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\",\n      \"proposed_change\": \"Maintain current copy as it is performing efficiently.\",\n      \"reason\": \"Ad_41 has a lower cost per outcome of $4.44.\",\n      \"source_id\": \"ad_41\"\n    }\n  ]\n}"
+}

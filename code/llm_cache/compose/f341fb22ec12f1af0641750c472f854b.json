@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_624",
+ "key": "f341fb22ec12f1af0641750c472f854b",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1358,
+  "output_tokens": 536,
+  "thinking_tokens": 0,
+  "latency_s": 2.25,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $150 to ad_117 in California for scope_1074, as it achieves a lower cost per outcome of $5.88 compared to $12.61 for ad_118. Both ads meet the secondary limit of 10% for the eligible Soundgear Clips return rate. This allocation maximizes efficient delivery for retained orders within the defined scope cap.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_117_vs_ad_118_scope_1074\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: California\",\n        \"scope: scope_1074\",\n        \"spend_usd: 1059.12\"\n      ],\n      \"finding\": \"ad_117 achieved a cost per outcome of $5.88, while ad_118 reached $12.61. Both arms meet the secondary limit of 10%. ad_117 is more efficient.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_118_scope_1075\",\n        \"ad_117_scope_1074\"\n      ],\n      \"varied\": [\n        \"scope\"\n      ],\n      \"held_fixed\": [\n        \"ad_copy\",\n        \"region: California\",\n        \"spend_usd: 1059.12\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome wins, provided the secondary metric remains below 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_117\",\n      \"element\": \"copy\",\n      \"reference\": \"Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\",\n      \"proposed_change\": \"Maintain current copy as it drives higher efficiency.\",\n      \"reason\": \"ad_117 shows a lower cost per outcome of $5.88 compared to ad_118.\",\n      \"source_id\": \"ad_117\"\n    }\n  ]\n}"
+}

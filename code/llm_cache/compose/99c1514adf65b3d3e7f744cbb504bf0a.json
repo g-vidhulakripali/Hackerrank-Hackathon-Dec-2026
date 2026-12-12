@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_264",
+ "key": "99c1514adf65b3d3e7f744cbb504bf0a",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1600,
+  "output_tokens": 498,
+  "thinking_tokens": 0,
+  "latency_s": 1.77,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"We allocate the remaining $140 budget for next week with $80 to ad_24 and $60 to ad_25. This plan fits the primary goal of cost per outcome while keeping secondary rates below the 8 percent limit. Both variants are fully eligible and funded.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_ad_24_ad_25\",\n      \"varied\": [\n        \"ad copy\",\n        \"region\",\n        \"scope\"\n      ],\n      \"held_fixed\": [\n        \"CTA\",\n        \"spend\"\n      ],\n      \"finding\": \"ad_24 achieved 60 outcomes at a cost of $5.6 per outcome and a secondary rate of 4.6 percent. ad_25 achieved 42 outcomes at a cost of $8 per outcome and a secondary rate of 5.68 percent. Both arms meet the secondary limit of 8 percent. A single element cannot be credited because multiple elements varied.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_24 copy\",\n        \"ad_25 copy\"\n      ],\n      \"varied\": [\n        \"ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Switch on cost per outcome and require the secondary metric to stay within its limit after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_25\",\n      \"element\": \"headline\",\n      \"reference\": \"Platform Engineering for Financial Services: From API Sprawl to Governed by Default\",\n      \"proposed_change\": \"Platform Engineering for Financial Services: From API Sprawl to Governed by Default\",\n      \"reason\": \"Test if finance-specific examples make the right guide easier to recognize.\",\n      \"source_id\": \"ad_25\"\n    }\n  ]\n}"
+}

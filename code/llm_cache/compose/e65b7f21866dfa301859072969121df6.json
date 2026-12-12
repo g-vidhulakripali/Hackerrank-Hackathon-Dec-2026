@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_23",
+ "key": "e65b7f21866dfa301859072969121df6",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 2759,
+  "output_tokens": 359,
+  "thinking_tokens": 0,
+  "latency_s": 1.52,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates 77 USD to ad_103 in Orange County scope_59, fitting the goal of minimizing cost per outcome within the scope cap of 77.0. The remaining 60 USD of the 137 USD budget goes into the available pickup window. Ad_103 meets the secondary limit of paid pickup cancellation rate under 9 percent.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_01\",\n      \"varied\": [\n        \"ad copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"finding\": \"Ad_102 failed the secondary limit with a 19.35 percent cancellation rate, whereas ad_103 met the limit at 4.55 percent.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_103\",\n      \"element\": \"ad copy\",\n      \"reference\": \"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\",\n      \"proposed_change\": \"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\",\n      \"reason\": \"Ad_103 successfully keeps cancellations below the secondary limit.\",\n      \"source_id\": \"ad_103\"\n    }\n  ]\n}"
+}

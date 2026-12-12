@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_588",
+ "key": "4b98ee832397b747c9ee2513b7cd9616",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1621,
+  "output_tokens": 556,
+  "thinking_tokens": 0,
+  "latency_s": 2.09,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $125 to ad_219 for the California scope, as it achieved a lower cost per outcome of $5.57 compared to $7.51 for ad_218. Both arms met the 10% secondary limit for the eligible Air Monarch IV return rate. This plan maximizes outcomes within the scope cap while maintaining the required return rate performance.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_588\",\n      \"varied\": [\n        \"Use the served ad catalog and export to verify the treatment\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"finding\": \"ad_219 outperformed ad_218 with 93 outcomes at $5.57 per outcome versus 69 outcomes at $7.51 per outcome. Both arms met the 10% return rate limit, with ad_219 at 7.02% and ad_218 at 7.14%. No single element can be isolated as the cause of the difference.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current still image\",\n        \"varied product angle\"\n      ],\n      \"varied\": [\n        \"product angle\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome wins, provided the eligible Air Monarch IV return rate remains at or below 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_219\",\n      \"element\": \"product visual\",\n      \"reference\": \"still image\",\n      \"proposed_change\": \"Test a 45-degree front-facing angle of the Nike Air Monarch sneaker instead of the current side profile view.\",\n      \"reason\": \"To determine if a different product perspective improves conversion while maintaining the current SKU presentation.\",\n      \"source_id\": \"ad_219\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_430",
+ "key": "01bc17102ef488933b6af24a5a770266",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1417,
+  "output_tokens": 477,
+  "thinking_tokens": 0,
+  "latency_s": 1.6,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan funds ad_67 in Greater London and ad_68 in West Midlands to optimize cost per outcome. Ad_67 is selected for Greater London due to its lower cost per outcome of 4.8 compared to 7.69 for ad_68. Both selections meet the secondary limit of 8% for stock-related cancellation rates.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_67\",\n        \"ad_68\"\n      ],\n      \"held_fixed\": [\n        \"Greater London\",\n        \"scope_913\",\n        \"spend_usd 1076.18\"\n      ],\n      \"finding\": \"Ad_67 achieved a lower cost per outcome of 4.8 versus 7.69 for ad_68. Both arms meet the secondary limit. Ad_67 is credited with better performance.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_67\",\n        \"ad_68\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"Greater London\",\n        \"CTA Learn more\",\n        \"spend_usd 1076.18\"\n      ],\n      \"decision_rule\": \"Select the arm with the lowest cost per outcome provided the stock-related cancellation rate remains below 8%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"element\": \"copy\",\n      \"reference\": \"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\",\n      \"proposed_change\": \"Maintain current copy as it correlates with the lower cost per outcome.\",\n      \"reason\": \"Ad_67 outperformed ad_68 in the Greater London market.\",\n      \"source_id\": \"ad_67\"\n    }\n  ]\n}"
+}

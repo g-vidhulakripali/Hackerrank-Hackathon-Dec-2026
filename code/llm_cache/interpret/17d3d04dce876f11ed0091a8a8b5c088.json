@@ -1,0 +1,20 @@
+{
+ "task": "interpret",
+ "case_id": "case_293",
+ "key": "17d3d04dce876f11ed0091a8a8b5c088",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 433,
+  "output_tokens": 154,
+  "thinking_tokens": 0,
+  "latency_s": 2.89,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"asks\": [\n    \"Build tomorrow's Starbucks rollout\",\n    \"State the planned counts\",\n    \"Identify which option to book\"\n  ],\n  \"wants_creative\": false,\n  \"wants_test\": false,\n  \"wants_peer\": false,\n  \"wants_booking_order\": true,\n  \"stress_extra_failures\": null,\n  \"min_outcomes\": null,\n  \"unit_values\": {},\n  \"shared_caps\": [],\n  \"test_pricing\": null,\n  \"named_ads\": [\n    \"ad_13\",\n    \"ad_12\"\n  ]\n}"
+}

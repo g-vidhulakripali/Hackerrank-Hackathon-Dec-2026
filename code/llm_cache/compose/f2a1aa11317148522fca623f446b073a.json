@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_06",
+ "key": "f2a1aa11317148522fca623f446b073a",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 2900,
+  "output_tokens": 545,
+  "thinking_tokens": 0,
+  "latency_s": 2.06,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan renews ad_27 across the United States and Canada, fitting the cost-per-outcome objective within the total budget of $160 and the secondary guide delivery failure rate limit of 7 percent. Ad_27 meets the limit in both regions with confirmed outcomes, while other variants either failed the limit or had pending metrics that cannot change today's booking.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_01\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"finding\": \"Ad_27 meets the secondary limit with a guide delivery failure rate of 5.26 percent in the United States and 5 percent in Canada, while ad_24 and ad_26 fail the limit and ad_25 has pending metrics.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_27\",\n        \"ad_24\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"decision_rule\": \"Choose the arm with the lowest cost-per-outcome provided the secondary guide delivery failure rate stays at or below 7 percent after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_27\",\n      \"element\": \"copy\",\n      \"reference\": \"Platform engineering leaders! This playbook demonstrates how short-term efficiency creates long-term debt, resulting in multiple implementations to maintain, governance that developers avoid, and breaking changes\",\n      \"proposed_change\": \"Platform engineering leaders! This playbook demonstrates how short-term efficiency creates long-term debt, resulting in multiple implementations to maintain, governance that developers avoid, and breaking changes\",\n      \"reason\": \"Ad_27 is the approved variant that meets the limit and successfully drives downloads across the United States and Canada.\",\n      \"source_id\": \"ad_27\"\n    }\n  ]\n}"
+}

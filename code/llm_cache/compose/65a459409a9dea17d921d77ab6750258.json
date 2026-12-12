@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_385",
+ "key": "65a459409a9dea17d921d77ab6750258",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1182,
+  "output_tokens": 220,
+  "thinking_tokens": 0,
+  "latency_s": 1.46,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates 65 USD to ad_98 in Texas under scope_891, while ad_97 in Colorado is blocked because scope has no spend cap. This plan targets cost per outcome while keeping the seven day uninstall rate below the 10 percent limit. The remaining 65 USD is unallocated.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.\",\n      \"proposed_change\": \"Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.\",\n      \"reason\": \"Meets primary and secondary metrics.\",\n      \"source_id\": \"ad_97\"\n    }\n  ]\n}"
+}

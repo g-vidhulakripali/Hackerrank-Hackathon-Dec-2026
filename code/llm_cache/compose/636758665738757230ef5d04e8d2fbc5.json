@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_340",
+ "key": "636758665738757230ef5d04e8d2fbc5",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1572,
+  "output_tokens": 784,
+  "thinking_tokens": 0,
+  "latency_s": 2.1,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan prioritizes ad_113 in scope_854 due to its superior cost per outcome of 5.94. This allocation maximizes efficiency while maintaining a secondary failure rate of 6.45%, well within the 10% limit. Future spend should target scope_855 with ad_114, which demonstrates the highest efficiency at 4.91 cost per outcome.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"scope_854_ad_comparison\",\n      \"varied\": [\n        \"ad_113\",\n        \"ad_114\"\n      ],\n      \"held_fixed\": [\n        \"region: Northeast\",\n        \"scope: scope_854\",\n        \"spend_usd: 902.96\"\n      ],\n      \"finding\": \"ad_113 outperformed ad_114 with a cost per outcome of 5.94 versus 10.26. Both arms met the secondary limit of 10%.\"\n    },\n    {\n      \"comparison_id\": \"scope_855_ad_comparison\",\n      \"varied\": [\n        \"ad_113\",\n        \"ad_114\"\n      ],\n      \"held_fixed\": [\n        \"region: Northeast\",\n        \"scope: scope_855\",\n        \"spend_usd: 902.96\"\n      ],\n      \"finding\": \"ad_114 outperformed ad_113 with a cost per outcome of 4.91 versus 11.29. Both arms met the secondary limit of 10%.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_113\",\n        \"ad_114\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: Northeast\",\n        \"scope: scope_855\",\n        \"spend_usd: 902.96\"\n      ],\n      \"decision_rule\": \"Select the ad with the lowest cost per outcome provided the post_publish_verification_failure_rate remains below 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_113\",\n      \"element\": \"copy\",\n      \"reference\": \"Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.\",\n      \"proposed_change\": \"Maintain current copy as it achieved the lowest cost per outcome in scope_854.\",\n      \"reason\": \"The current copy effectively drives verified first published working projects within the secondary limit.\",\n      \"source_id\": \"ad_113\"\n    },\n    {\n      \"ad_variant_id\": \"ad_114\",\n      \"element\": \"copy\",\n      \"reference\": \"Start with the example brief and build a working version in Lovable. Check the starter workflow before you publish.\",\n      \"proposed_change\": \"Maintain current copy as it achieved the lowest cost per outcome in scope_855.\",\n      \"reason\": \"The current copy effectively drives verified first published working projects within the secondary limit.\",\n      \"source_id\": \"ad_114\"\n    }\n  ]\n}"
+}

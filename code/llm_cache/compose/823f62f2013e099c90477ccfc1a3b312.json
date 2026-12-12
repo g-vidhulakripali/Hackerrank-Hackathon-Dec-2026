@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_23",
+ "key": "823f62f2013e099c90477ccfc1a3b312",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 3502,
+  "output_tokens": 532,
+  "thinking_tokens": 0,
+  "latency_s": 1.94,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates $77 to ad_103 in Orange County, which is the only eligible ad meeting the secondary limit of 9% paid pickup cancellation rate. The remaining $60 of the $137 budget cannot be allocated to the available pickup window because the current scope_59 is capped at $77. Ad_103 is the chosen ad because it maintains a 4.55% cancellation rate, well within the 9% limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_102_vs_ad_103_orange_county\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"finding\": \"Ad_102 failed the secondary limit with a 19.35% cancellation rate, while ad_103 met the limit at 4.55%. Ad_103 is the winner as it maintains a lower cancellation rate while meeting the primary objective.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_103\",\n        \"ad_106\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"decision_rule\": \"The ad with the lowest cost_per_outcome wins, provided the secondary metric (paid_pickup_cancellation_rate) remains below 9%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_103\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\",\n      \"proposed_change\": \"Maintain current copy as it successfully meets the secondary limit.\",\n      \"reason\": \"This copy is associated with the winning ad_103 which maintains a 4.55% cancellation rate.\",\n      \"source_id\": \"ad_103\"\n    }\n  ]\n}"
+}

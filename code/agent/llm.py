@@ -1,62 +1,87 @@
-"""Gemini client with stored-response replay, schema validation and per-call tracing.
+"""Provider-independent LLM client: stored-response replay, schema validation, tracing, usage.
 
-Reproducibility: every response is stored under a hash of (model, prompt version, task,
-system prompt, input parts, schema, generation settings). The default mode replays stored
-responses and only calls the API on a miss, so a rerun with the same inputs reproduces the
-same outputs without network access.
+Reproducibility: each response is stored under a hash of (prompt version, task, system prompt,
+input parts, schema). The provider and model are NOT part of the key, so a stored answer is reused
+whichever free-tier model produced it; the stored record names that provider and model.
 
 Modes:
-  replay  - use the stored response; call the API on a miss (needs GEMINI_API_KEY)
-  refresh - always call the API and overwrite the stored response
-  offline - never call the API; a miss returns None so the caller uses its deterministic fallback
+  replay  - use the stored response; call the router on a miss (default)
+  refresh - always call the router and overwrite the stored response
+  offline - never call; a miss returns None so the caller uses its deterministic fallback
 """
 from __future__ import annotations
 
 import hashlib
+import io
 import json
 import os
 import threading
-import time
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
 
 from pydantic import BaseModel, ValidationError
 
 from .data import REPO_ROOT
+from .providers import Image
+from .router import AllQuotasExhausted, Router
 
 CODE_DIR = REPO_ROOT / "code"
 CONFIG_PATH = CODE_DIR / "config" / "llm.json"
+PROVIDERS_PATH = CODE_DIR / "config" / "providers.json"
 CACHE_DIR = CODE_DIR / "llm_cache"
+USAGE_DIR = CODE_DIR / "llm_usage"
 
 
-def load_config(path: Path = CONFIG_PATH) -> dict:
+def load_json(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def _load_dotenv(path: Path = REPO_ROOT / ".env") -> None:
-    """Minimal .env reader (KEY=VALUE lines) so the key can live in a git-ignored file."""
+def load_dotenv(path: Path = REPO_ROOT / ".env") -> None:
     if not path.exists():
         return
-    for line in path.read_text(encoding="utf-8-sig").splitlines():  # tolerate a BOM from Windows editors
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
         line = line.strip()
-        if not line or line.startswith("#") or "=" not in line:
-            continue
-        key, value = line.split("=", 1)
-        os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+        if line and not line.startswith("#") and "=" in line:
+            k, v = line.split("=", 1)
+            os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
 
 
 @dataclass
 class MediaPart:
-    """An image or video from dataset/media, optionally clipped to a time window (seconds)."""
+    """A dataset image, or a video window (seconds) that is sent as a few JPEG keyframes."""
     path: Path
-    mime_type: str
     start_s: float | None = None
     end_s: float | None = None
 
     def fingerprint(self) -> dict:
-        digest = hashlib.sha256(self.path.read_bytes()).hexdigest()
-        return {"media_sha256": digest, "mime": self.mime_type, "start_s": self.start_s, "end_s": self.end_s}
+        return {"media_sha256": hashlib.sha256(self.path.read_bytes()).hexdigest(),
+                "start_s": self.start_s, "end_s": self.end_s}
+
+    def images(self, max_side: int = 640) -> list[Image]:
+        from PIL import Image as PILImage
+        frames = []
+        if self.path.suffix.lower() in (".mp4", ".mov", ".webm"):
+            import cv2
+            cap = cv2.VideoCapture(str(self.path))
+            dur = cap.get(cv2.CAP_PROP_FRAME_COUNT) / (cap.get(cv2.CAP_PROP_FPS) or 30)
+            s = self.start_s or 0.0
+            e = min(self.end_s if self.end_s is not None else dur, dur)
+            times = sorted({round(s + 0.1, 2), round((s + e) / 2, 2), round(max(s, e - 0.1), 2)})
+            for t in times:
+                cap.set(cv2.CAP_PROP_POS_MSEC, t * 1000)
+                ok, frame = cap.read()
+                if ok:
+                    frames.append(PILImage.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)))
+            cap.release()
+        else:
+            frames.append(PILImage.open(self.path).convert("RGB"))
+        out = []
+        for im in frames:
+            im.thumbnail((max_side, max_side))
+            buf = io.BytesIO()
+            im.save(buf, format="JPEG", quality=80)
+            out.append(Image(buf.getvalue()))
+        return out
 
 
 @dataclass
@@ -67,159 +92,99 @@ class Usage:
     output_tokens: int = 0
     thinking_tokens: int = 0
     by_task: dict = field(default_factory=dict)
+    by_model: dict = field(default_factory=dict)
 
     def add(self, task: str, meta: dict) -> None:
-        bucket = self.by_task.setdefault(task, {"calls": 0, "cache_hits": 0, "input_tokens": 0,
-                                                "output_tokens": 0, "thinking_tokens": 0})
-        for target in (self.__dict__, bucket):
-            if meta.get("cache_hit"):
-                target["cache_hits"] += 1
-            else:
-                target["calls"] += 1
-            target["input_tokens"] += meta.get("input_tokens", 0)
-            target["output_tokens"] += meta.get("output_tokens", 0)
-            target["thinking_tokens"] += meta.get("thinking_tokens", 0)
+        model_key = f"{meta.get('provider', '?')}/{meta.get('model', '?')}"
+        buckets = [self.__dict__, self.by_task.setdefault(task, {}), self.by_model.setdefault(model_key, {})]
+        for b in buckets:
+            for k in ("calls", "cache_hits", "input_tokens", "output_tokens", "thinking_tokens"):
+                b.setdefault(k, 0)
+            b["cache_hits" if meta.get("cache_hit") else "calls"] += 1
+            if not meta.get("cache_hit"):
+                b["input_tokens"] += meta.get("input_tokens", 0)
+                b["output_tokens"] += meta.get("output_tokens", 0)
+                b["thinking_tokens"] += meta.get("thinking_tokens", 0)
 
 
-class LLMUnavailable(RuntimeError):
-    pass
+def payload_version(cfg: dict, task: str) -> str:
+    return cfg.get("prompt_versions", {}).get(task, cfg["prompt_version"])
 
 
-class QuotaExhausted(LLMUnavailable):
-    """The provider's quota is used up (e.g. a daily free-tier limit); retrying now cannot help."""
-
-
-class GeminiClient:
-    def __init__(self, mode: str = "replay", config: dict | None = None, trace_path: Path | None = None):
+class LLMClient:
+    def __init__(self, mode: str = "replay", trace_path: Path | None = None, router: Router | None = None):
         if mode not in ("replay", "refresh", "offline"):
-            raise ValueError(f"unknown mode {mode}")
+            raise ValueError(mode)
         self.mode = mode
-        self.cfg = config or load_config()
-        self.model = self.cfg["model"]
+        self.cfg = load_json(CONFIG_PATH)
         self.trace_path = trace_path
         self.usage = Usage()
         self._lock = threading.Lock()
-        self._client = None
+        self._router = router
 
-    # ---- API client -------------------------------------------------------------------------
-    def _api(self):
-        if self._client is None:
-            _load_dotenv()
-            key = os.environ.get("GEMINI_API_KEY")
-            if not key:
-                raise LLMUnavailable("GEMINI_API_KEY is not set (environment variable or repo-root .env)")
-            from google import genai
-            self._client = genai.Client(api_key=key)
-        return self._client
+    @property
+    def router(self) -> Router:
+        with self._lock:  # one router per client, fully resolved before any thread uses it
+            if self._router is None:
+                load_dotenv()
+                router = Router(load_json(PROVIDERS_PATH), USAGE_DIR)
+                router.resolve()
+                self._router = router
+        return self._router
 
-    def thinking_level(self, task: str) -> str:
-        return self.cfg.get("thinking_level_by_task", {}).get(task, self.cfg.get("thinking_level", "LOW"))
+    def cache_key(self, task: str, system: str, parts: list, schema: type[BaseModel]) -> str:
+        payload = {"prompt_version": self.cfg.get("prompt_versions", {}).get(task, self.cfg["prompt_version"]), "task": task, "system": system,
+                   "parts": [p if isinstance(p, str) else p.fingerprint() for p in parts],
+                   "schema": schema.model_json_schema()}
+        return hashlib.sha256(json.dumps(payload, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:32]
 
-    def _gen_config(self, task: str, system: str, schema: type[BaseModel]):
-        from google.genai import types
-        return types.GenerateContentConfig(
-            system_instruction=system,
-            response_mime_type="application/json",
-            response_json_schema=schema.model_json_schema(),
-            seed=self.cfg.get("seed"),
-            temperature=self.cfg.get("temperature"),
-            max_output_tokens=self.cfg.get("max_output_tokens"),
-            thinking_config=types.ThinkingConfig(thinking_level=self.thinking_level(task)),
-        )
-
-    @staticmethod
-    def _to_parts(parts: list[str | MediaPart]):
-        from google.genai import types
-        out = []
-        for p in parts:
-            if isinstance(p, str):
-                out.append(types.Part.from_text(text=p))
-                continue
-            part = types.Part.from_bytes(data=p.path.read_bytes(), mime_type=p.mime_type)
-            if p.start_s is not None or p.end_s is not None:
-                part.video_metadata = types.VideoMetadata(
-                    start_offset=f"{p.start_s or 0:g}s" if p.start_s is not None else None,
-                    end_offset=f"{p.end_s:g}s" if p.end_s is not None else None)
-            out.append(part)
-        return out
-
-    # ---- public -----------------------------------------------------------------------------
-    def cache_key(self, task: str, system: str, parts: list[str | MediaPart], schema: type[BaseModel]) -> str:
-        payload = {
-            "provider": "gemini", "model": self.model, "prompt_version": self.cfg["prompt_version"],
-            "task": task, "system": system,
-            "parts": [p if isinstance(p, str) else p.fingerprint() for p in parts],
-            "schema": schema.model_json_schema(),
-            "settings": {"thinking_level": self.thinking_level(task),
-                         **{k: self.cfg.get(k) for k in ("seed", "temperature", "max_output_tokens")}},
-        }
-        blob = json.dumps(payload, sort_keys=True, ensure_ascii=False).encode("utf-8")
-        return hashlib.sha256(blob).hexdigest()[:32]
-
-    def generate(self, task: str, system: str, parts: list[str | MediaPart], schema: type[BaseModel],
+    def generate(self, task: str, system: str, parts: list, schema: type[BaseModel],
                  case_id: str | None = None) -> BaseModel | None:
-        """Return a validated schema object, or None in offline mode on a cache miss."""
         key = self.cache_key(task, system, parts, schema)
         path = CACHE_DIR / task / f"{key}.json"
         if self.mode != "refresh" and path.exists():
             stored = json.loads(path.read_text(encoding="utf-8"))
-            obj = schema.model_validate_json(stored["response_text"])
             self._record(task, case_id, key, {**stored["meta"], "cache_hit": True})
-            return obj
+            return schema.model_validate_json(stored["response_text"])
         if self.mode == "offline":
             self._record(task, case_id, key, {"cache_hit": False, "skipped": "offline"})
             return None
 
-        api = self._api()
-        config = self._gen_config(task, system, schema)
-        contents = self._to_parts(parts)
-        last_err = None
-        for attempt in range(1, int(self.cfg.get("max_attempts", 3)) + 1):
-            started = time.time()
+        api_parts: list = []
+        for p in parts:
+            api_parts.extend(p.images() if isinstance(p, MediaPart) else [p])
+        est = sum(len(p) // 3 for p in api_parts if isinstance(p, str)) + 600 * sum(isinstance(p, Image) for p in api_parts) \
+            + len(system) // 3 + len(json.dumps(schema.model_json_schema())) // 3
+        last = None
+        for attempt in range(2):
+            text, meta = self.router.call(task, system, api_parts, schema.model_json_schema(), est,
+                                          seed=self.cfg.get("seed"))
             try:
-                resp = api.models.generate_content(model=self.model, contents=contents, config=config)
-                text = resp.text or ""
                 obj = schema.model_validate_json(text)
             except ValidationError as exc:
-                last_err = exc
-                contents = contents + self._to_parts(
-                    [f"Your previous reply did not match the required JSON schema: {exc.errors()[:3]}. "
-                     "Reply again with JSON that matches the schema exactly."])
+                last = exc
+                self._record(task, case_id, key, {**meta, "cache_hit": False, "invalid_json": True})
+                api_parts = api_parts + [f"Your previous reply was not valid for the schema ({exc.errors()[:2]}). "
+                                         "Reply again with only the JSON object."]
                 continue
-            except Exception as exc:  # network or API error: back off and retry
-                last_err = exc
-                text = str(exc)
-                if "RESOURCE_EXHAUSTED" in text or " 429" in text or text.startswith("429"):
-                    if "PerDay" in text or "per day" in text.lower():
-                        self._record(task, case_id, key, {"cache_hit": False, "skipped": "daily quota exhausted"})
-                        raise QuotaExhausted(f"daily quota exhausted for {self.model}: {text[:300]}") from exc
-                    time.sleep(60)  # per-minute limit: wait for the window to reset
-                    continue
-                time.sleep(min(2 ** attempt, 20))
-                continue
-            um = resp.usage_metadata
-            meta = {
-                "cache_hit": False, "attempt": attempt, "latency_s": round(time.time() - started, 2),
-                "model_version": getattr(resp, "model_version", None) or self.model,
-                "input_tokens": (um.prompt_token_count or 0) if um else 0,
-                "output_tokens": (um.candidates_token_count or 0) if um else 0,
-                "thinking_tokens": (um.thoughts_token_count or 0) if um else 0,
-                "cached_input_tokens": (um.cached_content_token_count or 0) if um else 0,
-            }
+            meta = {**meta, "cache_hit": False, "attempt": attempt + 1}
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(json.dumps({"task": task, "case_id": case_id, "key": key, "model": self.model,
-                                        "prompt_version": self.cfg["prompt_version"], "meta": meta,
+            path.write_text(json.dumps({"task": task, "case_id": case_id, "key": key,
+                                        "prompt_version": payload_version(self.cfg, task), "meta": meta,
                                         "response_text": text}, ensure_ascii=False, indent=1),
                             encoding="utf-8", newline="\n")
             self._record(task, case_id, key, meta)
             return obj
-        raise RuntimeError(f"{task} for {case_id} failed after retries: {last_err}")
+        raise RuntimeError(f"{task} for {case_id}: invalid JSON twice: {last}")
 
     def _record(self, task: str, case_id: str | None, key: str, meta: dict) -> None:
         with self._lock:
-            if not meta.get("skipped"):
+            if not meta.get("skipped") and not meta.get("invalid_json"):
                 self.usage.add(task, meta)
             if self.trace_path:
                 self.trace_path.parent.mkdir(parents=True, exist_ok=True)
                 with open(self.trace_path, "a", encoding="utf-8", newline="\n") as fh:
                     fh.write(json.dumps({"case_id": case_id, "task": task, "key": key, **meta}) + "\n")
+
+
+__all__ = ["LLMClient", "MediaPart", "AllQuotasExhausted", "load_dotenv"]

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_331",
+ "key": "1cd464e6ce9621c94b4eb63f6d834a29",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1473,
+  "output_tokens": 554,
+  "thinking_tokens": 0,
+  "latency_s": 1.93,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates 120 USD to ad_85 in scope_1243. This fits the objective of cost per outcome because ad_85 achieved a lower cost per outcome of 5.3 USD compared to ad_86 at 6.54 USD. Both candidates meet the secondary limit of less than or equal to 10 percent for the first order delivery failure rate.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_ad85_ad86\",\n      \"varied\": [\n        \"ad_copy\",\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"CTA\",\n        \"placement\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"finding\": \"ad_85 changed the copy to focus on first-order offer and PIN code delivery. Cost per outcome moved from 6.54 USD to 5.3 USD, and outcomes moved from 119 to 147. Both arms meet the secondary limit. A single element cannot be credited because multiple copy elements changed.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_85 copy\",\n        \"ad_86 copy\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Choose the arm with the lower cost per outcome, provided the first_order_delivery_failure_rate stays at or below 10 percent after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"element\": \"copy\",\n      \"reference\": \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\",\n      \"proposed_change\": \"Prices too good to scroll away 😎 Come back and shop your favourite items starting at just Rs.99. ✅COD ✅ Easy returns\",\n      \"reason\": \"Adopt the peer pricing hook from ad_88 to test engagement.\",\n      \"source_id\": \"ad_88\"\n    }\n  ]\n}"
+}

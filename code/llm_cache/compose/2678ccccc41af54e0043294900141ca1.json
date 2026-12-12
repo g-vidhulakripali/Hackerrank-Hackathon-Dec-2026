@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_554",
+ "key": "2678ccccc41af54e0043294900141ca1",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1166,
+  "output_tokens": 397,
+  "thinking_tokens": 0,
+  "latency_s": 1.97,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan prioritizes ad_114 due to its superior cost_per_outcome of 4.79 compared to 7.18 for ad_113. Both ads meet the secondary limit of 10 percent for post_publish_verification_failure_rate. The next 145 USD is allocated to ad_114 to maximize verified project outcomes.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_113_vs_ad_114\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"ad_114 achieved 144 outcomes at a cost of 4.79 per outcome, while ad_113 achieved 96 outcomes at 7.18 per outcome. Both arms meet the secondary limit, with ad_114 showing a lower failure rate of 7 percent versus 7.29 percent for ad_113.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_114\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Start with the example brief and build a working version in Lovable. Check the starter workflow before you publish.\",\n      \"proposed_change\": \"Maintain current copy as it successfully drives higher verified project outcomes.\",\n      \"reason\": \"The current copy in ad_114 aligns with the objective of verifying first published working projects.\",\n      \"source_id\": \"ad_114\"\n    }\n  ]\n}"
+}

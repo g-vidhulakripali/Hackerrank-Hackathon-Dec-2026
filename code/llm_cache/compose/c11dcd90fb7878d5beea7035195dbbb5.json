@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_328",
+ "key": "c11dcd90fb7878d5beea7035195dbbb5",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1519,
+  "output_tokens": 365,
+  "thinking_tokens": 0,
+  "latency_s": 1.84,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan splits $85 to Florida for ad_118. The rest is unallocated because ad_121 exceeds the secondary limit. The test is awaiting approval and cannot change today's booking.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current opening 00:00-00:03\",\n        \"opens with the 00:03-00:04 phone shot\"\n      ],\n      \"varied\": [\n        \"first shot show the ear fit\"\n      ],\n      \"held_fixed\": [\n        \"audience or region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"cost_per_outcome must improve and eligible_soundgear_clips_return_rate must stay within <=10% after both arms settle\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_117\",\n      \"element\": \"copy\",\n      \"reference\": \"Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\",\n      \"proposed_change\": \"Heading out for a walk or a workout? See how JBL Soundgear Clips sit on the ear in an everyday setting.\",\n      \"reason\": \"Address the creative question about showing the ear fit.\",\n      \"source_id\": \"ad_117\"\n    }\n  ]\n}"
+}

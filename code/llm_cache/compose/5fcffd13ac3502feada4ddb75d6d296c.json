@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_464",
+ "key": "5fcffd13ac3502feada4ddb75d6d296c",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1292,
+  "output_tokens": 402,
+  "thinking_tokens": 0,
+  "latency_s": 1.43,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $125 to ad_11 in the Twin Cities for scope_943 to maximize confirmed outcomes. This selection is based on ad_11 achieving 92 outcomes at a cost of $4.22 per outcome, compared to 40 outcomes at $9.71 for ad_09. Both ads meet the secondary limit of 6% for late gift fulfillment.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_01\",\n      \"varied\": [\n        \"ad_09\",\n        \"ad_11\"\n      ],\n      \"held_fixed\": [\n        \"Twin Cities\",\n        \"scope_943\",\n        \"spend_usd 388.4\"\n      ],\n      \"finding\": \"ad_11 outperformed ad_09 with 92 outcomes versus 40. Both arms meet the secondary limit of 6% with rates of 3.33% and 3.47% respectively. ad_11 is more efficient with 23.69 outcomes per $100 compared to 10.3 for ad_09.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"element\": \"copy\",\n      \"reference\": \"Listening. Remastered. Shop AirPods Max 2 and save 5% with Target Circle Card.\",\n      \"proposed_change\": \"None\",\n      \"reason\": \"This copy is associated with the winning ad_11 which achieved the highest efficiency for net fulfilled featured Apple units.\",\n      \"source_id\": \"ad_11\"\n    }\n  ]\n}"
+}

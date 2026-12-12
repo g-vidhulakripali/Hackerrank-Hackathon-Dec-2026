@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_26",
+ "key": "15b65f6218caee44512ae781dca63d86",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 3151,
+  "output_tokens": 514,
+  "thinking_tokens": 0,
+  "latency_s": 1.8,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan prioritizes cost-per-outcome efficiency while respecting regional caps and return rate limits. Ad 120 is the primary driver in California and Florida, supplemented by Ad 117 in Florida to utilize the remaining budget. All selected ads meet the secondary return rate limit of 12%.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"california_performance\",\n      \"varied\": [\n        \"ad_118\",\n        \"ad_120\"\n      ],\n      \"held_fixed\": [\n        \"region: California\",\n        \"scope: scope_113\"\n      ],\n      \"finding\": \"Ad 120 achieved a lower cost-per-outcome of 4.82 compared to 5.09 for Ad 118, while maintaining a secondary return rate of 5.56%, well within the 12% limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current ad_120 copy\",\n        \"varied ad_120 copy\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"region: California\",\n        \"CTA: Shop now\",\n        \"placement: social\",\n        \"spend: 87 USD\"\n      ],\n      \"decision_rule\": \"Select the ad with the lowest cost-per-outcome provided the secondary return rate remains below 12%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_120\",\n      \"element\": \"copy\",\n      \"reference\": \"Somehow this turned into sister training camp 😭 @jblaudio Soundgear Clips keeping the vibes up #JBLPartner Kyra Megan Green\",\n      \"proposed_change\": \"Test a variation focusing on the 'everyday setting' utility seen in ad_118 to see if it improves conversion efficiency.\",\n      \"reason\": \"Ad 120 is the top performer in California, but testing copy variations can further optimize the cost-per-outcome.\",\n      \"source_id\": \"ad_120\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_21",
+ "key": "d2e897935cde9eb9c2bca0667d359bc6",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 2870,
+  "output_tokens": 618,
+  "thinking_tokens": 0,
+  "latency_s": 2.05,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan funds ad_92 in California and ad_94 in New York to optimize cost per outcome while maintaining return rates below the 10% limit. These selections maximize efficiency within the $154 budget and regional scope caps. Other candidates were excluded due to failing the secondary return rate limit or having pending metrics.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"new_york_performance\",\n      \"varied\": [\n        \"ad_92\",\n        \"ad_93\",\n        \"ad_94\",\n        \"ad_96\"\n      ],\n      \"held_fixed\": [\n        \"region: New York\",\n        \"scope: scope_08\"\n      ],\n      \"finding\": \"Ad_94 is the optimal choice for New York with a 5.56% return rate, providing a 4.44 percentage-point cushion. Ad_93 failed the limit at 17.39%, and ad_96 remains pending.\"\n    },\n    {\n      \"comparison_id\": \"california_performance\",\n      \"varied\": [\n        \"ad_92\",\n        \"ad_93\",\n        \"ad_94\",\n        \"ad_96\"\n      ],\n      \"held_fixed\": [\n        \"region: California\",\n        \"scope: scope_68\"\n      ],\n      \"finding\": \"Ad_92 is the optimal choice for California with a 5.88% return rate, providing a 4.12 percentage-point cushion. Ad_94 also met the limit at 8.33% with a 1.67 percentage-point cushion, while ad_96 failed the limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"element\": \"copy\",\n      \"reference\": \"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\",\n      \"proposed_change\": \"None\",\n      \"reason\": \"This variant is currently funded in California and meets the secondary return rate limit.\",\n      \"source_id\": \"ad_92\"\n    },\n    {\n      \"ad_variant_id\": \"ad_94\",\n      \"element\": \"copy\",\n      \"reference\": \"Get the gear that goes hard on and off the field. Nike Air Monarch IV\",\n      \"proposed_change\": \"None\",\n      \"reason\": \"This variant is currently funded in New York and meets the secondary return rate limit.\",\n      \"source_id\": \"ad_94\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_118",
+ "key": "81ed7d3342a5032596108a4749ec0a65",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1127,
+  "output_tokens": 463,
+  "thinking_tokens": 0,
+  "latency_s": 1.83,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The remaining $155 is allocated to ad_38 because it has confirmed outcomes and meets the secondary limit. Ad_37 remains pending and cannot be funded until it reaches the required eight confirmed outcomes. This plan prioritizes proven performance to meet the client's objective.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"case_118_comparison\",\n      \"varied\": [\n        \"ad_copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad_38 achieved 10 confirmed outcomes with an invalid estimate rate of 5.49%, meeting the secondary limit of 8%. Ad_37 is pending with 6 confirmed outcomes and an invalid estimate rate of 6.19%, also meeting the secondary limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_37\",\n        \"ad_38\"\n      ],\n      \"varied\": [\n        \"ad_copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"dates\",\n        \"spend_usd\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost_per_outcome wins, provided the invalid_estimate_rate remains <= 8%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_38\",\n      \"element\": \"copy\",\n      \"reference\": \"Thinking about an upgrade? Check the trade-in estimate for your current iPhone based on its model and condition.\",\n      \"proposed_change\": \"Maintain current copy as it is associated with confirmed outcomes.\",\n      \"reason\": \"Ad_38 is the only variant with confirmed outcomes meeting the objective.\",\n      \"source_id\": \"ad_38\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,110 @@
+"""Offline tests for the quota-aware router (no network).
+
+Run: .venv/Scripts/python -m unittest discover -s code/tests -v
+"""
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from agent.providers import ProviderError, Result  # noqa: E402
+from agent.router import AllQuotasExhausted, Router  # noqa: E402
+
+
+class FakeAdapter:
+    def __init__(self, models, fail=None):
+        self.models, self.fail, self.calls = models, fail or {}, []
+
+    def list_models(self):
+        return [{"id": m, "free": True, "inputs": ["text", "image"]} for m in self.models]
+
+    def generate(self, model, system, parts, schema, max_tokens, seed):
+        self.calls.append(model)
+        if model in self.fail:
+            raise self.fail[model]
+        return Result(text='{"ok": true}', input_tokens=100, output_tokens=50, model_version=model)
+
+
+def config(rpd=3, tpd=None):
+    return {"safety_margin": 1.0, "providers": {
+        "a": {"enabled": True, "kind": "fake", "reset_timezone": "UTC", "limits": {},
+              "models": {"big": {"match": "^big$", "caps": ["text"], "quality": 3, "limits": {"rpd": rpd, "tpd": tpd}},
+                         "eye": {"match": "^eye$", "caps": ["text", "image"], "quality": 2, "limits": {}}}},
+        "b": {"enabled": True, "kind": "fake", "reset_timezone": "UTC", "limits": {"rpd": 100},
+              "models": {"mid": {"match": "^mid", "caps": ["text"], "quality": 2, "limits": {}}}}},
+        "routes": {"compose": {"needs": ["text"], "min_quality": 2, "max_output_tokens": 100,
+                               "order": ["a:big", "b:mid", "a:eye"]},
+                   "observe": {"needs": ["image"], "min_quality": 2, "max_output_tokens": 100, "order": ["a:eye"]}}}
+
+
+class RouterTests(unittest.TestCase):
+    def make(self, cfg, adapters):
+        self.tmp = tempfile.TemporaryDirectory()
+        r = Router(cfg, Path(self.tmp.name), adapters=adapters)
+        r.resolve()
+        return r
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_prefers_route_order_then_falls_back_on_daily_limit(self):
+        a, b = FakeAdapter(["big", "eye"]), FakeAdapter(["mid-v2"])
+        r = self.make(config(rpd=2), {"a": a, "b": b})
+        used = [r.call("compose", "s", ["x"], {}, 10)[1]["model_ref"] for _ in range(4)]
+        self.assertEqual(used, ["a:big", "a:big", "b:mid", "b:mid"])
+
+    def test_vision_task_only_uses_image_models(self):
+        r = self.make(config(), {"a": FakeAdapter(["big", "eye"]), "b": FakeAdapter(["mid"])})
+        self.assertEqual(r.candidates("observe"), ["a:eye"])
+
+    def test_quota_error_marks_model_exhausted_and_falls_back(self):
+        a = FakeAdapter(["big", "eye"], fail={"big": ProviderError("quota_day", "per day limit")})
+        r = self.make(config(rpd=50), {"a": a, "b": FakeAdapter(["mid"])})
+        meta = r.call("compose", "s", ["x"], {}, 10)[1]
+        self.assertEqual(meta["model_ref"], "b:mid")
+        self.assertEqual(meta["fallbacks"], ["a:big"])
+        self.assertIn("a:big", r.state["exhausted"])
+        self.assertEqual(r.call("compose", "s", ["x"], {}, 10)[1]["model_ref"], "b:mid")
+
+    def test_auth_error_disables_provider(self):
+        a = FakeAdapter(["big", "eye"], fail={"big": ProviderError("auth", "bad key")})
+        r = self.make(config(), {"a": a, "b": FakeAdapter(["mid"])})
+        r.call("compose", "s", ["x"], {}, 10)
+        self.assertIn("a", r.state["disabled"])
+        self.assertNotIn("a:eye", r.candidates("compose"))
+
+    def test_raises_when_everything_is_exhausted(self):
+        a = FakeAdapter(["big", "eye"])
+        cfg = config(rpd=1)
+        cfg["routes"]["compose"]["order"] = ["a:big"]
+        r = self.make(cfg, {"a": a})
+        r.call("compose", "s", ["x"], {}, 10)
+        with self.assertRaises(AllQuotasExhausted):
+            r.call("compose", "s", ["x"], {}, 10)
+
+    def test_usage_persists_across_restarts(self):
+        a = FakeAdapter(["big", "eye"])
+        cfg = config(rpd=2)
+        cfg["routes"]["compose"]["order"] = ["a:big"]
+        r = self.make(cfg, {"a": a})
+        r.call("compose", "s", ["x"], {}, 10)
+        r2 = Router(cfg, Path(self.tmp.name), adapters={"a": a})
+        r2.resolve()
+        r2.call("compose", "s", ["x"], {}, 10)
+        with self.assertRaises(AllQuotasExhausted):
+            r2.call("compose", "s", ["x"], {}, 10)
+
+    def test_token_day_limit(self):
+        a = FakeAdapter(["big", "eye"])
+        cfg = config(rpd=100, tpd=500)
+        cfg["routes"]["compose"]["order"] = ["a:big", "b:mid"]
+        r = self.make(cfg, {"a": a, "b": FakeAdapter(["mid"])})
+        refs = [r.call("compose", "s", ["x"], {}, 10)[1]["model_ref"] for _ in range(4)]
+        self.assertEqual(refs[:2], ["a:big", "a:big"])   # 2 x (150 used + 110 estimate) fits 500
+        self.assertEqual(refs[-1], "b:mid")
+
+
+if __name__ == "__main__":
+    unittest.main()

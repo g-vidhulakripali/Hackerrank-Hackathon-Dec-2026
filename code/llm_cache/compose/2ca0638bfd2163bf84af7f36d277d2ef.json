@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_52",
+ "key": "2ca0638bfd2163bf84af7f36d277d2ef",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1803,
+  "output_tokens": 754,
+  "thinking_tokens": 0,
+  "latency_s": 2.11,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget is set to $150 and allocated to ad_71 in Nashik under scope_191, chosen for its lower cost per outcome of $7.34 compared to ad_167 at $8.80. Both arms meet the secondary limit of an invalid campaign code rate <= 10%. ad_71 achieved 48 qualifying outcomes with a 9.17% invalid rate, while ad_167 achieved 24 qualifying outcomes with an 8.33% invalid rate.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_52\",\n      \"varied\": [\n        \"The caption adds “Visit the Panchvati parlour in Nashik for this campaign.” before the original first sentence\"\n      ],\n      \"held_fixed\": [\n        \"Nashik region\",\n        \"scope_191\",\n        \"Learn more CTA\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"finding\": \"arm_01 (ad_71): $352.23 spend, 48 qualifying outcomes, $7.34 per outcome; 9.17% invalid campaign code rate (30 of 327), meets the <= 10% limit. arm_02 (ad_167): $211.32 spend, 24 qualifying outcomes, $8.8 per outcome, excluded delivery_623; 8.33% invalid campaign code rate (15 of 180), meets the <= 10% limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current opening caption\",\n        \"opens with the added line Visit the Panchvati parlour in Nashik for this campaign.\"\n      ],\n      \"varied\": [\n        \"The caption adds “Visit the Panchvati parlour in Nashik for this campaign.” before the original first sentence\"\n      ],\n      \"held_fixed\": [\n        \"Nashik audience\",\n        \"scope_191\",\n        \"Learn more CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Select the arm with the lower cost_per_outcome, requiring invalid_campaign_code_rate to stay <= 10% after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"element\": \"on_screen_text\",\n      \"reference\": \"PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136\",\n      \"proposed_change\": \"Display PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136 as stated in the signed storefront artwork clearance.\",\n      \"reason\": \"Required storefront artwork clearance text must be displayed for the booking.\",\n      \"source_id\": \"ad_71\"\n    }\n  ]\n}"
+}

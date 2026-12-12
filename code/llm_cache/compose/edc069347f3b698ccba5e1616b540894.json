@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_317",
+ "key": "edc069347f3b698ccba5e1616b540894",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1506,
+  "output_tokens": 551,
+  "thinking_tokens": 0,
+  "latency_s": 1.7,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates $145 to ad_151, which achieved a lower cost per outcome of $4.40 compared to $9.15 for ad_28. Both variants met the 10% secondary limit for number transfer failure rates. Ad_151 is selected as it maximizes outcomes within the scope cap.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_317\",\n      \"varied\": [\n        \"Added an opening line to the existing ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Ad_151 outperformed ad_28 with 108 outcomes versus 52, reducing cost per outcome from $9.15 to $4.40. Both arms met the 10% secondary limit, with failure rates of 8.73% and 8.57% respectively. The improvement is credited to the added opening line.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_151\",\n        \"ad_28\"\n      ],\n      \"varied\": [\n        \"opening line\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"body copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"decision_rule\": \"Select the arm with the lowest cost per outcome, provided the number transfer failure rate remains <= 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_151\",\n      \"element\": \"opening line\",\n      \"reference\": \"Check all four devices before you start switching your household.\",\n      \"proposed_change\": \"Retain this line in future creative to maintain the observed improvement in four-line household conversions.\",\n      \"reason\": \"This specific addition correlates with the increase in qualifying outcomes from 52 to 108.\",\n      \"source_id\": \"ad_151\"\n    }\n  ]\n}"
+}

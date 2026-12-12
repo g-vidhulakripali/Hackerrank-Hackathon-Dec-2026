@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_127",
+ "key": "5c1f41d62486e13bc5b77c610ebb7ad1",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1827,
+  "output_tokens": 658,
+  "thinking_tokens": 0,
+  "latency_s": 2.24,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $145 to ad_197 in Dallas-Fort Worth to optimize cost per outcome based on historical performance. Ad_197 achieved 26 outcomes at $23.07 per outcome, outperforming ad_196 while maintaining a number transfer failure rate of 6.45%, which meets the <= 10% secondary limit. This plan fits the primary objective of minimizing cost per outcome within the scope cap.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_127\",\n      \"varied\": [\n        \"Use the ad catalog and the delivery playback window to verify the treatment\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"finding\": \"arm_01 (ad_196): $599.76 spend, 19 qualifying outcomes, $31.57 per outcome; 7.35% number transfer failure rate (25 of 340), meets the <= 10% limit. arm_02 (ad_197): $599.76 spend, 26 qualifying outcomes, $23.07 per outcome; 6.45% number transfer failure rate (24 of 372), meets the <= 10% limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current opening 00:07-00:09\",\n        \"opens with the 00:10-00:12 smartphone shot\"\n      ],\n      \"varied\": [\n        \"video segment opening\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Choose the arm with the lower cost_per_outcome, provided the number_transfer_failure_rate stays at or below 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_197\",\n      \"element\": \"visual_description\",\n      \"reference\": \"00:10–00:12\",\n      \"proposed_change\": \"Against a bright blue background, several hands reach into the center of the frame, each holding a smartphone with a unique, colorful case.\",\n      \"reason\": \"Ad_197 successfully lowered the cost per outcome while keeping the number transfer failure rate within the limit.\",\n      \"source_id\": \"creative_observations\"\n    }\n  ]\n}"
+}

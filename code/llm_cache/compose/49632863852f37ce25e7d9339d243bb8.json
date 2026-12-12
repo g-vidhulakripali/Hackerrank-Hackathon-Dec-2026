@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_155",
+ "key": "49632863852f37ce25e7d9339d243bb8",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1283,
+  "output_tokens": 224,
+  "thinking_tokens": 0,
+  "latency_s": 1.14,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget allocates $155 to ad_123 in New York under scope_398. This fits the net_value objective by focusing on paid and fulfilled Coastal Collection orders while staying within the return rate secondary limit of <=8%. The discrepancy between placed and final orders is accounted for by returns.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"element\": \"copy\",\n      \"reference\": \"Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.\",\n      \"proposed_change\": \"Keep current copy referencing Bose Sport Open Earbuds in the Coastal Collection.\",\n      \"reason\": \"Ad 123 achieves a lower cost per outcome and higher outcomes per 100 USD than ad 124.\",\n      \"source_id\": \"ad_123\"\n    }\n  ]\n}"
+}

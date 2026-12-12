@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_254",
+ "key": "ada1d6568c9b79c941fc154a4f719df1",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1151,
+  "output_tokens": 474,
+  "thinking_tokens": 0,
+  "latency_s": 1.82,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates the remaining $160 to ad_128 because it has confirmed outcomes and meets the secondary limit. Ad_127 remains pending and cannot be funded until it reaches the required 11 confirmed outcomes. This approach prioritizes proven performance while maintaining the substitution rate below the 10% limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_127_vs_ad_128\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad_128 is the only variant with confirmed outcomes. Ad_127 is pending. Both arms meet the secondary limit of 10% with rates of 7.27% and 8.11% respectively.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_127\",\n        \"ad_128\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\",\n        \"cta\"\n      ],\n      \"decision_rule\": \"The variant with the lowest cost_per_outcome wins, provided the featured_bar_substitution_rate remains below 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Trying the HERSHEY’S Creme Bars? Start with Salted Caramel, or look for Affogato at a participating retailer.\",\n      \"proposed_change\": \"Maintain current copy as it is associated with 13 confirmed outcomes.\",\n      \"reason\": \"This copy is currently driving confirmed outcomes within the secondary limit.\",\n      \"source_id\": \"ad_128\"\n    }\n  ]\n}"
+}

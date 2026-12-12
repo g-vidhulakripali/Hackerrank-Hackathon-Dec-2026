@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_326",
+ "key": "8ed5028bf7d1c34900fa358b2bbb5c5c",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1268,
+  "output_tokens": 354,
+  "thinking_tokens": 0,
+  "latency_s": 1.7,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $135 to ad_61 for the US Eastern region to meet the cost per outcome objective. Ad_61 is selected because it meets the secondary limit of 12% for the two-channel publication failure rate while adhering to the required creative standards. Ad_58 is not funded as it lacks the mandatory scheduling checklist copy.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_58_vs_ad_61\",\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\",\n        \"cta\"\n      ],\n      \"finding\": \"Ad_61 achieved a lower secondary failure rate of 8.2% compared to 9.68% for ad_58. Both arms meet the secondary limit of 12%. Ad_61 is the winning arm as it includes the required scheduling checklist.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"element\": \"copy\",\n      \"reference\": \"Schedule a test post\\nOpen on the scheduled post preview\\nScheduling checklist\",\n      \"proposed_change\": \"Maintain the current copy including the scheduling checklist.\",\n      \"reason\": \"Placement approval requires the creative to use the scheduled-post preview wording with the checklist.\",\n      \"source_id\": \"ad_61\"\n    }\n  ]\n}"
+}

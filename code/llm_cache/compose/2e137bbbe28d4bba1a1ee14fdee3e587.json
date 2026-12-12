@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_13",
+ "key": "2e137bbbe28d4bba1a1ee14fdee3e587",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 2258,
+  "output_tokens": 364,
+  "thinking_tokens": 0,
+  "latency_s": 1.55,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ramp needs a signed media plan before the demo-buy deadline, with 200.0 USD unallocated today. Northeast candidates are blocked because they fail the secondary limit. West Coast candidates are blocked because their secondary metrics are pending and expected after the decision deadline. Only evidence available by the cutoff counts, so pending results cannot change today's booking.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_56 Northeast\"\n      ],\n      \"varied\": [\n        \"secondary metric\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Select ad_56 if cost_per_outcome is minimized and qualified_demo_no_show_rate <= 15 after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_56\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Bring clearer ownership to connected AI spend. Ramp Token Spend Management helps teams investigate cost by team, project or key where available.\",\n      \"proposed_change\": \"Keep copy as is for the pending Northeast candidate.\",\n      \"reason\": \"Ad 56 is the pending Northeast candidate the buyer could revisit before the deadline if its secondary metric clears.\",\n      \"source_id\": \"ad_56\"\n    }\n  ]\n}"
+}

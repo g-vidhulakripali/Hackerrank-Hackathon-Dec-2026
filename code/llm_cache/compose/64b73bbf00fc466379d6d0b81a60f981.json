@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_41",
+ "key": "64b73bbf00fc466379d6d0b81a60f981",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1474,
+  "output_tokens": 481,
+  "thinking_tokens": 0,
+  "latency_s": 1.89,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad_147 is funded with 135.0 USD under the scope cap to maximize confirmed free-gift claims based on the primary objective of cost_per_outcome. Both ad_21 and ad_147 meet the secondary limit of <= 8% rejected eligible area claim rate, with rates of 7.27% and 6.86% respectively. The budget plan strictly follows the available evidence and constraints up to the cutoff date.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_41\",\n      \"varied\": [\n        \"Added an opening line to the existing ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"arm_01 (ad_21): $665.35 spend, 77 qualifying outcomes, $8.64 per outcome; 7.27% rejected eligible area claim rate (56 of 770), meets the <= 8% limit. arm_02 (ad_147): $665.35 spend, 175 qualifying outcomes, $3.8 per outcome; 6.86% rejected eligible area claim rate (49 of 714), meets the <= 8% limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_147\",\n      \"element\": \"copy\",\n      \"reference\": \"Find a participating Secret Santa poster to start your gift claim.\",\n      \"proposed_change\": \"Find a participating Secret Santa poster to start your gift claim.\",\n      \"reason\": \"The added opening line differentiates ad_147 from ad_21 and associates with improved outcomes.\",\n      \"source_id\": \"ad_147\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_391",
+ "key": "55a36ebd5c9b5964cb2aa49be1459ae1",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1708,
+  "output_tokens": 632,
+  "thinking_tokens": 0,
+  "latency_s": 1.97,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The Atlanta grocery account allocates 160.00 USD to ad_220 under scope_1275, achieving 110 outcomes at 6.04 USD per outcome while respecting the substitution rate limit of <= 10% with a rate of 7.41%. Ad_220 is funded and approved to go live today based on cost_per_outcome optimization. The plan fits the goal, budget, and secondary limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_391\",\n      \"varied\": [\n        \"Use the ad catalog and the delivery playback window to verify the treatment\"\n      ],\n      \"held_fixed\": [\n        \"Atlanta region\",\n        \"scope_1275\",\n        \"spend_usd 664.08\"\n      ],\n      \"finding\": \"arm_01 (ad_221): $664.08 spend, 82 qualifying outcomes, $8.1 per outcome; 6.38% substitution rate (24 of 376), meets the <= 10% limit. arm_02 (ad_220): $664.08 spend, 110 qualifying outcomes, $6.04 per outcome; 7.41% substitution rate (32 of 432), meets the <= 10% limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current opening 00:00-00:03\",\n        \"opens with the 00:03-00:04 phone shot\"\n      ],\n      \"varied\": [\n        \"opening window\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"cost_per_outcome must improve and substitution_rate must stay <= 10% after both arms settle\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_220\",\n      \"element\": \"Healthy drinks\",\n      \"reference\": \"00:09–00:10\",\n      \"proposed_change\": \"A man in a grey sweater drinks a green smoothie in a kitchen. He looks away as a woman in a black shirt appears, drinking from a white mug.\",\n      \"reason\": \"Featured in the best video segment for ad_220.\",\n      \"source_id\": \"video-segment_620\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_116",
+ "key": "8ee62e4c2ba0dc881e2d9ce075e312b6",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1438,
+  "output_tokens": 344,
+  "thinking_tokens": 0,
+  "latency_s": 1.47,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget is allocated to ad_71 for the Nashik region as it meets the primary objective of cost per outcome while maintaining an invalid campaign code rate of 8%, which is below the 10% limit. This allocation is constrained by the scope cap of $150. Other candidates are either blocked by scope eligibility or lack a spend cap.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"region\"\n      ],\n      \"held_fixed\": [\n        \"cta\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad_72 in Parbhani achieved a cost per outcome of 6.52 with a 10% invalid campaign code rate, while ad_71 in Nashik achieved 9.78 with an 8% rate. Both arms meet the secondary limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"element\": \"on_screen_text\",\n      \"reference\": \"YOUR FAVOURITE FLAVOURS, NOW CLOSER TO YOU.\",\n      \"proposed_change\": \"Maintain current copy as it supports the campaign objective within the secondary limit.\",\n      \"reason\": \"The current creative is performing within the required secondary metric limit of 10%.\",\n      \"source_id\": \"ad_71\"\n    }\n  ]\n}"
+}

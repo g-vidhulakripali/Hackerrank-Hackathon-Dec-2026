@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_334",
+ "key": "6ccd9f31da1af42b218c9514fab22ccd",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1427,
+  "output_tokens": 421,
+  "thinking_tokens": 0,
+  "latency_s": 1.52,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"We fund ad_23 with 67 USD in Greater London and 35 USD in West Midlands based on available room and verified cost per outcome. This plan achieves the objective of minimizing cost per outcome while keeping the secondary rate below the 8 percent limit. All evidence respects the cutoff date.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_21_vs_ad_23_greater_london\",\n      \"varied\": [\n        \"ad_21\",\n        \"ad_23\"\n      ],\n      \"held_fixed\": [\n        \"Greater London\",\n        \"scope_850\",\n        \"1119.43 USD spend\",\n        \"What if you could send a free gift, in secret, to someone special? Look out for a poster near you…\"\n      ],\n      \"finding\": \"ad_23 improved outcomes to 182 and lowered cost per outcome to 6.15 USD, while ad_21 recorded 104 outcomes at 10.76 USD. Both arms meet the secondary limit of less than or equal to 8 percent. A single element cannot be credited because creative details are identical.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"element\": \"copy\",\n      \"reference\": \"What if you could send a free gift, in secret, to someone special? Look out for a poster near you…\",\n      \"proposed_change\": \"What if you could send a free gift, in secret, to someone special? Look out for a poster near you…\",\n      \"reason\": \"Retain winning copy for funded ad_23.\",\n      \"source_id\": \"ad_23\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_08",
+ "key": "f14fb41d164bd405892502041d015bca",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 3068,
+  "output_tokens": 374,
+  "thinking_tokens": 0,
+  "latency_s": 1.49,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan funds ad_36 in Mumbai under scope_119 because it achieves the lowest cost per outcome while meeting the secondary limit. Unused dollars sit in unallocated funds. Evidence available by the cutoff confirms these metrics.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_01\",\n      \"varied\": [\n        \"ad_variant\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend\"\n      ],\n      \"finding\": \"Variant ad_36 meets the secondary limit while others fail or remain pending.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_36\",\n        \"ad_33\"\n      ],\n      \"varied\": [\n        \"creative_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend\",\n        \"dates\"\n      ],\n      \"decision_rule\": \"Select the variant with the lowest cost per outcome provided the compatible case return rate is less than or equal to 9 percent.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_36\",\n      \"element\": \"copy\",\n      \"reference\": \"ad_36\",\n      \"proposed_change\": \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\",\n      \"reason\": \"Matches winning variant copy.\",\n      \"source_id\": \"ad_36\"\n    }\n  ]\n}"
+}

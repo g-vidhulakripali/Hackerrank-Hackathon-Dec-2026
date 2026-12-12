@@ -1,0 +1,20 @@
+{
+ "task": "interpret",
+ "case_id": "case_253",
+ "key": "680d5cdbbdbe676f5aa688017f755df3",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 230,
+  "output_tokens": 90,
+  "thinking_tokens": 0,
+  "latency_s": 0.72,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"asks\": [\n    \"Commit the last $145 today\",\n    \"Create a plan for fulfilled featured multipack orders\"\n  ],\n  \"wants_creative\": false,\n  \"wants_test\": false,\n  \"wants_peer\": false,\n  \"wants_booking_order\": true,\n  \"min_outcomes\": 11\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_304",
+ "key": "1e1052664fe5ab3ba70f22c8af95df8d",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1275,
+  "output_tokens": 550,
+  "thinking_tokens": 0,
+  "latency_s": 1.88,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad 124 is funded under scope_1227 with 155 USD allocated because it meets the placement requirement and stays within the secondary limit. Ad 123 cannot be funded due to the placement requirement specifying QuietComfort Coastal Collection headphones creative. Ad 126 is blocked because its scope is not eligible.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_123_124\",\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\",\n        \"dates\",\n        \"CTA\",\n        \"offer\",\n        \"placement\"\n      ],\n      \"finding\": \"Ad 123 uses copy Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection. with a secondary rate of 5 percent. Ad 124 uses copy QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection with a secondary rate of 4.84 percent. Both arms meet the secondary limit of 8 percent.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection.\",\n        \"Check availability for QuietComfort Headphones (2nd Gen) in the Coastal Collection.\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Select the arm that achieves the lowest cost_per_outcome, provided coastal_collection_return_rate remains <= 8 percent after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"element\": \"copy\",\n      \"reference\": \"QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection\",\n      \"proposed_change\": \"Check availability for QuietComfort Headphones (2nd Gen) in the Coastal Collection.\",\n      \"reason\": \"Put actual sku availability before the collection message.\",\n      \"source_id\": \"ad_124\"\n    }\n  ]\n}"
+}

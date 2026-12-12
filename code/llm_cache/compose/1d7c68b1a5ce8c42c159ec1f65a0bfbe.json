@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_24",
+ "key": "1d7c68b1a5ce8c42c159ec1f65a0bfbe",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 2259,
+  "output_tokens": 520,
+  "thinking_tokens": 0,
+  "latency_s": 1.81,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates 177 USD across US Eastern and US Pacific regions using funded ads ad_107 and ad_108. These selections meet the cost per outcome objective while keeping the secondary misrouting rate within the 4 percent limit. The pending secondary metric for ad_112 in US Eastern cannot change today's booking because only evidence available by the cutoff counts.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"us_eastern_comparison\",\n      \"varied\": [\n        \"ad_107\",\n        \"ad_108\",\n        \"ad_111\",\n        \"ad_112\"\n      ],\n      \"held_fixed\": [\n        \"US Eastern region\",\n        \"scope_38\",\n        \"scope_cap 84.0\"\n      ],\n      \"finding\": \"ad_107 meets the secondary limit with zero misroutes, while ad_108 and ad_111 fail the secondary limit and ad_112 is pending.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_107 in US Eastern\",\n        \"ad_112 in US Eastern\"\n      ],\n      \"varied\": [\n        \"ad copy variant\"\n      ],\n      \"held_fixed\": [\n        \"US Eastern\",\n        \"scope_38\",\n        \"placement\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"decision_rule\": \"Choose the arm with the lower cost per outcome provided the secondary misrouting rate is below 4 percent after settling.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_107\",\n      \"element\": \"ad copy\",\n      \"reference\": \"Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.\",\n      \"proposed_change\": \"Credit the merchant’s first completed checkout on the assigned Payment Link in test mode.\",\n      \"reason\": \"Aligns copy with the success event of completing a test-mode checkout.\",\n      \"source_id\": \"ad_107\"\n    }\n  ]\n}"
+}

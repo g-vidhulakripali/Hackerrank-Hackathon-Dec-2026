@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_512",
+ "key": "cd39920a5200ccdfe71988d95b7d576a",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1452,
+  "output_tokens": 409,
+  "thinking_tokens": 0,
+  "latency_s": 1.76,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"We fund ad_11 in Twin Cities for 62.00 USD and Chicago for 35.00 USD because ad_11 outperforms ad_09 in outcomes and cost efficiency while remaining below the secondary limit of 6 percent. This fits the objective to maximize confirmed outcomes within the available room of each approved market.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_01\",\n      \"varied\": [\n        \"Apple Watch Series 12 ad\",\n        \"AirPods Max 2 ad\"\n      ],\n      \"held_fixed\": [\n        \"Twin Cities\",\n        \"scope_980\",\n        \"Shop Now\",\n        \"1310.68 USD spend\"\n      ],\n      \"finding\": \"ad_11 increased outcomes to 238 and improved cost per outcome to 5.51 USD while keeping the secondary rate at 3.7 percent, meeting the secondary limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"element\": \"ad copy\",\n      \"reference\": \"Listening. Remastered. Shop AirPods Max 2 and save 5% with Target Circle Card. Restrictions apply. See Target.com/CircleCard for details. Available at Target\",\n      \"proposed_change\": \"Retain Listening. Remastered. Shop AirPods Max 2 and save 5% with Target Circle Card. Restrictions apply. See Target.com/CircleCard for details. Available at Target\",\n      \"reason\": \"This copy achieved higher outcomes and lower cost per outcome than the Apple Watch Series 12 variant.\",\n      \"source_id\": \"ad_11\"\n    }\n  ]\n}"
+}

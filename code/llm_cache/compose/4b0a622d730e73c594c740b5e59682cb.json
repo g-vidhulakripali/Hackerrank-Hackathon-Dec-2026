@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_466",
+ "key": "4b0a622d730e73c594c740b5e59682cb",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1189,
+  "output_tokens": 359,
+  "thinking_tokens": 0,
+  "latency_s": 4.41,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget allocation for the next $125 is assigned to ad_11. While ad_09 has a higher outcome rate, it exceeds the 6% late gift fulfillment rate limit. Ad_11 meets the secondary limit and is the only eligible creative for the objective.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_09\",\n        \"ad_11\"\n      ],\n      \"held_fixed\": [\n        \"region: Twin Cities\",\n        \"scope: scope_562\",\n        \"spend_usd: 809.28\"\n      ],\n      \"finding\": \"ad_09 achieved 198 outcomes at a 7% late gift fulfillment rate, failing the 6% limit. ad_11 achieved 153 outcomes at a 4% late gift fulfillment rate, meeting the limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"element\": \"copy\",\n      \"reference\": \"Listening. Remastered. Shop AirPods Max 2 and save 5% with Target Circle Card.\",\n      \"proposed_change\": \"None required as ad_11 is the selected creative.\",\n      \"reason\": \"Ad_11 is the only creative that meets the 6% late gift fulfillment rate limit.\",\n      \"source_id\": \"ad_11\"\n    }\n  ]\n}"
+}

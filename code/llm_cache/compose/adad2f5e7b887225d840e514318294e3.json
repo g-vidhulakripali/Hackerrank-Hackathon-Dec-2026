@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_272",
+ "key": "adad2f5e7b887225d840e514318294e3",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1315,
+  "output_tokens": 259,
+  "thinking_tokens": 0,
+  "latency_s": 1.48,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Checkout starts and gross orders exceed final results because canceled or returned units are deducted to count individual featured Apple units that were paid for and fulfilled. The next $125 is allocated to ad_11 in Twin Cities under scope_463 to maximize confirmed outcomes. Both arms meet the secondary limit of late_gift_fulfillment_rate <= 6 percent.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"element\": \"copy\",\n      \"reference\": \"Listening. Remastered. Shop AirPods Max 2 and save 5% with Target Circle Card. Restrictions apply. See Target.com/CircleCard for details. Available at Target\",\n      \"proposed_change\": \"Listening. Remastered. Shop AirPods Max 2 and save 5% with Target Circle Card. Restrictions apply. See Target.com/CircleCard for details. Available at Target\",\n      \"reason\": \"Top performing variant in Twin Cities for net fulfilled featured Apple units.\",\n      \"source_id\": \"ad_11\"\n    }\n  ]\n}"
+}

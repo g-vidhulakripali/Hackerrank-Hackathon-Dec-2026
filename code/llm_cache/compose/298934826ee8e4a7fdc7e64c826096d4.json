@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_03",
+ "key": "298934826ee8e4a7fdc7e64c826096d4",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 2634,
+  "output_tokens": 431,
+  "thinking_tokens": 0,
+  "latency_s": 1.79,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates 73 USD to ad_06 in Chicago scope_76, maximizing confirmed outcomes while keeping the secondary late gift fulfillment rate at 4.17 percent against the 6 percent limit. Ad_11 in Twin Cities scope_115 cannot change today's booking because its secondary metric is pending until 2026-12-12, which is after the 2026-12-11 cutoff. The remaining 112 USD is unallocated.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"chicago_scope_76_ad_06_vs_others\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region Chicago\",\n        \"scope scope_76\",\n        \"spend_usd 64\"\n      ],\n      \"finding\": \"Ad_06 achieved 15 outcomes with a cost per outcome of 4.27 USD and a secondary rate of 4.17 percent, meeting the secondary limit of 6 percent. Ad_07, ad_08, and ad_09 failed the secondary limit, and ad_11 had a pending secondary metric.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_06\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Shopping for Apple gifts? Check which featured products can reach your ZIP code in time for the holidays.\",\n      \"proposed_change\": \"Shopping for Apple gifts? Check which featured products can reach your ZIP code in time for the holidays.\",\n      \"reason\": \"Ad_06 successfully met the secondary limit and fulfilled orders within scope_76.\",\n      \"source_id\": \"ad_06\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_30",
+ "key": "c725f0409f2a596b780fae2394035535",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 3078,
+  "output_tokens": 764,
+  "thinking_tokens": 0,
+  "latency_s": 2.25,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates $152 of the $188 budget to ad_137 in the Northeast and ad_135 in the West Coast, as these ads meet the secondary limit of 16% for starter review test failure rates. This selection optimizes for the lowest cost per outcome while remaining within scope caps. Remaining funds are unallocated pending further performance data.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"Northeast_ad_performance\",\n      \"varied\": [\n        \"ad_135\",\n        \"ad_137\",\n        \"ad_138\"\n      ],\n      \"held_fixed\": [\n        \"region: Northeast\",\n        \"scope: scope_27\"\n      ],\n      \"finding\": \"Ad_137 and ad_138 meet the secondary limit, while ad_135 fails with a 19.05% rate. Ad_137 is selected for the Northeast due to its lower cost per outcome of $3.93.\"\n    },\n    {\n      \"comparison_id\": \"West_Coast_ad_performance\",\n      \"varied\": [\n        \"ad_135\",\n        \"ad_136\",\n        \"ad_137\"\n      ],\n      \"held_fixed\": [\n        \"region: West Coast\",\n        \"scope: scope_71\"\n      ],\n      \"finding\": \"Ad_135 and ad_137 meet the secondary limit, while ad_136 fails with a 19.05% rate. Ad_135 is selected for the West Coast due to its lower cost per outcome of $3.62.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current copy: Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.\",\n        \"test copy: Try Cursor on the starter repository. Check that the assigned change passes the exercise tests before submitting your first review.\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: Northeast\",\n        \"scope: scope_27\",\n        \"CTA: Sign Up\",\n        \"dates: 2026-10-21 to 2026-10-24\",\n        \"spend: $55\"\n      ],\n      \"decision_rule\": \"Switch to the test copy if the cost per outcome decreases while the starter review test failure rate remains below 16%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Try Cursor on the starter repository. Check that the assigned change passes the exercise tests before submitting your first review.\",\n      \"proposed_change\": \"Use this copy to explicitly instruct developers to run starter tests before submitting a review.\",\n      \"reason\": \"The current copy in ad_135 and ad_137 does not provide clear instructions on when to run tests, which may contribute to higher failure rates.\",\n      \"source_id\": \"ad_136\"\n    }\n  ]\n}"
+}

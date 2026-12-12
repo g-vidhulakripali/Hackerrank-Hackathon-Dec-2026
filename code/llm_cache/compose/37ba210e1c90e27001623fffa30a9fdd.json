@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_61",
+ "key": "37ba210e1c90e27001623fffa30a9fdd",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1284,
+  "output_tokens": 490,
+  "thinking_tokens": 0,
+  "latency_s": 2.07,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan funds ad_63 for $140 in designated area A to optimize cost per outcome. Ad_63 is selected because it meets the secondary limit of 5% with a rate of 1.67% and maintains a higher limit cushion of 3.33 percentage points compared to ad_64. This allocation maximizes outcomes within the scope cap.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\",\n        \"cta\"\n      ],\n      \"finding\": \"Ad_63 and ad_64 both achieved 78 outcomes at a cost of $8.14. Ad_63 resulted in a 1.67% secondary rate, while ad_64 resulted in 2.27%. Both arms meet the secondary limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current ad_63 copy\",\n        \"ad_64 copy\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\",\n        \"cta\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome wins, provided the secondary metric remains below 5%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\",\n      \"proposed_change\": \"Maintain current copy to align with the football-season first-app-session explainer requirement.\",\n      \"reason\": \"Ad_63 is the chosen variant for the budget plan and meets all performance requirements.\",\n      \"source_id\": \"ad_63\"\n    }\n  ]\n}"
+}

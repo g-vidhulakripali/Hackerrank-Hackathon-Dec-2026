@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_567",
+ "key": "2abac8498916db57c67d6aa8cb026d30",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1138,
+  "output_tokens": 502,
+  "thinking_tokens": 0,
+  "latency_s": 2.0,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates the remaining 155 USD to ad_37 because it achieves a lower cost per outcome of 8.33 compared to 14.57 for ad_38. Both ads meet the secondary limit of 8 percent for invalid estimate rates. This allocation maximizes outcomes within the established budget and performance constraints.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_37_vs_ad_38\",\n      \"varied\": [\n        \"copy\",\n        \"cta\",\n        \"region\"\n      ],\n      \"held_fixed\": [\n        \"spend_usd\"\n      ],\n      \"finding\": \"ad_37 achieved 126 outcomes at a cost of 8.33 per outcome, while ad_38 achieved 72 outcomes at 14.57 per outcome. Both arms meet the secondary limit of 8 percent, with ad_37 at 4.6 percent and ad_38 at 5.26 percent. No single element can be credited as multiple variables differ.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_37 copy\",\n        \"ad_38 copy\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"region California\",\n        \"cta Check trade-in value\",\n        \"spend_usd 1049.22\"\n      ],\n      \"decision_rule\": \"The arm with the lower cost per outcome wins, provided the invalid estimate rate remains below 8 percent.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_37\",\n      \"element\": \"copy\",\n      \"reference\": \"Save on a new iPhone 18 Pro by trading in your Android phone.\",\n      \"proposed_change\": \"Test a version focusing on the trade-in value estimate process to isolate copy impact.\",\n      \"reason\": \"ad_37 is the current top performer for cost per outcome.\",\n      \"source_id\": \"ad_37\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_199",
+ "key": "4eb4b2777c9da5d9c02090dde2760aad",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1284,
+  "output_tokens": 381,
+  "thinking_tokens": 0,
+  "latency_s": 1.51,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates the next $125 to ad_51 because it achieved a lower cost per outcome of $4.55 compared to $5.68 for ad_50. Both ads meet the secondary limit for late gift delivery rates. The discrepancy between cart additions and final orders is due to the success event requiring retained orders after the return window, whereas cart counts include all initial interest.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_50_vs_ad_51_northeast\",\n      \"varied\": [\n        \"ad_copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad_51 outperformed ad_50 with 200 outcomes versus 160. Both arms meet the secondary limit of 8% for late gift delivery, with ad_51 at 5.33% and ad_50 at 5.34%.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"element\": \"copy\",\n      \"reference\": \"Set the scene for a new story with the Calico Critters Country Home playset.\",\n      \"proposed_change\": \"Maintain current copy as it is driving higher outcomes per $100 at 21.99.\",\n      \"reason\": \"Ad_51 is the winning variant for the Northeast region.\",\n      \"source_id\": \"ad_51\"\n    }\n  ]\n}"
+}

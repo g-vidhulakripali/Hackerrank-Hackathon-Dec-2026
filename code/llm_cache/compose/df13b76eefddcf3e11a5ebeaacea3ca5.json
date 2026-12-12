@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_339",
+ "key": "df13b76eefddcf3e11a5ebeaacea3ca5",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1293,
+  "output_tokens": 378,
+  "thinking_tokens": 0,
+  "latency_s": 1.56,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $125 to ad_50 in the Northeast region to maximize retained eligible playset orders. This decision prioritizes the lower cost per outcome of $3.51 compared to $4.56 for ad_51. Both ads remain well within the 8% secondary limit for late gift delivery rates.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_50_vs_ad_51_northeast\",\n      \"varied\": [\n        \"ad_copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad_50 achieved 390 outcomes at a cost of $3.51, while ad_51 achieved 300 outcomes at $4.56. Both arms meet the secondary limit. The discrepancy between cart additions and final orders is due to the success event requiring retained, eligible orders rather than initial cart activity.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.\",\n      \"proposed_change\": \"Maintain current copy as it is driving a lower cost per outcome.\",\n      \"reason\": \"Ad_50 is the current top performer for retained orders.\",\n      \"source_id\": \"ad_50\"\n    }\n  ]\n}"
+}

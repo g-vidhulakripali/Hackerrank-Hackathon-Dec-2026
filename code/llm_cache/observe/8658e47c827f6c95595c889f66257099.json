@@ -1,0 +1,20 @@
+{
+ "task": "observe",
+ "case_id": "case_17",
+ "key": "8658e47c827f6c95595c889f66257099",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1124,
+  "output_tokens": 205,
+  "thinking_tokens": 0,
+  "latency_s": 1.57,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"on_screen_text\": [\n    \"Amul\",\n    \"Real Milk. Real Ice Cream.\",\n    \"Amul\",\n    \"अमूल\",\n    \"Ice-cream Parlour\",\n    \"The Taste of India\",\n    \"Real Milk. Real Ice-cream.\",\n    \"YOUR FAVOURITE FLAVOURS, NOW CLOSER TO YOU.\",\n    \"PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136\"\n  ],\n  \"visual_description\": \"An advertisement for an Amul ice cream parlour featuring a photo of the store interior with orange chairs and tables, set against a blue background with various ice cream-themed icons.\",\n  \"product_or_action_shown\": \"Amul ice cream parlour\"\n}"
+}

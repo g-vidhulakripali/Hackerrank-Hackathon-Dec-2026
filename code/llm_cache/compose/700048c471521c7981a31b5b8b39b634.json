@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_04",
+ "key": "700048c471521c7981a31b5b8b39b634",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 3350,
+  "output_tokens": 380,
+  "thinking_tokens": 0,
+  "latency_s": 1.67,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan funds ad_16 in Seattle under scope_69 for $81, leaving $84 unallocated. This selection minimizes cost per outcome while keeping the secondary rate below the 14 percent limit. Evidence pending after today's cutoff cannot change today's booking.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_ad16_ad14\",\n      \"varied\": [\n        \"ad copy\"\n      ],\n      \"held_fixed\": [\n        \"Seattle region\",\n        \"scope_69\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"finding\": \"Ad 16 achieved a cost per outcome of $3.94 with a secondary rate of 3.33 percent. Ad 14 achieved a cost per outcome of $3.37 with a secondary rate of 18.42 percent. Ad 16 meets the secondary limit, whereas ad_14 fails the secondary limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_16\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Order in the app and pay your way: App, cash or card. Whatever you use, you earn Rewards. 🤩\",\n      \"proposed_change\": \"Order in the app and pay your way: App, cash or card. Whatever you use, you earn Rewards. 🤩\",\n      \"reason\": \"Ad 16 meets the secondary limit and fits the objective.\",\n      \"source_id\": \"ad_16\"\n    }\n  ]\n}"
+}

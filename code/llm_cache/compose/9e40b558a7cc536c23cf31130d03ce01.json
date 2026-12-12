@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_205",
+ "key": "9e40b558a7cc536c23cf31130d03ce01",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1734,
+  "output_tokens": 482,
+  "thinking_tokens": 0,
+  "latency_s": 1.99,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $85 to ad_63 in designated area A, adhering to the ad cap and secondary limit. Ad_164 is excluded due to failing the secondary limit, and ad_64 is excluded due to the lack of a scope spend cap. The remaining $55 is unallocated as no other candidates meet the criteria for today's booking.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_164_vs_ad_63\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\"\n      ],\n      \"finding\": \"Ad_164 achieved a lower cost per outcome of 2.37 compared to 3.13 for ad_63, but failed the secondary limit with a 9.57% rejection rate. Ad_63 meets the secondary limit at 2.8% and is the only eligible option in the scope.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_63\",\n        \"ad_64\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"placement\",\n        \"dates\",\n        \"spend_usd\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome wins, provided the secondary metric remains below 5%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.\",\n      \"proposed_change\": \"Update copy to explain the first session more plainly to improve verified opens.\",\n      \"reason\": \"The current copy is being tested to determine if a clearer explanation of the first session improves performance.\",\n      \"source_id\": \"ad_64\"\n    }\n  ]\n}"
+}

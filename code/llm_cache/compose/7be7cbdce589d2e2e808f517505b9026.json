@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_27",
+ "key": "7be7cbdce589d2e2e808f517505b9026",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 2893,
+  "output_tokens": 614,
+  "thinking_tokens": 0,
+  "latency_s": 1.95,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan funds ad_123 in Massachusetts and ad_124 in New York as they are the only variants meeting the 7% secondary return rate limit. These selections maximize net value within the scope caps of $86 and $84 respectively. Pending results for other variants cannot change today's booking as only evidence available by the cutoff counts.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"massachusetts_selection\",\n      \"varied\": [\n        \"ad_123\",\n        \"ad_124\",\n        \"ad_125\",\n        \"ad_126\"\n      ],\n      \"held_fixed\": [\n        \"region: Massachusetts\",\n        \"scope: scope_07\"\n      ],\n      \"finding\": \"ad_123 is the only variant meeting the secondary limit with a 6.67% return rate. ad_124, ad_125, and ad_126 failed the limit or are pending.\"\n    },\n    {\n      \"comparison_id\": \"new_york_selection\",\n      \"varied\": [\n        \"ad_123\",\n        \"ad_124\",\n        \"ad_125\",\n        \"ad_126\"\n      ],\n      \"held_fixed\": [\n        \"region: New York\",\n        \"scope: scope_26\"\n      ],\n      \"finding\": \"ad_124 is the only variant meeting the secondary limit with a 5.88% return rate. ad_123 is pending, while ad_125 and ad_126 failed the limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"element\": \"copy\",\n      \"reference\": \"Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.\",\n      \"proposed_change\": \"None\",\n      \"reason\": \"This variant is the funded winner for Massachusetts and meets the secondary return rate limit.\",\n      \"source_id\": \"ad_123\"\n    },\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"element\": \"copy\",\n      \"reference\": \"QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection\",\n      \"proposed_change\": \"None\",\n      \"reason\": \"This variant is the funded winner for New York and meets the secondary return rate limit.\",\n      \"source_id\": \"ad_124\"\n    }\n  ]\n}"
+}

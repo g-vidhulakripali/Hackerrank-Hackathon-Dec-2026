@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_257",
+ "key": "25cbbab515a067e725afc4cf640d648f",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1282,
+  "output_tokens": 469,
+  "thinking_tokens": 0,
+  "latency_s": 2.04,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan funds ad_63 for scope_1192 as it meets the cost per outcome objective and secondary limit. Ad_64 is not funded because ad_63 is the only variant that aligns with the required Battle Royale first-session explainer. The budget is capped at $140.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"case_257_comparison\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\",\n        \"cost_per_outcome\"\n      ],\n      \"finding\": \"Both ad_63 and ad_64 achieved 78 outcomes at a cost of $7.75 each. Both arms meet the secondary limit of 5% with rates of 1.67% and 2.27% respectively. A single element cannot be credited as the copy differs entirely.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_63\",\n        \"ad_64\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"CTA\",\n        \"spend_usd\",\n        \"dates\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost_per_outcome wins, provided the secondary_metric remains below 5%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"element\": \"copy\",\n      \"reference\": \"Want to see how Battle Royale works?\",\n      \"proposed_change\": \"Keep the current Battle Royale explainer as it is required for placement approval.\",\n      \"reason\": \"The current copy explicitly references the Battle Royale format as requested by the placement review.\",\n      \"source_id\": \"ad_63\"\n    }\n  ]\n}"
+}

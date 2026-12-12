@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_538",
+ "key": "92b88dd66cfb0489266d5d8f73a0ea44",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1571,
+  "output_tokens": 369,
+  "thinking_tokens": 0,
+  "latency_s": 1.61,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates 135 USD to ad_23 in scope_999 to maximize confirmed gift claims. This selection is based on the lowest cost per outcome of 3.18 USD while maintaining a secondary rejection rate of 3.51 percent, well within the 8 percent limit. This allocation provides the most efficient delivery for the objective.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"scope_999_ad_comparison\",\n      \"varied\": [\n        \"ad_21\",\n        \"ad_23\"\n      ],\n      \"held_fixed\": [\n        \"Greater London\",\n        \"scope_999\",\n        \"135 USD spend cap\"\n      ],\n      \"finding\": \"Ad_23 outperformed ad_21 with a cost per outcome of 3.18 USD versus 8.34 USD. Both arms met the secondary limit of 8 percent. Ad_23 is the superior choice for efficiency.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"element\": \"copy\",\n      \"reference\": \"What if you could send a free gift, in secret, to someone special? Look out for a poster near you…\",\n      \"proposed_change\": \"Maintain current copy as it is associated with the most efficient outcome delivery.\",\n      \"reason\": \"The current copy is performing well within the secondary rejection limit.\",\n      \"source_id\": \"ad_23\"\n    }\n  ]\n}"
+}

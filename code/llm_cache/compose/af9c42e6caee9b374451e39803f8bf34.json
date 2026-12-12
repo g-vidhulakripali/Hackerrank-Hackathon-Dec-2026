@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_605",
+ "key": "af9c42e6caee9b374451e39803f8bf34",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1423,
+  "output_tokens": 568,
+  "thinking_tokens": 0,
+  "latency_s": 2.28,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates a total of $107 across Greater London and West Midlands using ad_68, which fits the cost per outcome objective. Both regions meet the secondary limit of <= 8 percent. The remaining unallocated budget of $38 is preserved because no additional approved room exists.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_ad_67_vs_ad_68_greater_london\",\n      \"varied\": [\n        \"ad copy\"\n      ],\n      \"held_fixed\": [\n        \"Greater London\",\n        \"scope_1053\",\n        \"dates\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad_68 changed the copy from Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer. to Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.. Cost per outcome moved from 7.57 to 4.73. Both arms meet the secondary limit. A single element cannot be credited because multiple elements changed.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\",\n        \"Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.\"\n      ],\n      \"varied\": [\n        \"ad copy\"\n      ],\n      \"held_fixed\": [\n        \"Greater London\",\n        \"scope_1053\",\n        \"Learn more\",\n        \"dates\",\n        \"spend_usd\"\n      ],\n      \"decision_rule\": \"Select the copy arm with the lower cost_per_outcome, provided its stock_related_cancellation_rate stays at or below 8 percent.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"element\": \"ad copy\",\n      \"reference\": \"Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.\",\n      \"proposed_change\": \"Use Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.\",\n      \"reason\": \"Ad_68 achieved a lower cost per outcome of 4.73 compared to ad_67.\",\n      \"source_id\": \"ad_68\"\n    }\n  ]\n}"
+}

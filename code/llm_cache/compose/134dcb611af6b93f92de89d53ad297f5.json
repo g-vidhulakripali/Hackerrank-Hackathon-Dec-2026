@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_487",
+ "key": "134dcb611af6b93f92de89d53ad297f5",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1125,
+  "output_tokens": 448,
+  "thinking_tokens": 0,
+  "latency_s": 2.03,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates the remaining $120 to ad_05, which has confirmed outcomes and meets the secondary limit. Ad_01 remains pending and cannot be funded today as it lacks confirmed outcomes. This approach prioritizes the objective of cost per outcome while maintaining the kit eligibility rejection rate below 12%.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_01_vs_ad_05\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad_05 achieved 11 confirmed outcomes with a 9.88% rejection rate, meeting the secondary limit. Ad_01 has pending status with no confirmed outcomes, failing the requirement for 9 confirmed outcomes.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_01\",\n        \"ad_05\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"decision_rule\": \"Select the ad with the lowest cost per outcome, provided the kit_eligibility_rejection_rate remains <= 12%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Anchoring furniture keeps homes safer Make your home safer Safer homes start here\",\n      \"proposed_change\": \"Maintain current copy as it is associated with confirmed outcomes.\",\n      \"reason\": \"This copy is currently performing within the secondary limit of 12% rejection rate.\",\n      \"source_id\": \"ad_05\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "interpret",
+ "case_id": "case_145",
+ "key": "e2c72e945e81a32a99df817238ed8a64",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 322,
+  "output_tokens": 175,
+  "thinking_tokens": 0,
+  "latency_s": 1.36,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"asks\": [\n    \"Compare signed per-order contribution, expected retained mix, and incentive for Air Monarch IV media block\",\n    \"Recommend which ad should fill the media block\",\n    \"Project qualifying outcomes by multiplying reservation price by historical outcomes per dollar\",\n    \"Calculate net value by subtracting incentive and reservation price from total contribution\"\n  ],\n  \"wants_creative\": false,\n  \"wants_test\": true,\n  \"wants_peer\": false,\n  \"wants_booking_order\": true,\n  \"stress_extra_failures\": null,\n  \"min_outcomes\": null,\n  \"unit_values\": {},\n  \"shared_caps\": [],\n  \"test_pricing\": null,\n  \"named_ads\": []\n}"
+}

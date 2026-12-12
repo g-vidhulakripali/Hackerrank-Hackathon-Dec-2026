@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_503",
+ "key": "89d8894470418ac07ecec3379fd5e61d",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1521,
+  "output_tokens": 609,
+  "thinking_tokens": 0,
+  "latency_s": 2.0,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates $125 to ad_186 for the Northeast region to optimize cost per outcome. This ad outperformed ad_135 by delivering 104 outcomes at $3.12 each, compared to 48 outcomes at $6.76. Both variants maintained a first exercise test failure rate below the 12% limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_503\",\n      \"varied\": [\n        \"CTA: Open the starter exercise vs Learn More\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"The test compared ad_135 and ad_186. Ad_186 improved cost per outcome from $6.76 to $3.12 and increased outcomes from 48 to 104. Both arms met the secondary limit of <= 12% failure rate, with ad_186 at 11.46% and ad_135 at 10.68%. Because the test varied both the CTA and the body copy, a single element cannot be credited for the improvement.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_186 body copy with 'Open the starter exercise' CTA\",\n        \"ad_186 body copy with 'Learn More' CTA\"\n      ],\n      \"varied\": [\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"body copy\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome wins, provided the first exercise test failure rate remains <= 12%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_186\",\n      \"element\": \"body copy\",\n      \"reference\": \"Run the starter tests before submitting your first agent-change review.\",\n      \"proposed_change\": \"Test the addition of this specific instructional line against the ad_135 copy to isolate its impact on submission quality.\",\n      \"reason\": \"The current comparison changed both the CTA and the body copy, preventing attribution of the performance gain to a single element.\",\n      \"source_id\": \"ad_186\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_631",
+ "key": "ba4ac30f69ccd33fa83dd27feded9fbe",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1562,
+  "output_tokens": 468,
+  "thinking_tokens": 0,
+  "latency_s": 1.54,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $75 to ad_98 in Texas, leaving $55 unallocated. The current creative comparison between ad_97 and ad_99 does not affect today's spend because the test is pending approval and the primary objective is cost per outcome. The plan prioritizes the most efficient ad within the scope cap.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_97_vs_ad_99\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"ad_99 achieved a lower cost per outcome of 3.83 compared to 5.36 for ad_97, though ad_99 exceeds the secondary limit of 10% with a 15% uninstall rate.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current ad_98\",\n        \"ad_98 with first-order cue moved earlier\"\n      ],\n      \"varied\": [\n        \"copy placement\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"CTA\",\n        \"placement\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"decision_rule\": \"Select the arm with the lowest cost per outcome, provided the seven-day uninstall rate remains at or below 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"element\": \"first-order cue\",\n      \"reference\": \"still image\",\n      \"proposed_change\": \"Move the first-order cue to the beginning of the ad copy.\",\n      \"reason\": \"To test if moving the first-order cue earlier reduces low-intent installs while maintaining the primary objective.\",\n      \"source_id\": \"ad_98\"\n    }\n  ]\n}"
+}

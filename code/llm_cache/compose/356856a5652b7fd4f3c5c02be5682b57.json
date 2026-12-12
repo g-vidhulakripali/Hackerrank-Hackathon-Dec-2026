@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_365",
+ "key": "356856a5652b7fd4f3c5c02be5682b57",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1200,
+  "output_tokens": 431,
+  "thinking_tokens": 0,
+  "latency_s": 1.51,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates the total budget of 160 USD to ad_127 in scope_877 within the Northeast region. This allocation fits the objective of minimizing cost per outcome, achieving a cost of 4.79 USD while keeping the secondary rate at 6.38 percent, which is well below the 10 percent limit. No additional spend can be used for retained orders because ad_127 is limited by the scope cap.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_127_128\",\n      \"varied\": [\n        \"ad\",\n        \"region\",\n        \"scope\"\n      ],\n      \"held_fixed\": [\n        \"spend_usd\"\n      ],\n      \"finding\": \"ad_127 achieved 336 outcomes at a cost per outcome of 4.79 USD and a secondary rate of 6.38 percent, while ad_128 achieved 252 outcomes at a cost per outcome of 6.39 USD and a secondary rate of 7.59 percent. Both arms meet the secondary limit of 10 percent. Because multiple elements changed, a single element cannot be credited.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"element\": \"copy\",\n      \"reference\": \"Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer.\",\n      \"proposed_change\": \"Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer.\",\n      \"reason\": \"ad_127 is the winning arm for cost per outcome.\",\n      \"source_id\": \"ad_127\"\n    }\n  ]\n}"
+}

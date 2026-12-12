@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_184",
+ "key": "c14c4f4233be51db00bbc82e0bd60639",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1516,
+  "output_tokens": 688,
+  "thinking_tokens": 0,
+  "latency_s": 2.38,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad_169 is funded with $155 under the scope cap to achieve the lowest cost per outcome of $4.71 while keeping the dealer no show rate at 17.36%, which meets the 18% limit. Ad_75 produced a higher cost per outcome of $10.20 and fewer outcomes, making ad_169 the correct choice for the objective.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_184\",\n      \"varied\": [\n        \"The CTA changed from \\u2018Learn More\\u2019 to \\u2018See Details\\u2019\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"arm_01 (ad_75): $734.34 spend, 72 qualifying outcomes, $10.2 per outcome; 16.67% dealer no show rate (80 of 480), meets the <= 18% limit. arm_02 (ad_169): $734.34 spend, 156 qualifying outcomes, $4.71 per outcome; 17.36% dealer no show rate (105 of 605), meets the <= 18% limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current CTA \\u2018Learn More\\u2019\",\n        \"CTA \\u2018See Details\\u2019\"\n      ],\n      \"varied\": [\n        \"The CTA changed from \\u2018Learn More\\u2019 to \\u2018See Details\\u2019\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"total arm spend\"\n      ],\n      \"decision_rule\": \"Choose the arm with the lower cost per outcome, provided the dealer no show rate stays at or below 18% after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_169\",\n      \"element\": \"CTA\",\n      \"reference\": \"See Details\",\n      \"proposed_change\": \"Use the CTA \\u2018See Details\\u2019\",\n      \"reason\": \"Ad_169 generated more outcomes and a lower cost per outcome than ad_75.\",\n      \"source_id\": \"ad_169\"\n    }\n  ]\n}"
+}

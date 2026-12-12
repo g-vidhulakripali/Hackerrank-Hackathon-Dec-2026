@@ -1,0 +1,20 @@
+{
+ "task": "interpret",
+ "case_id": "case_226",
+ "key": "047151343068176c43d62c819d788b9b",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 235,
+  "output_tokens": 109,
+  "thinking_tokens": 0,
+  "latency_s": 0.73,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"asks\": [\n    \"Identify the creative for the next $155 budget allocation\",\n    \"Optimize for attended eligible Kangoo E-Tech test drives\",\n    \"Cap dealer no-show rate at 18%\"\n  ],\n  \"wants_creative\": true,\n  \"wants_test\": false,\n  \"wants_peer\": false,\n  \"wants_booking_order\": false,\n  \"min_outcomes\": 1\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_595",
+ "key": "3532e117f302966175c150c43b0743e2",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1456,
+  "output_tokens": 478,
+  "thinking_tokens": 0,
+  "latency_s": 1.8,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan funds ad_71 for the Nashik region as it meets the cost per outcome objective and stays within the secondary limit of 10% for invalid campaign codes. Ad_72 is not funded as it targets Parbhani, which falls outside the required Panchvati, Nashik scope. Ad_73 is ineligible due to scope restrictions.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_71_vs_ad_72\",\n      \"varied\": [\n        \"region\",\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"cost_per_outcome\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Both ads achieved an identical cost per outcome of 5.2 and met the secondary limit. Ad_71 is selected for the Nashik region to align with the required Panchvati, Nashik wording.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current parlour name first\",\n        \"Panchvati, Nashik parlour name first\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"CTA\",\n        \"spend\",\n        \"placement\",\n        \"dates\"\n      ],\n      \"decision_rule\": \"The arm with the lower cost per outcome wins, provided the invalid campaign code rate remains below 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"element\": \"on-screen text\",\n      \"reference\": \"YOUR FAVOURITE FLAVOURS, NOW CLOSER TO YOU.\",\n      \"proposed_change\": \"Update text to explicitly state 'Panchvati, Nashik Amul Scooping Parlour' to reduce location errors.\",\n      \"reason\": \"The current copy is generic and does not emphasize the specific location required by the placement review.\",\n      \"source_id\": \"ad_71\"\n    }\n  ]\n}"
+}

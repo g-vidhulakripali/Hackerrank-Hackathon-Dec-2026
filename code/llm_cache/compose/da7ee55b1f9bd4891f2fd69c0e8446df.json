@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_309",
+ "key": "da7ee55b1f9bd4891f2fd69c0e8446df",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1262,
+  "output_tokens": 353,
+  "thinking_tokens": 0,
+  "latency_s": 1.68,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates the next $155 to ad_38 because it meets the 8% invalid estimate rate limit. Ad_37 is blocked from this budget due to a 9% invalid estimate rate, which exceeds the secondary limit. Ad_38 remains the only eligible candidate for this scope.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: California\",\n        \"scope: scope_484\",\n        \"spend_usd: 1450.96\"\n      ],\n      \"finding\": \"Ad_37 achieved a 9% invalid estimate rate, failing the 8% limit. Ad_38 achieved a 6% invalid estimate rate, meeting the limit. Ad_37 cannot be credited with the budget due to this failure.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_38\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Thinking about an upgrade? Check the trade-in estimate for your current iPhone based on its model and condition.\",\n      \"proposed_change\": \"No change required as this variant meets the secondary limit.\",\n      \"reason\": \"This copy is associated with the variant that satisfies the invalid estimate rate constraint.\",\n      \"source_id\": \"ad_38\"\n    }\n  ]\n}"
+}

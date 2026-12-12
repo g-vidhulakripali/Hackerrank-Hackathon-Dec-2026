@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_11",
+ "key": "a239658e07db8d0ddb79fc8ff67c2708",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 2378,
+  "output_tokens": 684,
+  "thinking_tokens": 0,
+  "latency_s": 2.21,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The funding plan allocates $78 to ad_47 for the Northeast scope_17 and $66 to ad_48 for the West Coast scope_96, staying within the $200 total budget and meeting the secondary delivery-success limit of >=92%. Northeast ad_49 generated the largest number of confirmed guide downloads (28) in Frankfurt, with an 80% secondary rate, showing a percentage-point gap of 17.91% compared to its 97.91% rate requirement or 12.09 pp gap against the 92% limit. Pending secondary metrics for ad_46 cannot change today's booking because only evidence available by the cutoff counts.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_northeast_ad47_ad49\",\n      \"varied\": [\n        \"ad_47\",\n        \"ad_49\"\n      ],\n      \"held_fixed\": [\n        \"scope_17\",\n        \"Northeast region\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"finding\": \"Ad 47 achieved 15 outcomes at $3.73 per outcome with a 93.75% secondary rate, meeting the secondary limit. Ad 49 achieved 10 outcomes at $6.80 per outcome with a 90.91% secondary rate, failing the secondary limit. Ad 47 wins on primary cost efficiency.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Sizing your next AI deployment? Download the NVIDIA DGX guide...\",\n        \"Build your AI factory on NVIDIA DGX SuperPOD™...\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region Northeast\",\n        \"CTA Download\",\n        \"placement scope_17\",\n        \"dates 2026-08-07 to 2026-08-10\",\n        \"spend per arm $56\"\n      ],\n      \"decision_rule\": \"Select the copy arm with the lower cost_per_outcome, provided its ai_factory_guide_delivery_success_rate remains >=92% after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"element\": \"copy\",\n      \"reference\": \"Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.\",\n      \"proposed_change\": \"Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.\",\n      \"reason\": \"Ad 47 meets the secondary limit of >=92% delivery success and delivers the best cost per outcome in the Northeast.\",\n      \"source_id\": \"ad_47\"\n    }\n  ]\n}"
+}

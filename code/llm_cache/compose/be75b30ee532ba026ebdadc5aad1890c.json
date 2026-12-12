@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_295",
+ "key": "be75b30ee532ba026ebdadc5aad1890c",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1326,
+  "output_tokens": 527,
+  "thinking_tokens": 0,
+  "latency_s": 2.04,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget is allocated to ad_01 in New York City for scope_828 because it achieves the lowest cost per outcome of 3.71. This selection maximizes efficiency while maintaining a kit eligibility rejection rate of 9.24%, which is well within the 12% secondary limit. Other candidates were excluded due to scope ineligibility or higher costs.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_01_vs_ad_05_nyc_scope_828\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: New York City\",\n        \"scope: scope_828\",\n        \"spend_usd: 441.21\"\n      ],\n      \"finding\": \"ad_01 achieved 119 outcomes at 3.71 cost per outcome, while ad_05 achieved 63 outcomes at 7.00 cost per outcome. Both arms meet the secondary limit of 12%. ad_01 is the more efficient choice.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_01\",\n        \"ad_05\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: New York City\",\n        \"scope: scope_829\",\n        \"spend_usd: 441.21\"\n      ],\n      \"decision_rule\": \"Select the ad with the lowest cost per outcome provided the kit eligibility rejection rate remains below 12%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_01\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.\",\n      \"proposed_change\": \"Maintain current copy as it is driving the most efficient outcomes.\",\n      \"reason\": \"This copy is associated with the lowest cost per outcome of 3.71 in scope_828.\",\n      \"source_id\": \"ad_01\"\n    }\n  ]\n}"
+}

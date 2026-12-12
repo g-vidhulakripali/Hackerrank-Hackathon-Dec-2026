@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_323",
+ "key": "c4a04dc81a25a42d411958133aeee65b",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1387,
+  "output_tokens": 374,
+  "thinking_tokens": 0,
+  "latency_s": 1.52,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget of $120 is allocated to ad_05 because it achieved a lower cost per outcome of $6.58 compared to $8.60 for ad_01. Both ads meet the secondary limit of 12% for the kit eligibility rejection rate. This plan maximizes the number of confirmed eligible kit requests within the New York City scope.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"nyc_creative_performance\",\n      \"varied\": [\n        \"ad_01\",\n        \"ad_05\"\n      ],\n      \"held_fixed\": [\n        \"region: New York City\",\n        \"spend_usd: 111.83\",\n        \"scope: scope_490\"\n      ],\n      \"finding\": \"ad_05 outperformed ad_01 with 17 outcomes versus 13, resulting in a lower cost per outcome of $6.58. Both ads meet the secondary limit, with ad_05 at 9.62% and ad_01 at 9.3%.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"element\": \"visual_description\",\n      \"reference\": \"still image\",\n      \"proposed_change\": \"Maintain the current visual of a woman standing next to a white chest of drawers.\",\n      \"reason\": \"This creative successfully drove 17 confirmed outcomes at the lowest cost per outcome.\",\n      \"source_id\": \"ad_05\"\n    }\n  ]\n}"
+}

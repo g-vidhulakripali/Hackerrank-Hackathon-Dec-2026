@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_296",
+ "key": "e88b75a98d06d675625bf88fb8cba0d1",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1266,
+  "output_tokens": 388,
+  "thinking_tokens": 0,
+  "latency_s": 1.83,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates the $155 budget to ad_124 because it delivers a higher signed contribution of $25 per qualifying unit compared to $18 for ad_123. Both products meet the secondary limit of <= 8% coastal_collection_return_rate. Ad_124 stays within its limit with a secondary rate of 4.17%.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_123_vs_ad_124\",\n      \"varied\": [\n        \"product\",\n        \"ad copy\",\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\",\n        \"dates\"\n      ],\n      \"finding\": \"Ad_123 achieved 240 outcomes at $4.54 cost per outcome with a 5.13% secondary rate. Ad_124 achieved 192 outcomes at $5.68 cost per outcome with a 4.17% secondary rate. Both arms meet the secondary limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"element\": \"ad copy\",\n      \"reference\": \"QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection\",\n      \"proposed_change\": \"QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection.\",\n      \"reason\": \"Remove the duplicated sentence in the copy.\",\n      \"source_id\": \"ad_124\"\n    }\n  ]\n}"
+}

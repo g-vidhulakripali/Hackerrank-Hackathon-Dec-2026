@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_253",
+ "key": "37295a45b8de67afdc2e23c509d6f793",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1190,
+  "output_tokens": 336,
+  "thinking_tokens": 0,
+  "latency_s": 2.42,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget of $145 is committed to ad_67. This variant achieved 22 outcomes, exceeding the 11-outcome threshold for proven performance. It maintains a secondary stock-related cancellation rate of 6.25%, which is below the 8% limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"ad_67 achieved 22 outcomes at a cost of $4.75 per outcome, while ad_68 achieved 13 outcomes at $8.03 per outcome. Both arms meet the secondary limit of 8%.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\",\n      \"proposed_change\": \"Maintain current copy as it is the top performer.\",\n      \"reason\": \"This variant delivered 21.06 outcomes per $100 spent, outperforming ad_68.\",\n      \"source_id\": \"ad_67\"\n    }\n  ]\n}"
+}

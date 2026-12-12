@@ -1,0 +1,20 @@
+{
+ "task": "observe",
+ "case_id": "case_332",
+ "key": "4afbd8482f9ef033951ff1c6bc00730f",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1140,
+  "output_tokens": 60,
+  "thinking_tokens": 0,
+  "latency_s": 3.0,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"on_screen_text\": [],\n  \"visual_description\": \"A perspective view of a modern server room with rows of server racks featuring gold-colored panels and a white grid floor.\",\n  \"product_or_action_shown\": \"server racks\"\n}"
+}

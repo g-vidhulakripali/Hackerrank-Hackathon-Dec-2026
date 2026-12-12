@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_315",
+ "key": "687c43a77cade8b26fe205a11901682b",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1199,
+  "output_tokens": 512,
+  "thinking_tokens": 0,
+  "latency_s": 1.54,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates the remaining $150 to ad_117 to maximize retained Soundgear Clips orders. Ad_117 is the most efficient option with a cost per outcome of 4.26 and a secondary return rate of 7.14 percent, which meets the 10 percent limit. This decision prioritizes the primary objective while maintaining secondary metric compliance.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad_117 achieved 20 outcomes at a cost of 4.26 per outcome, while ad_118 achieved 11 outcomes at 7.74 per outcome. Both arms meet the secondary limit of 10 percent, with ad_117 at 7.14 percent and ad_118 at 8 percent. Ad_117 is the superior performer for the primary objective.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_117\",\n        \"ad_118\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome wins, provided the secondary return rate remains below 10 percent.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_117\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\",\n      \"proposed_change\": \"Maintain current copy as it is driving the highest volume of retained orders.\",\n      \"reason\": \"This copy is associated with the most efficient cost per outcome of 4.26.\",\n      \"source_id\": \"ad_117\"\n    }\n  ]\n}"
+}

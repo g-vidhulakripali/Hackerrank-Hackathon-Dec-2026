@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_190",
+ "key": "f3303b2e4e3acd6cd336ce7d15dd2325",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1601,
+  "output_tokens": 597,
+  "thinking_tokens": 0,
+  "latency_s": 2.19,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad 102 is funded for scope 1159 with 152 outcomes and a cost per outcome of 4.33 USD, meeting the secondary limit with a rate of 4.35 percent. Ad 101 is tested against ad 102 under scope 1159, where ad 102 achieves higher outcomes per 100 USD at 23.11 compared to 18.24 for ad 101. Both arms meet the secondary limit of less than or equal to 8 percent.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"scope_1159_ad_101_vs_ad_102\",\n      \"varied\": [\n        \"ad_101\",\n        \"ad_102\"\n      ],\n      \"held_fixed\": [\n        \"scope_1159\",\n        \"region: Los Angeles\",\n        \"spend_usd: 657.76\"\n      ],\n      \"finding\": \"Ad 102 achieved 152 outcomes at a cost per outcome of 4.33 USD and a secondary rate of 4.35 percent, while ad 101 achieved 120 outcomes at 5.48 USD and 5.56 percent. Both met the secondary limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_101\",\n        \"ad_102\"\n      ],\n      \"varied\": [\n        \"ad\"\n      ],\n      \"held_fixed\": [\n        \"audience or region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Switch on cost_per_outcome and require secondary_rate_pct to stay below 8 percent after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_105\",\n      \"element\": \"visual_and_copy\",\n      \"reference\": \"🪄TRIPLE MINT JOY ❄️ Phép màu chẳng ở đâu xa, nằm ngay trong bộ ba Mint Series vừa trở lại Gong Cha!\",\n      \"proposed_change\": \"Incorporate a magical or whimsical headline emoji sequence similar to the Gong cha Vietnam reference.\",\n      \"reason\": \"Peer ad uses an engaging introductory style.\",\n      \"source_id\": \"ad_105\"\n    }\n  ]\n}"
+}

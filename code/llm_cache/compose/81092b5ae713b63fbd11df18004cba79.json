@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_83",
+ "key": "81092b5ae713b63fbd11df18004cba79",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1243,
+  "output_tokens": 264,
+  "thinking_tokens": 0,
+  "latency_s": 1.12,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"We commit 77 dollars to ad_76 in Greater London under scope_356, as it is funded and meets the limit. Ad_75 has a pending outcome status and cannot change today's booking because only evidence available by the cutoff counts. Ad_76 achieved 66 outcomes at a cost per outcome of 11.59 dollars while keeping the secondary rate at 15.93 percent against the 18 percent limit.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"element\": \"copy\",\n      \"reference\": \"Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.\",\n      \"proposed_change\": \"Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.\",\n      \"reason\": \"Ad_76 is funded and meets the limit with confirmed outcomes.\",\n      \"source_id\": \"ad_76\"\n    }\n  ]\n}"
+}

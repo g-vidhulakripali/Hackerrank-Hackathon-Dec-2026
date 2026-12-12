@@ -1,0 +1,20 @@
+{
+ "task": "interpret",
+ "case_id": "case_183",
+ "key": "507d78eaa41d5e6a041f62c05b76f888",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 214,
+  "output_tokens": 146,
+  "thinking_tokens": 0,
+  "latency_s": 0.79,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"asks\": [\n    \"Identify the most efficient spend allocation for net contribution\",\n    \"Explain the relevant breakdown\",\n    \"Count paid fulfilled orders for eligible playsets kept through the return window\"\n  ],\n  \"wants_creative\": false,\n  \"wants_test\": false,\n  \"wants_peer\": false,\n  \"wants_booking_order\": true,\n  \"stress_extra_failures\": null,\n  \"min_outcomes\": null,\n  \"unit_values\": {},\n  \"shared_caps\": [],\n  \"test_pricing\": null,\n  \"named_ads\": []\n}"
+}

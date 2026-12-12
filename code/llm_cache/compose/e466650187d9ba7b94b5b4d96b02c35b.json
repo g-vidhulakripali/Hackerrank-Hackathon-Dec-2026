@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_408",
+ "key": "e466650187d9ba7b94b5b4d96b02c35b",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1164,
+  "output_tokens": 403,
+  "thinking_tokens": 0,
+  "latency_s": 1.81,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Allocate the $145 budget to ad_114 because ad_113 exceeds the secondary limit of 10% with an 11% failure rate. Ad_114 meets the limit at an 8% secondary rate, successfully satisfying the client's objective within the defined constraints.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"case_408_comp\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"finding\": \"Ad_113 achieved 114 outcomes at a cost per outcome of 4.55 USD with an 11% secondary rate. Ad_114 achieved 84 outcomes at a cost per outcome of 6.17 USD with an 8% secondary rate. Only ad_114 meets the secondary limit of <=10%.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_114\",\n      \"element\": \"copy\",\n      \"reference\": \"Start with the example brief and build a working version in Lovable. Check the starter workflow before you publish.\",\n      \"proposed_change\": \"Start with the example brief and build a working version in Lovable. Check the starter workflow before you publish.\",\n      \"reason\": \"Ad_114 successfully meets the secondary limit of 10% while ad_113 fails it.\",\n      \"source_id\": \"ad_114\"\n    }\n  ]\n}"
+}

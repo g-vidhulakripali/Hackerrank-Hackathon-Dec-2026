@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_555",
+ "key": "5741e7caa89ef20493e69f0840dd9b92",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1182,
+  "output_tokens": 324,
+  "thinking_tokens": 0,
+  "latency_s": 1.16,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Commit the last $140 today to ad_64 because ad_63 has a pending primary outcome and cannot be funded per the minimum requirement of 10 confirmed outcomes. Ad_64 is fully eligible, meets the secondary limit of 5%, and fits the budget and scope cap.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_ad_63_ad_64\",\n      \"varied\": [\n        \"ad_63\",\n        \"ad_64\"\n      ],\n      \"held_fixed\": [\n        \"designated area A\",\n        \"scope_619\"\n      ],\n      \"finding\": \"ad_63 outcome status is pending while ad_64 is confirmed with 12 outcomes meeting the required minimum.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"element\": \"copy\",\n      \"reference\": \"New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.\",\n      \"proposed_change\": \"New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.\",\n      \"reason\": \"Meets the limit and has confirmed outcomes.\",\n      \"source_id\": \"ad_64\"\n    }\n  ]\n}"
+}

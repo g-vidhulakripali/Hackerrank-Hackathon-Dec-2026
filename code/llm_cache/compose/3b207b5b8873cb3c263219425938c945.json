@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_537",
+ "key": "3b207b5b8873cb3c263219425938c945",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1429,
+  "output_tokens": 364,
+  "thinking_tokens": 0,
+  "latency_s": 1.58,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan funds ad_55 in the Northeast and West Coast regions to maximize attended qualified demos while maintaining the secondary limit. Ad_55 outperformed ad_54 in the Northeast, achieving a lower cost per outcome of 7.39 versus 13.72. Both regions meet the secondary limit of 20% for the qualified demo no-show rate.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_54\",\n        \"ad_55\"\n      ],\n      \"held_fixed\": [\n        \"Northeast region\",\n        \"scope_996\"\n      ],\n      \"finding\": \"Ad_55 is the winner as it achieved 65 outcomes at a cost of 7.39 per outcome, compared to 35 outcomes at 13.72 for ad_54. Both arms meet the secondary limit, with ad_55 at 15.56% and ad_54 at 17.97%.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"element\": \"CTA\",\n      \"reference\": \"Request a demo\",\n      \"proposed_change\": \"Maintain current CTA as it is associated with the winning performance.\",\n      \"reason\": \"Ad_55 demonstrated superior efficiency in driving attended qualified demos.\",\n      \"source_id\": \"ad_55\"\n    }\n  ]\n}"
+}

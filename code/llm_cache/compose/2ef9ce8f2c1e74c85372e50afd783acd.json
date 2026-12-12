@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_29",
+ "key": "2ef9ce8f2c1e74c85372e50afd783acd",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 2237,
+  "output_tokens": 246,
+  "thinking_tokens": 0,
+  "latency_s": 1.19,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The funding plan allocates $96 to ad_132 in Texas under scope_55, which is the only eligible delivery that both earns the reservation via the lowest cost per outcome of $4.00 and meets the secondary limit of 93.75% sandbox publish verification rate. The remaining $49 is unallocated because other scopes are either not eligible or lack spend caps. The pending secondary metric for ad_131 in Texas cannot change today's booking because only evidence available by the cutoff counts.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"element\": \"copy\",\n      \"reference\": \"3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads\",\n      \"proposed_change\": \"Retain copy as is\",\n      \"reason\": \"Successfully drives the winning outcome for ad_132 in Texas.\",\n      \"source_id\": \"ad_132\"\n    }\n  ]\n}"
+}

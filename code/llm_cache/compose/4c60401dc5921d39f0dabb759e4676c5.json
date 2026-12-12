@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_311",
+ "key": "4c60401dc5921d39f0dabb759e4676c5",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1186,
+  "output_tokens": 241,
+  "thinking_tokens": 0,
+  "latency_s": 1.03,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Commit the last $120 today by funding ad_132 up to its cap of $60, while ad_131 remains pending and cannot change today's booking. This plan fits the objective of cost per outcome within the secondary limit of 10 percent. Evidence for ad_131 is pending and arrives after the cutoff, so it cannot change today's booking because only evidence available by the cutoff counts.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"element\": \"copy\",\n      \"reference\": \"3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads\",\n      \"proposed_change\": \"Keep 3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads\",\n      \"reason\": \"ad_132 meets the limit with confirmed outcomes\",\n      \"source_id\": \"ad_132\"\n    }\n  ]\n}"
+}

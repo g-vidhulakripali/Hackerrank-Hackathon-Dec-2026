@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_639",
+ "key": "3ba0219db5b2783f9ac234bdbcd891a5",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1751,
+  "output_tokens": 456,
+  "thinking_tokens": 0,
+  "latency_s": 1.46,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates the full $150 budget to ad_188 for the Nashik region. This ad achieved a lower cost per outcome of $4.28 compared to $7.23 for ad_71, while maintaining an invalid campaign code rate of 8.41%, which is within the 10% limit. Ad_188 is the only version that meets the performance objective and the secondary metric constraint.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_639\",\n      \"varied\": [\n        \"Language of ad copy\"\n      ],\n      \"held_fixed\": [\n        \"Storefront image\",\n        \"CTA\",\n        \"Region\",\n        \"Spend\"\n      ],\n      \"finding\": \"Ad_188 (Marathi copy) outperformed ad_71 (English copy) with 27 outcomes versus 16. Both arms met the secondary limit of 10% invalid campaign code rate, with ad_188 at 8.41% and ad_71 at 9.17%. The test isolates the language of the copy as the driver for the improved cost per outcome.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_188\",\n      \"element\": \"On-screen address\",\n      \"reference\": \"PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136\",\n      \"proposed_change\": \"Remove or update the address to reflect the Panchvati, Nashik location.\",\n      \"reason\": \"The current asset displays a Sambhajinagar address, which contradicts the campaign's focus on the Panchvati, Nashik parlour.\",\n      \"source_id\": \"ad_188\"\n    }\n  ]\n}"
+}

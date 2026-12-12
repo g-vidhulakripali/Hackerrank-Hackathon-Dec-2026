@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_389",
+ "key": "19c3abe25dc881f57a3b0465cf961906",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1296,
+  "output_tokens": 317,
+  "thinking_tokens": 0,
+  "latency_s": 1.31,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad 54 receives the budget allocation because it is the Northeast Ramp ad that meets the secondary limit of at least 75 percent. Ad 55 fails the secondary limit with 72 percent. Ad 54 achieves this at a cost per outcome of 4.17 USD.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_ad_54_ad_55\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad 54 meets the secondary limit of 75 percent with a rate of 75 percent, whereas ad 55 fails the secondary limit with 72 percent.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"element\": \"copy\",\n      \"reference\": \"Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\",\n      \"proposed_change\": \"Keep current copy\",\n      \"reason\": \"Meets the secondary limit of 75 percent.\",\n      \"source_id\": \"ad_54\"\n    }\n  ]\n}"
+}

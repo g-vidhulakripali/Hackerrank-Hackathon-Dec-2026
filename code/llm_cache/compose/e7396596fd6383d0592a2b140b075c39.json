@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_260",
+ "key": "e7396596fd6383d0592a2b140b075c39",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1226,
+  "output_tokens": 473,
+  "thinking_tokens": 0,
+  "latency_s": 1.8,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The current plan allocates $60 to ad_47 for the Northeast region to optimize cost per outcome. Ad_46 remains pending and cannot inform today's decision as its primary outcome is not yet settled. We will maintain the current budget allocation until further data confirms performance.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_46_vs_ad_47\",\n      \"varied\": [\n        \"ad_copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad_47 is confirmed with 36 outcomes at a cost of 5.29 per outcome and a secondary failure rate of 5.31 percent, which is within the 8 percent limit. Ad_46 results are pending and cannot be used for comparison.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_46\",\n        \"ad_47\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"cta\",\n        \"spend_usd\"\n      ],\n      \"decision_rule\": \"Select the ad with the lowest cost per outcome provided the secondary failure rate remains below 8 percent.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.\",\n      \"proposed_change\": \"Align copy to focus on download intent similar to ad_47.\",\n      \"reason\": \"Ad_46 is currently pending and requires further testing to determine if the copy impacts the primary outcome.\",\n      \"source_id\": \"ad_46\"\n    }\n  ]\n}"
+}

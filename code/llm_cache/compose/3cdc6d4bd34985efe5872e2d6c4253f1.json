@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_20",
+ "key": "3cdc6d4bd34985efe5872e2d6c4253f1",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 2435,
+  "output_tokens": 436,
+  "thinking_tokens": 0,
+  "latency_s": 2.54,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan prioritizes ad_87 as it consistently delivers the lowest cost per outcome while maintaining a first-delivery failure rate below the 11% limit. We have allocated the remaining budget to maximize reach within the scope caps for Pune and Hyderabad. Ad_85 results are pending and cannot influence today's booking.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_87_performance_review\",\n      \"varied\": [\n        \"ad_87\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\"\n      ],\n      \"finding\": \"Ad_87 achieved a first-delivery failure rate of 5.26% in Pune and 4.76% in Hyderabad, both meeting the secondary limit of 11%. It is the most cost-effective option among eligible ads.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_87\",\n        \"ad_89\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"decision_rule\": \"The ad with the lowest cost per outcome wins, provided the first-delivery failure rate remains below 11%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_87\",\n      \"element\": \"CTA\",\n      \"reference\": \"See first-order offer\",\n      \"proposed_change\": \"Maintain current CTA as it correlates with the lowest cost per outcome.\",\n      \"reason\": \"Ad_87 outperforms other variants in cost efficiency while staying within the secondary metric limit.\",\n      \"source_id\": \"ad_87\"\n    }\n  ]\n}"
+}

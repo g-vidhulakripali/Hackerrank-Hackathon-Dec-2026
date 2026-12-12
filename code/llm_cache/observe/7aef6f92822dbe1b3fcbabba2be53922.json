@@ -1,0 +1,20 @@
+{
+ "task": "observe",
+ "case_id": "case_17",
+ "key": "7aef6f92822dbe1b3fcbabba2be53922",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1140,
+  "output_tokens": 169,
+  "thinking_tokens": 0,
+  "latency_s": 3.29,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"on_screen_text\": [\n    \"ALL OF AMUL. ALL IN ONE PLACE.\",\n    \"Amul\",\n    \"Amul Milk\",\n    \"Amul Milk\",\n    \"Amul\",\n    \"AMUL PARLOUR NOW OPEN AT\",\n    \"VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401\"\n  ],\n  \"visual_description\": \"An advertisement for an Amul Parlour featuring a red storefront with two employees inside, set against a light blue background with a red polka-dot border at the bottom. A red location pin icon is positioned above the address text.\",\n  \"product_or_action_shown\": \"Amul Parlour storefront\"\n}"
+}

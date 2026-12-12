@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_162",
+ "key": "6bb64e843027c1f97fd69eba80f610e9",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1394,
+  "output_tokens": 378,
+  "thinking_tokens": 0,
+  "latency_s": 1.71,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan reserves the Greater London slot for ad_75. This unit meets the cost per outcome objective and maintains a dealer no-show rate of 14%, which is below the 18% limit. Ad_75 is selected as it performs equally to ad_76 in cost efficiency while maintaining a lower no-show rate.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Both ad_75 and ad_76 achieved 72 outcomes at a cost of 6.33 per outcome. Ad_75 achieved a 14% no-show rate, while ad_76 achieved 14.29%. Both arms meet the secondary limit of 18%.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"element\": \"copy and cta\",\n      \"reference\": \"Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive. Learn More\",\n      \"proposed_change\": \"Retain the current copy and Learn More button text.\",\n      \"reason\": \"Ad_75 is the selected unit for the Greater London slot based on its performance metrics.\",\n      \"source_id\": \"ad_75\"\n    }\n  ]\n}"
+}

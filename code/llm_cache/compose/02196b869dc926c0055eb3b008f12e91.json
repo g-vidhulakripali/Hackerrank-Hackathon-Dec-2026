@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_208",
+ "key": "02196b869dc926c0055eb3b008f12e91",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1596,
+  "output_tokens": 516,
+  "thinking_tokens": 0,
+  "latency_s": 2.01,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $145 to ad_28 in scope_766 to maximize cost-efficient outcomes. This selection prioritizes the lowest cost per outcome while maintaining a secondary failure rate of 5.71%, well below the 10% limit. Future spend will target the most efficient qualified delivery based on these confirmed performance metrics.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"scope_766_ad_comparison\",\n      \"varied\": [\n        \"ad_28\",\n        \"ad_29\"\n      ],\n      \"held_fixed\": [\n        \"region: Dallas–Fort Worth\",\n        \"scope: scope_766\",\n        \"spend_usd: 737.16\"\n      ],\n      \"finding\": \"Ad_28 achieved a lower cost per outcome of 5.58 compared to 8.78 for ad_29. Both arms meet the secondary limit of 10%. Ad_28 is the more efficient choice.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_28\",\n        \"ad_29\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: Dallas–Fort Worth\",\n        \"scope: scope_767\",\n        \"spend_usd: 737.16\"\n      ],\n      \"decision_rule\": \"Select the ad with the lowest cost per outcome provided the secondary failure rate remains below 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan.\",\n      \"proposed_change\": \"Maintain current copy as it is associated with the most efficient outcome delivery in scope_766.\",\n      \"reason\": \"Ad_28 demonstrates a superior cost per outcome of 5.58 compared to ad_29.\",\n      \"source_id\": \"ad_28\"\n    }\n  ]\n}"
+}

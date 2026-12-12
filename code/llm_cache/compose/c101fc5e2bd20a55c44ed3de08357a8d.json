@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_327",
+ "key": "c101fc5e2bd20a55c44ed3de08357a8d",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1197,
+  "output_tokens": 240,
+  "thinking_tokens": 0,
+  "latency_s": 1.45,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"We cannot commit the last $120 today because ad_85 has a pending primary outcome and does not meet the requirement of having at least 11 confirmed outcomes before funding an unproven option. Therefore, we book $60 to ad_86 within the ad cap, fitting the cost-per-outcome goal and keeping the secondary rate below the 10 percent limit.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"element\": \"copy\",\n      \"reference\": \"Start with something for your home. Check delivery to your PIN code and review the first-order offer in the Flipkart app.\",\n      \"proposed_change\": \"Start with something for your home. Check delivery to your PIN code and review the first-order offer in the Flipkart app.\",\n      \"reason\": \"Ad 86 is confirmed with outcomes and meets the secondary limit.\",\n      \"source_id\": \"ad_86\"\n    }\n  ]\n}"
+}

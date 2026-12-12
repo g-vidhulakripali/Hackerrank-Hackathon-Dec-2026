@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_32",
+ "key": "3d099c7afa88149e98e6f655bb94b8ad",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1565,
+  "output_tokens": 551,
+  "thinking_tokens": 0,
+  "latency_s": 1.85,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates the remaining $40 budget to ad_102, which achieved 18 outcomes compared to 12 for ad_101 at equal spend. This selection optimizes for the lowest cost per outcome while maintaining a cancellation rate of 2%, well within the 8% limit. The proposed test isolates the framing claim to validate the designer's hypothesis.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_32\",\n      \"varied\": [\n        \"product image cup composition\",\n        \"featured flavor\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"caption\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"ad_102 resulted in 18 fulfilled pickups at $36 spend, while ad_101 resulted in 12 fulfilled pickups at $36 spend. Both arms meet the secondary limit of <= 8% cancellation rate, with ad_102 at 2% and ad_101 at 3%. No single element can be credited as the test varied both cup composition and flavor.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"single-cup framing\",\n        \"multi-cup framing\"\n      ],\n      \"varied\": [\n        \"framing of the product image\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\",\n        \"featured flavor\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome wins, provided the paid pickup cancellation rate remains <= 8%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"element\": \"still image\",\n      \"reference\": \"window: still image\",\n      \"proposed_change\": \"Maintain the current still image featuring the Da Hong Pao Milk tea with Cap for the $40 budget.\",\n      \"reason\": \"ad_102 achieved a higher outcome volume (18) and lower cost per outcome ($2) compared to ad_101.\",\n      \"source_id\": \"ad_102\"\n    }\n  ]\n}"
+}

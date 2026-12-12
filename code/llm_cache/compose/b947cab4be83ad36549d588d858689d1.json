@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_523",
+ "key": "b947cab4be83ad36549d588d858689d1",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1491,
+  "output_tokens": 509,
+  "thinking_tokens": 0,
+  "latency_s": 2.12,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The current budget plan allocates $70 to ad_85 and $35 to ad_86, totaling $105 against the $120 budget. This allocation prioritizes the lower cost-per-outcome of ad_85 while maintaining both variants within the 10% secondary failure rate limit. The remaining $15 is unallocated to allow for future testing or scaling based on performance.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"case_523_initial\",\n      \"varied\": [\n        \"ad_copy\",\n        \"visual_content\"\n      ],\n      \"held_fixed\": [\n        \"budget_per_arm\",\n        \"placement\"\n      ],\n      \"finding\": \"ad_85 achieved a lower cost-per-outcome of 2.19 compared to 2.82 for ad_86. Both variants meet the secondary failure rate limit of 10%.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_85_original_copy\",\n        \"ad_85_modified_copy\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend_per_arm\"\n      ],\n      \"decision_rule\": \"The variant with the lower cost-per-outcome wins, provided the first-order delivery failure rate remains below 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\",\n      \"proposed_change\": \"Explicitly highlight PIN-code eligibility in the first sentence to reduce mismatched clicks.\",\n      \"reason\": \"The client wants to test if stating PIN-code eligibility reduces mismatched clicks.\",\n      \"source_id\": \"ad_85\"\n    }\n  ]\n}"
+}

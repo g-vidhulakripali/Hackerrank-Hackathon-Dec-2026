@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_513",
+ "key": "fc53637a1acb83aee51b89b5c1caf24d",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1523,
+  "output_tokens": 327,
+  "thinking_tokens": 0,
+  "latency_s": 1.51,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"LA wants to fill a CHAGEE pickup slot with the inventory-approved product card. Ad_102 is funded with 135 USD under scope_1323 in Los Angeles, meeting the limit with a secondary rate of 5.88 percent and cost per outcome of 5.33 USD. Ad_101 fails the secondary limit at 8.91 percent.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_101_vs_ad_102\",\n      \"varied\": [\"ad_101\", \"ad_102\"],\n      \"held_fixed\": [\"Los Angeles\", \"scope_1323\", \"736.08 USD spend\", \"ad_copy\"],\n      \"finding\": \"Ad_101 fails the secondary limit at 8.91 percent, while ad_102 meets the limit at 5.88 percent.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"element\": \"on-screen text\",\n      \"reference\": \"still image\",\n      \"proposed_change\": \"CHAGEE\",\n      \"reason\": \"Identify the matching image and preserve approved elements.\",\n      \"source_id\": \"ad_102\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "interpret",
+ "case_id": "case_70",
+ "key": "fe0ea504f0d85a5df4b9351870c60a3d",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 246,
+  "output_tokens": 108,
+  "thinking_tokens": 0,
+  "latency_s": 0.68,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"asks\": [\n    \"Commit the last $125\",\n    \"Create a plan for retained eligible Air Monarch IV orders\"\n  ],\n  \"wants_creative\": false,\n  \"wants_test\": false,\n  \"wants_peer\": false,\n  \"wants_booking_order\": false,\n  \"min_outcomes\": 8,\n  \"named_ads\": [\n    \"Air Monarch IV\"\n  ]\n}"
+}

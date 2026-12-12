@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_535",
+ "key": "9ead2ea9f175abd60d68e7d0cb1c2d6b",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1190,
+  "output_tokens": 498,
+  "thinking_tokens": 0,
+  "latency_s": 2.16,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates the remaining $140 to ad_63 to maximize eligible attributed first app opens. Ad_63 achieved 21.18 outcomes per $100 compared to 12.1 for ad_64, while maintaining an install eligibility rejection rate of 2.31%, well below the 5% limit. This allocation meets the objective of prioritizing cost-efficiency while ensuring secondary metric compliance.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_63_vs_ad_64\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\",\n        \"cta\"\n      ],\n      \"finding\": \"Ad_63 outperformed ad_64 with 21.18 outcomes per $100 versus 12.1. Both arms meet the secondary limit of 5% for install eligibility rejection rate. No single element can be credited as both copy and intent differ.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_63_copy\",\n        \"ad_64_copy\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"cta\",\n        \"spend_usd\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost_per_outcome wins, provided the install eligibility rejection rate remains <= 5%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\",\n      \"proposed_change\": \"Maintain current copy as it is the top performer.\",\n      \"reason\": \"Ad_63 achieved a higher outcome rate than ad_64.\",\n      \"source_id\": \"ad_63\"\n    }\n  ]\n}"
+}

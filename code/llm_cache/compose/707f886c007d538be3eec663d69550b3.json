@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_543",
+ "key": "707f886c007d538be3eec663d69550b3",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1352,
+  "output_tokens": 667,
+  "thinking_tokens": 0,
+  "latency_s": 2.18,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad 85 is funded for scope_1003 in Hyderabad at 120 USD because it achieves a lower cost per outcome than Ad 86. It fits the cost per outcome objective while keeping the first-order delivery failure rate below the 10 percent limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_ad_85_vs_ad_86\",\n      \"varied\": [\n        \"ad_85\",\n        \"ad_86\"\n      ],\n      \"held_fixed\": [\n        \"region Hyderabad\",\n        \"scope scope_1003\",\n        \"dates 2026-11-20 to 2026-11-23\",\n        \"spend_usd 761.2\"\n      ],\n      \"finding\": \"Ad 85 moved outcomes to 152 with a cost per outcome of 5.01 USD and a secondary rate of 7.38 percent. Ad 86 moved outcomes to 88 with a cost per outcome of 8.65 USD and a secondary rate of 7.32 percent. Both arms meet the secondary limit. A single element cannot be credited because multiple copy elements changed.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\",\n        \"Start with something for your home. Check delivery to your PIN code and review the first-order offer in the Flipkart app.\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"audience Hyderabad\",\n        \"region Hyderabad\",\n        \"scope scope_1003\",\n        \"CTA Shop Now\",\n        \"offer first-order offer\",\n        \"placement app\",\n        \"dates 2026-11-20 to 2026-11-23\",\n        \"spend_usd 761.2\"\n      ],\n      \"decision_rule\": \"Select the copy arm that achieves the lower cost per outcome while keeping the secondary rate at or below 10 percent.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"element\": \"copy\",\n      \"reference\": \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\",\n      \"proposed_change\": \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\",\n      \"reason\": \"Ad 85 yields a lower cost per outcome of 5.01 USD compared to Ad 86.\",\n      \"source_id\": \"ad_85\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_609",
+ "key": "b59f02df485e681d5089d30d304404cf",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1205,
+  "output_tokens": 466,
+  "thinking_tokens": 0,
+  "latency_s": 2.08,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates the remaining $65 to ad_140, which has confirmed outcomes and meets the secondary limit. Ad_139 remains pending and cannot be funded today as it lacks the required confirmed outcomes. This approach prioritizes the proven performer while staying within the $130 total budget.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_139_vs_ad_140\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad_140 is confirmed with 12 outcomes at a cost of $8.84 per outcome and a 9.82% failure rate. Ad_139 is pending. Both arms meet the 12% secondary limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_139\",\n        \"ad_140\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\",\n        \"cta\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost_per_outcome wins, provided the workflow_verification_failure_rate remains <= 12%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_140\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Install the GitHub Copilot app, open the assigned workflow in your practice organization, and verify its output.\",\n      \"proposed_change\": \"Maintain current copy as it is associated with the confirmed outcome winner.\",\n      \"reason\": \"This copy is currently driving confirmed outcomes within the secondary limit.\",\n      \"source_id\": \"ad_140\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_126",
+ "key": "bdeb1abaac4952a3650f852f3c1d598c",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1744,
+  "output_tokens": 561,
+  "thinking_tokens": 0,
+  "latency_s": 2.16,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates 145 USD to ad_199 in the Northeast region for scope_1120. This fits the cost_per_outcome objective while keeping the post_publish_verification_failure_rate within the 10 percent limit. Only evidence available by the cutoff counts.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_126\",\n      \"varied\": [\n        \"Use the ad catalog and the delivery playback window to verify the treatment\"\n      ],\n      \"held_fixed\": [],\n      \"finding\": \"arm_01 (ad_198): $801.9 spend, 39 qualifying outcomes, $20.56 per outcome; 7.35% post publish verification failure rate (45 of 612), meets the <= 10% limit. arm_02 (ad_199): $801.9 spend, 53 qualifying outcomes, $15.13 per outcome; 6.45% post publish verification failure rate (36 of 558), meets the <= 10% limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current opening 00:00-00:02\",\n        \"opens with the 00:04-00:05 chat interface\"\n      ],\n      \"varied\": [\n        \"video segment opening window\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Choose the arm with the lower cost_per_outcome provided the post_publish_verification_failure_rate stays at or below 10 percent.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_199\",\n      \"element\": \"on_screen_text\",\n      \"reference\": \"00:04–00:05\",\n      \"proposed_change\": \"Still sorting shifts in the group chat?\",\n      \"reason\": \"Featured in the winning ad segment under video-segment_548.\",\n      \"source_id\": \"video-segment_548\"\n    }\n  ]\n}"
+}

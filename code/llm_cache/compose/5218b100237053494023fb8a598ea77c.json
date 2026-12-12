@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_376",
+ "key": "5218b100237053494023fb8a598ea77c",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1763,
+  "output_tokens": 521,
+  "thinking_tokens": 0,
+  "latency_s": 1.66,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates $140 to ad_205 for the US Eastern region, as it achieved a lower cost per outcome of $7.87 compared to $10.65 for ad_204. Both arms met the secondary limit of a 2% live mode misrouting rate. This allocation maximizes outcomes within the scope cap.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_376\",\n      \"varied\": [\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"finding\": \"ad_204 (Learn More) resulted in 34 outcomes at $10.65 each. ad_205 (Sign Up) resulted in 46 outcomes at $7.87 each. Both arms maintained a 0% live mode misrouting rate, meeting the 2% limit. The change in CTA from 'Learn More' to 'Sign Up' is credited with the improved performance.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current opening 00:21-00:23\",\n        \"varied opening\"\n      ],\n      \"varied\": [\n        \"opening window\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome wins, provided the live mode misrouting rate remains at or below 2%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_205\",\n      \"element\": \"CTA\",\n      \"reference\": \"Sign Up\",\n      \"proposed_change\": \"Maintain 'Sign Up' as the CTA.\",\n      \"reason\": \"This CTA contributed to the superior cost per outcome of $7.87.\",\n      \"source_id\": \"ad_copy\"\n    }\n  ]\n}"
+}

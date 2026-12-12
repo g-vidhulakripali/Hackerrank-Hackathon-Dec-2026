@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_151",
+ "key": "bc9e332e14475fb5711f056abb9ade78",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1268,
+  "output_tokens": 346,
+  "thinking_tokens": 0,
+  "latency_s": 19.53,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget is allocated to ad_124 because it meets the 8% secondary limit for the Coastal Collection return rate. Ad_123 is excluded from this allocation due to failing the secondary limit with a 9% return rate. This plan maximizes net value while adhering to the established risk constraints.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_123\",\n        \"ad_124\"\n      ],\n      \"held_fixed\": [\n        \"region: New York\",\n        \"scope: scope_394\"\n      ],\n      \"finding\": \"Ad_124 meets the secondary limit with a 6% return rate, while ad_123 fails with a 9% return rate. Ad_124 is the only eligible candidate for the $155 allocation.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"element\": \"copy\",\n      \"reference\": \"QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection\",\n      \"proposed_change\": \"Remove the redundant second mention of 'Limited-edition Coastal Collection'.\",\n      \"reason\": \"The current copy repeats the phrase, which may impact user engagement.\",\n      \"source_id\": \"ad_124\"\n    }\n  ]\n}"
+}

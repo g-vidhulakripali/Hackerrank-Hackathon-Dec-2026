@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_619",
+ "key": "6514ab3f2b5abb1d003403b9e976aee6",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1172,
+  "output_tokens": 217,
+  "thinking_tokens": 0,
+  "latency_s": 0.94,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Commit the last $160 today under the plan provided before the booking deadline. The outcome for ad_81 is pending, so ad_82 receives funding because it meets the limit and has confirmed outcomes. Only evidence available by the cutoff counts, so ad_81 cannot change today's booking.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"element\": \"copy\",\n      \"reference\": \"Restock the pantry with your first Amazon Grocery order. See which grocery staples are available for delivery where you live.\",\n      \"proposed_change\": \"Restock the pantry with your first Amazon Grocery order. See which grocery staples are available for delivery where you live.\",\n      \"reason\": \"Ad 82 is funded and meets the limit.\",\n      \"source_id\": \"ad_82\"\n    }\n  ]\n}"
+}

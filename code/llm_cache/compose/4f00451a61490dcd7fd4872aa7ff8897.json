@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_456",
+ "key": "4f00451a61490dcd7fd4872aa7ff8897",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1717,
+  "output_tokens": 596,
+  "thinking_tokens": 0,
+  "latency_s": 2.08,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates $160 to ad_195 for the California region to optimize cost per outcome. This selection is based on ad_195 achieving a lower cost per outcome of $8.34 compared to $11.24 for ad_194, while maintaining a secondary return rate of 6.56%, well within the 10% limit. The budget is constrained by the scope cap for scope_1303.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_456\",\n      \"varied\": [\n        \"ad_194\",\n        \"ad_195\"\n      ],\n      \"held_fixed\": [\n        \"California region\",\n        \"scope_1303\",\n        \"spend_usd 775.44\"\n      ],\n      \"finding\": \"ad_195 outperformed ad_194 by reducing cost per outcome from $11.24 to $8.34 and lowering the return rate from 7.46% to 6.56%. Both arms met the 10% secondary limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current 00:04-00:05 segment\",\n        \"varied 00:04-00:05 segment\"\n      ],\n      \"varied\": [\n        \"visual content in 00:04-00:05 window\"\n      ],\n      \"held_fixed\": [\n        \"California region\",\n        \"scope_1303\",\n        \"ad_195 copy\",\n        \"Learn More CTA\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Select the arm with the lowest cost per outcome provided the eligible fold8 return rate remains <= 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_195\",\n      \"element\": \"visual content\",\n      \"reference\": \"00:04–00:05\",\n      \"proposed_change\": \"Test alternative visual content during the 00:04-00:05 window to improve engagement beyond the current woman and man on a blue couch scene.\",\n      \"reason\": \"The current segment is the best performing window for CTA clicks, and isolating the visual content will determine if further lift is possible.\",\n      \"source_id\": \"video-segment_530\"\n    }\n  ]\n}"
+}

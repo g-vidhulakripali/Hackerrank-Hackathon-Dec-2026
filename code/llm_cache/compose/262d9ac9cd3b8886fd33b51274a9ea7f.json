@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_16",
+ "key": "262d9ac9cd3b8886fd33b51274a9ea7f",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 2978,
+  "output_tokens": 436,
+  "thinking_tokens": 0,
+  "latency_s": 1.62,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The funding allocates $164 across three confirmed orders, leaving $36 unallocated. Ad 70 and Ad 69 meet all secondary limits and objective goals, while Ad 67 fails secondary limits and Ad 9's pending metrics cannot change today's booking. The plan targets cost per outcome efficiently within regional caps.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_1\",\n      \"varied\": [\"ad_copy\"],\n      \"held_fixed\": [\"region\", \"scope\", \"dates\", \"spend_usd\", \"offer\", \"CTA\", \"placement\"],\n      \"finding\": \"Ad 70 achieves a confirmed outcome rate meeting the secondary limit while Ad 67 fails it.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current opening getting together over the holidays\",\n        \"picks up drinks for the weekend\"\n      ],\n      \"varied\": [\"ad_copy\"],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Select the arm with the lower cost_per_outcome provided the secondary_rate_pct remains <= 10.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"element\": \"copy\",\n      \"reference\": \"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\",\n      \"proposed_change\": \"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\",\n      \"reason\": \"Aligns with the retailer campaign text.\",\n      \"source_id\": \"ad_67\"\n    }\n  ]\n}"
+}

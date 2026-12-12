@@ -1,0 +1,20 @@
+{
+ "task": "interpret",
+ "case_id": "case_382",
+ "key": "b79d26e96a23c584ff70eca8431fd0fe",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 311,
+  "output_tokens": 157,
+  "thinking_tokens": 0,
+  "latency_s": 0.84,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"asks\": [\n    \"Book one US Eastern Payment Link\",\n    \"Perform a clean live-mode audit\",\n    \"Perform a first-attempt routing audit\",\n    \"Minimize cost per merchant first completed checkout on assigned test-mode link\"\n  ],\n  \"wants_creative\": false,\n  \"wants_test\": true,\n  \"wants_peer\": false,\n  \"wants_booking_order\": false,\n  \"stress_extra_failures\": null,\n  \"min_outcomes\": null,\n  \"unit_values\": {},\n  \"shared_caps\": [],\n  \"test_pricing\": null,\n  \"named_ads\": []\n}"
+}

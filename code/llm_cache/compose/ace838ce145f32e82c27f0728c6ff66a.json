@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_60",
+ "key": "ace838ce145f32e82c27f0728c6ff66a",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1443,
+  "output_tokens": 351,
+  "thinking_tokens": 0,
+  "latency_s": 1.52,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget is allocated to ad_71 for the Nashik region. This selection prioritizes the objective of cost per outcome while adhering to the secondary limit of a 10% invalid campaign-code rate. Ad_71 meets the secondary limit with an 8% rate, whereas ad_72 in Parbhani exceeds the limit at 11%.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"region\",\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"spend_usd\",\n        \"secondary_limit_pct\"\n      ],\n      \"finding\": \"Ad_71 in Nashik achieved an 8% invalid campaign-code rate, meeting the 10% limit. Ad_72 in Parbhani resulted in an 11% rate, failing the secondary limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"element\": \"copy\",\n      \"reference\": \"In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.\",\n      \"proposed_change\": \"Maintain current copy as it meets the secondary limit.\",\n      \"reason\": \"The current copy is performing within the required invalid campaign-code rate limit of 10%.\",\n      \"source_id\": \"ad_71\"\n    }\n  ]\n}"
+}

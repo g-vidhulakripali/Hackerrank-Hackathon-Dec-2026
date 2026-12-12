@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_422",
+ "key": "40d20498d27e926c5b3281858af63711",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1159,
+  "output_tokens": 196,
+  "thinking_tokens": 0,
+  "latency_s": 0.9,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Commit the last $120 today to fund the plan before the booking deadline. This plan fits the objective by prioritizing the lowest cost per outcome while keeping the secondary rate below the 12 percent limit.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_01\",\n      \"element\": \"copy\",\n      \"reference\": \"Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.\",\n      \"proposed_change\": \"Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.\",\n      \"reason\": \"Ad_01 meets the objective with a lower cost per outcome.\",\n      \"source_id\": \"ad_01\"\n    }\n  ]\n}"
+}

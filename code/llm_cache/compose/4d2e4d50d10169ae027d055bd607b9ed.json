@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_275",
+ "key": "4d2e4d50d10169ae027d055bd607b9ed",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1526,
+  "output_tokens": 377,
+  "thinking_tokens": 0,
+  "latency_s": 1.43,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan funds ad_76 in Greater London with 130 USD, leaving 25 USD unallocated. Ad_76 fits the cost per outcome objective with 6.32 USD per outcome and meets the secondary limit with a secondary rate of 13.64 percent. Ad_75 fails the secondary limit with 33.33 percent.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_75_vs_ad_76\",\n      \"varied\": [\n        \"ad_copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad_76 achieved 19 outcomes at 6.32 USD per outcome and met the secondary limit at 13.64 percent. Ad_75 achieved 12 outcomes at 10 USD per outcome and failed the secondary limit at 33.33 percent.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"element\": \"visual_description\",\n      \"reference\": \"still image\",\n      \"proposed_change\": \"A white Renault Kangoo E-Tech Electric van is parked on a paved surface between a green wall and a blue brick building under a clear blue sky.\",\n      \"reason\": \"Borrow the contextual workplace setting from the peer ad to show the van ready for small fleets.\",\n      \"source_id\": \"ad_76\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_329",
+ "key": "ecd4ee78c7d4776dca69818ad68ec493",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1269,
+  "output_tokens": 208,
+  "thinking_tokens": 0,
+  "latency_s": 1.17,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates the next 150 dollars to ad_72 in Parbhani under scope_493 because it fits the objective of lowest cost per outcome while meeting the secondary limit. Parlour directions taps and final purchase results disagree due to campaign code verification failures. The next 150 dollars go to ad_72.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"element\": \"copy\",\n      \"reference\": \"Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.\",\n      \"proposed_change\": \"Maintain the Parbhani copy targeting participating parlours\",\n      \"reason\": \"Ensures store receipt verification succeeds\",\n      \"source_id\": \"ad_72\"\n    }\n  ]\n}"
+}

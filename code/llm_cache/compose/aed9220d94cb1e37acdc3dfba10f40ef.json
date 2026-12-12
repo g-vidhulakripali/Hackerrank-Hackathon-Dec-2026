@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_14",
+ "key": "aed9220d94cb1e37acdc3dfba10f40ef",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 3483,
+  "output_tokens": 468,
+  "thinking_tokens": 0,
+  "latency_s": 2.09,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates 160 USD across confirmed qualifying promotions in the Eastern and Pacific regions. Ad 59 in US Pacific and Ad 60 in US Eastern meet the primary cost per outcome objective and stay above the 89 percent secondary limit. Unallocated spend is 3 USD.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_pacific_ad_59_vs_others\",\n      \"varied\": [\n        \"ad copy variants\"\n      ],\n      \"held_fixed\": [\n        \"audience US Pacific\",\n        \"scope scope_57\",\n        \"dates 2026-04-01\",\n        \"spend\"\n      ],\n      \"finding\": \"Ad 59 achieved 17 outcomes at 4.29 USD per outcome with a 94.44 percent secondary rate, meeting the limit and qualifying for funding.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_59\",\n        \"ad_60\"\n      ],\n      \"varied\": [\n        \"ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience US Pacific and US Eastern\",\n        \"scope scope_57 and scope_14\",\n        \"dates 2026-04-01\",\n        \"spend\"\n      ],\n      \"decision_rule\": \"Select the arm with the lowest cost per outcome provided the secondary rate remains at or above 89 percent.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_59\",\n      \"element\": \"scheduling checklist copy\",\n      \"reference\": \"Scheduling checklist\",\n      \"proposed_change\": \"Schedule a test post\\nOpen on the calendar\\nScheduling checklist\",\n      \"reason\": \"Ad 59 meets the publication floor and secondary limit in the Pacific region.\",\n      \"source_id\": \"ad_59\"\n    }\n  ]\n}"
+}

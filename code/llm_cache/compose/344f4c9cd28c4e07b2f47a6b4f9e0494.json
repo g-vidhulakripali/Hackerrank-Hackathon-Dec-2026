@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_561",
+ "key": "344f4c9cd28c4e07b2f47a6b4f9e0494",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1422,
+  "output_tokens": 592,
+  "thinking_tokens": 0,
+  "latency_s": 2.34,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The current plan allocates $145 to ad_67 in Greater London to maintain the secondary metric limit. Ad_166 cannot be adopted today because its secondary metric is pending until 2026-12-23, which is past the decision deadline. We will continue with ad_67 until the secondary metric for ad_166 is confirmed.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_561\",\n      \"varied\": [\n        \"The caption opens with “Check participating retailers for the featured multipack before the holidays.” The button reads “Learn more”\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Ad_166 achieved 161 outcomes at $3.98 per outcome, while ad_67 achieved 98 outcomes at $6.54 per outcome. Ad_67 meets the 8% secondary limit at 7.29%. Ad_166 secondary metric is pending.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current opening 00:00-00:00\",\n        \"varied opening 00:00-00:03\"\n      ],\n      \"varied\": [\n        \"The caption opens with “Check participating retailers for the featured multipack before the holidays.”\"\n      ],\n      \"held_fixed\": [\n        \"Greater London\",\n        \"CTA label\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"decision_rule\": \"Select the arm with the lowest cost per outcome, provided the stock related cancellation rate remains <= 8%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_166\",\n      \"element\": \"opening copy\",\n      \"reference\": \"Check participating retailers for the featured multipack before the holidays.\",\n      \"proposed_change\": \"Retain this opening line if the secondary metric confirms below 8%.\",\n      \"reason\": \"This variant resulted in a lower cost per outcome of $3.98 compared to $6.54 for ad_67.\",\n      \"source_id\": \"ad_166\"\n    }\n  ]\n}"
+}

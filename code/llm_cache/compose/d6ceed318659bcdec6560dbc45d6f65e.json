@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_582",
+ "key": "d6ceed318659bcdec6560dbc45d6f65e",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1312,
+  "output_tokens": 211,
+  "thinking_tokens": 0,
+  "latency_s": 1.0,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates 150 USD to ad_72 in scope_1347 for Parbhani. This fits the primary objective of minimizing cost per outcome at 5.63 USD while meeting the secondary limit of invalid campaign code rate below 10 percent.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"element\": \"copy\",\n      \"reference\": \"Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.\",\n      \"proposed_change\": \"Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.\",\n      \"reason\": \"Matches the funded ad copy for Parbhani.\",\n      \"source_id\": \"ad_72\"\n    }\n  ]\n}"
+}

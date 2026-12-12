@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_50",
+ "key": "23010828ee0a77b5fa94ee5858c3114c",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1398,
+  "output_tokens": 717,
+  "thinking_tokens": 0,
+  "latency_s": 1.99,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates 115 USD to fund ad_01 in New York City and ad_05 in Chicago, fitting the cost_per_outcome objective while respecting caps and the secondary limit of 12 percent. ad_01 meets the limit in New York City with an 8.33 percent rate, and ad_05 meets the limit in Chicago with an 8.89 percent rate. ad_05 in New York City is blocked because it fails the secondary limit at 14.29 percent.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_ny_01_05\",\n      \"varied\": [\n        \"ad_01\",\n        \"ad_05\"\n      ],\n      \"held_fixed\": [\n        \"New York City\",\n        \"scope_287\",\n        \"spend_usd: 91\",\n        \"dates: 2026-01-27 to 2026-01-30\"\n      ],\n      \"finding\": \"ad_01 changed to outcomes: 21, cost_per_outcome: 4.33, secondary_rate_pct: 8.33. ad_05 changed to outcomes: 28, cost_per_outcome: 3.25, secondary_rate_pct: 14.29. ad_01 meets the secondary limit, whereas ad_05 fails the secondary limit. A single element cannot be credited because multiple copy and CTA elements changed between ad_01 and ad_05.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current copy 'Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.'\",\n        \"surfaces the eligible dresser model check before the kit request\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"New York City\",\n        \"scope_287\",\n        \"CTA: Learn More\",\n        \"offer\",\n        \"placement\",\n        \"dates: 2026-01-27 to 2026-01-30\",\n        \"spend_usd: 91\"\n      ],\n      \"decision_rule\": \"Choose the arm with the lower cost_per_outcome, provided that the secondary metric kit_eligibility_rejection_rate stays <= 12 percent after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_01\",\n      \"element\": \"copy\",\n      \"reference\": \"Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.\",\n      \"proposed_change\": \"surfaces the eligible dresser model check before people request a free kit\",\n      \"reason\": \"IKEA wants a New York City test that surfaces the eligible dresser model check before people request a free kit.\",\n      \"source_id\": \"ad_01\"\n    }\n  ]\n}"
+}

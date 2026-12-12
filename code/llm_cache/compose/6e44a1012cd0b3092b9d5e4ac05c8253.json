@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_400",
+ "key": "6e44a1012cd0b3092b9d5e4ac05c8253",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1191,
+  "output_tokens": 409,
+  "thinking_tokens": 0,
+  "latency_s": 1.86,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The current plan allocates $60 to ad_47 for the West Coast region. Ad_46 is eligible but currently lacks a spend cap, preventing further allocation. Both ads meet the secondary limit of 8% for failed guide delivery rates.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_copy\",\n        \"region\"\n      ],\n      \"held_fixed\": [\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad_46 achieved a cost per outcome of 5.85 with a secondary rate of 5.56%. Ad_47 achieved a cost per outcome of 8.78 with a secondary rate of 5.73%. Both meet the secondary limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_46\",\n        \"ad_47\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"spend_usd\",\n        \"dates\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome wins, provided the secondary metric remains below 8%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"element\": \"CTA\",\n      \"reference\": \"Learn more\",\n      \"proposed_change\": \"Test CTA against Download\",\n      \"reason\": \"Ad_46 has a lower cost per outcome, but the CTA impact on conversion is unknown.\",\n      \"source_id\": \"ad_46\"\n    }\n  ]\n}"
+}

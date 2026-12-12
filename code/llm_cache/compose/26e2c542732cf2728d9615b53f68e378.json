@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_202",
+ "key": "26e2c542732cf2728d9615b53f68e378",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1309,
+  "output_tokens": 357,
+  "thinking_tokens": 0,
+  "latency_s": 1.3,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates $125 to ad_09 in Twin Cities to maximize net fulfilled units. Ad_09 outperforms ad_11 in cost efficiency and meets the secondary limit of 6% for late gift fulfillment. The discrepancy between checkout starts, gross orders, and final results is due to the deduction of canceled or returned units from the gross count.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_01\",\n      \"varied\": [\n        \"ad_09\",\n        \"ad_11\"\n      ],\n      \"held_fixed\": [\n        \"Twin Cities\",\n        \"scope_421\",\n        \"Shop Now CTA\"\n      ],\n      \"finding\": \"Ad_09 achieved 105 outcomes at $5.62 per outcome, while ad_11 achieved 75 outcomes at $7.87 per outcome. Both arms meet the secondary limit of 6% for late gift fulfillment, with ad_09 at 3.85% and ad_11 at 4.17%.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"element\": \"Product copy\",\n      \"reference\": \"Apple Watch Series 12\",\n      \"proposed_change\": \"None\",\n      \"reason\": \"Ad_09 is the optimal performer for the objective.\",\n      \"source_id\": \"ad_09\"\n    }\n  ]\n}"
+}

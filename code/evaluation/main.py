@@ -259,9 +259,25 @@ def review(data: Data, req: dict, row: dict, trace: list | None) -> dict:
     for comp in parsed["comparisons_json"]:
         counts = [a.get("qualifying_outcomes") for a in comp.get("arm_results", []) if a.get("qualifying_outcomes") is not None]
         pool |= {f"{abs(x - y):g}" for x in counts for y in counts}
+    allocs = [float(a["allocation_usd"]) for a in parsed["allocations_json"]]
+    pool |= {f"{x:g}" for x in (sum(allocs), left, budget - sum(allocs))}
+    pool |= {f"{a + b:g}" for i, a in enumerate(allocs) for b in allocs[i + 1:]}
+    for mrow in parsed["decision_metrics_json"]:   # gaps to the limit and stress figures quoted by analysts
+        s2 = mrow["secondary"]
+        if s2.get("value") is not None:
+            pool |= {f"{round(abs(limit - s2['value']), 2):g}", f"{round(100 - s2['value'], 2):g}"}
+            if s2.get("denominator"):
+                den, num_ = s2["denominator"], s2.get("numerator") or 0
+                pool |= {f"{round(100 * (num_ + k) / den, 2):g}" for k in (-1, 1, 2)}
+                pool.add(f"{int(limit * den / 100 + 1e-9):g}")
+        if mrow.get("spend_usd") and mrow.get("qualifying_outcomes"):
+            pool.add(f"{round(100 * mrow['qualifying_outcomes'] / mrow['spend_usd'], 2):g}")
+            pool.add(f"{round(mrow['spend_usd'] / mrow['qualifying_outcomes'], 2):g}")
     pool |= {f"{round(float(x), r):g}" for x in list(pool) for r in (0, 1)}
     prose = row["rationale"] + " " + " ".join(c.get("finding", "") + " " + c.get("decision_rule", "")
                                               for c in parsed["comparisons_json"])
+    prose = re.sub(r"\b(?:ad|scope|case|arm|delivery|ab-test|outcome-report|secondary-report|ad-limit|video-segment)[ _-]?\d+",
+                   " ", prose, flags=re.I)   # IDs written with or without underscores are not figures
     stray = sorted(n for n in numbers(prose) - pool if not 1900 < float(n) < 2100)
     if stray:
         rs.append(f"numbers in the text not traceable to computed fields: {stray}")

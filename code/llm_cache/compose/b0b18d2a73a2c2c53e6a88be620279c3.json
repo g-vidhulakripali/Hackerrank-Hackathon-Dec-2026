@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_258",
+ "key": "b0b18d2a73a2c2c53e6a88be620279c3",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1389,
+  "output_tokens": 400,
+  "thinking_tokens": 0,
+  "latency_s": 1.72,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan funds ad_108 in US Eastern and US Pacific regions to maximize outcomes per $100. This version achieved a lower cost per outcome of $6.04 in the US Eastern region compared to $9.66 for ad_107. Both regions meet the secondary limit for live mode misrouting.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_107_vs_ad_108_us_eastern\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: US Eastern\",\n        \"scope: scope_802\",\n        \"spend_usd: 483.2\"\n      ],\n      \"finding\": \"ad_108 outperformed ad_107 with 80 outcomes versus 50 and a lower cost per outcome of $6.04 versus $9.66. Both arms meet the secondary limit. The improvement is credited to the ad_108 copy.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_108\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Start with a Payment Link instead of building a checkout page. Create a link and try a payment in Stripe test mode.\",\n      \"proposed_change\": \"None required as this version is the current winner.\",\n      \"reason\": \"This copy resulted in a higher efficiency of 16.56 outcomes per $100 USD compared to 10.35 for ad_107.\",\n      \"source_id\": \"ad_108\"\n    }\n  ]\n}"
+}

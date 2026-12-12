@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_404",
+ "key": "2ecfab28b560a7dbda1f74fdccb30b5f",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1518,
+  "output_tokens": 453,
+  "thinking_tokens": 0,
+  "latency_s": 1.76,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget of $145 is allocated as $87 to ad_67 in Greater London and $58 to ad_68 in West Midlands. This plan prioritizes the lower cost per outcome while maintaining the secondary limit of 8%. The creative comparison cannot change today's spend because the test is awaiting approval and only confirmed evidence counts.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_67_vs_ad_70\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"ad_67 meets the secondary limit of 5.33% while ad_70 fails at 13.04%. ad_67 is the current choice for Greater London.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"retailer availability first\",\n        \"festive montage first\"\n      ],\n      \"varied\": [\n        \"copy sequence\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"decision_rule\": \"Choose the arm with the lowest cost per outcome provided the secondary metric remains below 8%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"element\": \"copy\",\n      \"reference\": \"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\",\n      \"proposed_change\": \"Move retailer availability mention to the start of the copy.\",\n      \"reason\": \"To test if prioritizing retailer availability improves fulfillment rates.\",\n      \"source_id\": \"ad_67\"\n    }\n  ]\n}"
+}

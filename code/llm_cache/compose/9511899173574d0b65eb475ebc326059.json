@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_308",
+ "key": "9511899173574d0b65eb475ebc326059",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1375,
+  "output_tokens": 734,
+  "thinking_tokens": 0,
+  "latency_s": 2.47,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates a total of $120 to Texas under scope_482, splitting funds between ad_132 ($55) and ad_131 ($65). This plan maximizes confirmed outcomes while ensuring both ads keep their secondary rate below the 10% limit. Ad_132 achieved 98 outcomes at a cost of $6.3 per outcome with a 7.04% secondary rate, while ad_131 achieved 70 outcomes at $8.82 per outcome with a 7.92% secondary rate.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"texas_block_comparison\",\n      \"varied\": [\n        \"ad copy\",\n        \"CTA\",\n        \"spend\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"dates\"\n      ],\n      \"finding\": \"Comparing ad_132 and ad_131 in Texas shows that ad_132 moved outcomes higher to 98 and improved the cost per outcome to $6.3, while decreasing the secondary rate to 7.04%. Ad_131 delivered 70 outcomes at $8.82 per outcome with a 7.92% secondary rate. Both arms meet the secondary limit of <=10%, but multiple elements changed so a single element cannot be credited.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\",\n        \"3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads\"\n      ],\n      \"varied\": [\n        \"ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Select the copy variant that achieves higher confirmed outcomes while the secondary rate stays at or below 10% after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"element\": \"copy\",\n      \"reference\": \"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\",\n      \"proposed_change\": \"Maintain the current copy for ad_131\",\n      \"reason\": \"It successfully meets the secondary limit with a rate of 7.92%.\",\n      \"source_id\": \"ad_131\"\n    },\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"element\": \"copy\",\n      \"reference\": \"3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads\",\n      \"proposed_change\": \"Maintain the current copy for ad_132\",\n      \"reason\": \"It achieves a higher outcome count of 98 with a lower secondary rate of 7.04%.\",\n      \"source_id\": \"ad_132\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_46",
+ "key": "5d204f689e5c4c75b17a447a83d33fcd",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1298,
+  "output_tokens": 525,
+  "thinking_tokens": 0,
+  "latency_s": 1.69,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget is allocated to ad_58 in US Eastern under scope_1082 for 135 USD because it yields a lower cost per outcome. This fits the objective while keeping the secondary rate below the 12 percent limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"delivery_1963\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"spend_usd\",\n        \"dates\",\n        \"offer\",\n        \"placement\",\n        \"audience\",\n        \"CTA\"\n      ],\n      \"finding\": \"ad_58 achieved 75 outcomes at a cost per outcome of 4.14 USD and a secondary rate of 10.42 percent. ad_61 achieved 55 outcomes at a cost per outcome of 5.64 USD and a secondary rate of 9.8 percent. Both arms meet the secondary limit of 12 percent. Because multiple copy lines changed, a single element cannot be credited.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Open on the calendar\",\n        \"Open on the scheduled post preview and Scheduling checklist\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy line Schedule a test post\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Choose the arm with the lower cost per outcome once both settle, provided the secondary metric stays at or below 12 percent.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Schedule a test post\\nOpen on the calendar\",\n      \"proposed_change\": \"Open on the scheduled post preview\\nScheduling checklist\",\n      \"reason\": \"Isolate whether adding the checklist and preview improves the outcome rate while keeping failures within the secondary limit.\",\n      \"source_id\": \"ad_58\"\n    }\n  ]\n}"
+}

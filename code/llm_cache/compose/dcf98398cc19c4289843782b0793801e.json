@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_117",
+ "key": "dcf98398cc19c4289843782b0793801e",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1567,
+  "output_tokens": 493,
+  "thinking_tokens": 0,
+  "latency_s": 1.93,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan prioritizes ad_21 in scope_706 to maximize confirmed gift claims within the established scope cap. This allocation is the most efficient path to meeting the objective while maintaining the secondary metric below the 8% limit. Future spend will target the most efficient qualified delivery based on confirmed outcome rates.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"scope_706_ad_comparison\",\n      \"varied\": [\n        \"ad_21\",\n        \"ad_23\"\n      ],\n      \"held_fixed\": [\n        \"Greater London\",\n        \"scope_706\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"ad_21 achieved 153 outcomes at a cost of 4.1 per outcome, while ad_23 achieved 81 outcomes at 7.75 per outcome. Both arms meet the secondary limit of 8%. ad_21 is the more efficient choice for this scope.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_21\",\n        \"ad_23\"\n      ],\n      \"varied\": [\n        \"ad_variant\"\n      ],\n      \"held_fixed\": [\n        \"Greater London\",\n        \"scope_707\",\n        \"spend_usd\"\n      ],\n      \"decision_rule\": \"Select the ad with the lowest cost_per_outcome provided the secondary_rate_pct remains below 8%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"element\": \"copy\",\n      \"reference\": \"What if you could send a free gift, in secret, to someone special? Look out for a poster near you…\",\n      \"proposed_change\": \"Maintain current copy as it is associated with the most efficient outcome delivery in scope_706.\",\n      \"reason\": \"ad_21 demonstrates superior efficiency in confirmed outcomes compared to ad_23.\",\n      \"source_id\": \"ad_21\"\n    }\n  ]\n}"
+}

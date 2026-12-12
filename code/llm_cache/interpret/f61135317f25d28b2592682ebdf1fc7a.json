@@ -1,0 +1,20 @@
+{
+ "task": "interpret",
+ "case_id": "case_67",
+ "key": "f61135317f25d28b2592682ebdf1fc7a",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 213,
+  "output_tokens": 138,
+  "thinking_tokens": 0,
+  "latency_s": 0.86,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"asks\": [\n    \"Explain the discrepancy between placed and final Coastal Collection orders\",\n    \"Allocate $155 to paid and fulfilled Coastal Collection orders\"\n  ],\n  \"wants_creative\": false,\n  \"wants_test\": false,\n  \"wants_peer\": false,\n  \"wants_booking_order\": false,\n  \"stress_extra_failures\": null,\n  \"min_outcomes\": null,\n  \"unit_values\": {},\n  \"shared_caps\": [],\n  \"test_pricing\": null,\n  \"named_ads\": []\n}"
+}

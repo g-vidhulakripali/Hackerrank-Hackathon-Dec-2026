@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_542",
+ "key": "360c244586d324375cb0df4ce3a3536c",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1165,
+  "output_tokens": 389,
+  "thinking_tokens": 0,
+  "latency_s": 1.64,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad 108 is selected for the next $140 because it meets the secondary limit of a live-mode misrouting rate under 2 percent. Ad 107 exceeds this secondary limit at 3 percent. The budget of $140 is allocated accordingly.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_107_108\",\n      \"varied\": [\n        \"ad_copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"finding\": \"Ad 107 achieved 114 outcomes at a cost per outcome of $3.79 with a secondary rate of 3 percent. Ad 108 achieved 84 outcomes at a cost per outcome of $5.15 with a secondary rate of 0 percent. Only Ad 108 meets the secondary limit of <=2 percent.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_108\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Start with a Payment Link instead of building a checkout page. Create a link and try a payment in Stripe test mode.\",\n      \"proposed_change\": \"Start with a Payment Link instead of building a checkout page. Create a link and try a payment in Stripe test mode.\",\n      \"reason\": \"Meets the secondary limit while maintaining the winning configuration.\",\n      \"source_id\": \"ad_108\"\n    }\n  ]\n}"
+}

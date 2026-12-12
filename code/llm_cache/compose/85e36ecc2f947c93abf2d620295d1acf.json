@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_28",
+ "key": "85e36ecc2f947c93abf2d620295d1acf",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 3171,
+  "output_tokens": 734,
+  "thinking_tokens": 0,
+  "latency_s": 2.57,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan commits to ad_127 in the Northeast and ad_128 in the Midwest, as these are the strongest eligible placements meeting the secondary limit of 9%. Both cohorts maintain a secondary rate of 4.76%, ensuring compliance with the objective. Remaining budget is unallocated as no other eligible placements currently meet the secondary limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"Northeast_ad_127_vs_ad_128\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend\"\n      ],\n      \"finding\": \"ad_127 is the strongest eligible placement in the Northeast with a 4.76% substitution rate, while ad_128 fails the secondary limit at 18.52%.\"\n    },\n    {\n      \"comparison_id\": \"Midwest_ad_127_vs_ad_128\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend\"\n      ],\n      \"finding\": \"ad_128 is the strongest eligible placement in the Midwest with a 4.76% substitution rate, while ad_127 fails the secondary limit at 17.86%.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current ad_127 Northeast\",\n        \"test ad_127 Northeast with second substitution\"\n      ],\n      \"varied\": [\n        \"substitution_count\"\n      ],\n      \"held_fixed\": [\n        \"ad_127\",\n        \"Northeast\",\n        \"scope_81\"\n      ],\n      \"decision_rule\": \"The test passes if the secondary substitution rate remains <= 9% after adding a second substitution to the sample.\"\n    },\n    {\n      \"arms\": [\n        \"current ad_128 Midwest\",\n        \"test ad_128 Midwest with second substitution\"\n      ],\n      \"varied\": [\n        \"substitution_count\"\n      ],\n      \"held_fixed\": [\n        \"ad_128\",\n        \"Midwest\",\n        \"scope_22\"\n      ],\n      \"decision_rule\": \"The test passes if the secondary substitution rate remains <= 9% after adding a second substitution to the sample.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"element\": \"visual_description\",\n      \"reference\": \"00:03–00:04\",\n      \"proposed_change\": \"Include a clear product shot of the HERSHEY’S Creme Bar held by one of the dancers.\",\n      \"reason\": \"The current segment shows no product or action, yet achieves 2.93 CTA clicks per 100 playbacks; adding the product may improve conversion.\",\n      \"source_id\": \"video-segment_366\"\n    }\n  ]\n}"
+}

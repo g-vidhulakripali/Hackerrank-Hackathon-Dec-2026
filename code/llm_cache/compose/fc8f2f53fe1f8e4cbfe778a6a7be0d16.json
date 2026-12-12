@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_335",
+ "key": "fc8f2f53fe1f8e4cbfe778a6a7be0d16",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1166,
+  "output_tokens": 378,
+  "thinking_tokens": 0,
+  "latency_s": 1.37,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates 75 USD to ad_34 in Delhi NCR because ad_33 is blocked by an ad cap of zero. This fits the objective of minimizing cost per outcome while keeping the secondary rate of 7.14 percent below the 10 percent limit. The remaining 75 USD is unallocated.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comparison_ad_33_ad_34\",\n      \"varied\": [\n        \"region\",\n        \"ad\",\n        \"scope\"\n      ],\n      \"held_fixed\": [\n        \"copy\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"ad_33 achieved 119 outcomes at 4.46 USD per outcome with a 5.71 percent secondary rate, but was blocked because its ad cap is zero. ad_34 achieved 77 outcomes at 6.89 USD per outcome with a 7.14 percent secondary rate, meeting the secondary limit of less than or equal to 10 percent.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"element\": \"copy\",\n      \"reference\": \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\",\n      \"proposed_change\": \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\",\n      \"reason\": \"Retain copy as used in the funded candidate.\",\n      \"source_id\": \"ad_34\"\n    }\n  ]\n}"
+}

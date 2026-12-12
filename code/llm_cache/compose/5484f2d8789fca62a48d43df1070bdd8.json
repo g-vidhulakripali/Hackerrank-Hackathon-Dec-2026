@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_288",
+ "key": "5484f2d8789fca62a48d43df1070bdd8",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1327,
+  "output_tokens": 508,
+  "thinking_tokens": 0,
+  "latency_s": 3.61,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates $145 to ad_28 in Dallas–Fort Worth to optimize cost per outcome. Ad_28 outperformed ad_29 in cost efficiency while maintaining a secondary failure rate of 6.67%, well within the 10% limit. Past campaign data cannot be used as a benchmark because only evidence available by the cutoff counts.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: Dallas–Fort Worth\",\n        \"scope: scope_1220\",\n        \"spend_usd: 566.5\"\n      ],\n      \"finding\": \"Ad_28 achieved a cost per outcome of 5.4 compared to 6.66 for ad_29. Both arms met the secondary limit of 10% with a rate of 6.67%. Ad_28 is the winner.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_28\",\n        \"ad_29\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: Dallas–Fort Worth\",\n        \"scope: scope_1220\",\n        \"spend_usd: 566.5\"\n      ],\n      \"decision_rule\": \"Select the ad with the lowest cost per outcome provided the secondary number transfer failure rate remains below 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan.\",\n      \"proposed_change\": \"Maintain current copy as it yielded a lower cost per outcome of 5.4.\",\n      \"reason\": \"Ad_28 is more cost-effective than ad_29 for the target household segment.\",\n      \"source_id\": \"ad_28\"\n    }\n  ]\n}"
+}

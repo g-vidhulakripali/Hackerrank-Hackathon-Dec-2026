@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_200",
+ "key": "3cb7df1edb1ddcd5efa2cd03d20b2d0b",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1408,
+  "output_tokens": 573,
+  "thinking_tokens": 0,
+  "latency_s": 2.13,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The current plan funds ad_81 in Atlanta because it meets the substitution rate limit of 10%. Ad_170 cannot be applied today because its secondary metric is pending until 2026-07-09, which falls after the decision deadline. We will maintain the current booking until the pending data confirms ad_170 performance.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_200\",\n      \"varied\": [\n        \"The caption opens with “Check grocery delivery for your ZIP code before building a basket.” The button reads “Shop Now”\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Ad_81 achieved 78 outcomes at $10.13 per outcome with an 8.85% substitution rate, meeting the 10% limit. Ad_170 achieved 132 outcomes at $5.99 per outcome, but the substitution rate is pending. No single element can be credited as the test varied multiple components.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_81\",\n        \"ad_170\"\n      ],\n      \"varied\": [\n        \"opening sentence\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Select the ad with the lowest cost per outcome provided the substitution rate remains <= 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_170\",\n      \"element\": \"opening sentence\",\n      \"reference\": \"Check grocery delivery for your ZIP code before building a basket.\",\n      \"proposed_change\": \"Retain the opening sentence for the next test flight.\",\n      \"reason\": \"Ad_170 shows a higher efficiency of 16.7 outcomes per $100 compared to 9.87 for ad_81, pending secondary metric validation.\",\n      \"source_id\": \"ad_170\"\n    }\n  ]\n}"
+}

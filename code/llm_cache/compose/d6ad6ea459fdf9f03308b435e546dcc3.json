@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_559",
+ "key": "d6ad6ea459fdf9f03308b435e546dcc3",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1198,
+  "output_tokens": 467,
+  "thinking_tokens": 0,
+  "latency_s": 2.17,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates the remaining budget to ad_51, which has confirmed outcomes and meets the secondary limit. Ad_50 remains pending and cannot be funded until it reaches 11 confirmed outcomes. The current allocation prioritizes the proven performer to maximize net contribution.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"case_559_status\",\n      \"varied\": [\n        \"ad_50\",\n        \"ad_51\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\"\n      ],\n      \"finding\": \"Ad_51 is confirmed with 13 outcomes and a 5.68% late gift delivery rate, meeting the 8% limit. Ad_50 is pending with 6 outcomes and a 6.06% rate; it does not meet the 11-outcome threshold for funding.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_50\",\n        \"ad_51\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"decision_rule\": \"The arm with the highest net contribution wins, provided the late gift delivery rate remains below 8%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Set the scene for a new story with the Calico Critters Country Home playset. See what comes in the set at Barnes & Noble.\",\n      \"proposed_change\": \"Maintain current copy as it is the only confirmed performer.\",\n      \"reason\": \"Ad_51 is the only variant that has met the 11-outcome threshold for funding.\",\n      \"source_id\": \"ad_51\"\n    }\n  ]\n}"
+}

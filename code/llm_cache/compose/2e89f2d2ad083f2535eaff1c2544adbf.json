@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_370",
+ "key": "2e89f2d2ad083f2535eaff1c2544adbf",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1137,
+  "output_tokens": 373,
+  "thinking_tokens": 0,
+  "latency_s": 1.51,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan uses unallocated funds of 160 USD to maximize retained Fold8 switcher orders. Ad 41 achieves a lower cost per outcome of 4.05 USD while meeting the secondary limit of <= 10 percent with a rate of 7.94 percent. This fits the client objective of cost per outcome within the specified budget and limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"case_370\",\n      \"varied\": [\n        \"ad_41\",\n        \"ad_42\"\n      ],\n      \"held_fixed\": [\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad 41 yields 168 outcomes at 4.05 USD per outcome with a 7.94 percent secondary rate. Ad 42 yields 120 outcomes at 5.67 USD per outcome with a 4.88 percent secondary rate. Both arms meet the secondary limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"element\": \"copy\",\n      \"reference\": \"Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\",\n      \"proposed_change\": \"Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\",\n      \"reason\": \"Retains the highest performing copy for the winning ad variant.\",\n      \"source_id\": \"ad_41\"\n    }\n  ]\n}"
+}

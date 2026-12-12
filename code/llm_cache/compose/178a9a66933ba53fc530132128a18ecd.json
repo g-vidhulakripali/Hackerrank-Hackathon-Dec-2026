@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_485",
+ "key": "178a9a66933ba53fc530132128a18ecd",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1308,
+  "output_tokens": 557,
+  "thinking_tokens": 0,
+  "latency_s": 1.64,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates 120 USD to ad_46 in scope_1315 to maximize outcomes while keeping costs low. This fits the objective of cost_per_outcome, delivering 80 outcomes at a cost per outcome of 4.8 USD. The secondary rate of 4.08 percent meets the secondary limit of 8 percent.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"delivery_2286\",\n      \"varied\": [\n        \"ad copy\",\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"audience or region\",\n        \"scope\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"finding\": \"ad_46 achieved a lower cost per outcome of 4.8 USD compared to ad_47 at 6 USD. Both arms meet the secondary limit of 8 percent. A single element cannot be credited because multiple elements changed.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.\",\n        \"Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.\"\n      ],\n      \"varied\": [\n        \"ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience or region\",\n        \"scope\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Choose the arm with the lower cost per outcome, provided the failed guide delivery rate stays at or below 8 percent.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"element\": \"ad copy\",\n      \"reference\": \"Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.\",\n      \"proposed_change\": \"Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.\",\n      \"reason\": \"Ad 46 achieved a lower cost per outcome of 4.8 USD while meeting the secondary limit.\",\n      \"source_id\": \"ad_46\"\n    }\n  ]\n}"
+}

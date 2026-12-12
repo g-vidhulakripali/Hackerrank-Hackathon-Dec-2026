@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_465",
+ "key": "bee4738c5aca8af66ac528f831f6be47",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1571,
+  "output_tokens": 502,
+  "thinking_tokens": 0,
+  "latency_s": 2.67,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $57 to ad_37 in California, which is the only eligible ad meeting the secondary limit. The remaining $98 is unallocated because ad_154 fails the secondary limit and ad_38 lacks a scope cap. Today's spend is not affected by the creative comparison as the test is pending approval.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"CTA\"\n      ],\n      \"finding\": \"ad_154 includes an explicit model check and has a secondary rate of 13.4%, failing the 8% limit. ad_37 lacks this check and meets the limit at 6.25%. No single element can be credited as the copy change is bundled with the model check.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current copy\",\n        \"explicit model check copy\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"CTA\",\n        \"placement\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"decision_rule\": \"Select the arm with the lowest cost per outcome, provided the secondary invalid_estimate_rate remains below 8%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_154\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Check whether your Android model qualifies before starting an estimate.\",\n      \"proposed_change\": \"Test the inclusion of this explicit model check against the standard copy in ad_37 to determine if it reduces invalid estimate rates.\",\n      \"reason\": \"The current ad_154 fails the secondary limit of 8% with a rate of 13.4%, suggesting the explicit check may not be effectively filtering low-quality starts.\",\n      \"source_id\": \"ad_154\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_59",
+ "key": "2969136d75ea9fb12b250276a2ff3ffa",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1425,
+  "output_tokens": 397,
+  "thinking_tokens": 0,
+  "latency_s": 1.73,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates the full $135 budget to ad_102 for the Los Angeles placement. This choice maximizes net value while maintaining a paid_pickup_cancellation_rate of 5.88%, which is well below the 8% limit. Ad_102 outperforms ad_101 in both cost efficiency and total projected outcomes.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"LA_pickup_comparison\",\n      \"varied\": [\n        \"ad_101\",\n        \"ad_102\"\n      ],\n      \"held_fixed\": [\n        \"Los Angeles region\",\n        \"scope_340\",\n        \"budget $135\"\n      ],\n      \"finding\": \"Ad_102 is the superior economic choice with 21.48 outcomes per $100 compared to 15.62 for ad_101. Both arms meet the secondary limit, with ad_102 showing a lower cancellation rate of 5.88% versus 6.19% for ad_101.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"element\": \"copy\",\n      \"reference\": \"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\",\n      \"proposed_change\": \"None required as this variant is the current winner.\",\n      \"reason\": \"The current copy is associated with the highest performing ad variant for the Los Angeles placement.\",\n      \"source_id\": \"ad_102\"\n    }\n  ]\n}"
+}

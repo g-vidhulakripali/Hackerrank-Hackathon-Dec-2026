@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_166",
+ "key": "2a83834dd80855d8e185e33924bff652",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1480,
+  "output_tokens": 627,
+  "thinking_tokens": 0,
+  "latency_s": 1.89,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad_179 is funded with $145 under scope_223 to minimize cost per outcome. Both arms meet the post publish verification failure rate limit of <= 10%. Ad_179 achieves a cost per outcome of $4.67 and a rate of 8.54%.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_166\",\n      \"varied\": [\n        \"Added an opening line to the existing ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"arm_01 (ad_113): $1050.3 spend, 99 qualifying outcomes, $10.61 per outcome; 8.8% post publish verification failure rate (99 of 1125), meets the <= 10% limit. arm_02 (ad_179): $1050.3 spend, 225 qualifying outcomes, $4.67 per outcome; 8.54% post publish verification failure rate (63 of 738), meets the <= 10% limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Run the required workflow before publishing your first project.\",\n        \"Current opening 00:00-00:03\"\n      ],\n      \"varied\": [\n        \"Added an opening line to the existing ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"decision_rule\": \"Select the arm with the lower cost_per_outcome, provided its post_publish_verification_failure_rate remains <= 10% after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_179\",\n      \"element\": \"Run the required workflow before publishing your first project.\",\n      \"reference\": \"Run the required workflow before publishing your first project.\",\n      \"proposed_change\": \"Run the required workflow before publishing your first project.\",\n      \"reason\": \"Improves outcomes and reduces cost per outcome.\",\n      \"source_id\": \"ad_179\"\n    }\n  ]\n}"
+}

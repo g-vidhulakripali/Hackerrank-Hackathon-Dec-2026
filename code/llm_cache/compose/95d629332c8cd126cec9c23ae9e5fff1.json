@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_30",
+ "key": "95d629332c8cd126cec9c23ae9e5fff1",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 2479,
+  "output_tokens": 470,
+  "thinking_tokens": 0,
+  "latency_s": 1.97,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates the budget to ad_135 in West Coast and ad_137 in Northeast to optimize the primary objective of cost per outcome. Both chosen ads meet the secondary limit of 16 percent. Pending results arriving after the cutoff cannot change today's booking.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comparison_west_coast_1\",\n      \"varied\": [\n        \"ad_135\",\n        \"ad_136\"\n      ],\n      \"held_fixed\": [\n        \"West Coast\",\n        \"scope_71\"\n      ],\n      \"finding\": \"ad_135 achieved a cost per outcome of 3.62 with a secondary rate of 5.88 percent meeting the limit. ad_136 failed the secondary limit with 19.05 percent.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_135\",\n        \"ad_136\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"West Coast\",\n        \"scope_71\",\n        \"spend\"\n      ],\n      \"decision_rule\": \"Switch to ad_136 if its cost per outcome improves below ad_135 and its secondary rate stays at or below 16 percent after settling.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Try Cursor on the starter repository. Check that the assigned change passes the exercise tests before submitting your first review.\",\n      \"proposed_change\": \"Try Cursor on the starter repository. Check that the assigned change passes the exercise tests before submitting your first review.\",\n      \"reason\": \"Direct instruction on when to run the starter tests.\",\n      \"source_id\": \"ad_136\"\n    }\n  ]\n}"
+}

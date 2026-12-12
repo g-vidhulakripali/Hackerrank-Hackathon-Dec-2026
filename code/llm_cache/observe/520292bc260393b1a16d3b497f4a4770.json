@@ -1,0 +1,20 @@
+{
+ "task": "observe",
+ "case_id": "case_383",
+ "key": "520292bc260393b1a16d3b497f4a4770",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1158,
+  "output_tokens": 61,
+  "thinking_tokens": 0,
+  "latency_s": 2.9,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"on_screen_text\": [],\n  \"visual_description\": \"A red, circular waist-twisting exercise disc with textured foot patterns and small magnetic nodes on a white background.\",\n  \"product_or_action_shown\": \"waist twisting disc\"\n}"
+}

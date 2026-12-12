@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_177",
+ "key": "5e2a20b90bc4f20584b9f7e567c07adb",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1210,
+  "output_tokens": 628,
+  "thinking_tokens": 0,
+  "latency_s": 2.17,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Commit the last $125 today to ad_50 because it meets the objective and limit. Ad_50 achieved 22 outcomes while ad_51 achieved 13 outcomes, falling short of the required 11 confirmed outcomes before funding an unproven option.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"case_177\",\n      \"varied\": [\n        \"ad_50\",\n        \"ad_51\"\n      ],\n      \"held_fixed\": [\n        \"region Northeast\",\n        \"scope scope_408\",\n        \"dates 2026-12-16\",\n        \"spend $119.68\"\n      ],\n      \"finding\": \"Ad_50 changed outcomes to 22 and cost per outcome to 5.44 with a secondary rate of 6.06 percent. Ad_51 changed outcomes to 13 and cost per outcome to 9.21 with a secondary rate of 5.68 percent. Both arms meet the secondary limit of <=8 percent. A single element cannot be credited because multiple elements changed.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current copy 'Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.'\",\n        \"Country Home copy 'Set the scene for a new story with the Calico Critters Country Home playset. See what comes in the set at Barnes & Noble.'\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"audience Northeast\",\n        \"region Northeast\",\n        \"CTA Shop now\",\n        \"offer none\",\n        \"placement scope_408\",\n        \"dates 2026-12-16\",\n        \"spend per arm $119.68\"\n      ],\n      \"decision_rule\": \"Select the arm with higher outcomes if the secondary metric late_gift_delivery_rate stays <=8 percent after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"element\": \"copy\",\n      \"reference\": \"Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.\",\n      \"proposed_change\": \"Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.\",\n      \"reason\": \"Ad_50 is the winning arm meeting the objective and limit.\",\n      \"source_id\": \"ad_50\"\n    }\n  ]\n}"
+}

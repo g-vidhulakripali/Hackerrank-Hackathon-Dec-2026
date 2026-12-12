@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_450",
+ "key": "56fb5c4b50ac17ffd2172cf508dec578",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1592,
+  "output_tokens": 355,
+  "thinking_tokens": 0,
+  "latency_s": 1.34,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates 160.0 USD to ad_128 under scope_933 in the Northeast region. This fits the cost_per_outcome objective by targeting the most efficient qualified delivery with a cost per outcome of 4.99 USD. Both arms meet the secondary limit of <=10 percent featured_bar_substitution_rate.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"scope_933_ad_127_vs_ad_128\",\n      \"varied\": [\n        \"ad\"\n      ],\n      \"held_fixed\": [\n        \"scope\",\n        \"region\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"finding\": \"ad_128 achieved 105 outcomes at 4.99 USD per outcome while ad_127 achieved 40 outcomes at 13.09 USD per outcome. Both arms meet the secondary limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"element\": \"copy\",\n      \"reference\": \"Trying the HERSHEY’S Creme Bars? Start with Salted Caramel, or look for Affogato at a participating retailer.\",\n      \"proposed_change\": \"Keep current copy\",\n      \"reason\": \"Yields lower cost per outcome under scope_933.\",\n      \"source_id\": \"ad_128\"\n    }\n  ]\n}"
+}

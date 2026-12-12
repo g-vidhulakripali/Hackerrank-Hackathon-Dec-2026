@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_483",
+ "key": "0076715f04aa0bd1dd13819bc4fe2c5a",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1293,
+  "output_tokens": 526,
+  "thinking_tokens": 0,
+  "latency_s": 1.65,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates 145 USD to ad_67 in Greater London under scope_1312 because it achieved a lower cost per outcome of 5.55 compared to ad_68, while meeting the secondary limit of less than or equal to 8 percent. Ad_67 recorded 180 outcomes with a secondary rate of 4.44 percent, successfully respecting the limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"delivery_2282\",\n      \"varied\": [\n        \"ad copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"finding\": \"ad_67 achieved 180 outcomes at 5.55 cost per outcome with a 4.44 percent secondary rate, while ad_68 achieved 140 outcomes at 7.14 cost per outcome with a 6.38 percent secondary rate. Both arms meet the secondary limit, but ad_67 is more cost-effective.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_67 copy\",\n        \"ad_68 copy\"\n      ],\n      \"varied\": [\n        \"ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"choose the arm with the lowest cost per outcome provided the secondary rate remains below 8 percent after both arms settle\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"element\": \"ad copy\",\n      \"reference\": \"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\",\n      \"proposed_change\": \"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\",\n      \"reason\": \"ad_67 copy delivers a lower cost per outcome than ad_68 copy.\",\n      \"source_id\": \"ad_67\"\n    }\n  ]\n}"
+}

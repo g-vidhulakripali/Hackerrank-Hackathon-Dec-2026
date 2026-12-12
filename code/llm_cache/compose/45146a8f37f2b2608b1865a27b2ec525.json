@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_366",
+ "key": "45146a8f37f2b2608b1865a27b2ec525",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1187,
+  "output_tokens": 585,
+  "thinking_tokens": 0,
+  "latency_s": 1.9,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad_29 is selected because its outcome status is confirmed with a cost per outcome of 10.26 USD and a secondary rate of 7.55 percent, which satisfies the limit of 10 percent. Ad_28 outcome status is pending as of the 2026-03-11 cutoff, so it cannot change today's booking. The unallocated budget of 145 USD remains unassigned today.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"case_366\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"offer\",\n        \"placement\",\n        \"spend\"\n      ],\n      \"finding\": \"Ad_29 confirmed 60 outcomes with a 7.55 percent secondary rate, while ad_28 remains pending with 50 outcomes and a 7.87 percent secondary rate. Both arms meet the secondary limit of 10 percent.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.\",\n        \"Moving four lines to AT&T? Check which of your household's unlocked phones work with the offer before you switch.\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Select the arm with the lowest cost per outcome once outcome status is confirmed, requiring the number transfer failure rate to stay at or below 10 percent after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.\",\n      \"proposed_change\": \"Moving four lines to AT&T? Check which of your household's unlocked phones work with the offer before you switch.\",\n      \"reason\": \"Ad_29 achieves a confirmed cost per outcome of 10.26 USD.\",\n      \"source_id\": \"ad_28\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_09",
+ "key": "96517cfabe522acc08102a2139547a58",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 3048,
+  "output_tokens": 931,
+  "thinking_tokens": 0,
+  "latency_s": 2.42,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates 200 dollars across California and New York to minimize cost per outcome while keeping the secondary trade-in estimate disqualification rate at or below 12 percent. In California, ad_38 is funded with 98 dollars, achieving 18 outcomes at 3.28 dollars per outcome and a 5.26 percent disqualification rate. In New York, ad_40 is funded with 66 dollars, achieving 17 outcomes at 4.29 dollars per outcome and a 5.56 percent disqualification rate. Ad_39 is pending and cannot change today's booking because only evidence available by the cutoff counts.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comparison_ca_38_vs_others\",\n      \"varied\": [\n        \"ad_copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"finding\": \"In California under scope_118, ad_38 achieved 18 outcomes at 3.28 dollars per outcome with a 5.26 percent disqualification rate, meeting the secondary limit of <= 12 percent. Ad_37 failed the secondary limit at 20 percent. Ad_39 is pending and cannot be credited today.\"\n    },\n    {\n      \"comparison_id\": \"comparison_ny_40_vs_others\",\n      \"varied\": [\n        \"ad_copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"finding\": \"In New York under scope_90, ad_40 achieved 17 outcomes at 4.29 dollars per outcome with a 5.56 percent disqualification rate, meeting the secondary limit of <= 12 percent. Ad_38 achieved 13 outcomes at 4.46 dollars per outcome with a 7.14 percent disqualification rate. Ad_37 failed the secondary limit at 20 percent. Ad_39 is pending.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Thinking about an upgrade? Check the trade-in estimate for your current iPhone based on its model and condition.\",\n        \"Save on a new iPhone 18 Pro by trading in your current iPhone.\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"cta\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Select the copy variant with the lower cost per outcome, provided its secondary trade-in estimate disqualification rate remains at or below 12 percent after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_38\",\n      \"element\": \"copy\",\n      \"reference\": \"Thinking about an upgrade? Check the trade-in estimate for your current iPhone based on its model and condition.\",\n      \"proposed_change\": \"Thinking about an upgrade? Check the trade-in estimate for your current iPhone based on its model and condition.\",\n      \"reason\": \"Meets the secondary limit and achieves the lowest cost per outcome among eligible ads in California.\",\n      \"source_id\": \"ad_38\"\n    },\n    {\n      \"ad_variant_id\": \"ad_40\",\n      \"element\": \"copy\",\n      \"reference\": \"Save on a new iPhone 18 Pro by trading in your current iPhone.\",\n      \"proposed_change\": \"Save on a new iPhone 18 Pro by trading in your current iPhone.\",\n      \"reason\": \"Meets the secondary limit and achieves the lowest cost per outcome among eligible ads in New York.\",\n      \"source_id\": \"ad_40\"\n    }\n  ]\n}"
+}

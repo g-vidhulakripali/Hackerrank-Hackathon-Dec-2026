@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_573",
+ "key": "8b27d061679b3dba397600de593f40ea",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1312,
+  "output_tokens": 550,
+  "thinking_tokens": 0,
+  "latency_s": 2.17,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates 145 USD to ad_113 in scope_1340 within the Northeast region. This fits the cost_per_outcome objective while meeting the secondary limit of 10 percent.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"delivery_2321\",\n      \"varied\": [\n        \"ad\",\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"ad_113 achieved 204 outcomes at 4.26 USD per outcome and a secondary rate of 7.32 percent, meeting the limit. ad_114 achieved 156 outcomes at 5.57 USD per outcome and a secondary rate of 6.38 percent, meeting the limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.\",\n        \"Start with the example brief and build a working version in Lovable. Check the starter workflow before you publish.\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Choose the ad copy with the lower cost_per_outcome, provided its post_publish_verification_failure_rate remains below 10 percent after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_113\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.\",\n      \"proposed_change\": \"Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.\",\n      \"reason\": \"ad_113 yielded a lower cost per outcome of 4.26 USD compared to ad_114.\",\n      \"source_id\": \"ad_113\"\n    }\n  ]\n}"
+}

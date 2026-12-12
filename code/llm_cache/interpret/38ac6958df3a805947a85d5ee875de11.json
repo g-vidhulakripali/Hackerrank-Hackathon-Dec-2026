@@ -1,0 +1,20 @@
+{
+ "task": "interpret",
+ "case_id": "case_535",
+ "key": "38ac6958df3a805947a85d5ee875de11",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 233,
+  "output_tokens": 135,
+  "thinking_tokens": 0,
+  "latency_s": 0.88,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"asks\": [\n    \"Commit the last $140 today\",\n    \"Create a plan for eligible attributed first app opens\"\n  ],\n  \"wants_creative\": false,\n  \"wants_test\": false,\n  \"wants_peer\": false,\n  \"wants_booking_order\": true,\n  \"stress_extra_failures\": null,\n  \"min_outcomes\": 10,\n  \"unit_values\": {},\n  \"shared_caps\": [],\n  \"test_pricing\": null,\n  \"named_ads\": []\n}"
+}

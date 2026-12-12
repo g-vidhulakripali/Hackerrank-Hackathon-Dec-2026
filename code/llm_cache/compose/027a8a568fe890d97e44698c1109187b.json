@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_607",
+ "key": "027a8a568fe890d97e44698c1109187b",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1300,
+  "output_tokens": 595,
+  "thinking_tokens": 0,
+  "latency_s": 2.03,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget allocates 155 USD to ad_37 in California under scope_1367. This fits the objective to minimize cost_per_outcome at 5.47 USD while meeting the secondary limit of 8 percent. The plan respects the scope cap of 155.0 USD.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_37_vs_ad_38_scope_1367\",\n      \"varied\": [\n        \"ad_37\",\n        \"ad_38\"\n      ],\n      \"held_fixed\": [\n        \"California\",\n        \"scope_1367\",\n        \"dates\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"ad_37 achieved 165 outcomes at 5.47 USD cost per outcome with a 5.41 percent secondary rate. ad_38 achieved 121 outcomes at 7.46 USD cost per outcome with a 5.88 percent secondary rate. Both arms meet the secondary limit, but a single element cannot be credited because copy and CTA both differ.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Save on a new iPhone 18 Pro by trading in your Android phone. with Check trade-in value\",\n        \"Save on a new iPhone 18 Pro by trading in your Android phone. with Shop Now\"\n      ],\n      \"varied\": [\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"audience or region California\",\n        \"copy Save on a new iPhone 18 Pro by trading in your Android phone.\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm 903.21\"\n      ],\n      \"decision_rule\": \"Choose the arm with the lower cost_per_outcome, requiring invalid_estimate_rate to stay at or below 8 percent after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_37\",\n      \"element\": \"copy\",\n      \"reference\": \"Save on a new iPhone 18 Pro by trading in your Android phone.\",\n      \"proposed_change\": \"Save on a new iPhone 18 Pro by trading in your Android phone.\",\n      \"reason\": \"ad_37 delivered a lower cost per outcome than ad_38 in scope_1367.\",\n      \"source_id\": \"ad_37\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_171",
+ "key": "c7aa9f8092108a2c75a9d7e0ff149550",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1257,
+  "output_tokens": 515,
+  "thinking_tokens": 0,
+  "latency_s": 1.73,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan funds ad_67 for Greater London as it meets the cost per outcome objective and stays within the secondary limit of 8%. Ad_68 is not funded because ad_67 is the selected variant for this scope. Both ads meet the secondary limit, but ad_67 shows a lower stock-related cancellation rate.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: Greater London\",\n        \"scope: scope_1151\",\n        \"spend_usd: 546.98\",\n        \"cta: Learn more\"\n      ],\n      \"finding\": \"Ad_67 and ad_68 both achieved 119 outcomes at a cost of 4.6 per outcome. Ad_67 resulted in a 5% secondary rate, while ad_68 resulted in a 6% secondary rate. Both arms meet the secondary limit of 8%.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"retailer availability first\",\n        \"festive montage first\"\n      ],\n      \"varied\": [\n        \"sequence of video elements\"\n      ],\n      \"held_fixed\": [\n        \"region: Greater London\",\n        \"copy: ad_67\",\n        \"cta: Learn more\",\n        \"spend: 145 USD\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome is selected, provided the stock-related cancellation rate remains below 8%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"element\": \"copy\",\n      \"reference\": \"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\",\n      \"proposed_change\": \"Keep the current holiday-focused copy as it is associated with the funded ad_67.\",\n      \"reason\": \"This copy aligns with the current successful performance metrics for the Greater London region.\",\n      \"source_id\": \"ad_67\"\n    }\n  ]\n}"
+}

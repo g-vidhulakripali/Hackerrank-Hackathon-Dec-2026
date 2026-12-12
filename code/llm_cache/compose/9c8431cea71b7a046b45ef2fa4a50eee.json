@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_497",
+ "key": "9c8431cea71b7a046b45ef2fa4a50eee",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1161,
+  "output_tokens": 358,
+  "thinking_tokens": 0,
+  "latency_s": 1.86,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget of $145 is allocated to ad_113. This creative achieved a lower cost per outcome of 4.48 compared to 6.08 for ad_114. Both ads meet the secondary limit of 10% for post-publish verification failure rates.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_113_vs_ad_114\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"ad_113 outperformed ad_114 with a cost per outcome of 4.48 versus 6.08. Both ads meet the 10% secondary limit, with ad_113 at 10% and ad_114 at 8%.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_113\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.\",\n      \"proposed_change\": \"Maintain current copy as it achieved the lowest cost per outcome.\",\n      \"reason\": \"This copy is associated with the winning ad variant based on the primary objective.\",\n      \"source_id\": \"ad_113\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_482",
+ "key": "74cc2b4370601e6657933854dd3009b0",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1232,
+  "output_tokens": 553,
+  "thinking_tokens": 0,
+  "latency_s": 2.01,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad 101 is funded up to the ad cap of 67.0 USD in scope scope_574, achieving 48 outcomes at a cost per outcome of 11.25 USD while keeping the secondary rate at 5.94 percent against the 8 percent limit. Ad 102 had no qualifying outcomes and is blocked. We commit 67.0 USD to ad_101 today and leave 68.0 USD unallocated.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"case_482_ad_101_vs_ad_102\",\n      \"varied\": [\n        \"ad_variant_id\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"copy\",\n        \"spend\"\n      ],\n      \"finding\": \"Ad 101 met the primary objective with 48 outcomes and 5.94 percent secondary rate, while ad_102 was blocked because of no qualifying outcomes.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_102\"\n      ],\n      \"varied\": [\n        \"ad_variant_id\"\n      ],\n      \"held_fixed\": [\n        \"Los Angeles\",\n        \"scope_574\",\n        \"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\"\n      ],\n      \"decision_rule\": \"Select ad_102 if cost_per_outcome is lower than ad_101 and paid_pickup_cancellation_rate stays below 8 percent after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\",\n      \"proposed_change\": \"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\",\n      \"reason\": \"Ad 101 generated 48 confirmed outcomes under the ad cap.\",\n      \"source_id\": \"ad_101\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_399",
+ "key": "ef455149fd9d2138698e50a05c19944c",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1524,
+  "output_tokens": 537,
+  "thinking_tokens": 0,
+  "latency_s": 3.69,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $155 to ad_123 in New York, as it is the only variant with a confirmed return rate meeting the 8% limit. Ad_182 cannot be selected because its return rate is pending until 2026-06-24, which falls after the decision deadline. The team cannot apply the proposed creative edit to New York today because the evidence for ad_182 is incomplete.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_399\",\n      \"varied\": [\n        \"Added an opening line to the existing ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Ad_123 achieved 65 outcomes at $5.74 per outcome with a 6.61% return rate, meeting the 8% limit. Ad_182 achieved 110 outcomes at $3.39 per outcome, but the return rate is pending.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_123\",\n        \"ad_182\"\n      ],\n      \"varied\": [\n        \"opening line\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"decision_rule\": \"Select the variant with the lowest cost per outcome, provided the coastal collection return rate remains <= 8%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"element\": \"on-screen text\",\n      \"reference\": \"Flex a cool hue\",\n      \"proposed_change\": \"Update text to reflect the Coastal Collection branding\",\n      \"reason\": \"Align on-screen text with the updated copy regarding the Coastal Collection.\",\n      \"source_id\": \"ad_123\"\n    }\n  ]\n}"
+}

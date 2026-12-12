@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_358",
+ "key": "468e2136bb47aa8fe8ab871217533942",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1314,
+  "output_tokens": 418,
+  "thinking_tokens": 0,
+  "latency_s": 1.49,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad 140 is funded for the Northeast because ad 139 fails the secondary limit. Ad 140 meets the limit with a secondary rate of 84.44% against the 82% requirement. Ad 139 is ranked first on cost per outcome at 4.13 USD, but ad 140 is the creative we can extend as it is the only eligible option meeting the floor at 5.51 USD per outcome.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_northeast_creatives\",\n      \"varied\": [\n        \"ad_139\",\n        \"ad_140\"\n      ],\n      \"held_fixed\": [\n        \"Northeast\",\n        \"scope_509\",\n        \"Download\",\n        \"spend_usd: 496\",\n        \"dates\"\n      ],\n      \"finding\": \"Ad 139 achieves 4.13 USD per outcome with a 78.16% secondary rate, failing the 82% limit. Ad 140 achieves 5.51 USD per outcome with an 84.44% secondary rate, meeting the limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_140\",\n      \"element\": \"ad copy\",\n      \"reference\": \"Install the GitHub Copilot app, open the assigned workflow in your practice organization, and verify its output.\",\n      \"proposed_change\": \"Extend this messaging for developers in the Northeast.\",\n      \"reason\": \"Ad 140 is the eligible creative that meets the practice workspace quality floor.\",\n      \"source_id\": \"ad_140\"\n    }\n  ]\n}"
+}

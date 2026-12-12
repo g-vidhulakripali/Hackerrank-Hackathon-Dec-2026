@@ -1,0 +1,20 @@
+{
+ "task": "observe",
+ "case_id": "case_31",
+ "key": "6d8d139a3434b0dd5d96013a1e565329",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 3332,
+  "output_tokens": 126,
+  "thinking_tokens": 0,
+  "latency_s": 2.02,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"on_screen_text\": [\n    \"GITHUB COPILOT APP\",\n    \"Put repetitive work on auto-repeat.\",\n    \"New automation\",\n    \"Set up automations\",\n    \"Start automating\"\n  ],\n  \"visual_description\": \"The video shows a cursor clicking a \\\"New automation\\\" button in a software interface, with the header text \\\"GITHUB COPILOT APP\\\" and \\\"Put repetitive work on auto-repeat.\\\" displayed above.\",\n  \"product_or_action_shown\": \"GitHub Copilot App interface showing automation setup.\"\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_265",
+ "key": "09a93896c59e67c3384872ef7063b408",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1407,
+  "output_tokens": 340,
+  "thinking_tokens": 0,
+  "latency_s": 1.35,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan prioritizes ad_33 in Mumbai and ad_34 in Delhi NCR to optimize cost per outcome. Both variants meet the secondary limit of 10% for eligible case return rates. This allocation utilizes the available budget while respecting scope caps.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"mumbai_creative_test\",\n      \"varied\": [\n        \"ad_33\",\n        \"ad_34\"\n      ],\n      \"held_fixed\": [\n        \"region: Mumbai\",\n        \"scope: scope_808\",\n        \"spend_usd: 554.58\"\n      ],\n      \"finding\": \"ad_33 achieved a lower cost per outcome of 3.08 compared to 4.40 for ad_34. Both arms met the secondary limit. ad_33 is the superior performer in Mumbai.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"element\": \"copy\",\n      \"reference\": \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\",\n      \"proposed_change\": \"None required as ad_33 is the winning variant.\",\n      \"reason\": \"ad_33 demonstrated a lower cost per outcome in the Mumbai market.\",\n      \"source_id\": \"ad_33\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_474",
+ "key": "e7389ecdb6732fe0a0147febe22fb39f",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1598,
+  "output_tokens": 469,
+  "thinking_tokens": 0,
+  "latency_s": 1.76,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $155 to ad_182 in New York based on net value, fitting the objective and remaining within the scope cap of $155.0. Both arms met the secondary limit of <= 8% for the coastal collection return rate. The A/B report for net contribution shows ad_182 performed better than ad_123.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_474\",\n      \"varied\": [\n        \"The caption opens with “Check availability for the Coastal Collection open earbuds first.” The button reads “Shop Now”\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"arm_01 (ad_123): $642.32 spend, 104 qualifying outcomes, $6.18 per outcome; 6.61% coastal collection return rate (40 of 605), meets the <= 8% limit. arm_02 (ad_182): $642.32 spend, 176 qualifying outcomes, $3.65 per outcome; 7.53% coastal collection return rate (56 of 744), meets the <= 8% limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_182\",\n      \"element\": \"on_screen_text\",\n      \"reference\": \"still image\",\n      \"proposed_change\": \"Flex a cool hue BOSE Sport Open Earbuds\",\n      \"reason\": \"Apply the proposed creative edit in New York using the verified ad variant text and visual description.\",\n      \"source_id\": \"ad_182\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_545",
+ "key": "4f30a9222653ca0d9a0dfb41b5034795",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1188,
+  "output_tokens": 218,
+  "thinking_tokens": 0,
+  "latency_s": 1.57,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"We cannot commit the last $130 today because ad_97 has a pending outcome status and does not meet the requirement of having at least 9 confirmed outcomes before funding an unproven option. Therefore, we fund ad_98 up to its ad cap of $65.0 while leaving the remaining budget unallocated.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"element\": \"copy\",\n      \"reference\": \"Shopping PUMA on your phone? Open the app to browse what’s available and place your first app order.\",\n      \"proposed_change\": \"Keep current copy\",\n      \"reason\": \"ad_98 meets all criteria with 11 confirmed outcomes and cost_per_outcome of 10.79.\",\n      \"source_id\": \"ad_98\"\n    }\n  ]\n}"
+}

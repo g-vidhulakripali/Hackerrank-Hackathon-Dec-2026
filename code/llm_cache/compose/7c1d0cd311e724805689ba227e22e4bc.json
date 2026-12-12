@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_74",
+ "key": "7c1d0cd311e724805689ba227e22e4bc",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1185,
+  "output_tokens": 211,
+  "thinking_tokens": 0,
+  "latency_s": 0.89,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Commit the last $160 today and create a plan before the booking deadline. The budget fits the objective of optimizing cost per outcome while keeping the secondary rate below the 10 percent limit. Evidence available by the cutoff confirms both options meet the criteria.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"element\": \"copy\",\n      \"reference\": \"Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer.\",\n      \"proposed_change\": \"Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer.\",\n      \"reason\": \"Matches the winning creative structure for the objective.\",\n      \"source_id\": \"ad_127\"\n    }\n  ]\n}"
+}

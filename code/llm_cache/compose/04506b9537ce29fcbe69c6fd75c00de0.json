@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_05",
+ "key": "04506b9537ce29fcbe69c6fd75c00de0",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 2866,
+  "output_tokens": 483,
+  "thinking_tokens": 0,
+  "latency_s": 1.59,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $187 across two selected placements, funding ad_21 in West Midlands and ad_23 in Greater London to match the objective of minimizing cost per outcome while respecting the secondary limit of 11% rejection rate. Pending metrics or late arrivals after the cutoff cannot change today's booking. The field team should book ad_21 first at $87 and ad_23 second at $74 based on observed spend efficiency.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comparison_west_midlands\",\n      \"varied\": [\n        \"ad_21\"\n      ],\n      \"held_fixed\": [\n        \"West Midlands\",\n        \"scope_117\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"finding\": \"ad_21 achieved 22 outcomes with $53 spend, resulting in 41.51 claims per $100 of observed ad spend and a 4.35% secondary rejection rate, meeting the limit.\"\n    },\n    {\n      \"comparison_id\": \"comparison_greater_london\",\n      \"varied\": [\n        \"ad_23\"\n      ],\n      \"held_fixed\": [\n        \"Greater London\",\n        \"scope_88\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"finding\": \"ad_23 achieved 22 outcomes with $77 spend, resulting in 28.57 claims per $100 of observed ad spend and a 4.35% secondary rejection rate, meeting the limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"element\": \"on_screen_text\",\n      \"reference\": \"Cadbury Secret Santa Postal Service\",\n      \"proposed_change\": \"Cadbury Secret Santa Postal Service\",\n      \"reason\": \"Maintains clear branding for the postal service activation.\",\n      \"source_id\": \"video-segment_58\"\n    }\n  ]\n}"
+}

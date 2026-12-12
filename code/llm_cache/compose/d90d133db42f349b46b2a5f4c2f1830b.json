@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_320",
+ "key": "d90d133db42f349b46b2a5f4c2f1830b",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1518,
+  "output_tokens": 522,
+  "thinking_tokens": 0,
+  "latency_s": 1.93,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $85 to Florida for ad_118, leaving $65 unallocated. This plan prioritizes cost-per-outcome while maintaining the secondary return rate limit of 10%. The proposed creative test cannot change today's booking because it is awaiting approval and requires further evidence.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_117_vs_ad_121\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"ad_121 achieved a lower cost per outcome of 2.33 compared to 3.18 for ad_117, but ad_121 failed the secondary limit with a 14.94% return rate.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current opening 00:00-00:03\",\n        \"opens with the 00:03-00:04 phone shot\"\n      ],\n      \"varied\": [\n        \"first shot\"\n      ],\n      \"held_fixed\": [\n        \"use case\",\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"decision_rule\": \"Select the arm with the lowest cost per outcome provided the return rate remains below 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_117\",\n      \"element\": \"first shot\",\n      \"reference\": \"Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\",\n      \"proposed_change\": \"Adjust the opening sequence to feature the ear fit shot while maintaining the current product focus.\",\n      \"reason\": \"The current ad focuses on fit but requires testing to confirm if visual emphasis on the ear fit improves performance without increasing return rates.\",\n      \"source_id\": \"ad_117\"\n    }\n  ]\n}"
+}

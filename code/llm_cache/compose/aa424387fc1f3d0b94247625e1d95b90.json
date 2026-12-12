@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_359",
+ "key": "aa424387fc1f3d0b94247625e1d95b90",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1434,
+  "output_tokens": 490,
+  "thinking_tokens": 0,
+  "latency_s": 2.09,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates 150.0 USD to ad_117 in California under scope_1255. This fits the cost per outcome goal and meets the secondary limit of 10 percent.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"delivery_2203\",\n      \"varied\": [\n        \"ad_117\",\n        \"ad_118\"\n      ],\n      \"held_fixed\": [\n        \"California\",\n        \"scope_1255\",\n        \"Shop now\",\n        \"779.13 spend\"\n      ],\n      \"finding\": \"ad_117 achieved a lower cost per outcome of 4.72 compared to ad_118 at 6.44. Both arms meet the secondary limit, and ad_117 is funded.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Anker soundcore AeroClip 2 Clear calls, open ears.\",\n        \"JBL Soundgear Clips fit\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"California\",\n        \"scope_1255\",\n        \"Shop now\",\n        \"audience\",\n        \"region\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"decision_rule\": \"Select the arm with the lowest cost per outcome as long as the secondary rate stays at or below 10 percent.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_122\",\n      \"element\": \"copy\",\n      \"reference\": \"The world's clearest open-ear clip-on earbuds for calls, Mrwhosetheboss Tested.\",\n      \"proposed_change\": \"Test an influencer endorsement style referencing call clarity.\",\n      \"reason\": \"Peer ad ad_122 uses an authority endorsement to drive engagement.\",\n      \"source_id\": \"ad_122\"\n    }\n  ]\n}"
+}

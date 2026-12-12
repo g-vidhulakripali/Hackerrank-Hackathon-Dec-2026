@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_632",
+ "key": "a59b746837d071068226f70665063909",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1512,
+  "output_tokens": 445,
+  "thinking_tokens": 0,
+  "latency_s": 1.9,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan prioritizes ad_168 for the Greater London region to maximize outcomes within the scope cap. This decision is based on the superior cost per outcome of $4.44 compared to $9.61 for ad_75. Both variants maintain a dealer no-show rate below the 18% limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_632\",\n      \"varied\": [\n        \"Added an opening line to the existing ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Adding the opening line 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.' improved outcomes from 48 to 104 and reduced cost per outcome from $9.61 to $4.44. Both arms met the 18% dealer no-show limit, with ad_168 at 17.14% and ad_75 at 16.67%. The improvement is directly attributable to the added opening line.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_168\",\n      \"element\": \"opening line\",\n      \"reference\": \"Ask a participating dealer to book a Kangoo E-Tech electric test drive.\",\n      \"proposed_change\": \"Retain the opening line in all future creative for this campaign.\",\n      \"reason\": \"The addition of this line resulted in a significant increase in outcomes while maintaining the dealer no-show rate within the 18% limit.\",\n      \"source_id\": \"ad_168\"\n    }\n  ]\n}"
+}

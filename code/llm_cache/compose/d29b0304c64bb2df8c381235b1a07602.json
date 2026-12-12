@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_637",
+ "key": "d29b0304c64bb2df8c381235b1a07602",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1307,
+  "output_tokens": 566,
+  "thinking_tokens": 0,
+  "latency_s": 1.68,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Book Northeast Copilot rollout to signed cap. Compare mature workflow results and protect the verification limit. Sketch two-arm verification-message test, calculate affordability per arm, calculate shortfall against $25-per-arm minimum, and count one first workflow with verified output after attributed new installation.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comparison_mature_workflow\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"finding\": \"Ad_139 moved outcomes to 19 at cost of $4.21 per outcome with a 5% secondary rate, meeting the limit. Ad_142 moved outcomes to 22 at cost of $3.64 per outcome with an 8.33% secondary rate, failing the secondary limit. A single element cannot be credited because copy and CTA both changed.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\",\n        \"Turn merged PRs into release notes automatically. Schedule the GitHub Copilot app to summarize the week’s key changes and draft an update.\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"decision_rule\": \"Switch on cost_per_outcome and require workflow_verification_failure_rate to stay <= 6% after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\",\n      \"proposed_change\": \"Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\",\n      \"reason\": \"Meets verification limit.\",\n      \"source_id\": \"ad_139\"\n    }\n  ]\n}"
+}

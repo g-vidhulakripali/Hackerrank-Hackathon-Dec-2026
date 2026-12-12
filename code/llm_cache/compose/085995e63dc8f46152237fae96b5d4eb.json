@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_355",
+ "key": "085995e63dc8f46152237fae96b5d4eb",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1495,
+  "output_tokens": 610,
+  "thinking_tokens": 0,
+  "latency_s": 2.18,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates 130 USD to ad_187 for the Northeast GitHub exercise, fitting the cost_per_outcome objective while meeting the <= 12% workflow verification failure rate limit. Ad_187 achieved 120 outcomes at 3.55 USD per outcome with a 10.48% failure rate, outperforming ad_139.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_355\",\n      \"varied\": [\n        \"The caption adds “Verify the assigned workflow result before finishing the exercise.” before the original first sentence\"\n      ],\n      \"held_fixed\": [\n        \"Northeast region\",\n        \"scope scope_248\",\n        \"Download CTA\",\n        \"spend_usd 425.85\"\n      ],\n      \"finding\": \"arm_01 (ad_139): $425.85 spend, 65 qualifying outcomes, $6.55 per outcome; 10.87% workflow verification failure rate (30 of 276), meets the <= 12% limit. arm_02 (ad_187): $425.85 spend, 120 qualifying outcomes, $3.55 per outcome, pooled from 2 deliveries; 10.48% workflow verification failure rate (55 of 525), meets the <= 12% limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Verify the assigned workflow result before finishing the exercise.\",\n        \"Try the release-notes workflow in the GitHub Copilot app.\"\n      ],\n      \"varied\": [\n        \"opening line copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"Northeast region\",\n        \"Download CTA\",\n        \"dates\",\n        \"spend_usd 425.85\"\n      ],\n      \"decision_rule\": \"Select the arm with the lower cost_per_outcome, provided its workflow_verification_failure_rate stays <= 12% after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_187\",\n      \"element\": \"copy\",\n      \"reference\": \"Verify the assigned workflow result before finishing the exercise.\",\n      \"proposed_change\": \"Verify the assigned workflow result before finishing the exercise.\",\n      \"reason\": \"Improves verified completion and achieves a lower cost per outcome.\",\n      \"source_id\": \"ad_187\"\n    }\n  ]\n}"
+}

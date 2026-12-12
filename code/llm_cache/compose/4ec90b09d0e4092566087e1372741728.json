@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_274",
+ "key": "4ec90b09d0e4092566087e1372741728",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1298,
+  "output_tokens": 550,
+  "thinking_tokens": 0,
+  "latency_s": 1.63,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates 120 USD to ad_01 in New York City under scope_1202. This fits the primary objective of minimizing cost per outcome, achieving 6.3 USD per outcome while keeping the secondary rate at 9.09 percent below the 12 percent limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"delivery_2132\",\n      \"varied\": [\n        \"ad copy\",\n        \"ad variant\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"finding\": \"Ad ad_01 achieved 80 outcomes at 6.3 USD per outcome with a 9.09 percent secondary rate, while ad_05 achieved 60 outcomes at 8.4 USD per outcome with a 9.23 percent secondary rate. Both arms meet the secondary limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_01 copy Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.\",\n        \"ad_05 copy Anchoring furniture keeps homes safer Make your home safer Safer homes start here\"\n      ],\n      \"varied\": [\n        \"ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Choose the arm with the lower cost per outcome, provided the kit_eligibility_rejection_rate stays below 12 percent after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_01\",\n      \"element\": \"copy\",\n      \"reference\": \"Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.\",\n      \"proposed_change\": \"Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.\",\n      \"reason\": \"Ad_01 achieved a lower cost per outcome of 6.3 USD compared to ad_05.\",\n      \"source_id\": \"ad_01\"\n    }\n  ]\n}"
+}

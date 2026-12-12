@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_553",
+ "key": "70b56436719ee570b85c61e1bb44d5eb",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1264,
+  "output_tokens": 341,
+  "thinking_tokens": 0,
+  "latency_s": 1.55,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad 139 earns the next $130 because it delivers a lower cost per outcome than ad 140 while keeping the workflow verification failure rate within the 12% limit. The Northeast scope cap restricts further funding of ad_139 to $130.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_139_140\",\n      \"varied\": [\n        \"ad copy\",\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend\"\n      ],\n      \"finding\": \"Ad 139 achieved 84 outcomes at a cost per outcome of 4.6 and a secondary rate of 12%, while ad 140 achieved 64 outcomes at 6.03 cost per outcome and a 10% secondary rate; both arms meet the secondary limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"element\": \"ad copy\",\n      \"reference\": \"Try the release-notes workflow in the GitHub Copilot app.\",\n      \"proposed_change\": \"Try the release-notes workflow in the GitHub Copilot app.\",\n      \"reason\": \"Ad 139 wins on cost per outcome.\",\n      \"source_id\": \"ad_139\"\n    }\n  ]\n}"
+}

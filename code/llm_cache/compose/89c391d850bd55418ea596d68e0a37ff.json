@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_139",
+ "key": "89c391d850bd55418ea596d68e0a37ff",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1192,
+  "output_tokens": 218,
+  "thinking_tokens": 0,
+  "latency_s": 1.0,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Commit the last $160 today is not possible because ad_41 has a pending primary outcome and does not meet the requirement of at least 9 confirmed outcomes before funding an unproven option. Ad_42 is funded with $80 and meets the limit with a secondary rate of 7.41 percent against the 10 percent limit. The remaining $80 unallocated cannot be committed today.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_42\",\n      \"element\": \"ad copy\",\n      \"reference\": \"Share photos with your friends on different phones. See how Quick Share works on the Galaxy Z Fold8.\",\n      \"proposed_change\": \"Keep current copy\",\n      \"reason\": \"Meets the secondary limit and yields confirmed outcomes.\",\n      \"source_id\": \"ad_42\"\n    }\n  ]\n}"
+}

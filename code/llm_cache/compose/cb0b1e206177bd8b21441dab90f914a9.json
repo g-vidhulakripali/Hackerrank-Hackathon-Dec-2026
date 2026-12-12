@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_531",
+ "key": "cb0b1e206177bd8b21441dab90f914a9",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1489,
+  "output_tokens": 576,
+  "thinking_tokens": 0,
+  "latency_s": 2.24,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $140 to ad_177 for the US Eastern region to maximize outcomes. This decision follows the performance comparison where ad_177 achieved a lower cost per outcome of $4.11 compared to $8.21 for ad_107. Both variants remain well within the 2% live mode misrouting rate limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_531\",\n      \"varied\": [\n        \"Added an opening line to the existing ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"ad_177 outperformed ad_107 by doubling the outcomes (168 vs 84) and reducing cost per outcome from $8.21 to $4.11. Both arms met the secondary limit of <= 2% misrouting rate, with ad_177 at 1.18% and ad_107 at 0.99%. The improvement is credited to the added opening line.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_107\",\n        \"ad_177\"\n      ],\n      \"varied\": [\n        \"Opening line\"\n      ],\n      \"held_fixed\": [\n        \"US Eastern\",\n        \"Sign Up CTA\",\n        \"Payment Link workflow body copy\",\n        \"test mode offer\",\n        \"placement\",\n        \"dates\",\n        \"$689.7 spend\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome wins, provided the live mode misrouting rate remains <= 2%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_177\",\n      \"element\": \"Opening line\",\n      \"reference\": \"Open the assigned Payment Link in test mode before starting checkout.\",\n      \"proposed_change\": \"Retain the opening line in future creative to maintain the observed efficiency gain.\",\n      \"reason\": \"The addition of this specific instruction correlated with a 50% reduction in cost per outcome.\",\n      \"source_id\": \"ad_177\"\n    }\n  ]\n}"
+}

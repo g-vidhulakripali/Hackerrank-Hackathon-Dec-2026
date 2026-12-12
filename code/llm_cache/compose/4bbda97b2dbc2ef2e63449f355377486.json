@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_65",
+ "key": "4bbda97b2dbc2ef2e63449f355377486",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1254,
+  "output_tokens": 417,
+  "thinking_tokens": 0,
+  "latency_s": 1.58,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The discrepancy between scheduled announcements and final results stems from the two-channel publication failure rate, which tracks whether a workspace successfully confirms a cross-post on both assigned channels. Ad 58 is selected for the $135 allocation because it achieves a lower cost per outcome of 4.36 compared to 5.9 for Ad 61. Both ads remain within the 12% secondary limit for publication failures.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: US Eastern\",\n        \"scope: scope_347\",\n        \"spend_usd: 300.72\"\n      ],\n      \"finding\": \"Ad 58 achieved 69 outcomes at a cost of 4.36 per outcome, while Ad 61 achieved 51 outcomes at 5.9 per outcome. Both arms meet the secondary limit of 12% with failure rates of 9.38% and 9.3% respectively. Ad 58 is the superior performer for the primary objective.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Schedule a test post\\nOpen on the calendar\",\n      \"proposed_change\": \"Maintain current copy as it yields a lower cost per outcome.\",\n      \"reason\": \"Ad 58 outperformed Ad 61 in cost efficiency while maintaining a secondary failure rate of 9.38%, which is well within the 12% limit.\",\n      \"source_id\": \"ad_58\"\n    }\n  ]\n}"
+}

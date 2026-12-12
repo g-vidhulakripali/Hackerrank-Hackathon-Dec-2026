@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_57",
+ "key": "178662b40ca2b1f3e1729e5e1466cd53",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1333,
+  "output_tokens": 634,
+  "thinking_tokens": 0,
+  "latency_s": 2.03,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates 145 USD to ad_28 in scope_1085 for Dallas–Fort Worth, matching the scope cap. Ad_28 achieves a lower cost per outcome of 5.1 compared to ad_29 at 6.3 while maintaining a secondary rate of 6.67 percent, which satisfies the secondary limit of 10 percent. Therefore, ad_28 is funded as the optimal choice.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comparison_ad28_ad29\",\n      \"varied\": [\n        \"ad copy\",\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend\",\n        \"dates\"\n      ],\n      \"finding\": \"Ad_28 changed the copy to 'Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.' and CTA to 'Shop Now'. Both metrics moved per arm where ad_28 reached 84 outcomes at 5.1 cost per outcome and ad_29 reached 68 outcomes at 6.3 cost per outcome. Both arms meet the secondary limit of 10 percent at 6.67 percent. A single element cannot be credited because multiple elements changed.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.\",\n        \"Moving four lines to AT&T? Check which of your household's unlocked phones work with the offer before you switch.\"\n      ],\n      \"varied\": [\n        \"ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Switch on cost_per_outcome and require the secondary metric to stay within 10 percent after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"element\": \"ad copy\",\n      \"reference\": \"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.\",\n      \"proposed_change\": \"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.\",\n      \"reason\": \"Ad_28 achieved a lower cost per outcome than ad_29.\",\n      \"source_id\": \"ad_28\"\n    }\n  ]\n}"
+}

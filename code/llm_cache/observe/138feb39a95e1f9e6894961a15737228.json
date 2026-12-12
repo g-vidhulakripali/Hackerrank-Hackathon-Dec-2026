@@ -1,0 +1,22 @@
+{
+ "task": "observe",
+ "case_id": "case_226",
+ "key": "138feb39a95e1f9e6894961a15737228",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1151,
+  "output_tokens": 90,
+  "thinking_tokens": 0,
+  "latency_s": 1.98,
+  "fallbacks": [
+   "gemini:flash-lite-3.5"
+  ],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"on_screen_text\": [\n    \"RENAULT KANGOO E-TECH ELECTRIC\"\n  ],\n  \"visual_description\": \"A white Renault Kangoo E-Tech Electric van is parked on a paved surface between a green wall and a blue brick building under a clear blue sky.\",\n  \"product_or_action_shown\": \"Renault Kangoo E-Tech Electric van\"\n}"
+}

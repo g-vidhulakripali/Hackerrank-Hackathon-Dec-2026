@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_152",
+ "key": "a9ce7b6643716f9767f543aef69f8ef9",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1288,
+  "output_tokens": 359,
+  "thinking_tokens": 0,
+  "latency_s": 4.54,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget is allocated to ad_33 in Mumbai because it achieved a lower cost per outcome of 3.29 compared to 4.11 for ad_34. Both arms meet the secondary limit of 10 percent for the eligible case return rate. This plan maximizes outcomes within the 150 USD budget.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"case_152_comparison\",\n      \"varied\": [\n        \"ad_33\",\n        \"ad_34\"\n      ],\n      \"held_fixed\": [\n        \"region: Mumbai\",\n        \"scope: scope_1139\",\n        \"spend_usd: 328.55\"\n      ],\n      \"finding\": \"ad_33 outperformed ad_34 with a cost per outcome of 3.29 versus 4.11. Both arms met the secondary limit, with ad_33 at 6.06 percent and ad_34 at 6.82 percent.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"element\": \"copy\",\n      \"reference\": \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\",\n      \"proposed_change\": \"No change required.\",\n      \"reason\": \"The current copy is performing effectively within the confirmed scope.\",\n      \"source_id\": \"ad_33\"\n    }\n  ]\n}"
+}

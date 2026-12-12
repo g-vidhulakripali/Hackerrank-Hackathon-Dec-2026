@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_192",
+ "key": "bb475c8ecbad2c832b4b21c435aabbee",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1722,
+  "output_tokens": 586,
+  "thinking_tokens": 0,
+  "latency_s": 2.01,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"JBL has one California open-ear placement and funds ad_201 with a budget of $150.0. This selection achieves the lowest cost per outcome of $9.94 while meeting the secondary limit of <= 10% eligible soundgear clips return rate. The plan stays within the scope cap of $150.0.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_192\",\n      \"varied\": [\n        \"Use the ad catalog and the delivery playback window to verify the treatment\"\n      ],\n      \"held_fixed\": [\n        \"California\"\n      ],\n      \"finding\": \"arm_01 (ad_201): $685.71 spend, 69 qualifying outcomes, $9.94 per outcome; 6.35% eligible soundgear clips return rate (20 of 315), meets the <= 10% limit. arm_02 (ad_200): $685.71 spend, 51 qualifying outcomes, $13.45 per outcome; 6.67% eligible soundgear clips return rate (20 of 300), meets the <= 10% limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current running outdoors 00:35-00:36\",\n        \"varied running outdoors 00:35-00:36\"\n      ],\n      \"varied\": [\n        \"running outdoors visual detail\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Select the arm with the lowest cost per outcome, provided the eligible soundgear clips return rate stays <= 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_201\",\n      \"element\": \"visual_description\",\n      \"reference\": \"00:35–00:36\",\n      \"proposed_change\": \"A woman is running outside on a sunny day with clear blue skies, wearing workout gear and wireless earbuds.\",\n      \"reason\": \"This window shows the product context established in the winning ad variant.\",\n      \"source_id\": \"video-segment_563\"\n    }\n  ]\n}"
+}

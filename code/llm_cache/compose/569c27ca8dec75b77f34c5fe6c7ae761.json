@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_107",
+ "key": "569c27ca8dec75b77f34c5fe6c7ae761",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1487,
+  "output_tokens": 484,
+  "thinking_tokens": 0,
+  "latency_s": 2.78,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad 156 earns the next California booking with 168 outcomes at $3.47 per outcome because it outperforms Ad 41 while staying well within the 10 percent eligible fold8 return rate limit. The comparison isolates the added caption line, proving that adding the question yields better results. The plan allocates $160 to Ad 156 up to the scope cap.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_107\",\n      \"varied\": [\n        \"The caption adds “See what happens to your group chats when you switch to the Fold8.” before the original first sentence\"\n      ],\n      \"held_fixed\": [\n        \"Audience or region\",\n        \"Copy\",\n        \"CTA\",\n        \"Offer\",\n        \"Placement\",\n        \"Dates\",\n        \"Spend per arm\"\n      ],\n      \"finding\": \"arm_01 (ad_41): $582.48 spend, 80 qualifying outcomes, $7.28 per outcome; 8.7% eligible fold8 return rate (48 of 552), meets the <= 10% limit. arm_02 (ad_156): $582.48 spend, 168 qualifying outcomes, $3.47 per outcome, pooled from 2 deliveries; 8.55% eligible fold8 return rate (80 of 936), meets the <= 10% limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_156\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"See what happens to your group chats when you switch to the Fold8.\",\n      \"proposed_change\": \"See what happens to your group chats when you switch to the Fold8.\",\n      \"reason\": \"Carries forward the gain from the winning caption element tested in ab-test_107.\",\n      \"source_id\": \"ad_156\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_480",
+ "key": "b6fa549e6dd473909c4ce411e49532bd",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1160,
+  "output_tokens": 471,
+  "thinking_tokens": 0,
+  "latency_s": 1.51,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates 135 USD to ad_58 in US Eastern because it achieved a lower cost per outcome of 5.17 USD while meeting the secondary limit of 12%. Ad_58 yields 19.35 outcomes per 100 USD with a secondary rate of 8.75%.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"case_480\",\n      \"varied\": [\n        \"ad\",\n        \"region\",\n        \"scope\"\n      ],\n      \"held_fixed\": [\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad_58 in US Eastern achieved an outcome cost of 5.17 USD and a secondary rate of 8.75%, meeting the 12% secondary limit. Ad_61 in US Pacific achieved an outcome cost of 7.55 USD and a secondary rate of 9.21%, meeting the 12% secondary limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_58\",\n        \"ad_61\"\n      ],\n      \"varied\": [\n        \"ad\"\n      ],\n      \"held_fixed\": [\n        \"audience or region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"If cost_per_outcome is lower and secondary_rate_pct remains <= 12%, select the arm.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"element\": \"copy\",\n      \"reference\": \"Schedule a test post\\nOpen on the calendar\",\n      \"proposed_change\": \"Schedule a test post\",\n      \"reason\": \"Aligns with the winning ad variant copy.\",\n      \"source_id\": \"ad_58\"\n    }\n  ]\n}"
+}

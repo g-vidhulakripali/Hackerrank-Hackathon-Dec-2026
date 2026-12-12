@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_246",
+ "key": "8c9198266e25ac5fba9b5ea741b4af75",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1735,
+  "output_tokens": 616,
+  "thinking_tokens": 0,
+  "latency_s": 1.89,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad_207 is funded for the Northeast Cursor account because it achieves a lower cost per outcome of $11.27 compared to ad_206 at $15.26, while successfully meeting the secondary limit of <= 12% with a rate of 8.7%. Total allocated spend is 125 USD. Ad_207 can go live today.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_246\",\n      \"varied\": [\n        \"Use the ad catalog and the delivery playback window to verify the treatment\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend\"\n      ],\n      \"finding\": \"arm_01 (ad_207): $473.16 spend, 42 qualifying outcomes, $11.27 per outcome; 8.7% first exercise test failure rate (36 of 414), meets the <= 12% limit. arm_02 (ad_206): $473.16 spend, 31 qualifying outcomes, $15.26 per outcome; 8.96% first exercise test failure rate (36 of 402), meets the <= 12% limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current opening 00:02–00:03 with MacBook laptop visual\",\n        \"alternative video segment opening\"\n      ],\n      \"varied\": [\n        \"video segment opening\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Switch on cost_per_outcome and require first_exercise_test_failure_rate to stay within <= 12% after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_207\",\n      \"element\": \"visual detail\",\n      \"reference\": \"00:02–00:03\",\n      \"proposed_change\": \"A man in a dark sweater sits at a wooden desk with a MacBook laptop in front of him, talking to the camera in a brightly lit room with a chalkboard and framed art on the wall.\",\n      \"reason\": \"This rollout-ready creative segment yields the optimal cost per outcome.\",\n      \"source_id\": \"video-segment_593\"\n    }\n  ]\n}"
+}

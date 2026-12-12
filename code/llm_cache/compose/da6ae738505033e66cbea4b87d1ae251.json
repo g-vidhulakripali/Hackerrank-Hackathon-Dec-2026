@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_590",
+ "key": "da6ae738505033e66cbea4b87d1ae251",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1252,
+  "output_tokens": 416,
+  "thinking_tokens": 0,
+  "latency_s": 2.07,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget is allocated to ad_131 because it achieves a lower cost per outcome of 4.96 compared to 6.62 for ad_132. Ad_131 meets the secondary limit of 10% for the first sandbox publish failure rate, ensuring it remains within the client's quality constraints. This allocation maximizes the number of verified first sandbox campaigns published within the 120 USD budget.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: Texas\",\n        \"scope: scope_640\",\n        \"spend_usd: 397.12\"\n      ],\n      \"finding\": \"Ad_131 achieved 80 outcomes at a cost of 4.96 per outcome, while ad_132 achieved 60 outcomes at 6.62 per outcome. Both arms meet the secondary limit of 10% failure rate, with ad_131 at 10% and ad_132 at 8%. Ad_131 is the superior performer for the primary objective.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\",\n      \"proposed_change\": \"None required as this variant is the top performer.\",\n      \"reason\": \"This copy effectively drives the primary objective of verified first sandbox campaigns published.\",\n      \"source_id\": \"ad_131\"\n    }\n  ]\n}"
+}

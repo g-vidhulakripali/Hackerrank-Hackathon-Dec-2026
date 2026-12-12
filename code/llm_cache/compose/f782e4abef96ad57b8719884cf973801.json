@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_176",
+ "key": "f782e4abef96ad57b8719884cf973801",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1348,
+  "output_tokens": 505,
+  "thinking_tokens": 0,
+  "latency_s": 4.3,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $160 to ad_41 in California, which currently achieves the lowest cost per outcome at $6.18. Both ad_41 and ad_42 meet the secondary limit of 10% for the eligible_fold8_return_rate. Future spend should prioritize ad_41 as it remains the most efficient option for retained switcher orders.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_41_vs_ad_42_california\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"ad_41 achieved a lower cost per outcome of $6.18 compared to $8.43 for ad_42. Both arms meet the secondary limit, with ad_41 at 7.69% and ad_42 at 7.94%. No single element can be credited as the copy differs entirely.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_41\",\n        \"ad_44\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome wins, provided the secondary metric remains below 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_44\",\n      \"element\": \"copy\",\n      \"reference\": \"Your inner circle just got brighter. HiLight now glows with Google Messages and @WhatsApp 🔦\",\n      \"proposed_change\": \"Incorporate a specific feature benefit like the HiLight glow to test if highlighting specific app integration improves engagement.\",\n      \"reason\": \"The peer ad uses a specific feature-led hook which may improve engagement metrics compared to the current general switcher messaging.\",\n      \"source_id\": \"ad_44\"\n    }\n  ]\n}"
+}

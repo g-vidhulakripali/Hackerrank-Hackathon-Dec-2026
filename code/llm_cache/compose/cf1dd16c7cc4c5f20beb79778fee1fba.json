@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_353",
+ "key": "cf1dd16c7cc4c5f20beb79778fee1fba",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1394,
+  "output_tokens": 414,
+  "thinking_tokens": 0,
+  "latency_s": 1.84,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan funds ad_107 in US Eastern scope_867 with 70 USD and ad_108 in US Pacific scope_868 with 35 USD, leaving 35 USD unallocated. This fits the primary objective of minimizing cost per outcome by selecting the more efficient ad variant per market. Both funded arms meet the secondary limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_107_108_us_eastern\",\n      \"varied\": [\"ad_107\", \"ad_108\"],\n      \"held_fixed\": [\"region: US Eastern\", \"scope: scope_867\", \"spend_usd: 305.07\", \"dates: 2026-10-22\", \"CTA: Sign Up\", \"offer: None\"],\n      \"finding\": \"ad_107 achieved 48 outcomes at a cost per outcome of 6.36 USD, while ad_108 achieved 30 outcomes at 10.17 USD. Both arms meet the secondary limit. A single element can be credited because only the copy changed.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_107\",\n      \"element\": \"copy\",\n      \"reference\": \"Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.\",\n      \"proposed_change\": \"Keep copy as structured in ad_107\",\n      \"reason\": \"ad_107 produced a lower cost per outcome than ad_108 in US Eastern.\",\n      \"source_id\": \"ad_107\"\n    }\n  ]\n}"
+}

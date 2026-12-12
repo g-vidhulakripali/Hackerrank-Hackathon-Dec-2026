@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_07",
+ "key": "07ad4bebfe61dd2c50468c01f848c295",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 3006,
+  "output_tokens": 344,
+  "thinking_tokens": 0,
+  "latency_s": 1.44,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Approve Dallas–Fort Worth booking for ad_31 and Houston booking for ad_28 using the $200 available. These selections fit the cost per outcome objective while staying within the secondary limit. Ad_31 in Dallas–Fort Worth and ad_28 in Houston are funded up to their scope caps.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_31\",\n      \"element\": \"copy\",\n      \"reference\": \"Get a hold of this deal. Learn how to get AT&T unlimited starting at $25/mo per line for 4 lines when you bring your phone.\",\n      \"proposed_change\": \"Maintain current copy line regarding $25/mo per line for 4 lines\",\n      \"reason\": \"Ad_31 met the primary objective and secondary limit in Dallas–Fort Worth.\",\n      \"source_id\": \"ad_31\"\n    },\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"element\": \"copy\",\n      \"reference\": \"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.\",\n      \"proposed_change\": \"Maintain current copy line regarding bringing four eligible phones\",\n      \"reason\": \"Ad_28 met the primary objective and secondary limit in Houston.\",\n      \"source_id\": \"ad_28\"\n    }\n  ]\n}"
+}

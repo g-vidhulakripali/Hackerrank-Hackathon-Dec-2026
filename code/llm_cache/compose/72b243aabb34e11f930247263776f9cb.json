@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_536",
+ "key": "72b243aabb34e11f930247263776f9cb",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1764,
+  "output_tokens": 478,
+  "thinking_tokens": 0,
+  "latency_s": 2.12,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $140 to ad_205 for the US Eastern region. This selection is based on its superior cost per outcome of $7.87 compared to $10.65 for ad_204. Both arms met the secondary limit of a 2% live mode misrouting rate.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_536\",\n      \"varied\": [\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"ad_copy\",\n        \"spend_usd\",\n        \"region\",\n        \"scope\"\n      ],\n      \"finding\": \"ad_205 (Sign Up) outperformed ad_204 (Learn More) with 46 outcomes versus 34. Both arms maintained a 0% live mode misrouting rate, meeting the 2% limit. The change in CTA is credited for the performance difference.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current CTA Sign Up\",\n        \"varied CTA Learn More\"\n      ],\n      \"varied\": [\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"ad_copy\",\n        \"region\",\n        \"scope\",\n        \"spend_usd\",\n        \"placement\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome will be selected, provided the live mode misrouting rate remains below 2%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_205\",\n      \"element\": \"Stripe payment checkout screen\",\n      \"reference\": \"00:24–00:26\",\n      \"proposed_change\": \"Maintain the current checkout screen display showing 'LOCAL', 'PAYMENT', and 'METHODS'.\",\n      \"reason\": \"This segment is associated with the highest performing ad variant.\",\n      \"source_id\": \"video-segment_590\"\n    }\n  ]\n}"
+}

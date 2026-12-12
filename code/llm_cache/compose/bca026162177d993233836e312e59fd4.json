@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_75",
+ "key": "bca026162177d993233836e312e59fd4",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1305,
+  "output_tokens": 531,
+  "thinking_tokens": 0,
+  "latency_s": 1.75,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget allocates 130 USD to ad_55 in scope_1102 within the Northeast region. Ad_55 fits the cost_per_outcome goal at 12.58 USD and keeps the secondary rate at 16.98 percent, meeting the secondary limit of 20 percent.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_54_55\",\n      \"varied\": [\n        \"ad copy\",\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"audience or region\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"finding\": \"Ad_54 and ad_55 both achieve 40 outcomes at 503.2 USD spend with a cost per outcome of 12.58 USD. Ad_54 secondary rate is 17.74 percent and ad_55 secondary rate is 16.98 percent. Both arms meet the secondary limit of under or equal to 20 percent. A single element cannot be credited because multiple elements changed.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current copy with Learn More\",\n        \"current copy with Request a demo\"\n      ],\n      \"varied\": [\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"audience or region\",\n        \"copy\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Choose the arm with the lower cost_per_outcome once both arms settle, provided the secondary rate remains below or equal to 20 percent.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"element\": \"copy\",\n      \"reference\": \"Give Finance a clearer view of connected AI spend across supported providers with Ramp Token Spend Management. Explore it in a demo.\",\n      \"proposed_change\": \"Maintain the visual cue of the demo request text without modification.\",\n      \"reason\": \"Ensure the visual cue survives a refresh.\",\n      \"source_id\": \"ad_55\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_307",
+ "key": "1cf872514266a9ceb566ae7c689818c2",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1383,
+  "output_tokens": 646,
+  "thinking_tokens": 0,
+  "latency_s": 1.78,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates 160 USD total across California scope_480, choosing ad_41 and ad_42 up to their caps to maximize confirmed outcomes. Ad_41 achieves 190 outcomes at 5.48 USD per outcome with a 7.63 percent secondary rate, while ad_42 achieves 130 outcomes at 8.01 USD per outcome with a 7.41 percent secondary rate. Both arms meet the secondary limit of less than or equal to 10 percent.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_41_vs_ad_42\",\n      \"varied\": [\n        \"ad_41\",\n        \"ad_42\"\n      ],\n      \"held_fixed\": [\n        \"California\",\n        \"scope_480\"\n      ],\n      \"finding\": \"Ad_41 delivers 190 outcomes at 5.48 USD per outcome with a 7.63 percent secondary rate. Ad_42 delivers 130 outcomes at 8.01 USD per outcome with a 7.41 percent secondary rate. Both arms meet the secondary limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current copy 'Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.'\",\n        \"copy variant 'Share photos with your friends on different phones. See how Quick Share works on the Galaxy Z Fold8.'\"\n      ],\n      \"varied\": [\n        \"ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience California\",\n        \"region California\",\n        \"CTA Learn More\",\n        \"offer none\",\n        \"placement standard\",\n        \"dates 2026-03-26 to 2026-03-29\",\n        \"spend per arm 1041.5 USD\"\n      ],\n      \"decision_rule\": \"Choose the arm with the higher confirmed outcomes as long as its secondary rate remains below or equal to 10 percent after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\",\n      \"proposed_change\": \"Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\",\n      \"reason\": \"Ad_41 generates more outcomes than ad_42 while staying within the secondary limit.\",\n      \"source_id\": \"ad_41\"\n    }\n  ]\n}"
+}

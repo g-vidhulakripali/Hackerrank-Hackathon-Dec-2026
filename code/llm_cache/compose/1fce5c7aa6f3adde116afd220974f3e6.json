@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_637",
+ "key": "1fce5c7aa6f3adde116afd220974f3e6",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1080,
+  "output_tokens": 640,
+  "thinking_tokens": 0,
+  "latency_s": 2.04,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The Northeast Copilot rollout is booked for ad_139 up to the $120 ad cap to hit the objective under the budget limit. Comparing ad_139 and ad_142, ad_139 changed the copy and CTA, lowering outcomes from 22 to 19 while improving cost per outcome from $3.64 to $4.21 and meeting the secondary limit of <=6 percent at 5 percent versus 8.33 percent. Because multiple elements changed, a single element cannot be credited. The remaining $30 balance affords $15 per arm, falling $10 short of the $25-per-arm minimum.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"case_637\",\n      \"varied\": [\n        \"copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"spend\",\n        \"dates\",\n        \"placement\"\n      ],\n      \"finding\": \"ad_139 changed copy and CTA, moving outcomes from 22 to 19, cost per outcome from $3.64 to $4.21, and secondary rate from 8.33 percent to 5 percent. Only ad_139 meets the secondary limit. A single element cannot be credited because multiple elements changed.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\",\n        \"Turn merged PRs into release notes automatically. Schedule the GitHub Copilot app to summarize the week’s key changes and draft an update.\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"dates\",\n        \"placement\",\n        \"offer\",\n        \"CTA\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Choose the copy variant with the lowest cost per outcome, provided its workflow verification failure rate stays at or below 6 percent after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"element\": \"copy\",\n      \"reference\": \"Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\",\n      \"proposed_change\": \"Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\",\n      \"reason\": \"Meets the secondary verification failure rate limit.\",\n      \"source_id\": \"ad_139\"\n    }\n  ]\n}"
+}

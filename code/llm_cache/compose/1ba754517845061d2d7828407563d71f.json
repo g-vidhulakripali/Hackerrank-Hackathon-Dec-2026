@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_640",
+ "key": "1ba754517845061d2d7828407563d71f",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1507,
+  "output_tokens": 445,
+  "thinking_tokens": 0,
+  "latency_s": 1.64,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The Telugu ad copy (ad_189) outperformed the English version (ad_85) by delivering 196 outcomes compared to 98 at half the cost per outcome. Both versions met the 10% secondary limit for first-order delivery failure rates. The budget is allocated to the Telugu version to maximize outcomes within the scope cap.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_640\",\n      \"varied\": [\n        \"Primary ad copy language from English to Telugu\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"destination\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"The Telugu ad (ad_189) achieved 196 outcomes at $3.61 per outcome, while the English ad (ad_85) achieved 98 outcomes at $7.21 per outcome. Both arms met the 10% secondary limit with a 9.09% failure rate. The translation is credited for the improved outcome volume.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_189\",\n      \"element\": \"Primary ad copy\",\n      \"reference\": \"ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.\",\n      \"proposed_change\": \"Maintain current Telugu copy as it successfully increased outcome volume.\",\n      \"reason\": \"The Telugu copy resulted in 196 outcomes compared to 98 for the English version.\",\n      \"source_id\": \"ad_189\"\n    }\n  ]\n}"
+}

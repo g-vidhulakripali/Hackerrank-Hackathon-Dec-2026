@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_31",
+ "key": "28bb3173ca4047597f75054049c59066",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 3080,
+  "output_tokens": 406,
+  "thinking_tokens": 0,
+  "latency_s": 2.1,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The current plan funds ad_139 in the West Coast and Northeast regions to optimize cost per outcome while maintaining a workflow verification failure rate below the 6% limit. Ad_139 is the only variant that consistently meets the secondary limit across both funded cohorts. The Northeast region has a higher outcomes per 100 USD efficiency and can expand if additional budget is allocated.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"funded_cohort_comparison\",\n      \"varied\": [\n        \"region\"\n      ],\n      \"held_fixed\": [\n        \"ad_139\",\n        \"scope_cap\"\n      ],\n      \"finding\": \"In the West Coast cohort, ad_139 achieved a cost per outcome of 3.75 with a 5.88% failure rate. In the Northeast cohort, ad_139 achieved a cost per outcome of 3.06 with a 5.56% failure rate. Both arms meet the secondary limit of 6%. The Northeast cohort is more efficient at 32.69 outcomes per 100 USD compared to 26.67 in the West Coast.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"element\": \"on-screen text\",\n      \"reference\": \"00:01–00:03\",\n      \"proposed_change\": \"Maintain current text 'GITHUB COPILOT APP' and 'Put repetitive work on auto-repeat.'\",\n      \"reason\": \"This variant is the only one meeting the secondary limit in both funded regions.\",\n      \"source_id\": \"ad_139\"\n    }\n  ]\n}"
+}

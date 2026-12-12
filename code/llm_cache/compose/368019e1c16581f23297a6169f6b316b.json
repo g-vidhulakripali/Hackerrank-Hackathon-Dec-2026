@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_101",
+ "key": "368019e1c16581f23297a6169f6b316b",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1436,
+  "output_tokens": 367,
+  "thinking_tokens": 0,
+  "latency_s": 3.05,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates $135 to ad_101 in Los Angeles to optimize cost per outcome. Ad_101 is selected because it maintains a lower paid pickup cancellation rate of 5.17% compared to 5.88% for ad_102, both remaining well within the 8% limit. This allocation maximizes efficiency while adhering to scope caps.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_101_vs_ad_102\",\n      \"varied\": [\n        \"ad_variant\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"copy\",\n        \"spend\"\n      ],\n      \"finding\": \"Both ads achieved 161 outcomes at a cost of $4.40 per outcome. Ad_101 is preferred as it resulted in a lower cancellation rate of 5.17% versus 5.88% for ad_102. Both arms meet the secondary limit of 8%.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"element\": \"product_visual\",\n      \"reference\": \"still image\",\n      \"proposed_change\": \"Maintain the display of the Chagee tea'ramisu Matcha Latte drinks.\",\n      \"reason\": \"The current visual effectively highlights the layered ingredients, which aligns with the product focus.\",\n      \"source_id\": \"ad_101\"\n    }\n  ]\n}"
+}

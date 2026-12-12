@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_529",
+ "key": "521a79ce8bfdfca75afcc9c5959f4913",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1416,
+  "output_tokens": 363,
+  "thinking_tokens": 0,
+  "latency_s": 2.18,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan funds ad_93 in California and New York to minimize cost per outcome while maintaining the secondary return rate limit. Ad_93 outperformed ad_92 in California, and both regions remain within the 10% secondary limit. The budget is allocated to maximize outcomes within existing scope caps.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"california_ad_comparison\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: California\",\n        \"scope: scope_994\",\n        \"spend_usd: 637\"\n      ],\n      \"finding\": \"Ad_93 achieved a lower cost per outcome of 3.19 compared to 4.55 for ad_92. Both arms met the secondary limit of 10%, with ad_93 at 7.5% and ad_92 at 6.67%. Ad_93 is the winner.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"element\": \"copy\",\n      \"reference\": \"Get the gear not afraid to put in the work. Nike Air Monarch IV\",\n      \"proposed_change\": \"Maintain current copy as it yielded the lowest cost per outcome.\",\n      \"reason\": \"Ad_93 demonstrated superior efficiency in cost per outcome compared to ad_92.\",\n      \"source_id\": \"ad_93\"\n    }\n  ]\n}"
+}

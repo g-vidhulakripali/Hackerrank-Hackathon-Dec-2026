@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_81",
+ "key": "55457ce7e881b8905897715fc327493d",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1201,
+  "output_tokens": 502,
+  "thinking_tokens": 0,
+  "latency_s": 1.79,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget of $155 is fully allocated to ad_123 to maximize net contribution from retained Coastal Collection orders. This ad meets the primary objective and maintains a secondary return rate of 5.56%, which is below the 8% limit. Ad_124 is not funded as it has a higher cost per outcome and lower efficiency.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_123_vs_ad_124\",\n      \"varied\": [\n        \"ad_copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad_123 achieved 21 outcomes at a cost of 4.58 per outcome, while ad_124 achieved 12 outcomes at 8.01 per outcome. Both arms meet the secondary return rate limit of 8%. Ad_123 is the more efficient choice for net contribution.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_123\",\n        \"ad_124\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"cta\",\n        \"spend_usd\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome wins, provided the secondary return rate remains below 8%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.\",\n      \"proposed_change\": \"Maintain current copy as it is driving the highest outcomes per 100 USD at 21.84.\",\n      \"reason\": \"This variant is currently the most efficient for generating retained orders.\",\n      \"source_id\": \"ad_123\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_544",
+ "key": "27386c4f545e2859dc0546a56196c32d",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1153,
+  "output_tokens": 213,
+  "thinking_tokens": 0,
+  "latency_s": 1.24,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The unallocated budget of 150.0 USD can be used for retained Soundgear Clips orders before the next operating cutoff. This fits the primary objective of minimizing cost per outcome while keeping the secondary return rate below the 10 percent limit.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_117\",\n      \"element\": \"copy\",\n      \"reference\": \"Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\",\n      \"proposed_change\": \"Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\",\n      \"reason\": \"Retains the copy from the winning variant supporting retained Soundgear Clips orders.\",\n      \"source_id\": \"ad_117\"\n    }\n  ]\n}"
+}

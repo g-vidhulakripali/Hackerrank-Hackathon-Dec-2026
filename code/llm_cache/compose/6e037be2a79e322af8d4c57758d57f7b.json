@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_330",
+ "key": "6e037be2a79e322af8d4c57758d57f7b",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1421,
+  "output_tokens": 544,
+  "thinking_tokens": 0,
+  "latency_s": 2.15,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates 102 USD across Greater London and West Midlands to maximize outcomes under the cost per outcome objective. Ad ad_21 is funded in Greater London for 67 USD and ad_23 is funded in West Midlands for 35 USD, utilizing available room where delivery-level results support it. Both arms meet the secondary limit of 8 percent.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comparison_ad_21_ad_23\",\n      \"varied\": [\n        \"ad_21\",\n        \"ad_23\"\n      ],\n      \"held_fixed\": [\n        \"Greater London\",\n        \"scope_848\"\n      ],\n      \"finding\": \"ad_21 achieved a cost per outcome of 6.47 USD and a secondary rate of 4.08 percent. ad_23 achieved 11.32 USD and 5.26 percent. Both arms meet the secondary limit, and ad_21 wins on cost per outcome.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_21\",\n        \"ad_23\"\n      ],\n      \"varied\": [\n        \"ad\"\n      ],\n      \"held_fixed\": [\n        \"audience or region Greater London\",\n        \"copy What if you could send a free gift, in secret, to someone special? Look out for a poster near you…\",\n        \"CTA Learn More\",\n        \"offer free gift\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm 905.5 USD\"\n      ],\n      \"decision_rule\": \"Choose the ad variant with the lower cost per outcome, provided its secondary rate stays at or below 8 percent.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"element\": \"copy\",\n      \"reference\": \"What if you could send a free gift, in secret, to someone special? Look out for a poster near you…\",\n      \"proposed_change\": \"Keep copy as shown in ad_21\",\n      \"reason\": \"ad_21 delivers a lower cost per outcome than ad_23.\",\n      \"source_id\": \"ad_21\"\n    }\n  ]\n}"
+}

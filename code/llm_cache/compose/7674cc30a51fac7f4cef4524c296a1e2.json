@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_442",
+ "key": "7674cc30a51fac7f4cef4524c296a1e2",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1774,
+  "output_tokens": 401,
+  "thinking_tokens": 0,
+  "latency_s": 1.46,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates the available budget of $120 to ad_13 in Seattle for $62 and ad_12 in Boston for $58, meeting the secondary limit and maximizing expected first fulfilled app orders. This option fits the objective by utilizing the signed media plan options within the ad caps and budget constraints. Both funded options maintain secondary rates at or below the limits.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comparison_1\",\n      \"varied\": [\"ad_12\", \"ad_13\"],\n      \"held_fixed\": [\"region: Seattle\", \"scope: scope_293\", \"spend_usd: 105\", \"dates: current\", \"audience: all\", \"offer: default\", \"copy: ad_12 and ad_13 copy\", \"CTA: Install Now\", \"placement: default\"],\n      \"finding\": \"Comparing Seattle ad_12 and ad_13, ad_12 failed the secondary limit with 12.07% while ad_13 met the limit with 8%. Ad_12 outcomes moved from 30 to 23 for ad_13. Only ad_13 meets the secondary limit of <=10%.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"element\": \"visual_description\",\n      \"reference\": \"00:03–00:04\",\n      \"proposed_change\": \"A person holding a smartphone and keys outdoors on a sunny day.\",\n      \"reason\": \"Matches best video segment observations.\",\n      \"source_id\": \"video-segment_448\"\n    }\n  ]\n}"
+}

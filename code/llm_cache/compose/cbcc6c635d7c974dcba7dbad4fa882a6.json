@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_268",
+ "key": "cbcc6c635d7c974dcba7dbad4fa882a6",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 2035,
+  "output_tokens": 560,
+  "thinking_tokens": 0,
+  "latency_s": 1.81,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $130 to ad_203 for the Northeast region, as it achieved a lower cost per outcome of $6.55 compared to $8.92 for ad_202. Both arms met the secondary limit of 12% for workflow verification failure rates. This plan maximizes outcomes within the scope cap while maintaining performance stability.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_268\",\n      \"varied\": [\n        \"Ad creative variant\"\n      ],\n      \"held_fixed\": [\n        \"Region\",\n        \"Scope\",\n        \"Spend\",\n        \"CTA\",\n        \"Copy\"\n      ],\n      \"finding\": \"ad_203 outperformed ad_202 with 64 outcomes at $6.55 per outcome versus 47 outcomes at $8.92. Both arms met the secondary limit, with ad_203 at 8.16% and ad_202 at 8.2% failure rates. No single element can be credited as the creative variants differed in their full composition.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current opening 00:09-00:10\",\n        \"varied opening 00:11-00:12\"\n      ],\n      \"varied\": [\n        \"Video segment window\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Region\",\n        \"Copy\",\n        \"CTA\",\n        \"Offer\",\n        \"Placement\",\n        \"Dates\",\n        \"Spend\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome wins, provided the workflow verification failure rate remains below 12%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_203\",\n      \"element\": \"Video segment\",\n      \"reference\": \"00:11–00:12\",\n      \"proposed_change\": \"Maintain the 00:11-00:12 window showing the GitHub Copilot App interface.\",\n      \"reason\": \"This segment is associated with the winning ad_203 and demonstrates the release notes draft details.\",\n      \"source_id\": \"video-segment_569\"\n    }\n  ]\n}"
+}

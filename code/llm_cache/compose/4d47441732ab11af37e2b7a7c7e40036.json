@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_481",
+ "key": "4d47441732ab11af37e2b7a7c7e40036",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1155,
+  "output_tokens": 404,
+  "thinking_tokens": 0,
+  "latency_s": 1.37,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad 107 earns the next $140 because it achieved a lower cost per outcome of 3.73 USD compared to ad 108 at 5.06 USD. Both arms meet the secondary limit of less than or equal to 2 percent live-mode misrouting rate. The unallocated budget of 140 USD is assigned to ad 107 based on the primary objective of minimizing cost per outcome.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"case_481\",\n      \"varied\": [\n        \"ad_107\",\n        \"ad_108\"\n      ],\n      \"held_fixed\": [\n        \"region US Eastern\",\n        \"scope scope_572\",\n        \"CTA Sign Up\",\n        \"spend 283.2 USD\"\n      ],\n      \"finding\": \"Ad 107 achieved 76 outcomes at 3.73 USD per outcome with a 2 percent secondary rate, while ad 108 achieved 56 outcomes at 5.06 USD per outcome with a 0 percent secondary rate. Both meet the secondary limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_107\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.\",\n      \"proposed_change\": \"Keep current copy\",\n      \"reason\": \"Ad 107 met the primary objective with a lower cost per outcome.\",\n      \"source_id\": \"ad_107\"\n    }\n  ]\n}"
+}

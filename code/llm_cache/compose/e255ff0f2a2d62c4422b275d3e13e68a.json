@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_21",
+ "key": "e255ff0f2a2d62c4422b275d3e13e68a",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 2310,
+  "output_tokens": 571,
+  "thinking_tokens": 0,
+  "latency_s": 2.35,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan funds ad_92 in California and ad_94 in New York to minimize cost per outcome while maintaining return rates below the 10% limit. Ad_92 in California has a 4.12 percentage-point cushion, and ad_94 in New York has a 4.44 percentage-point cushion. These selections maximize efficiency within the $154 budget.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ny_ad_94_vs_ad_93\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"finding\": \"Ad_94 meets the secondary limit at 5.56% while ad_93 fails at 17.39%. Ad_94 is the superior choice for New York.\"\n    },\n    {\n      \"comparison_id\": \"ca_ad_92_vs_ad_96\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"finding\": \"Ad_92 meets the secondary limit at 5.88% while ad_96 fails at 18.18%. Ad_92 is the superior choice for California.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_94\",\n        \"ad_96\"\n      ],\n      \"varied\": [\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"copy\",\n        \"scope\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"decision_rule\": \"Select the arm with the lowest cost per outcome provided the return rate remains below 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_94\",\n      \"element\": \"cta\",\n      \"reference\": \"Shop Now\",\n      \"proposed_change\": \"Test CTA against See available sizes\",\n      \"reason\": \"Ad_94 is the winning ad for New York but requires validation of CTA impact on conversion.\",\n      \"source_id\": \"ad_94\"\n    }\n  ]\n}"
+}

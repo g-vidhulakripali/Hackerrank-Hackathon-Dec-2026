@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_413",
+ "key": "d5e582d0a60e93194334e6393e621bc1",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1336,
+  "output_tokens": 617,
+  "thinking_tokens": 0,
+  "latency_s": 2.31,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget allocates 160 USD to ad_127 in scope_1284 within the Northeast region. This plan fits the cost_per_outcome objective while meeting the secondary limit of under 10 percent. No past report is available by the cutoff to serve as a benchmark.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comparison_scope_1284\",\n      \"varied\": [\n        \"ad_127\",\n        \"ad_128\"\n      ],\n      \"held_fixed\": [\n        \"Northeast region\",\n        \"scope_1284\",\n        \"scope cap 160.0\",\n        \"dates\",\n        \"spend_usd 923.49\",\n        \"CTA Shop Now\"\n      ],\n      \"finding\": \"ad_127 delivered 198 outcomes at a cost per outcome of 4.66 USD and a secondary rate of 8.11 percent. ad_128 delivered 162 outcomes at a cost per outcome of 5.70 USD and a secondary rate of 7.81 percent. Both arms meet the secondary limit of 10 percent. A single element cannot be credited because multiple copy details changed.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_127\",\n        \"ad_128\"\n      ],\n      \"varied\": [\n        \"Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order.\",\n        \"Trying the HERSHEY’S Creme Bars? Start with Salted Caramel, or look for Affogato at a participating retailer.\"\n      ],\n      \"held_fixed\": [\n        \"Northeast\",\n        \"scope_1284\",\n        \"Shop Now\",\n        \"spend_usd 923.49\"\n      ],\n      \"decision_rule\": \"Select the ad variant that achieves the lowest cost_per_outcome, provided its secondary rate stays at or below 10 percent.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"element\": \"copy\",\n      \"reference\": \"Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order.\",\n      \"proposed_change\": \"Pick up an Affogato HERSHEY’’S Creme Bar on your next grocery order.\",\n      \"reason\": \"ad_127 achieved a lower cost per outcome than ad_128.\",\n      \"source_id\": \"ad_127\"\n    }\n  ]\n}"
+}

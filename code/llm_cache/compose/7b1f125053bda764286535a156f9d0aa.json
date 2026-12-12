@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_34",
+ "key": "7b1f125053bda764286535a156f9d0aa",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1204,
+  "output_tokens": 618,
+  "thinking_tokens": 0,
+  "latency_s": 2.29,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Seattle assigned the Starbucks spend to ad_13 under scope_125 with a budget of zero dollars. The comparison evaluates CTA clicks at the start of the current opening versus the later pickup-time selector. The proposed test will measure fulfilled first paid orders from new customers who installed after clicking the ad, while keeping the secondary uninstall rate within the limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comparison_opening_vs_pickup\",\n      \"varied\": [\n        \"opening CTA clicks per 100 playbacks at 00:00-00:03\",\n        \"CTA clicks per 100 playbacks at 00:04-00:08\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"finding\": \"Opening CTA clicks per 100 playbacks moved to 0.71, while the later pickup-time selector reached 5.28 CTA clicks per 100 playbacks. Both arms meet the secondary limit of under or equal to ten percent. A single element cannot be credited because multiple factors changed.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current opening 00:00-00:03\",\n        \"opens with the 00:04-00:08 pickup-time selector\"\n      ],\n      \"varied\": [\n        \"video opening window\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Select the arm that achieves the lowest cost per fulfilled first paid order from new customers who installed after clicking the ad, provided the seven_day_uninstall_rate stays at or below ten percent after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"element\": \"opening window\",\n      \"reference\": \"00:00-00:03\",\n      \"proposed_change\": \"opens with the 00:04-00:08 pickup-time selector showing 'Pickup time'\",\n      \"reason\": \"The later segment achieves higher CTA clicks per 100 playbacks than the current opening.\",\n      \"source_id\": \"video-segment_473\"\n    }\n  ]\n}"
+}

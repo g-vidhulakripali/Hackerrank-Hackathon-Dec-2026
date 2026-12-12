@@ -1,0 +1,22 @@
+{
+ "task": "compose",
+ "case_id": "case_282",
+ "key": "4120aa40d940391f15db5c76d28701ff",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1371,
+  "output_tokens": 350,
+  "thinking_tokens": 0,
+  "latency_s": 1.48,
+  "fallbacks": [
+   "gemini:flash-lite-3.5"
+  ],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget is allocated to ad_33 because it delivers a higher volume of outcomes per dollar compared to ad_34. Both ads meet the secondary limit for eligible case return rates. The plan prioritizes the higher efficiency ad within the Mumbai scope.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_33_vs_ad_34_mumbai\",\n      \"varied\": [\n        \"ad_id\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"ad_33 achieved 196 outcomes at 21.68 per 100 USD, while ad_34 achieved 154 outcomes at 17.03 per 100 USD. Both ads meet the secondary limit of 10 percent, with ad_33 at 7.63 percent and ad_34 at 7.25 percent.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"element\": \"copy\",\n      \"reference\": \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\",\n      \"proposed_change\": \"None\",\n      \"reason\": \"ad_33 is the current top performer for the Mumbai scope.\",\n      \"source_id\": \"ad_33\"\n    }\n  ]\n}"
+}

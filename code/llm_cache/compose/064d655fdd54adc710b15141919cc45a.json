@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_352",
+ "key": "064d655fdd54adc710b15141919cc45a",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1589,
+  "output_tokens": 535,
+  "thinking_tokens": 0,
+  "latency_s": 1.68,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan funds rollout placements for ad_28 in Dallas–Fort Worth and ad_29 in Houston up to their respective caps. The remaining $71 budget supports a test slot in Dallas–Fort Worth. The test is feasible within the $215 budget, though the estimated result date of 2026-03-27 falls after the 2026-03-15 decision deadline, meaning it cannot influence today's booking.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: Dallas–Fort Worth\",\n        \"scope: scope_299\",\n        \"spend_usd: 93\"\n      ],\n      \"finding\": \"ad_28 achieved a 7.55% failure rate, meeting the 10% limit, while ad_29 failed at 13.11%. ad_28 is the superior performer for the primary objective.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current copy: Bring four eligible phones\",\n        \"test copy: Bring one or more eligible phones\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: Dallas–Fort Worth\",\n        \"scope: scope_299\",\n        \"spend_usd: 32\",\n        \"dates: 2026-03-16 to 2026-03-27\"\n      ],\n      \"decision_rule\": \"Switch to the test copy if it achieves a lower cost_per_outcome than ad_28 while maintaining a secondary_metric failure rate <= 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Bring four eligible phones\",\n      \"proposed_change\": \"Bring one or more eligible phones\",\n      \"reason\": \"To qualify households with fewer than four eligible phones earlier in the funnel.\",\n      \"source_id\": \"ad_28\"\n    }\n  ]\n}"
+}

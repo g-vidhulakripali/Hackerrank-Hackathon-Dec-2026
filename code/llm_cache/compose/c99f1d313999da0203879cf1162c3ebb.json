@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_556",
+ "key": "c99f1d313999da0203879cf1162c3ebb",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1453,
+  "output_tokens": 506,
+  "thinking_tokens": 0,
+  "latency_s": 1.95,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan prioritizes ad_28 in Dallas–Fort Worth and ad_29 in Houston to minimize cost per outcome. Both selections meet the secondary limit of 10% for number transfer failure rates. The plan allocates $72 to Dallas–Fort Worth and $35 to Houston, utilizing the available scope caps.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: Dallas–Fort Worth\",\n        \"scope: scope_1015\",\n        \"spend_usd: 369.32\"\n      ],\n      \"finding\": \"ad_28 achieved a lower cost per outcome of 4.2 compared to 5.77 for ad_29. Both arms meet the secondary limit. ad_28 is credited for better performance in the Dallas–Fort Worth market.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_28\",\n        \"ad_29\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: Houston\",\n        \"scope: scope_1016\",\n        \"dates: 2026-03-12 to 2026-03-16\"\n      ],\n      \"decision_rule\": \"Select the ad with the lowest cost per outcome provided the number transfer failure rate remains below 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan.\",\n      \"proposed_change\": \"Maintain current copy as it is the top performer for four-line households.\",\n      \"reason\": \"ad_28 achieved 88 outcomes at a cost of 4.2 per outcome.\",\n      \"source_id\": \"ad_28\"\n    }\n  ]\n}"
+}

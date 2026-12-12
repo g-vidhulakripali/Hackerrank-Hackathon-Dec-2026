@@ -1,0 +1,20 @@
+{
+ "task": "observe",
+ "case_id": "case_32",
+ "key": "7a6dcc6e8552cb5239ed27010ddc2b98",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1124,
+  "output_tokens": 222,
+  "thinking_tokens": 0,
+  "latency_s": 1.05,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"on_screen_text\": [\n    \"CHAGEE\",\n    \"layered, creamy, indulgent\",\n    \"silky cap & cocoa dusting\",\n    \"tiramisu base\",\n    \"Da Hong Pao tea\",\n    \"tearamisu Da Hong Pao Milk tea with Cap\"\n  ],\n  \"visual_description\": \"An advertisement for CHAGEE featuring two polaroid-style photos on a light grey textured background. The larger photo shows a cup of Chagee milk tea with a cocoa dusting on top, and handwritten notes point to features like 'layered, creamy, indulgent', 'silky cap & cocoa dusting', and 'tiramisu base'. A smaller photo to the right shows a close-up swirl of tea labeled 'Da Hong Pao tea'. The bottom of the image has handwritten text reading 'tearamisu Da Hong Pao Milk tea with Cap'.\",\n  \"product_or_action_shown\": \"CHAGEE tearamisu Da Hong Pao Milk tea with Cap\"\n}"
+}

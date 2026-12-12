@@ -1,0 +1,20 @@
+{
+ "task": "interpret",
+ "case_id": "case_91",
+ "key": "60d21f2be6264340791823a80064bc34",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 293,
+  "output_tokens": 221,
+  "thinking_tokens": 0,
+  "latency_s": 1.15,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"asks\": [\n    \"Recommend a text-only A/B test for the workspace prompt\",\n    \"Fund approved rollout placements in US Eastern and US Pacific up to their caps\",\n    \"Assess a separate test slot in US Eastern using the remaining balance\",\n    \"Specify the comparison and justification for switching\",\n    \"Evaluate if budget and review date support the test\"\n  ],\n  \"wants_creative\": true,\n  \"wants_test\": true,\n  \"wants_peer\": false,\n  \"wants_booking_order\": false,\n  \"stress_extra_failures\": null,\n  \"min_outcomes\": null,\n  \"unit_values\": {},\n  \"shared_caps\": [],\n  \"test_pricing\": {\n    \"per_arm_usd\": 24,\n    \"one_time_fee_usd\": null,\n    \"result_needed_by\": null\n  },\n  \"named_ads\": []\n}"
+}

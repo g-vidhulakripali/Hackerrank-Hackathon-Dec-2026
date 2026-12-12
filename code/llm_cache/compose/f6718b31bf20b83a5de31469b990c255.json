@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_437",
+ "key": "f6718b31bf20b83a5de31469b990c255",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1465,
+  "output_tokens": 594,
+  "thinking_tokens": 0,
+  "latency_s": 2.96,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The current plan funds ad_127 in the Northeast region to meet the cost-per-outcome objective while staying within the 10% substitution rate limit. Ad_183 cannot be applied before the next flight because its secondary metric status is pending until 2026-05-13, which falls after the decision deadline.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_437\",\n      \"varied\": [\n        \"The caption opens with “Look for the Affogato Creme Bar in your retailer’s current stock.” The button reads “Shop Now”\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Ad_127 achieved 112 outcomes at $5.83 per outcome with an 8.79% substitution rate, meeting the 10% limit. Ad_183 achieved 184 outcomes at $3.55 per outcome, but the substitution rate is pending, preventing a final decision.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_127\",\n        \"ad_183\"\n      ],\n      \"varied\": [\n        \"caption opening\"\n      ],\n      \"held_fixed\": [\n        \"Northeast region\",\n        \"Shop Now CTA\",\n        \"grocery order offer\",\n        \"May 2026 dates\",\n        \"160 USD spend\"\n      ],\n      \"decision_rule\": \"Select the arm with the lowest cost per outcome, provided the featured bar substitution rate is <= 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_183\",\n      \"element\": \"caption opening\",\n      \"reference\": \"Look for the Affogato Creme Bar in your retailer’s current stock.\",\n      \"proposed_change\": \"Retain this opening if the substitution rate is confirmed <= 10% after 2026-05-13.\",\n      \"reason\": \"This variant yielded 184 outcomes at $3.55 per outcome compared to 112 outcomes at $5.83 for ad_127.\",\n      \"source_id\": \"ad_183\"\n    }\n  ]\n}"
+}

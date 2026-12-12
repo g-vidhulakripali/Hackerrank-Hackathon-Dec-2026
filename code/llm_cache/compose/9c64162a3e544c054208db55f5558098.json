@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_283",
+ "key": "9c64162a3e544c054208db55f5558098",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1346,
+  "output_tokens": 560,
+  "thinking_tokens": 0,
+  "latency_s": 1.77,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates 160 USD to ad_41 in California under scope_1210 to maximize outcomes within the scope cap. This fits the objective of optimizing cost per outcome while keeping the secondary metric below the 10 percent limit. Only evidence available by the cutoff counts, so pending results cannot change today's booking.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"delivery_2143\",\n      \"varied\": [\n        \"ad copy\",\n        \"primary outcome count\",\n        \"spend\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"CTA\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"finding\": \"ad_41 changed outcomes to 195 and cost per outcome to 6.92 USD, while ad_42 changed outcomes to 143 and cost per outcome to 9.44 USD. Both arms meet the secondary limit. A single element cannot be credited because multiple copy and performance elements changed.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\",\n        \"Share photos with your friends on different phones. See how Quick Share works on the Galaxy Z Fold8.\"\n      ],\n      \"varied\": [\n        \"ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Select the arm with the lower cost_per_outcome provided that eligible_fold8_return_rate remains <= 10 percent after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_44\",\n      \"element\": \"copy\",\n      \"reference\": \"Your inner circle just got brighter. HiLight now glows with Google Messages and @WhatsApp 🔦\",\n      \"proposed_change\": \"Your inner circle just got brighter. HiLight now glows with Google Messages and @WhatsApp 🔦\",\n      \"reason\": \"Test peer framing focused on inner circle connectivity to improve engagement.\",\n      \"source_id\": \"ad_44\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_237",
+ "key": "f0718e350e3fae4863a18de56779a41a",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1571,
+  "output_tokens": 373,
+  "thinking_tokens": 0,
+  "latency_s": 1.9,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad_23 is booked for the London placement with 135 USD under scope_1181 because it meets all primary and secondary limits. The secondary rate stays at 4.55 percent, well below the 8 percent limit. Ad_23 achieves 19.47 outcomes per 100 USD while satisfying the cost-per-outcome objective.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_ad23_ad21\",\n      \"varied\": [\n        \"ad_23\"\n      ],\n      \"held_fixed\": [\n        \"Greater London\",\n        \"scope_1181\",\n        \"spend_usd 554.64\"\n      ],\n      \"finding\": \"Both ad_21 and ad_23 achieved 108 outcomes with a cost of 5.14 USD per outcome. Ad_23 achieved a secondary rate of 4.55 percent compared to ad_21 at 5 percent. Both arms meet the secondary limit of under 8 percent.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"element\": \"on_screen_text\",\n      \"reference\": \"00:04–00:10\",\n      \"proposed_change\": \"Send a free gift secretly to someone special.\",\n      \"reason\": \"The wording must be retained for placements that work without sound.\",\n      \"source_id\": \"ad_23\"\n    }\n  ]\n}"
+}

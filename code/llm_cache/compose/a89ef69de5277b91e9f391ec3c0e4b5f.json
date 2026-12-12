@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_393",
+ "key": "a89ef69de5277b91e9f391ec3c0e4b5f",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1486,
+  "output_tokens": 573,
+  "thinking_tokens": 0,
+  "latency_s": 1.64,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates 120 USD to ad_144 under scope_129 in New York City. This fits the primary goal to optimize cost per outcome, achieving 3.57 USD per outcome while meeting the secondary limit of 12 percent with a rate of 10.89 percent.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_393\",\n      \"varied\": [\n        \"The CTA changed from “Learn More” to “See Details”\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"arm_01 (ad_01) had $464.45 spend, 60 qualifying outcomes, $7.74 per outcome, and a 10.71% kit eligibility rejection rate (45 of 420), meeting the <= 12% limit. arm_02 (ad_144) had $464.45 spend, 130 qualifying outcomes, $3.57 per outcome, and a 10.89% kit eligibility rejection rate (55 of 505), meeting the <= 12% limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current CTA Learn More\",\n        \"CTA See Details\"\n      ],\n      \"varied\": [\n        \"The CTA\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Select the arm with the lowest cost per outcome provided the kit eligibility rejection rate stays at or below 12 percent.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_144\",\n      \"element\": \"CTA\",\n      \"reference\": \"See Details\",\n      \"proposed_change\": \"See Details\",\n      \"reason\": \"Ad ad_144 achieved a lower cost per outcome of $3.57 compared to ad_01.\",\n      \"source_id\": \"ad_144\"\n    }\n  ]\n}"
+}

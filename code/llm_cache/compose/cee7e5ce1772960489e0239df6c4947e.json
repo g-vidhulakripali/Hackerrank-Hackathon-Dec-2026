@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_384",
+ "key": "cee7e5ce1772960489e0239df6c4947e",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1421,
+  "output_tokens": 502,
+  "thinking_tokens": 0,
+  "latency_s": 2.88,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates $125 to ad_92 in California, as it achieved a lower cost per outcome of $4.72 compared to ad_93. Both ads meet the secondary limit of 10% for the return rate. The budget is constrained by the scope cap for scope_1271.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_92_vs_ad_93_california\",\n      \"varied\": [\n        \"ad_copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"ad_92 outperformed ad_93 with a cost per outcome of $4.72 versus $6.43. Both arms meet the secondary limit of 10% return rate, with ad_92 at 6.25% and ad_93 at 7.35%. No single element can be credited as multiple copy and CTA variations were tested.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_92_copy_only\",\n        \"ad_93_copy_only\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"cta\",\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome wins, provided the secondary return rate remains below 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_95\",\n      \"element\": \"offer\",\n      \"reference\": \"Take up to 40% off select styles.\",\n      \"proposed_change\": \"Incorporate a specific discount offer into the Nike Air Monarch IV copy to drive engagement.\",\n      \"reason\": \"The peer ad uses a clear discount incentive to drive CTA clicks, which may improve the outcome rate.\",\n      \"source_id\": \"ad_95\"\n    }\n  ]\n}"
+}

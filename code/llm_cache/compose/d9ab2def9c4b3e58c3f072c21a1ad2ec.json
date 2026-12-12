@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_608",
+ "key": "d9ab2def9c4b3e58c3f072c21a1ad2ec",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1597,
+  "output_tokens": 391,
+  "thinking_tokens": 0,
+  "latency_s": 1.64,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates 145 USD to ad_29 in scope_1056 based on cost per outcome and eligibility. This fits the objective of minimizing cost per outcome while keeping the secondary metric within the limit. The decision meets the secondary limit of 10 percent.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_scope_1056\",\n      \"varied\": [\n        \"ad\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"In scope_1056, ad_29 achieved 156 outcomes with a cost per outcome of 4.94 USD and a secondary rate of 7.47 percent, whereas ad_28 achieved 78 outcomes with a cost per outcome of 9.88 USD and a secondary rate of 6.67 percent. Both arms meet the secondary limit. ad_29 is more efficient.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"element\": \"copy\",\n      \"reference\": \"Moving four lines to AT&T? Check which of your household's unlocked phones work with the offer before you switch.\",\n      \"proposed_change\": \"Moving four lines to AT&T? Check which of your household's unlocked phones work with the offer before you switch.\",\n      \"reason\": \"ad_29 delivered the most efficient qualified delivery for households with four active lines and completed ports.\",\n      \"source_id\": \"ad_29\"\n    }\n  ]\n}"
+}

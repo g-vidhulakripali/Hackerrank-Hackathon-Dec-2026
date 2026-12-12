@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_638",
+ "key": "9c052afcc92f8b7e5e2ca5af0c0b7512",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1751,
+  "output_tokens": 487,
+  "thinking_tokens": 0,
+  "latency_s": 1.52,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates the full $150 budget to ad_188 for the Nashik region. This ad outperformed ad_71 in cost per outcome while maintaining an invalid campaign code rate of 8.41%, which is within the 10% limit. The decision is authorized because ad_188 uses the correct regional language and the creative will be cropped to remove the incorrect store address.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_638\",\n      \"varied\": [\n        \"Primary ad copy language from English to Marathi\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"destination\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"The test isolated the impact of language on performance. ad_188 (Marathi) achieved 27 outcomes at $4.28 each, while ad_71 (English) achieved 16 outcomes at $7.23 each. Both arms met the secondary limit of 10% for invalid campaign code rates, with ad_188 at 8.41% and ad_71 at 9.17%.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_188\",\n      \"element\": \"store address\",\n      \"reference\": \"PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136\",\n      \"proposed_change\": \"Display only the top 76% of the image to crop out the incorrect address.\",\n      \"reason\": \"The current asset displays an address in Sambhajinagar, which does not match the Panchvati, Nashik location.\",\n      \"source_id\": \"ad_188\"\n    }\n  ]\n}"
+}

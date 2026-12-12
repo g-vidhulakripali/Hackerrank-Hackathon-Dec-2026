@@ -1,0 +1,20 @@
+{
+ "task": "observe",
+ "case_id": "case_241",
+ "key": "072faa1bc18bcbe01808ec8a3defe20a",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1140,
+  "output_tokens": 149,
+  "thinking_tokens": 0,
+  "latency_s": 2.01,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"on_screen_text\": [\n    \"POSTMAN\",\n    \"A faster way to tame API sprawl.\",\n    \"Platform engineering tips for a growing API footprint.\",\n    \"Read the guide\",\n    \"POSTMAN\",\n    \"Platform Engineering for Financial Services: From API Sprawl to Governed by Default\"\n  ],\n  \"visual_description\": \"An advertisement for Postman featuring the headline 'A faster way to tame API sprawl' and a graphic of a guide titled 'Platform Engineering for Financial Services: From API Sprawl to Governed by Default'.\",\n  \"product_or_action_shown\": \"Postman guide titled Platform Engineering for Financial Services\"\n}"
+}

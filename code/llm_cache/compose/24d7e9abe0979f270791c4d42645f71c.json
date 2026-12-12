@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_219",
+ "key": "24d7e9abe0979f270791c4d42645f71c",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1559,
+  "output_tokens": 577,
+  "thinking_tokens": 0,
+  "latency_s": 1.75,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates $130 to ad_13 in Seattle because it achieves a lower cost per outcome than ad_146. Both arms meet the secondary limit of a seven day uninstall rate under or equal to 10%.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_219\",\n      \"varied\": [\n        \"The caption adds “Choose a pickup time in the Starbucks app before you leave.” before the original first sentence\"\n      ],\n      \"held_fixed\": [\n        \"Region: Seattle\",\n        \"Scope: scope_137\"\n      ],\n      \"finding\": \"arm_01 (ad_13): $880.16 spend, 104 qualifying outcomes, $8.46 per outcome; 8.73% seven day uninstall rate (88 of 1008), meets the <= 10% limit. arm_02 (ad_146): $528.08 spend, 48 qualifying outcomes, $11 per outcome, excluded delivery_541; 8% seven day uninstall rate (32 of 400), meets the <= 10% limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current opening On a tight break?\",\n        \"opens with Choose a pickup time in the Starbucks app before you leave.\"\n      ],\n      \"varied\": [\n        \"The caption adds “Choose a pickup time in the Starbucks app before you leave.” before the original first sentence\"\n      ],\n      \"held_fixed\": [\n        \"audience or region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Switch on the primary metric cost_per_outcome and require the secondary metric seven_day_uninstall_rate to stay within its limit after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_146\",\n      \"element\": \"caption opening line\",\n      \"reference\": \"Choose a pickup time in the Starbucks app before you leave.\",\n      \"proposed_change\": \"Choose a pickup time in the Starbucks app before you leave.\",\n      \"reason\": \"Review the two delivery blocks behind the reported caption lift.\",\n      \"source_id\": \"ad_146\"\n    }\n  ]\n}"
+}

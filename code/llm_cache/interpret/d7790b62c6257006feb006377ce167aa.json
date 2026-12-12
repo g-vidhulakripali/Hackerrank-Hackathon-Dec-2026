@@ -1,0 +1,20 @@
+{
+ "task": "interpret",
+ "case_id": "case_02",
+ "key": "d7790b62c6257006feb006377ce167aa",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 250,
+  "output_tokens": 197,
+  "thinking_tokens": 0,
+  "latency_s": 1.13,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"asks\": [\n    \"Find the delivery source for the 30 Chicago kit requests\",\n    \"Check if the Chicago audience can be booked\",\n    \"Allocate the $171 budget between New York and Chicago\",\n    \"Explain why city name alone is an insufficient metric\",\n    \"Count each eligible wall-anchoring kit request once after fulfillment confirmation\"\n  ],\n  \"wants_creative\": false,\n  \"wants_test\": false,\n  \"wants_peer\": false,\n  \"wants_booking_order\": true,\n  \"stress_extra_failures\": null,\n  \"min_outcomes\": 1,\n  \"unit_values\": {},\n  \"shared_caps\": [],\n  \"test_pricing\": null,\n  \"named_ads\": [\n    \"New York\",\n    \"Chicago\"\n  ]\n}"
+}

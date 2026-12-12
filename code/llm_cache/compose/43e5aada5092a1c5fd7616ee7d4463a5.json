@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_522",
+ "key": "43e5aada5092a1c5fd7616ee7d4463a5",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1132,
+  "output_tokens": 232,
+  "thinking_tokens": 0,
+  "latency_s": 1.26,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"We commit the last $125 to ad_93 because its outcome status is confirmed with 10 outcomes, whereas ad_92 is pending. ad_93 meets the secondary limit of <=10% with a rate of 7.69%, leaving a limit cushion of 2.31 percentage points. Pending evidence for ad_92 cannot change today's booking because only evidence available by the cutoff counts.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"element\": \"copy\",\n      \"reference\": \"Get the gear not afraid to put in the work. Nike Air Monarch IV\",\n      \"proposed_change\": \"Keep the copy as Get the gear not afraid to put in the work. Nike Air Monarch IV\",\n      \"reason\": \"It achieves confirmed outcomes within the secondary limit.\",\n      \"source_id\": \"ad_93\"\n    }\n  ]\n}"
+}

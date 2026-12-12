@@ -1,0 +1,20 @@
+{
+ "task": "observe",
+ "case_id": "case_88",
+ "key": "1900772043d9b77a4fb1f5b643bb2a58",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1151,
+  "output_tokens": 63,
+  "thinking_tokens": 0,
+  "latency_s": 1.36,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"on_screen_text\": [],\n  \"visual_description\": \"A woman stands next to a white chest of drawers with open drawers filled with items, holding her hand out with two fingers raised.\",\n  \"product_or_action_shown\": \"chest of drawers\"\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "observe",
+ "case_id": "case_15",
+ "key": "db7e16fda89c58b3db30feebe3a3e348",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1151,
+  "output_tokens": 241,
+  "thinking_tokens": 0,
+  "latency_s": 1.37,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"on_screen_text\": [\n    \"INTRODUCING\",\n    \"BATTLE ROYALE\",\n    \"GAMBLING PROBLEM? CALL 1-800-GAMBLER or 877-8-HOPENY/text HOPENY (467369) (NY). Help is available for problem gambling. Call (888) 789-7777 or visit ccpg.org (CT). 18+ in most eligible states, but age varies by jurisdiction. Eligibility restrictions apply. Void where prohibited. See terms at draftkings.com.\",\n    \"DRAFT KINGS\",\n    \"NFL\",\n    \"Official Daily Fantasy Partner of the NFL\"\n  ],\n  \"visual_description\": \"A promotional graphic for DraftKings Battle Royale features the text 'INTRODUCING BATTLE ROYALE' in bold white and orange letters against a dark, textured background resembling scales. The DraftKings and NFL logos are displayed at the bottom along with mandatory gambling disclaimer text.\",\n  \"product_or_action_shown\": \"DraftKings Battle Royale\"\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_473",
+ "key": "1eaf7a8d9d57f142bdd20b75b64edfe7",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1128,
+  "output_tokens": 226,
+  "thinking_tokens": 0,
+  "latency_s": 1.42,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates unallocated spend of 155 USD to eligible ads that meet the secondary limit. Ad ad_37 achieves a lower cost per outcome of 8.06 USD while staying under the invalid estimate rate limit of 8 percent. Ad ad_38 is blocked because scope has no spend cap, and ad_37 is blocked because ad cap is zero.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_37\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Save on a new iPhone 18 Pro by trading in your Android phone.\",\n      \"proposed_change\": \"Save on a new iPhone 18 Pro by trading in your Android phone.\",\n      \"reason\": \"Meets the secondary limit with a secondary rate of 4.6 percent.\",\n      \"source_id\": \"ad_37\"\n    }\n  ]\n}"
+}

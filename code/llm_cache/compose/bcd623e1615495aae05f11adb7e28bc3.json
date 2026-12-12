@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_585",
+ "key": "bcd623e1615495aae05f11adb7e28bc3",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1444,
+  "output_tokens": 611,
+  "thinking_tokens": 0,
+  "latency_s": 1.95,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"We funded ad_118 in California with $75 and Florida with $35 because it achieved a lower cost per outcome while keeping the return rate below the secondary limit of 10%. This plan fits the primary objective to minimize cost per outcome within the available budget of $150 and scope caps. Evidence available by the cutoff supports these allocations.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comparison_117_118\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\",\n        \"dates\",\n        \"offer\",\n        \"CTA\",\n        \"placement\",\n        \"audience\"\n      ],\n      \"finding\": \"Ad_118 changed the copy from ad_117, resulting in a lower cost per outcome of 3.58 compared to 5.37 for ad_117. Both arms met the secondary limit, with ad_117 moving to 7.59% and ad_118 moving to 6.67%. A single element cannot be credited because multiple copy elements changed.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\",\n        \"Heading out for a walk or a workout? See how JBL Soundgear Clips sit on the ear in an everyday setting.\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Fund the arm with the lower cost per outcome provided its secondary rate stays below the 10% limit after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Heading out for a walk or a workout? See how JBL Soundgear Clips sit on the ear in an everyday setting.\",\n      \"proposed_change\": \"Heading out for a walk or a workout? See how JBL Soundgear Clips sit on the ear in an everyday setting.\",\n      \"reason\": \"Ad_118 achieved a lower cost per outcome than ad_117 while maintaining the secondary rate within the limit.\",\n      \"source_id\": \"ad_118\"\n    }\n  ]\n}"
+}

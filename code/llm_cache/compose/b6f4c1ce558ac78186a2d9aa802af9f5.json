@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_491",
+ "key": "b6f4c1ce558ac78186a2d9aa802af9f5",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1276,
+  "output_tokens": 373,
+  "thinking_tokens": 0,
+  "latency_s": 1.77,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates $120 to ad_132 in Texas because it achieved a lower cost per outcome of $3.56 compared to $7.13 for ad_131. Both ads meet the secondary limit of 10% for first sandbox publish failure rates. Ad_132 is the most efficient choice for verified sandbox campaign delivery.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_131_vs_ad_132_scope_964\",\n      \"varied\": [\n        \"ad_copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad_132 outperformed ad_131 with a cost per outcome of $3.56 versus $7.13. Both arms meet the secondary limit of 10% with failure rates of 7.14% and 7.85% respectively.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads\",\n      \"proposed_change\": \"None required as this variant is the current winner.\",\n      \"reason\": \"This copy achieved the lowest cost per outcome and meets all secondary limits.\",\n      \"source_id\": \"ad_132\"\n    }\n  ]\n}"
+}

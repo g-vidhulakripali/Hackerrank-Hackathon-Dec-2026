@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_565",
+ "key": "9267697181b60015a44ec95a5a44af44",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1487,
+  "output_tokens": 406,
+  "thinking_tokens": 0,
+  "latency_s": 2.39,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates $120 to ad_184 for the Texas region. This ad is selected because it achieved a lower cost per outcome of $5.6 compared to $11.2 for ad_131. Both ads meet the secondary limit of a 10% first sandbox publish failure rate.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_565\",\n      \"varied\": [\n        \"The caption adds “Create a draft in the sandbox, then publish your first test campaign.” before the original first sentence\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"ad_184 outperformed ad_131 by reducing cost per outcome from $11.2 to $5.6. Both arms meet the secondary limit, with ad_184 at 8.77% and ad_131 at 8.89% failure rates. The addition of the introductory sentence in ad_184 is credited for the improved performance.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_184\",\n      \"element\": \"copy\",\n      \"reference\": \"Create a draft in the sandbox, then publish your first test campaign.\",\n      \"proposed_change\": \"Maintain this introductory sentence as it correlates with higher outcomes per $100 USD.\",\n      \"reason\": \"This copy addition resulted in 17.86 outcomes per $100 USD compared to 8.93 for the version without it.\",\n      \"source_id\": \"ad_184\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "interpret",
+ "case_id": "case_177",
+ "key": "99f7d14bcff4af87ab5ba809de702743",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 232,
+  "output_tokens": 92,
+  "thinking_tokens": 0,
+  "latency_s": 2.33,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"asks\": [\n    \"Commit the last $125 today\",\n    \"Provide a plan for net contribution from retained eligible playsets\"\n  ],\n  \"wants_creative\": false,\n  \"wants_test\": false,\n  \"wants_peer\": false,\n  \"wants_booking_order\": false,\n  \"min_outcomes\": 11\n}"
+}

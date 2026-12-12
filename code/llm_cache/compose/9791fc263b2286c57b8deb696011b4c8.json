@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_243",
+ "key": "9791fc263b2286c57b8deb696011b4c8",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1341,
+  "output_tokens": 225,
+  "thinking_tokens": 0,
+  "latency_s": 1.37,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $155 to ad_123 in New York under scope_447 because it achieves the lowest cost per outcome of 5.05 USD. It fits the net_value objective by yielding 19.8 outcomes per 100 USD while keeping the secondary metric at 8 percent, meeting the 8 percent limit.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"element\": \"on_screen_text\",\n      \"reference\": \"still image\",\n      \"proposed_change\": \"Maintain the on-screen text Flex a cool hue, BOSE, and Sport Open Earbuds\",\n      \"reason\": \"ad_123 meets the limit and has a lower cost per outcome of 5.05 USD.\",\n      \"source_id\": \"ad_123\"\n    }\n  ]\n}"
+}

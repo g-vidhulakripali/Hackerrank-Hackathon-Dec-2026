@@ -1,0 +1,20 @@
+{
+ "task": "observe",
+ "case_id": "case_246",
+ "key": "26c796905f2711777fdf1918cdbbe8b0",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 3330,
+  "output_tokens": 75,
+  "thinking_tokens": 0,
+  "latency_s": 1.72,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"on_screen_text\": [],\n  \"visual_description\": \"A man in a dark sweater sits at a wooden desk with a laptop in front of him, talking to the camera in a brightly lit room with a chalkboard and framed art on the wall.\",\n  \"product_or_action_shown\": \"MacBook laptop\"\n}"
+}

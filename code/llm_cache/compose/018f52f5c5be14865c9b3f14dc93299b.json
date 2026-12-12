@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_516",
+ "key": "018f52f5c5be14865c9b3f14dc93299b",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1303,
+  "output_tokens": 265,
+  "thinking_tokens": 0,
+  "latency_s": 1.2,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan funds ad_11 with 125 USD for Twin Cities under scope_1325 because it meets the objective and complies with the secondary limit. Ad_11 achieves 2.94 percent against the 6 percent late_gift_fulfillment_rate limit. Only evidence available by the cutoff counts, so pending results cannot change today's booking.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"element\": \"ad copy\",\n      \"reference\": \"Listening. Remastered. Shop AirPods Max 2 and save 5% with Target Circle Card. Restrictions apply. See Target.com/CircleCard for details. Available at Target\",\n      \"proposed_change\": \"Listening. Remastered. Shop AirPods Max 2 and save 5% with Target Circle Card. Restrictions apply. See Target.com/CircleCard for details. Available at Target\",\n      \"reason\": \"Placement approval requires the shipped creative to use AirPods Max 2 creative.\",\n      \"source_id\": \"ad_11\"\n    }\n  ]\n}"
+}

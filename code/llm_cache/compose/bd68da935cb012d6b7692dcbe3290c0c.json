@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_196",
+ "key": "bd68da935cb012d6b7692dcbe3290c0c",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1447,
+  "output_tokens": 474,
+  "thinking_tokens": 0,
+  "latency_s": 1.43,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget is allocated to ad_170 in Atlanta up to the scope cap of $160.0, fitting the primary objective of minimizing cost per outcome while keeping the substitution rate under the 10% limit. Ad_170 achieves a cost per outcome of $5.1 with a 9.09% substitution rate, meeting all secondary limits. Evidence available by the cutoff confirms the current plan is optimal.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_196\",\n      \"varied\": [\n        \"Added an opening line to the existing ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"arm_01 (ad_81): $673.5 spend, 78 qualifying outcomes, $8.63 per outcome; 8.85% substitution rate (60 of 678), meets the <= 10% limit. arm_02 (ad_170): $673.5 spend, 132 qualifying outcomes, $5.1 per outcome; 9.09% substitution rate (48 of 528), meets the <= 10% limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_170\",\n      \"element\": \"opening line\",\n      \"reference\": \"Check grocery delivery for your ZIP code before building a basket.\",\n      \"proposed_change\": \"Keep the added opening line 'Check grocery delivery for your ZIP code before building a basket.'\",\n      \"reason\": \"Adding this line improved outcomes and lowered cost per outcome while keeping the substitution rate below the limit.\",\n      \"source_id\": \"ad_170\"\n    }\n  ]\n}"
+}

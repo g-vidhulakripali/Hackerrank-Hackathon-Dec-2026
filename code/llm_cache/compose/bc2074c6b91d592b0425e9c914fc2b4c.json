@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_409",
+ "key": "bc2074c6b91d592b0425e9c914fc2b4c",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1622,
+  "output_tokens": 554,
+  "thinking_tokens": 0,
+  "latency_s": 1.92,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates $120 to ad_213 for the New York City region. This ad is selected because it achieved a lower cost per outcome of $14.07 compared to $19.15 for ad_212, while maintaining a kit eligibility rejection rate of 8.82%, well within the 12% limit. This allocation maximizes confirmed eligible kit requests within the scope cap.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_409\",\n      \"varied\": [\n        \"ad_213\",\n        \"ad_212\"\n      ],\n      \"held_fixed\": [\n        \"New York City region\",\n        \"scope_1281\",\n        \"$689.43 spend\"\n      ],\n      \"finding\": \"ad_213 achieved 49 outcomes at $14.07 each with an 8.82% rejection rate. ad_212 achieved 36 outcomes at $19.15 each with a 9.8% rejection rate. Both arms meet the 12% secondary limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current still image\",\n        \"video demonstration\"\n      ],\n      \"varied\": [\n        \"visual content\"\n      ],\n      \"held_fixed\": [\n        \"New York City\",\n        \"scope_1281\",\n        \"copy: Check your dresser model before you request IKEA’s free wall-anchoring kit.\",\n        \"CTA: Learn More\",\n        \"spend: $120\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per confirmed eligible kit request wins, provided the kit eligibility rejection rate remains below 12%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_213\",\n      \"element\": \"visual\",\n      \"reference\": \"still image of a woman holding a power drill with a child playing nearby\",\n      \"proposed_change\": \"Replace the still image with a short video demonstration of the wall-anchoring process.\",\n      \"reason\": \"A video may better demonstrate the ease of installation and improve the conversion rate for confirmed kit requests.\",\n      \"source_id\": \"ad_213\"\n    }\n  ]\n}"
+}

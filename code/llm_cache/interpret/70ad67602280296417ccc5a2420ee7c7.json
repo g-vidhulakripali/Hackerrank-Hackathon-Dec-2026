@@ -1,0 +1,20 @@
+{
+ "task": "interpret",
+ "case_id": "case_500",
+ "key": "70ad67602280296417ccc5a2420ee7c7",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 335,
+  "output_tokens": 213,
+  "thinking_tokens": 0,
+  "latency_s": 1.07,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"asks\": [\n    \"Allocate remaining budget for next week\",\n    \"Propose a test for the second variant\",\n    \"Provide current rollout allocation\",\n    \"Recommend a comparison\"\n  ],\n  \"wants_creative\": true,\n  \"wants_test\": true,\n  \"wants_peer\": false,\n  \"wants_booking_order\": false,\n  \"stress_extra_failures\": null,\n  \"min_outcomes\": null,\n  \"unit_values\": {},\n  \"shared_caps\": [\n    {\n      \"ads\": [\n        \"ad_139\",\n        \"ad_140\"\n      ],\n      \"cap_usd\": 130\n    }\n  ],\n  \"test_pricing\": null,\n  \"named_ads\": [\n    \"ad_139\",\n    \"ad_140\"\n  ]\n}"
+}

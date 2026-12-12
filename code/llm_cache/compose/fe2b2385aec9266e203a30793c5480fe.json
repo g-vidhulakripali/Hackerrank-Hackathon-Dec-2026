@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_526",
+ "key": "fe2b2385aec9266e203a30793c5480fe",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1425,
+  "output_tokens": 536,
+  "thinking_tokens": 0,
+  "latency_s": 3.02,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates $65 to ad_97 in Colorado and $35 to ad_98 in Texas to optimize for cost per outcome. Ad_97 is selected for Colorado due to its lower cost per outcome of 5.87 compared to 10.27 for ad_98. Both arms meet the secondary limit of 10% for the seven-day uninstall rate.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: Colorado\",\n        \"scope: scope_990\",\n        \"spend_usd: 903.87\"\n      ],\n      \"finding\": \"Ad_97 achieved 154 outcomes at a cost of 5.87 per outcome, while ad_98 achieved 88 outcomes at 10.27 per outcome. Both arms meet the secondary limit. Ad_97 is the superior performer for the primary metric.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_97\",\n        \"ad_98\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: Colorado\",\n        \"scope: scope_990\",\n        \"dates: 2026-10-15\",\n        \"spend_usd: 903.87\"\n      ],\n      \"decision_rule\": \"Select the ad with the lowest cost per outcome, provided the seven-day uninstall rate remains below 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.\",\n      \"proposed_change\": \"Maintain current copy as it yielded 17.04 outcomes per 100 USD.\",\n      \"reason\": \"Ad_97 outperformed ad_98 in the Colorado market.\",\n      \"source_id\": \"ad_97\"\n    }\n  ]\n}"
+}

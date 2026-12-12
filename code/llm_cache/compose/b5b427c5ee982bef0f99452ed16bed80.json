@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_519",
+ "key": "b5b427c5ee982bef0f99452ed16bed80",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1362,
+  "output_tokens": 479,
+  "thinking_tokens": 0,
+  "latency_s": 2.08,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates $140 to ad_24 in scope_984 to maximize cost-efficient outcomes. This selection is based on the lowest cost per outcome of 2.73 and a secondary failure rate of 6.35%, which remains well within the 8% limit. Other scopes were excluded due to lack of spend caps or eligibility.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"scope_984_vs_scope_985\",\n      \"varied\": [\n        \"scope\"\n      ],\n      \"held_fixed\": [\n        \"ad_24\",\n        \"region\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Scope 984 achieved 138 outcomes at 2.73 cost per outcome, while scope 985 achieved 90 outcomes at 4.18 cost per outcome. Both meet the secondary limit, but scope 984 is more efficient.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_24\",\n        \"ad_25\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"spend_usd\",\n        \"scope_cap\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome wins, provided the failed_guide_delivery_rate remains below 8%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"element\": \"copy\",\n      \"reference\": \"Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.\",\n      \"proposed_change\": \"Test a version focusing on specific platform engineering pain points to improve conversion.\",\n      \"reason\": \"This copy is currently driving the most efficient outcomes in the United States.\",\n      \"source_id\": \"ad_24\"\n    }\n  ]\n}"
+}

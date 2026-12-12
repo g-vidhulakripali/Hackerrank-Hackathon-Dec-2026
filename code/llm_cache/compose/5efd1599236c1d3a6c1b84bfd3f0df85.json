@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_244",
+ "key": "5efd1599236c1d3a6c1b84bfd3f0df85",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1475,
+  "output_tokens": 620,
+  "thinking_tokens": 0,
+  "latency_s": 1.8,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad ad_150 is funded with 140 USD under scope_146 to minimize cost per outcome. It fits the goal by achieving 3.1 USD per outcome while keeping the failed guide delivery rate at 6.84 percent, which satisfies the <= 8 percent limit. This allocation respects the scope cap limit of 140 USD.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_244\",\n      \"varied\": [\n        \"The CTA changed from “Download” to “Learn More”\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"arm_01 (ad_24): $484.32 spend, 72 qualifying outcomes, $6.73 per outcome; 7.45% failed guide delivery rate (28 of 376), meets the <= 8% limit. arm_02 (ad_150): $484.32 spend, 156 qualifying outcomes, $3.1 per outcome; 6.84% failed guide delivery rate (40 of 585), meets the <= 8% limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current opening with CTA “Download”\",\n        \"opens with the CTA “Learn More”\"\n      ],\n      \"varied\": [\n        \"The CTA changed from “Download” to “Learn More”\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"total arm spend\"\n      ],\n      \"decision_rule\": \"Select the arm with the lower cost_per_outcome provided its secondary_metric stays within the <= 8% secondary_limit_pct after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_150\",\n      \"element\": \"cta\",\n      \"reference\": \"Learn More\",\n      \"proposed_change\": \"Change CTA to “Learn More”\",\n      \"reason\": \"Ad ad_150 achieved a lower cost per outcome of $3.1 compared to ad_24 at $6.73.\",\n      \"source_id\": \"ab-test_244\"\n    }\n  ]\n}"
+}

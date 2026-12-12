@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_581",
+ "key": "17431c3f5a440085a2a1a34f4beb8a87",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1258,
+  "output_tokens": 528,
+  "thinking_tokens": 0,
+  "latency_s": 1.76,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad 67 is funded under the placement review with a spend of 145 USD, meeting the cost per outcome goal and staying under the secondary limit. Ad 67 achieves a cost per outcome of 4.48 USD with a secondary rate of 5 percent, which satisfies the secondary limit of less than or equal to 8 percent. Only evidence available by the cutoff counts today.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_67_vs_ad_68\",\n      \"varied\": [\n        \"ad copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend\",\n        \"dates\"\n      ],\n      \"finding\": \"Ad 67 and ad 68 both achieved a cost per outcome of 4.48 USD and outcomes of 136, but ad 67 achieved a lower secondary rate of 5 percent compared to ad 68 at 6 percent. Both arms meet the secondary limit of less than or equal to 8 percent.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"retailer availability first\",\n        \"festive montage first\"\n      ],\n      \"varied\": [\n        \"sequence of retailer availability and festive montage\"\n      ],\n      \"held_fixed\": [\n        \"audience or region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Choose the arm with the lower cost per outcome, provided the secondary metric stays within the secondary limit after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"element\": \"copy\",\n      \"reference\": \"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\",\n      \"proposed_change\": \"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\",\n      \"reason\": \"Ad 67 achieves a lower secondary rate than ad 68 while maintaining the same cost per outcome.\",\n      \"source_id\": \"ad_67\"\n    }\n  ]\n}"
+}

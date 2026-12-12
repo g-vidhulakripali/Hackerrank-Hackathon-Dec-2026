@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_505",
+ "key": "155956f45760f7f69bb22fe2768a2dbf",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1433,
+  "output_tokens": 565,
+  "thinking_tokens": 0,
+  "latency_s": 2.02,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates 110 USD across approved markets based on cost per outcome and scope caps. Ad 117 is funded in California with 75 USD, and ad 118 is funded in Florida with 35 USD. Both arms meet the secondary limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_1\",\n      \"varied\": [\n        \"ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"finding\": \"Ad 117 achieved a cost per outcome of 3.62 with a secondary rate of 7.59 pct. Ad 118 achieved a cost per outcome of 5.44 with a secondary rate of 6.67 pct. Both arms meet the secondary limit of 10 pct.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Current ad_117 copy: Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\",\n        \"ad_118 copy: Heading out for a walk or a workout? See how JBL Soundgear Clips sit on the ear in an everyday setting.\"\n      ],\n      \"varied\": [\n        \"ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Select the arm with the lower cost per outcome, provided its secondary rate stays at or below 10 pct.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_117\",\n      \"element\": \"ad copy\",\n      \"reference\": \"Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\",\n      \"proposed_change\": \"Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\",\n      \"reason\": \"Ad 117 delivers a lower cost per outcome than ad 118 in California.\",\n      \"source_id\": \"ad_117\"\n    }\n  ]\n}"
+}

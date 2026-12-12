@@ -1,0 +1,20 @@
+{
+ "task": "interpret",
+ "case_id": "case_158",
+ "key": "ed27a8a95a3f91531983d0f2537ed2f6",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 288,
+  "output_tokens": 176,
+  "thinking_tokens": 0,
+  "latency_s": 0.86,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"asks\": [\n    \"Maximize contribution from retained eligible units\",\n    \"Determine which product should lead\"\n  ],\n  \"wants_creative\": false,\n  \"wants_test\": false,\n  \"wants_peer\": false,\n  \"wants_booking_order\": true,\n  \"stress_extra_failures\": null,\n  \"min_outcomes\": null,\n  \"unit_values\": {\n    \"ad_123\": 22,\n    \"ad_124\": 25\n  },\n  \"shared_caps\": [],\n  \"test_pricing\": null,\n  \"named_ads\": [\n    \"ad_123\",\n    \"ad_124\"\n  ]\n}"
+}

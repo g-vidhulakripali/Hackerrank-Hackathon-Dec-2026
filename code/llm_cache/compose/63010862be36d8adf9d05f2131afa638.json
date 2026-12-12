@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_314",
+ "key": "63010862be36d8adf9d05f2131afa638",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1324,
+  "output_tokens": 500,
+  "thinking_tokens": 0,
+  "latency_s": 1.81,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget is allocated to ad_139 in the Northeast region to optimize cost per outcome. This decision prioritizes the lower cost per outcome of 4.53 while maintaining a workflow verification failure rate of 10.53%, which is within the 12% limit. Past campaign data cannot change today's booking as only evidence available by the cutoff counts.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: Northeast\",\n        \"scope: scope_1235\",\n        \"spend_usd: 290.04\"\n      ],\n      \"finding\": \"ad_139 achieved a lower cost per outcome of 4.53 compared to 6.04 for ad_140. Both arms meet the secondary limit of 12%. The comparison isolates the ad copy change.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_139\",\n        \"ad_140\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: Northeast\",\n        \"scope: scope_1235\",\n        \"spend_usd: 290.04\"\n      ],\n      \"decision_rule\": \"Select the ad with the lowest cost per outcome provided the workflow verification failure rate remains below 12%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\",\n      \"proposed_change\": \"Maintain current copy as it yielded a lower cost per outcome.\",\n      \"reason\": \"The current copy is performing better than the alternative in the Northeast region.\",\n      \"source_id\": \"ad_139\"\n    }\n  ]\n}"
+}

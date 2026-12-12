@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_263",
+ "key": "0a251c65d37e3a57300d58647c33f30e",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1159,
+  "output_tokens": 344,
+  "thinking_tokens": 0,
+  "latency_s": 1.98,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The current plan prioritizes ad_61 due to its confirmed outcome status and cost efficiency. Ad_58 remains pending and cannot inform today's booking. We will maintain the current allocation until ad_58 settles to ensure data integrity.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"case_263_comparison\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"cta\"\n      ],\n      \"finding\": \"Ad_61 is confirmed with 44 outcomes at a cost of 7.16 per outcome and a failure rate of 10.11 percent, which meets the 12 percent limit. Ad_58 is pending with a failure rate of 10.32 percent. No single element can be credited as the copy differs significantly between variants.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"element\": \"copy\",\n      \"reference\": \"Open on the scheduled post preview\\nScheduling checklist\",\n      \"proposed_change\": \"Retain current copy as it is associated with the confirmed outcome leader.\",\n      \"reason\": \"Ad_61 meets the secondary limit and provides a confirmed cost per outcome of 7.16.\",\n      \"source_id\": \"ad_61\"\n    }\n  ]\n}"
+}

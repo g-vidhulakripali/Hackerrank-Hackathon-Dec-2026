@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_01",
+ "key": "88b2e4221d75a0a948d26a040fd13d99",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1963,
+  "output_tokens": 635,
+  "thinking_tokens": 0,
+  "latency_s": 2.05,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates $110 to ad_13 in Seattle and $55 to ad_12 in Boston, totaling $165 out of the $180 budget. This fits the cost per outcome objective while keeping the secondary metric within the <= 10.0% limit. The pending Seattle text result cannot change today's booking because only evidence available by the cutoff counts.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_01\",\n      \"varied\": [\n        \"The attachment changed from video to text only\"\n      ],\n      \"held_fixed\": [\n        \"copy\",\n        \"CTA label\",\n        \"offer\",\n        \"audience\",\n        \"placement\",\n        \"delivery dates\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"arm_01 (ad_13): $72 spend, 12 qualifying outcomes, $6 per outcome; 12% seven day uninstall rate (3 of 25), misses the <= 10% limit. arm_02 (ad_12): $72 spend, 8 qualifying outcomes, $9 per outcome; 4% seven day uninstall rate (1 of 25), meets the <= 10% limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current opening 00:00-00:03\",\n        \"opens with the 00:03-00:04 phone shot\"\n      ],\n      \"varied\": [\n        \"opening window timestamp\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Choose the arm with the lower cost per outcome, provided the seven day uninstall rate stays <= 10.0% after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"element\": \"opening-shot\",\n      \"reference\": \"00:00–00:03\",\n      \"proposed_change\": \"opens with the 00:03-00:04 phone shot\",\n      \"reason\": \"The video segment window 00:03–00:04 has a CTA clicks per 100 playbacks of 5.22, compared to 1.19 for the opening window 00:00–00:03.\",\n      \"source_id\": \"video-segment_02\"\n    }\n  ]\n}"
+}

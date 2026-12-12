@@ -1,0 +1,20 @@
+{
+ "task": "interpret",
+ "case_id": "case_218",
+ "key": "f92f782d7ceff6885dbf258b59a35436",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 212,
+  "output_tokens": 92,
+  "thinking_tokens": 0,
+  "latency_s": 0.81,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\"asks\": [\"Determine which creative earns the next $160\"], \"wants_creative\": true, \"wants_test\": false, \"wants_peer\": false, \"wants_booking_order\": false, \"stress_extra_failures\": null, \"min_outcomes\": null, \"unit_values\": {}, \"shared_caps\": [], \"test_pricing\": null, \"named_ads\": []}"
+}

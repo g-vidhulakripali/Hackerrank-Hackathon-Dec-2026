@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_71",
+ "key": "c71dd0c515a67ed38d857d7fcc4feee1",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1720,
+  "output_tokens": 626,
+  "thinking_tokens": 0,
+  "latency_s": 1.88,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"We can buy version ad_201 based on California open-ear placement data meeting the cost-per-outcome objective and secondary limit. The plan funds ad_201 with $150. ad_201 yields a lower cost per outcome while keeping the return rate below the 10 percent limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_71\",\n      \"varied\": [\n        \"Use the ad catalog and the delivery playback window to verify the treatment\"\n      ],\n      \"held_fixed\": [\n        \"audience or region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"finding\": \"arm_01 (ad_200): $685.71 spend, 51 qualifying outcomes, $13.45 per outcome; 6.67% eligible soundgear clips return rate (20 of 300), meets the <= 10% limit. arm_02 (ad_201): $685.71 spend, 69 qualifying outcomes, $9.94 per outcome; 6.35% eligible soundgear clips return rate (20 of 315), meets the <= 10% limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current opening 00:00-00:03\",\n        \"opens with the 00:03-00:04 phone shot\"\n      ],\n      \"varied\": [\n        \"Use the ad catalog and the delivery playback window to verify the treatment\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"cost_per_outcome must be lower and eligible_soundgear_clips_return_rate must stay within its limit after both arms settle\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_201\",\n      \"element\": \"running outdoors\",\n      \"reference\": \"00:35–00:36\",\n      \"proposed_change\": \"A woman is running outside on a sunny day with clear blue skies, wearing workout gear and wireless earbuds.\",\n      \"reason\": \"Shows how JBL Soundgear Clips sit on the ear during an everyday workout.\",\n      \"source_id\": \"video-segment_560\"\n    }\n  ]\n}"
+}

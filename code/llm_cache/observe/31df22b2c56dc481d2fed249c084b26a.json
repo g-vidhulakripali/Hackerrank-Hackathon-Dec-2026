@@ -1,0 +1,20 @@
+{
+ "task": "observe",
+ "case_id": "case_376",
+ "key": "31df22b2c56dc481d2fed249c084b26a",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 3367,
+  "output_tokens": 211,
+  "thinking_tokens": 0,
+  "latency_s": 3.25,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"on_screen_text\": [\n    \"Pay with link\",\n    \"Or\",\n    \"Email\",\n    \"email@example.com\",\n    \"Payment method\",\n    \"Card\",\n    \"AU BECS Direct Debit\",\n    \"WeChat\",\n    \"Alipay\",\n    \"After submission you will be redirected to securely complete your payment.\",\n    \"LOCAL\",\n    \"PAYMENT\",\n    \"METHODS.\",\n    \"Continue with Alipay\",\n    \"Powered by stripe\",\n    \"Terms\",\n    \"Privacy\"\n  ],\n  \"visual_description\": \"A digital payment interface shows a selection of payment methods including Card, AU BECS Direct Debit, WeChat, and Alipay. A cursor clicks on the 'Continue with Alipay' button while a black text box cycles through the words 'LOCAL', 'PAYMENT', and 'METHODS'.\",\n  \"product_or_action_shown\": \"Stripe payment checkout screen\"\n}"
+}

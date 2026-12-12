@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_78",
+ "key": "808e45fbf92a2fb8b60031ba21bb8f21",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1619,
+  "output_tokens": 659,
+  "thinking_tokens": 0,
+  "latency_s": 2.02,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $125 to ad_219 under scope_1104 in California, funded because it delivers 17.95 outcomes per $100 and a cost per outcome of $5.57. Both ad_218 and ad_219 meet the secondary limit of <= 10% eligible air monarch iv return rate. Ad_219 achieves a 7.02% return rate while ad_218 achieves 7.14%.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_78\",\n      \"varied\": [\n        \"Use the served ad catalog and export to verify the treatment\"\n      ],\n      \"held_fixed\": [\n        \"California\",\n        \"scope_1104\",\n        \"same offer\",\n        \"same placement\",\n        \"same CTA\"\n      ],\n      \"finding\": \"arm_01 (ad_218): $518.14 spend, 69 qualifying outcomes, $7.51 per outcome; 7.14% eligible air monarch iv return rate (23 of 322), meets the <= 10% limit. arm_02 (ad_219): $518.14 spend, 93 qualifying outcomes, $5.57 per outcome; 7.02% eligible air monarch iv return rate (28 of 399), meets the <= 10% limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current opening with the side profile view of a white Nike Air Monarch sneaker with navy blue accents\",\n        \"variant opening with the updated shoe still\"\n      ],\n      \"varied\": [\n        \"shoe still presentation\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"cost_per_outcome must improve on the winning arm, and the eligible_air_monarch_iv_return_rate must stay within the <= 10% secondary limit after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_219\",\n      \"element\": \"visual_description\",\n      \"reference\": \"A side profile view of a white Nike Air Monarch sneaker with navy blue accents, set against a plain white background.\",\n      \"proposed_change\": \"Match the current handoff to the actual shoe still before choosing a budget plan.\",\n      \"reason\": \"Preserves the approved SKU presentation for the retailer inventory reservation.\",\n      \"source_id\": \"ad_219\"\n    }\n  ]\n}"
+}

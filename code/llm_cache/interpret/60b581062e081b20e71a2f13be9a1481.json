@@ -1,0 +1,20 @@
+{
+ "task": "interpret",
+ "case_id": "case_315",
+ "key": "60b581062e081b20e71a2f13be9a1481",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 236,
+  "output_tokens": 89,
+  "thinking_tokens": 0,
+  "latency_s": 0.67,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"asks\": [\n    \"Commit the last $150 today\",\n    \"Create a plan for retained Soundgear Clips orders\"\n  ],\n  \"wants_creative\": false,\n  \"wants_test\": false,\n  \"wants_peer\": false,\n  \"wants_booking_order\": false,\n  \"min_outcomes\": 9\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_134",
+ "key": "6fa79905f9b195c144ef6c5863e6cc3a",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1482,
+  "output_tokens": 422,
+  "thinking_tokens": 0,
+  "latency_s": 1.37,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget allocates 135 USD to ad_148 in Greater London, as it achieves a lower cost per outcome of 3.37 USD compared to ad_21. This selection satisfies the objective of optimizing cost per outcome while keeping the secondary metric within the 8% limit. Both arms meet the secondary limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_134\",\n      \"varied\": [\n        \"The CTA changed from “Learn More” to “See Details”\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"arm_01 (ad_21): $506.16 spend, 66 qualifying outcomes, $7.67 per outcome; 7.27% rejected eligible area claim rate (48 of 660), meets the <= 8% limit. arm_02 (ad_148): $506.16 spend, 150 qualifying outcomes, $3.37 per outcome; 6.54% rejected eligible area claim rate (42 of 642), meets the <= 8% limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_148\",\n      \"element\": \"CTA\",\n      \"reference\": \"See Details\",\n      \"proposed_change\": \"See Details\",\n      \"reason\": \"Improves confirmed free-gift claims.\",\n      \"source_id\": \"ad_148\"\n    }\n  ]\n}"
+}

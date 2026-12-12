@@ -1,0 +1,20 @@
+{
+ "task": "observe",
+ "case_id": "case_207",
+ "key": "78028975c797458da67248577bf02855",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1151,
+  "output_tokens": 92,
+  "thinking_tokens": 0,
+  "latency_s": 6.6,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"on_screen_text\": [\n    \"Cut the bull$pend.\",\n    \"Linked in\"\n  ],\n  \"visual_description\": \"A man in a red sweater and dark trousers is lounging in a large, uniquely shaped green chair while looking at a laptop. He has his legs propped up on the back of the chair.\",\n  \"product_or_action_shown\": \"LinkedIn\"\n}"
+}

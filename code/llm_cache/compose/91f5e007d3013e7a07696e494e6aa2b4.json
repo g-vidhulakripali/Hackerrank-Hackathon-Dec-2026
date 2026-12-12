@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_211",
+ "key": "91f5e007d3013e7a07696e494e6aa2b4",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1617,
+  "output_tokens": 381,
+  "thinking_tokens": 0,
+  "latency_s": 1.82,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $125 to ad_51 in scope_770, which delivers the highest efficiency at 23.18 outcomes per $100. This selection maximizes net contribution while maintaining a late gift delivery rate of 4.55%, well below the 8% limit. All other scopes are either ineligible or less efficient for the primary objective.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"scope_770_ad_comparison\",\n      \"varied\": [\n        \"ad_50\",\n        \"ad_51\"\n      ],\n      \"held_fixed\": [\n        \"region: Northeast\",\n        \"scope: scope_770\",\n        \"spend_usd: 1570.38\"\n      ],\n      \"finding\": \"Ad_51 is the winner with 364 outcomes and a cost per outcome of 4.31, compared to 182 outcomes and 8.63 for ad_50. Both arms meet the secondary limit of 8%.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"element\": \"copy\",\n      \"reference\": \"Set the scene for a new story with the Calico Critters Country Home playset.\",\n      \"proposed_change\": \"Maintain current copy as it aligns with the highest performing ad variant.\",\n      \"reason\": \"Ad_51 achieved the highest efficiency in scope_770.\",\n      \"source_id\": \"ad_51\"\n    }\n  ]\n}"
+}

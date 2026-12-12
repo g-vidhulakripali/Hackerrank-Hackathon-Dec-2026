@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_05",
+ "key": "9ee985d4bca3b4bf4820da96969706d1",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 3596,
+  "output_tokens": 197,
+  "thinking_tokens": 0,
+  "latency_s": 1.25,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates the budget across the selected placements within the scope caps to optimize the primary objective of cost per outcome. Ad ad_21 is funded in the West Midlands with 87 USD and ad_23 is funded in Greater London with 74 USD, keeping secondary metrics within the required limit. This fits the goal while respecting the budget and limits.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"element\": \"on_screen_text\",\n      \"reference\": \"Cadbury Secret Santa Postal Service\",\n      \"proposed_change\": \"Cadbury Secret Santa Postal Service\",\n      \"reason\": \"Matches the observed video segment details.\",\n      \"source_id\": \"video-segment_58\"\n    }\n  ]\n}"
+}

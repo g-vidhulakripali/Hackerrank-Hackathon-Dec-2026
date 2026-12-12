@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_247",
+ "key": "308859650c1f9ae07d7c8a340a788d51",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1373,
+  "output_tokens": 233,
+  "thinking_tokens": 0,
+  "latency_s": 1.19,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates a total of 120 USD across ad_131 and ad_132 in Texas to maximize confirmed outcomes while keeping the secondary rate at or below the 10 percent limit. Ad_131 is limited by ad cap at 53 USD and ad_132 is limited by scope cap at 67 USD. Both candidates meet the secondary limit.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"element\": \"copy\",\n      \"reference\": \"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\",\n      \"proposed_change\": \"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\",\n      \"reason\": \"Retain copy to maintain performance under the secondary rate limit.\",\n      \"source_id\": \"ad_131\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_131",
+ "key": "6b6be88b17c500f959685a4521ee78cd",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1525,
+  "output_tokens": 538,
+  "thinking_tokens": 0,
+  "latency_s": 1.8,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates 125 USD to ad_09 in Twin Cities under scope_1125, maximizing confirmed outcomes while keeping the secondary metric below the 6 percent limit. Ad_09 meets the secondary limit with a secondary rate of 2.7 percent, yielding 24.53 outcomes per 100 USD. This budget fits the client's objective of max_confirmed_outcomes under the scope cap.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_01\",\n      \"varied\": [\"ad_09\", \"ad_11\"],\n      \"held_fixed\": [\"Twin Cities\", \"scope_1125\", \"dates\", \"spend per arm\"],\n      \"finding\": \"Ad_09 achieved 200 outcomes at 4.08 USD per outcome with a 2.7 percent secondary rate, while ad_11 achieved 160 outcomes at 5.10 USD per outcome with a 4.0 percent secondary rate. Both arms meet the secondary limit. A single element cannot be credited because multiple creative and copy elements differ.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\"ad_09\", \"ad_11\"],\n      \"varied\": [\"Apple Watch Series 12 versus AirPods Max 2\"],\n      \"held_fixed\": [\"audience or region Twin Cities\", \"copy\", \"CTA Shop Now\", \"offer save 5% with Target Circle Card\", \"placement\", \"dates\", \"spend per arm 815.2 USD\"],\n      \"decision_rule\": \"Select the arm with higher outcomes if both arms maintain a secondary rate below 6 percent after settling.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_10\",\n      \"element\": \"copy\",\n      \"reference\": \"When you give a Garmin, they get new ways to track their health and wellness. And new reasons for holiday joy. Garmin fēnix 8 Smartwatch.\",\n      \"proposed_change\": \"Incorporate holiday-focused wellness gifting copy similar to When you give a Garmin, they get new ways to track their health and wellness.\",\n      \"reason\": \"The peer creative successfully highlights wellness and holiday joy to drive engagement.\",\n      \"source_id\": \"peer_ads\"\n    }\n  ]\n}"
+}

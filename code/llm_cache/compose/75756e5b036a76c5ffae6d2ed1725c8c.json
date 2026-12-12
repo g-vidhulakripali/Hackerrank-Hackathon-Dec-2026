@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_498",
+ "key": "75756e5b036a76c5ffae6d2ed1725c8c",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1177,
+  "output_tokens": 442,
+  "thinking_tokens": 0,
+  "latency_s": 1.83,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates the remaining budget to ad_68, which has confirmed outcomes and meets the secondary limit. Ad_67 remains pending and cannot be funded until it reaches 11 confirmed outcomes. This approach prioritizes proven performance while maintaining the secondary metric below the 8% limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_67_vs_ad_68\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad_68 is confirmed with 13 outcomes and a 5.41% secondary rate. Ad_67 is pending with a 6.25% secondary rate. Both meet the 8% secondary limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_67\",\n        \"ad_68\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\",\n        \"cta\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost_per_outcome wins, provided the secondary_metric remains <= 8%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.\",\n      \"proposed_change\": \"Maintain current copy as it is associated with confirmed outcomes.\",\n      \"reason\": \"This copy is currently driving confirmed fulfilled orders.\",\n      \"source_id\": \"ad_68\"\n    }\n  ]\n}"
+}

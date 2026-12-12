@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_201",
+ "key": "537420730d5c51d0eb90b78442352570",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1434,
+  "output_tokens": 382,
+  "thinking_tokens": 0,
+  "latency_s": 1.44,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan prioritizes ad_41 in California and ad_42 in Texas to maximize retained switcher orders within the $160 budget. Ad_41 is selected for California due to its lower cost per outcome of $5.55 compared to ad_42. Both selections meet the secondary limit of 10% for the eligible_fold8_return_rate.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: California\",\n        \"scope: scope_760\",\n        \"spend_usd: 1242.56\"\n      ],\n      \"finding\": \"Ad_41 achieved 224 outcomes at $5.55 per outcome, while ad_42 achieved 128 outcomes at $9.71 per outcome. Both arms meet the secondary limit. Ad_41 is the superior performer for the primary objective.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\",\n      \"proposed_change\": \"Maintain current copy for California market.\",\n      \"reason\": \"Ad_41 demonstrates a lower cost per outcome of $5.55 compared to ad_42.\",\n      \"source_id\": \"ad_41\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_576",
+ "key": "299d90fc34526762e38fdd48b31c99d6",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1175,
+  "output_tokens": 542,
+  "thinking_tokens": 0,
+  "latency_s": 1.99,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates sixty-seven dollars to ad_61 in the US Pacific region to pursue outcomes under the cost per outcome objective. Ad_58 is blocked because its ad cap is zero. The secondary failure rate limit of twelve percent is respected by both arms.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_ad_58_vs_ad_61\",\n      \"varied\": [\n        \"ad_58\",\n        \"ad_61\"\n      ],\n      \"held_fixed\": [\n        \"budget\"\n      ],\n      \"finding\": \"ad_58 achieved ninety-five outcomes at a cost per outcome of four point nine dollars with a secondary rate of eight point seven five percent. ad_61 achieved sixty-five outcomes at seven point one seven dollars with a secondary rate of nine point two one percent. Both arms meet the secondary limit of twelve percent. Multiple elements changed, so no single element can be credited.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Schedule a test post Open on the calendar\",\n        \"Schedule a test post Open on the scheduled post preview Scheduling checklist\"\n      ],\n      \"varied\": [\n        \"Open on the scheduled post preview Scheduling checklist\"\n      ],\n      \"held_fixed\": [\n        \"US Pacific\",\n        \"Schedule a test post\",\n        \"Schedule a test post\",\n        \"Schedule a test post\",\n        \"Schedule a test post\",\n        \"US Pacific\",\n        \"2026-04-08 to 2026-04-11\",\n        \"sixty-seven dollars\"\n      ],\n      \"decision_rule\": \"Select the arm with the lower cost per outcome provided the secondary two channel publication failure rate remains at or below twelve percent.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"element\": \"copy\",\n      \"reference\": \"Schedule a test post\\nOpen on the scheduled post preview\\nScheduling checklist\",\n      \"proposed_change\": \"Schedule a test post\\nOpen on the scheduled post preview\\nScheduling checklist\",\n      \"reason\": \"Used in the funded ad variant ad_61.\",\n      \"source_id\": \"ad_61\"\n    }\n  ]\n}"
+}

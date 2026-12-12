@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_458",
+ "key": "fb86c5c26060798e8c91e4b2ab136511",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1533,
+  "output_tokens": 449,
+  "thinking_tokens": 0,
+  "latency_s": 1.72,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan prioritizes ad_159 in the Northeast region to maximize net contribution, as it achieved 161 outcomes compared to 98 for ad_50. Both variants remain well within the 8% late gift delivery rate limit. The proposed creative edit is already live in the winning variant and can be applied to future flights.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_458\",\n      \"varied\": [\n        \"The caption opens with “Check when the Cozy Cottage playset can arrive before ordering.” The button reads “Shop now”\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"ad_159 outperformed ad_50 with 161 outcomes versus 98, reducing cost per outcome from $7.43 to $4.52. Both arms meet the 8% secondary limit, with ad_159 at 7.08% and ad_50 at 7.14%. The addition of the delivery check prompt is credited for the improved performance.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_159\",\n      \"element\": \"Opening copy\",\n      \"reference\": \"Check when the Cozy Cottage playset can arrive before ordering.\",\n      \"proposed_change\": \"Maintain the current opening copy as it is the winning variant.\",\n      \"reason\": \"This copy resulted in a higher volume of retained eligible playset orders while maintaining a late delivery rate of 7.08%, which is below the 8% limit.\",\n      \"source_id\": \"ad_159\"\n    }\n  ]\n}"
+}

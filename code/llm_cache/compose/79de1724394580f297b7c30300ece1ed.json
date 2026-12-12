@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_37",
+ "key": "79de1724394580f297b7c30300ece1ed",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1420,
+  "output_tokens": 377,
+  "thinking_tokens": 0,
+  "latency_s": 1.62,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $65 to Colorado under scope_655 and $35 to Texas under scope_656, funding ad_98 in both regions. Ad_98 is chosen because it achieves a lower cost per outcome than ad_97 while meeting the secondary limit of <=10%.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_ad_97_ad_98_colorado\",\n      \"varied\": [\n        \"ad_97\",\n        \"ad_98\"\n      ],\n      \"held_fixed\": [\n        \"Colorado\",\n        \"scope_655\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"finding\": \"Ad_98 changed the copy from ad_97, moving outcomes per 100 USD from 8.42 to 14.74 and cost per outcome from 11.88 to 6.79. Both arms meet the secondary limit, and ad_98 wins.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"element\": \"copy\",\n      \"reference\": \"Shopping PUMA on your phone? Open the app to browse what’s available and place your first app order.\",\n      \"proposed_change\": \"Maintain the winning copy for ad_98.\",\n      \"reason\": \"Ad_98 delivers a lower cost per outcome than ad_97.\",\n      \"source_id\": \"ad_98\"\n    }\n  ]\n}"
+}

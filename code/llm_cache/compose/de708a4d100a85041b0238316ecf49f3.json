@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_14",
+ "key": "de708a4d100a85041b0238316ecf49f3",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 2743,
+  "output_tokens": 550,
+  "thinking_tokens": 0,
+  "latency_s": 5.8,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The current plan funds ad_59 in US Pacific and ad_60 in US Eastern to optimize cost per outcome while meeting the 89% secondary success rate floor. Ad_59 is the Pacific promo with the most confirmed two-channel publishes (17) that qualifies with a 94.44% success rate. Remaining inventory is reserved for these high-performing variants that clear the publication floor.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"pacific_promo_performance\",\n      \"varied\": [\n        \"ad_58\",\n        \"ad_59\",\n        \"ad_60\",\n        \"ad_61\",\n        \"ad_62\"\n      ],\n      \"held_fixed\": [\n        \"region: US Pacific\",\n        \"scope: scope_57\"\n      ],\n      \"finding\": \"Ad_59 achieved the highest confirmed two-channel publishes (17) among Pacific promos. It meets the secondary limit with a 94.44% success rate, whereas ad_58 and ad_61 failed the limit. Ad_62 is excluded as its secondary metric is pending.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_59\",\n        \"ad_61\"\n      ],\n      \"varied\": [\n        \"Scheduling checklist inclusion\"\n      ],\n      \"held_fixed\": [\n        \"region: US Pacific\",\n        \"scope: scope_57\",\n        \"CTA: Schedule a test post\",\n        \"dates: 2026-04-01\",\n        \"spend: 70 USD\"\n      ],\n      \"decision_rule\": \"Select the arm with the lowest cost per outcome, provided the two-channel publish success rate remains >= 89%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_59\",\n      \"element\": \"Scheduling checklist\",\n      \"reference\": \"Scheduling checklist\",\n      \"proposed_change\": \"Retain the checklist as it correlates with higher success rates in the Pacific region.\",\n      \"reason\": \"Ad_59 includes the checklist and maintains a 94.44% success rate, outperforming variants without it.\",\n      \"source_id\": \"ad_59\"\n    }\n  ]\n}"
+}

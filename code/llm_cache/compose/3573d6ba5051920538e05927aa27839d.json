@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_354",
+ "key": "3573d6ba5051920538e05927aa27839d",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1314,
+  "output_tokens": 543,
+  "thinking_tokens": 0,
+  "latency_s": 1.97,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates 130 USD to ad_54 in scope_1252 to meet the objective of cost_per_outcome, achieving 4.93 cost per outcome while keeping the secondary rate at 18.42 percent, which meets the limit of 20 percent.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comparison_ad54_ad55\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\",\n        \"dates\"\n      ],\n      \"finding\": \"Ad_54 changed the copy and CTA, improved outcomes from 64 to 80, improved cost per outcome from 6.16 to 4.93, and both arms meet the secondary limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them. Learn More\",\n        \"Give Finance a clearer view of connected AI spend across supported providers with Ramp Token Spend Management. Explore it in a demo.\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Choose the arm with the lower cost_per_outcome provided qualified_demo_no_show_rate stays at or below 20 percent after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"element\": \"copy\",\n      \"reference\": \"Need to know which teams own your AI spend?\",\n      \"proposed_change\": \"Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\",\n      \"reason\": \"Ad_54 achieved a better cost_per_outcome of 4.93 compared to ad_55.\",\n      \"source_id\": \"ad_54\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_362",
+ "key": "d3e6e772f7db8ce7122cf7f66541ec64",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1327,
+  "output_tokens": 384,
+  "thinking_tokens": 0,
+  "latency_s": 1.36,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan funds ad_37 in California under scope_874 with a spend of 155.0 USD, matching the budget cap. This selection fits the client objective of lowest cost per outcome by achieving 5.7 USD per outcome compared to 12.22 USD for ad_38. Both ads meet the secondary limit of less than or equal to 8 percent invalid estimate rate.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"scope_874_ad_37_vs_ad_38\",\n      \"varied\": [\n        \"ad copy\",\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\",\n        \"dates\"\n      ],\n      \"finding\": \"ad_37 changed outcomes to 120 and cost per outcome to 5.7 USD while ad_38 yielded 56 outcomes and 12.22 USD per outcome. Both arms meet the secondary limit. ad_37 is more efficient.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_37\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Save on a new iPhone 18 Pro by trading in your Android phone.\",\n      \"proposed_change\": \"Save on a new iPhone 18 Pro by trading in your Android phone.\",\n      \"reason\": \"This copy achieved the lowest cost per outcome of 5.7 USD.\",\n      \"source_id\": \"ad_37\"\n    }\n  ]\n}"
+}

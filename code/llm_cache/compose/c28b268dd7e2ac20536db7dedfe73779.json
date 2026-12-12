@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_140",
+ "key": "c28b268dd7e2ac20536db7dedfe73779",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1309,
+  "output_tokens": 603,
+  "thinking_tokens": 0,
+  "latency_s": 1.8,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget of $145 is allocated entirely to ad_113 in the Northeast for scope_1133. This plan fits the objective of lowest cost per outcome by choosing ad_113, which achieved $4.52 per outcome versus ad_114 at $5.91. Both variants meet the secondary limit of less than or equal to 10 percent.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_113_vs_ad_114\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"ad_113 achieved 102 outcomes at $4.52 per outcome with a 7.32 percent secondary rate. ad_114 achieved 78 outcomes at $5.91 per outcome with a 6.38 percent secondary rate. Both arms meet the secondary limit. A single element cannot be credited because multiple copy details changed.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.\",\n        \"Start with the example brief and build a working version in Lovable. Check the starter workflow before you publish.\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Choose the arm with the lower cost_per_outcome, provided that post_publish_verification_failure_rate remains less than or equal to 10 percent after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_113\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.\",\n      \"proposed_change\": \"Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.\",\n      \"reason\": \"ad_113 delivered a lower cost per outcome of $4.52 compared to ad_114.\",\n      \"source_id\": \"ad_113\"\n    }\n  ]\n}"
+}

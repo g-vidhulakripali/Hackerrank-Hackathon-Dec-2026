@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_197",
+ "key": "944d4c2349668f71c60731b5eacb4bc7",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1267,
+  "output_tokens": 404,
+  "thinking_tokens": 0,
+  "latency_s": 1.29,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates the remaining unallocated budget to ad_75 within scope_417 to maximize confirmed outcomes. Ad_75 achieved a lower cost per outcome of 3.33 compared to 4.33 for ad_76, while keeping the secondary rate of 15.66% well below the 18% limit. Both arms meet the secondary limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_ad_75_ad_76\",\n      \"varied\": [\n        \"ad_copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad_75 achieved 130 outcomes at a cost per outcome of 3.33 and a secondary rate of 15.66%, while ad_76 achieved 100 outcomes at 4.33 and 15.31%. Both arms meet the secondary limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.\",\n      \"proposed_change\": \"Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.\",\n      \"reason\": \"Ad_75 generated higher outcomes and lower cost per outcome than ad_76.\",\n      \"source_id\": \"ad_75\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_82",
+ "key": "86df3a43eb61c0710e8605c94d62e020",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1407,
+  "output_tokens": 487,
+  "thinking_tokens": 0,
+  "latency_s": 1.84,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates $110 of the $125 budget to support first submitted reviews, leaving $15 unallocated. Ad_135 is prioritized due to a lower cost per outcome of $5.09 compared to $8.15 for ad_136. Both ads remain under the 12% secondary limit for test failures.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad_135 achieved 80 outcomes at $5.09 per outcome, while ad_136 achieved 50 outcomes at $8.15 per outcome. Both arms meet the secondary limit of 12%.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current ad_136\",\n        \"ad_136 with passing test result shown before demo preview\"\n      ],\n      \"varied\": [\n        \"creative sequence\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"decision_rule\": \"The arm with the lower cost per outcome wins, provided the first_exercise_test_failure_rate remains below 12%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"element\": \"creative sequence\",\n      \"reference\": \"Check that the assigned change passes the exercise tests before submitting your first review.\",\n      \"proposed_change\": \"Show a visual of a passing test result before the demo preview.\",\n      \"reason\": \"To determine if showing a successful test result improves conversion rates for first submitted reviews.\",\n      \"source_id\": \"ad_136\"\n    }\n  ]\n}"
+}

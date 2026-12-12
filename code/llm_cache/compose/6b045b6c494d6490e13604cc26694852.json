@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_578",
+ "key": "6b045b6c494d6490e13604cc26694852",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1207,
+  "output_tokens": 538,
+  "thinking_tokens": 0,
+  "latency_s": 1.7,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"We allocate 70 USD to ad_108 based on its confirmed outcomes and cost per outcome, while ad_107 is blocked due to no qualifying outcomes. This fits the cost per outcome objective while keeping the secondary metric within its limit. Only evidence available by the cutoff counts, so pending results cannot change today's booking.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"case_578\",\n      \"varied\": [\n        \"ad_107\",\n        \"ad_108\"\n      ],\n      \"held_fixed\": [\n        \"region US Eastern\",\n        \"scope scope_632\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"finding\": \"ad_108 achieved 52 outcomes at 5.11 USD per outcome, meeting the limit, while ad_107 had no qualifying outcomes and was blocked.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_107\",\n        \"ad_108\"\n      ],\n      \"varied\": [\n        \"ad_107\",\n        \"ad_108\"\n      ],\n      \"held_fixed\": [\n        \"audience US Eastern\",\n        \"region US Eastern\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Switch on cost_per_outcome, requiring live_mode_misrouting_rate to stay within <=2 percent after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_107\",\n      \"element\": \"copy\",\n      \"reference\": \"Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.\",\n      \"proposed_change\": \"Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.\",\n      \"reason\": \"Account note: Recommend a follow-up creative test for ad_107 only if the current cohort has a settled count of zero.\",\n      \"source_id\": \"ad_107\"\n    }\n  ]\n}"
+}

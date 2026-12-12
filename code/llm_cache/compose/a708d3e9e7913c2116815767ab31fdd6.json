@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_85",
+ "key": "a708d3e9e7913c2116815767ab31fdd6",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1422,
+  "output_tokens": 599,
+  "thinking_tokens": 0,
+  "latency_s": 1.8,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The current plan allocates $130 to ad_97 in Colorado, as it is the only variant with a confirmed secondary metric meeting the 10% uninstall limit. Ad_174 cannot be deployed because its seven-day uninstall rate is pending until 2026-10-22, which falls after the decision deadline. We will maintain the current creative until the pending data confirms ad_174's performance.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_85\",\n      \"varied\": [\n        \"Added an opening line to the existing ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Ad_174 achieved 147 outcomes at $3.24 per outcome, while ad_97 achieved 84 outcomes at $5.68 per outcome. Ad_97 meets the 10% secondary limit with a 9.47% uninstall rate, but ad_174's secondary metric is pending.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_97\",\n        \"ad_174\"\n      ],\n      \"varied\": [\n        \"Added an opening line to the existing ad copy\"\n      ],\n      \"held_fixed\": [\n        \"Colorado\",\n        \"scope_213\",\n        \"Install Now CTA\",\n        \"2026-10-22 and later\",\n        \"$476.84 spend\"\n      ],\n      \"decision_rule\": \"Select the arm with the lowest cost_per_outcome provided the seven_day_uninstall_rate is <= 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_174\",\n      \"element\": \"opening line\",\n      \"reference\": \"Check the PUMA app for products you can order during the drop.\",\n      \"proposed_change\": \"Retain the opening line to test if the improved cost per outcome holds while maintaining the secondary limit.\",\n      \"reason\": \"The opening line correlates with a lower cost per outcome of $3.24 compared to $5.68 for the version without it.\",\n      \"source_id\": \"ad_174\"\n    }\n  ]\n}"
+}

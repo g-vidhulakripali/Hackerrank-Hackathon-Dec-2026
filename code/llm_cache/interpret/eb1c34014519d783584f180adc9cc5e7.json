@@ -1,0 +1,20 @@
+{
+ "task": "interpret",
+ "case_id": "case_129",
+ "key": "eb1c34014519d783584f180adc9cc5e7",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 231,
+  "output_tokens": 100,
+  "thinking_tokens": 0,
+  "latency_s": 0.96,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\"asks\": [\"Commit the last $140 today\", \"Create a plan before the booking deadline\"], \"wants_creative\": false, \"wants_test\": false, \"wants_peer\": false, \"wants_booking_order\": false, \"stress_extra_failures\": null, \"min_outcomes\": 9, \"unit_values\": {}, \"shared_caps\": [], \"test_pricing\": null, \"named_ads\": []}"
+}

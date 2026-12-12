@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_532",
+ "key": "d809c8daa08905e36f0ddd6aa113e378",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1289,
+  "output_tokens": 368,
+  "thinking_tokens": 0,
+  "latency_s": 1.91,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates $125 to ad_11 to maximize net value, as it yields a higher signed contribution per unit. Both products meet the secondary limit of 6% for late gift fulfillment. Ad_09 is excluded from the current booking because ad_11 provides a higher total contribution despite a higher cost per outcome.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_01\",\n      \"varied\": [\n        \"product\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\",\n        \"CTA\"\n      ],\n      \"finding\": \"Ad_09 achieved 240 outcomes at a 3.61% secondary rate, while ad_11 achieved 192 outcomes at a 3.85% secondary rate. Both arms meet the secondary limit. Ad_11 is selected for the $125 block due to the higher signed contribution per unit of $25 compared to $18 for ad_09.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"element\": \"product copy\",\n      \"reference\": \"Listening. Remastered. Shop AirPods Max 2\",\n      \"proposed_change\": \"Maintain current copy to support the $25 signed contribution per unit.\",\n      \"reason\": \"Ad_11 is the lead product for the current budget allocation.\",\n      \"source_id\": \"ad_11\"\n    }\n  ]\n}"
+}

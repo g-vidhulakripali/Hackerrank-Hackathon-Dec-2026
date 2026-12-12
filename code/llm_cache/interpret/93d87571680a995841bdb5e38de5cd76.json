@@ -1,0 +1,20 @@
+{
+ "task": "interpret",
+ "case_id": "case_82",
+ "key": "93d87571680a995841bdb5e38de5cd76",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 344,
+  "output_tokens": 175,
+  "thinking_tokens": 0,
+  "latency_s": 0.83,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"asks\": [\n    \"Allocate remaining budget for next week\",\n    \"Propose a test for the second variant\",\n    \"Provide current rollout allocation\",\n    \"Recommend a comparison\"\n  ],\n  \"wants_creative\": true,\n  \"wants_test\": true,\n  \"wants_peer\": false,\n  \"wants_booking_order\": false,\n  \"shared_caps\": [\n    {\n      \"ads\": [\n        \"ad_135\",\n        \"ad_136\"\n      ],\n      \"cap_usd\": 110\n    }\n  ],\n  \"named_ads\": [\n    \"ad_135\",\n    \"ad_136\"\n  ]\n}"
+}

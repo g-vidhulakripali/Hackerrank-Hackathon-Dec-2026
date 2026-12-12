@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_396",
+ "key": "2622552f5c8b53cffedebb76053f12ab",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1427,
+  "output_tokens": 614,
+  "thinking_tokens": 0,
+  "latency_s": 1.8,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates 60 USD to ad_46 in scope_898 and 35 USD to ad_47 in scope_899, leaving 25 USD unallocated. This fits the cost per outcome objective by funding the best-performing eligible arms within their scope caps while keeping the secondary rate below the 8 percent limit. Only evidence available by the cutoff counts today.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comparison_ad46_ad47_scope898\",\n      \"varied\": [\n        \"ad_46\",\n        \"ad_47\"\n      ],\n      \"held_fixed\": [\n        \"scope_898\",\n        \"Northeast\",\n        \"dates\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"ad_46 changed to 3.6 cost per outcome with a 6.06 secondary rate. ad_47 changed to 5.26 cost per outcome with a 5.84 secondary rate. Both arms meet the secondary limit. A single element cannot be credited because copy and CTA both changed.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make. Learn more\",\n        \"Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make. Download\"\n      ],\n      \"varied\": [\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"If cost_per_outcome is lower and failed_guide_delivery_rate stays <= 8 percent after both arms settle, fund the winner.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"element\": \"copy\",\n      \"reference\": \"Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.\",\n      \"proposed_change\": \"Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.\",\n      \"reason\": \"ad_46 achieves a lower cost per outcome of 3.6 compared to ad_47 in scope_898.\",\n      \"source_id\": \"ad_46\"\n    }\n  ]\n}"
+}

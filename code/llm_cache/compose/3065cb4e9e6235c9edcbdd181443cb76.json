@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_112",
+ "key": "3065cb4e9e6235c9edcbdd181443cb76",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1497,
+  "output_tokens": 484,
+  "thinking_tokens": 0,
+  "latency_s": 1.41,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates $120 to ad_172 in Hyderabad under scope_204 to minimize cost per outcome while keeping the first order delivery failure rate below the 10% limit. ad_172 achieved a lower cost per outcome of $3.85 compared to ad_85 at $7.71, while both met the secondary limit. The budget respects the scope cap of $120.0.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_112\",\n      \"varied\": [\n        \"The CTA changed from “Shop Now” to “Learn More”\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"arm_01 (ad_85): $863.12 spend, 112 qualifying outcomes, $7.71 per outcome; 9.09% first order delivery failure rate (55 of 605), meets the <= 10% limit. arm_02 (ad_172): $863.12 spend, 224 qualifying outcomes, $3.85 per outcome; 8.85% first order delivery failure rate (80 of 904), meets the <= 10% limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_172\",\n      \"element\": \"CTA and opening body copy\",\n      \"reference\": \"Check delivery for your PIN code before browsing the first-order offer.\",\n      \"proposed_change\": \"Check delivery for your PIN code before browsing the first-order offer.\",\n      \"reason\": \"ad_172 improved outcomes and lowered cost per outcome while meeting the secondary limit.\",\n      \"source_id\": \"ad_172\"\n    }\n  ]\n}"
+}

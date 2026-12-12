@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_611",
+ "key": "da37e0e02dea9c9dcdfb191e89ad485c",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1613,
+  "output_tokens": 488,
+  "thinking_tokens": 0,
+  "latency_s": 1.61,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget allocates 125 USD to ad_135 in scope_1058 within the Northeast region. This fits the goal by targeting the lowest cost per outcome of the funded options at 3.71 USD. Both arms meet the secondary limit of <=12 percent.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_1\",\n      \"varied\": [\"ad\", \"scope\"],\n      \"held_fixed\": [\"region\", \"dates\", \"spend per arm\"],\n      \"finding\": \"Ad_135 achieves 80 outcomes at a cost of 3.71 USD per outcome in scope_1058, while ad_136 achieves 48 outcomes at 6.19 USD. In scope_1059, ad_135 has 44 outcomes at 6.75 USD per outcome, while ad_136 achieves 96 outcomes at 3.10 USD. Both arms meet the secondary limit across scopes.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\"ad_135\", \"ad_136\"],\n      \"varied\": [\"ad\"],\n      \"held_fixed\": [\"audience\", \"region\", \"copy\", \"CTA\", \"offer\", \"placement\", \"dates\", \"spend per arm\"],\n      \"decision_rule\": \"If cost_per_outcome is lower for an arm and secondary rate stays within <=12 percent, select that arm.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"element\": \"copy\",\n      \"reference\": \"Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.\",\n      \"proposed_change\": \"Review your agent’s work, faster. Review demos, not diffs.\",\n      \"reason\": \"Ad_135 achieves more efficient delivery in scope_1058.\",\n      \"source_id\": \"ad_135\"\n    }\n  ]\n}"
+}

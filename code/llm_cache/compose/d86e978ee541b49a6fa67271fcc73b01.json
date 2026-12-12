@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_562",
+ "key": "d86e978ee541b49a6fa67271fcc73b01",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1415,
+  "output_tokens": 254,
+  "thinking_tokens": 0,
+  "latency_s": 1.41,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad 54 earns the next $130 budget allocation because it achieves a lower cost per outcome of 4.27 USD compared to ad 55 at 5.80 USD. Both ads meet the secondary limit of 20% by staying at or below it, with ad 54 recording a rate of 20% and ad 55 recording 18%. This plan fits the primary objective of minimizing cost per outcome while respecting the scope cap of 130.0 USD.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"element\": \"copy\",\n      \"reference\": \"Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\",\n      \"proposed_change\": \"Keep current copy\",\n      \"reason\": \"Ad 54 delivers outcomes at a lower cost per outcome than ad 55.\",\n      \"source_id\": \"ad_54\"\n    }\n  ]\n}"
+}

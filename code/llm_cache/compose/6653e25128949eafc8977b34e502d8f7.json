@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_337",
+ "key": "6653e25128949eafc8977b34e502d8f7",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1473,
+  "output_tokens": 579,
+  "thinking_tokens": 0,
+  "latency_s": 1.74,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan prioritizes ad_149 due to its superior cost per outcome of $3.37 compared to $7.30 for ad_24. Both variants meet the secondary limit of 8% for failed guide delivery rates. The plan allocates $140 to ad_149, which is the maximum allowed by the scope cap.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_337\",\n      \"varied\": [\n        \"Added an opening line to the existing ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Adding the opening line 'Find out who owns each API before your next platform review.' improved outcomes from 72 to 156 and reduced cost per outcome from $7.30 to $3.37. Both arms met the 8% secondary limit, with ad_149 at 7.26% and ad_24 at 7.45%. Because the test isolated the opening line, this element is credited for the performance gain.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_149 (with opening line)\",\n        \"ad_24 (without opening line)\"\n      ],\n      \"varied\": [\n        \"opening line\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"decision_rule\": \"Select the arm with the lowest cost per outcome, provided the failed guide delivery rate remains at or below 8%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_149\",\n      \"element\": \"opening line\",\n      \"reference\": \"Find out who owns each API before your next platform review.\",\n      \"proposed_change\": \"Retain this opening line in future campaigns targeting platform engineering audiences.\",\n      \"reason\": \"The addition of this line directly correlates with the increase in unique confirmed intended guide downloads observed in the test.\",\n      \"source_id\": \"ad_149\"\n    }\n  ]\n}"
+}

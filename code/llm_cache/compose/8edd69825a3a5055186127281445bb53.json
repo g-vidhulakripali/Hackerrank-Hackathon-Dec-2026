@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_01",
+ "key": "8edd69825a3a5055186127281445bb53",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1642,
+  "output_tokens": 578,
+  "thinking_tokens": 0,
+  "latency_s": 1.76,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"We divide the $180 budget into $110 for Seattle scope_29 and $55 for Boston scope_110, leaving $15 unallocated. This fits the primary objective of minimizing cost per outcome while keeping the seven-day uninstall rate below or equal to 10.0%. The pending Seattle text result cannot change today's booking because only evidence available by the cutoff counts.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_01\",\n      \"varied\": [\n        \"The attachment changed from video to text only\"\n      ],\n      \"held_fixed\": [\n        \"copy\",\n        \"CTA label\",\n        \"offer\",\n        \"audience\",\n        \"placement\",\n        \"delivery dates\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"arm_01 (ad_13) spent $72 with 12 outcomes at $6 per outcome, but missed the limit with a 12% uninstall rate. arm_02 (ad_12) spent $72 with 8 outcomes at $9 per outcome, and met the limit with a 4% uninstall rate.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current opening 00:00-00:03\",\n        \"opens with the 00:03-00:04 smartphone shot\"\n      ],\n      \"varied\": [\n        \"opening window\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Choose the arm with the lowest cost per outcome, provided its seven day uninstall rate settles at or below 10.0%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"element\": \"opening shot\",\n      \"reference\": \"00:03–00:04\",\n      \"proposed_change\": \"opens with the 00:03-00:04 smartphone shot showing STARBUCKS REWARDS\",\n      \"reason\": \"Test if changing the opening shot improves the primary outcome metric while keeping the uninstall rate within limits.\",\n      \"source_id\": \"video-segment_02\"\n    }\n  ]\n}"
+}

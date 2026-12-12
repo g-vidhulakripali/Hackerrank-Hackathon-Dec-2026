@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_228",
+ "key": "4d6404349bc8f7b3dcf8279c0ef3c94c",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1742,
+  "output_tokens": 569,
+  "thinking_tokens": 0,
+  "latency_s": 3.06,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $145 to ad_199 for the Northeast region. This selection is based on its superior cost per outcome of $15.13 compared to $20.56 for ad_198, while maintaining a post-publish verification failure rate of 6.45%, well within the 10% limit. This configuration maximizes outcomes within the scope cap.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_228\",\n      \"varied\": [\n        \"Use the ad catalog and the delivery playback window to verify the treatment\"\n      ],\n      \"held_fixed\": [\n        \"Northeast region\",\n        \"scope_1174\",\n        \"ad_copy\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"ad_199 outperformed ad_198 with 53 outcomes versus 39, and a lower cost per outcome of $15.13. Both arms met the secondary limit of <= 10% failure rate, with ad_199 at 6.45% and ad_198 at 7.35%.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current opening 00:00-00:02\",\n        \"varied opening 00:04-00:05\"\n      ],\n      \"varied\": [\n        \"opening window\"\n      ],\n      \"held_fixed\": [\n        \"Northeast region\",\n        \"ad_199\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome wins, provided the post-publish verification failure rate remains <= 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_199\",\n      \"element\": \"on-screen text\",\n      \"reference\": \"Still sorting shifts in the group chat?\",\n      \"proposed_change\": \"Retain current text as it aligns with the high-performing AI chat interface visual.\",\n      \"reason\": \"This creative segment is associated with the winning ad_199 and demonstrates effective engagement.\",\n      \"source_id\": \"video-segment_554\"\n    }\n  ]\n}"
+}

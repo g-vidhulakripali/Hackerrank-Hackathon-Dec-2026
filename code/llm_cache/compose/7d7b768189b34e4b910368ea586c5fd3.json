@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_142",
+ "key": "7d7b768189b34e4b910368ea586c5fd3",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1339,
+  "output_tokens": 690,
+  "thinking_tokens": 0,
+  "latency_s": 2.33,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates 160 USD to ad_127 in scope_1136, funding the option that meets the cost per outcome objective. Ad_127 achieved a cost per outcome of 4.74 USD while keeping the secondary rate at 8.11 percent, safely below the 10 percent limit. This selection matches the client goal within the specified budget and limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"scope_1136_ad_127_vs_ad_128\",\n      \"varied\": [\n        \"ad_127 copy versus ad_128 copy\"\n      ],\n      \"held_fixed\": [\n        \"region Northeast\",\n        \"scope scope_1136\",\n        \"spend_usd 1563.3\",\n        \"dates\",\n        \"CTA Shop Now\"\n      ],\n      \"finding\": \"Ad_127 moved cost per outcome to 4.74 USD and secondary rate to 8.11 percent. Ad_128 moved cost per outcome to 5.79 USD and secondary rate to 7.81 percent. Both arms meet the secondary limit of less than or equal to 10 percent, and a single element can be credited because the copy is the only difference.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Pick up an Affogato HERSHEY'S Creme Bar on your next grocery order.\",\n        \"Trying the HERSHEY'S Creme Bars? Start with Salted Caramel, or look for Affogato at a participating retailer.\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"audience Northeast\",\n        \"region Northeast\",\n        \"scope scope_1136\",\n        \"CTA Shop Now\",\n        \"offer none\",\n        \"placement standard\",\n        \"dates 2026-05-09 to 2026-05-13\",\n        \"spend per arm 1563.3 USD\"\n      ],\n      \"decision_rule\": \"Select the arm with the lower cost_per_outcome, provided its featured_bar_substitution_rate stays below 10 percent after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"element\": \"copy\",\n      \"reference\": \"Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer.\",\n      \"proposed_change\": \"Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer.\",\n      \"reason\": \"Ad_127 delivers a lower cost per outcome than ad_128 while meeting the secondary limit.\",\n      \"source_id\": \"ad_127\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_622",
+ "key": "7393a21d522453674793eb7449611fe3",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1181,
+  "output_tokens": 490,
+  "thinking_tokens": 0,
+  "latency_s": 4.59,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $130 to ad_97 in Colorado, as it achieves a lower cost per outcome of $5.21 compared to $7.30 for ad_98. Both ads meet the secondary limit of 10% for the seven-day uninstall rate. No additional spend can be allocated today as the plan is limited by the scope cap.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"case_622_comparison\",\n      \"varied\": [\n        \"ad_copy\",\n        \"region\"\n      ],\n      \"held_fixed\": [\n        \"CTA\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"ad_97 achieved 19.18 outcomes per $100 compared to 13.7 for ad_98. Both arms meet the secondary limit, with ad_97 at 6.12% and ad_98 at 6.45%. No single element can be credited due to multiple variations.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_97_copy\",\n        \"ad_98_copy\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"CTA\",\n        \"spend_usd\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome wins, provided the seven-day uninstall rate remains below 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.\",\n      \"proposed_change\": \"Maintain current copy as it is associated with the lower cost per outcome.\",\n      \"reason\": \"This copy is part of the winning ad_97 variant.\",\n      \"source_id\": \"ad_97\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "observe",
+ "case_id": "case_249",
+ "key": "18fc8c7e9eb783d7879ed2aa73462a52",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 3368,
+  "output_tokens": 186,
+  "thinking_tokens": 0,
+  "latency_s": 1.7,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"on_screen_text\": [\n    \"STARBUCKS REWARDS\",\n    \"[FUNKY MUSIC]\",\n    \"Pick the time that works for you\",\n    \"Pickup time\",\n    \"3-6 mins or schedule\",\n    \"ASAP in 3-6 mins\",\n    \"11:10-11:15\",\n    \"11:15-11:20\",\n    \"Download the app and join\",\n    \"At participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details.\"\n  ],\n  \"visual_description\": \"A close-up shot shows swirling coffee and foam, overlaid with UI elements showing pick-up time options and promotional text for Starbucks Rewards.\",\n  \"product_or_action_shown\": \"Starbucks Rewards app\"\n}"
+}

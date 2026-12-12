@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_598",
+ "key": "2c25cbbd92bf27b4f3a4d51eeea6fbc2",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1483,
+  "output_tokens": 482,
+  "thinking_tokens": 0,
+  "latency_s": 1.84,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan funds ad_33 in Mumbai and ad_34 in Delhi NCR up to their respective caps to optimize cost per outcome. The remaining $65 allows for a test in Mumbai, which is feasible given the $56 estimated cost. This plan adheres to the secondary limit of 10% for the eligible case return rate.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_33_vs_ad_34_mumbai\",\n      \"varied\": [\n        \"ad_33\",\n        \"ad_34\"\n      ],\n      \"held_fixed\": [\n        \"Mumbai\",\n        \"scope_303\"\n      ],\n      \"finding\": \"ad_33 meets the secondary limit with a 6.38% return rate, while ad_34 fails at 12.73%. ad_33 is the current winner in Mumbai.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current copy\",\n        \"compatibility-led copy\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"Mumbai\",\n        \"scope_303\",\n        \"dates\",\n        \"spend $20 per arm\",\n        \"CTA\"\n      ],\n      \"decision_rule\": \"Switch to compatibility-led copy if cost per outcome improves while the eligible case return rate remains below 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"element\": \"copy\",\n      \"reference\": \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\",\n      \"proposed_change\": \"Lead with compatibility: 'Check your phone model first, then find your Stack Leatherette case and pick the colour that suits you.'\",\n      \"reason\": \"Testing if explicit instruction to check phone model first reduces return rates.\",\n      \"source_id\": \"ad_33\"\n    }\n  ]\n}"
+}

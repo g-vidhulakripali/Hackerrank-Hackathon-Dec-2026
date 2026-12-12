@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_138",
+ "key": "2ecd33c24df85587cc1357a4e9dfb0e5",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1408,
+  "output_tokens": 371,
+  "thinking_tokens": 0,
+  "latency_s": 1.28,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Cadbury's Secret Santa team funds the supported London and West Midlands rollout first using the available budget of 181 USD, allocating 58 USD to ad_21 in Greater London and 77 USD to ad_23 in West Midlands. This plan fits the cost-per-outcome objective by choosing eligible ads that meet the secondary limit of 8 percent. The remaining 46 USD is unallocated.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comparison_london_ad21_ad23\",\n      \"varied\": [\n        \"ad_23\"\n      ],\n      \"held_fixed\": [\n        \"Greater London\",\n        \"scope_295\",\n        \"copy\",\n        \"CTA\",\n        \"spend_usd 112\"\n      ],\n      \"finding\": \"Ad_23 failed the secondary limit in Greater London with 10.17 percent, while ad_21 met the limit at 5.88 percent.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"What if you could send a free gift, in secret, to someone special? Look out for a poster near you…\",\n      \"proposed_change\": \"Try an earlier prompt to find a participating poster.\",\n      \"reason\": \"The team wants to try an earlier prompt to find a participating poster.\",\n      \"source_id\": \"ad_21\"\n    }\n  ]\n}"
+}

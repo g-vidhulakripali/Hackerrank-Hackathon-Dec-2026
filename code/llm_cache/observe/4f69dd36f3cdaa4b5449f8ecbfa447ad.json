@@ -1,0 +1,20 @@
+{
+ "task": "observe",
+ "case_id": "case_33",
+ "key": "4f69dd36f3cdaa4b5449f8ecbfa447ad",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1140,
+  "output_tokens": 65,
+  "thinking_tokens": 0,
+  "latency_s": 3.83,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"on_screen_text\": [\n    \"NIKE\"\n  ],\n  \"visual_description\": \"A man with short dark hair is wearing a black Nike polo shirt against a plain white background.\",\n  \"product_or_action_shown\": \"Nike polo shirt\"\n}"
+}

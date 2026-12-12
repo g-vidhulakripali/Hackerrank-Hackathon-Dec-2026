@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_517",
+ "key": "c9dfa144fe4204f71985fbc946851ebc",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1288,
+  "output_tokens": 437,
+  "thinking_tokens": 0,
+  "latency_s": 1.37,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates 150 USD to ad_33 in Mumbai under scope_1328 because it achieves a lower cost per outcome of 3.66 compared to ad_34 at 4.57. Both ads meet the secondary limit of 10 percent with confirmed secondary rates of 6.06 percent and 6.82 percent respectively. The budget is fully utilized within the set limits.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"scope_1328_ad_33_vs_ad_34\",\n      \"varied\": [\n        \"ad_33\",\n        \"ad_34\"\n      ],\n      \"held_fixed\": [\n        \"region: Mumbai\",\n        \"scope: scope_1328\",\n        \"spend: 658.62 USD\"\n      ],\n      \"finding\": \"Ad 33 lowered cost per outcome to 3.66 and achieved 180 outcomes, while ad_34 reached 4.57 cost per outcome with 144 outcomes. Both arms meet the secondary limit of 10 percent with rates of 6.06 percent and 6.82 percent respectively. Single element cannot be credited as copy is identical.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\",\n      \"proposed_change\": \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\",\n      \"reason\": \"Retains the winning copy used in ad_33 for scope_1328.\",\n      \"source_id\": \"ad_33\"\n    }\n  ]\n}"
+}

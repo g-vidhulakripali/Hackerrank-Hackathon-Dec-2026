@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_375",
+ "key": "749479dfd8f605a3628ed5318fadc1e6",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1374,
+  "output_tokens": 502,
+  "thinking_tokens": 0,
+  "latency_s": 2.15,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $82 to ad_113 and $48 to ad_114, totaling $130 against the shared cap. This allocation prioritizes the lower cost-per-outcome of ad_113 while maintaining both variants within the 10% secondary limit. The remaining $15 is unallocated as the current caps are reached.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_113_vs_ad_114\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"secondary_limit_pct\"\n      ],\n      \"finding\": \"ad_113 achieved 15.36 outcomes per $100 compared to 9.94 for ad_114. Both arms meet the secondary limit of 10%.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_114_original\",\n        \"ad_114_varied_workflow_timing\"\n      ],\n      \"varied\": [\n        \"workflow_check_placement\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend_per_arm\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost-per-outcome wins, provided the post-publish verification failure rate remains below 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_114\",\n      \"element\": \"workflow_check_placement\",\n      \"reference\": \"Check the starter workflow before you publish.\",\n      \"proposed_change\": \"Move the workflow check instruction to the beginning of the ad copy.\",\n      \"reason\": \"The client objective is to determine when the workflow check should appear to improve verification rates.\",\n      \"source_id\": \"ad_114\"\n    }\n  ]\n}"
+}

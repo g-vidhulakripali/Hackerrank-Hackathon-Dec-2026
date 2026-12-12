@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_15",
+ "key": "76aed17885ee4435082838dc69076d37",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 3006,
+  "output_tokens": 192,
+  "thinking_tokens": 0,
+  "latency_s": 1.08,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates 70.0 USD to ad_63 in scope_99, designated area B, to target the active DraftKings slot while meeting the cost_per_outcome objective and staying under the secondary limit of 5%. Only evidence available by the cutoff counts, so pending results cannot change today's booking.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"element\": \"on_screen_text\",\n      \"reference\": \"still image\",\n      \"proposed_change\": \"INTRODUCING BATTLE ROYALE\",\n      \"reason\": \"Reflects the promotional graphic text for DraftKings Battle Royale.\",\n      \"source_id\": \"ad_63\"\n    }\n  ]\n}"
+}

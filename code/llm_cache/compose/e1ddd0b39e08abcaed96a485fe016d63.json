@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_459",
+ "key": "e1ddd0b39e08abcaed96a485fe016d63",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1445,
+  "output_tokens": 478,
+  "thinking_tokens": 0,
+  "latency_s": 1.8,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan funds ad_24 in the United States to maximize outcomes per dollar while staying within the scope cap. Ad_24 outperforms ad_25 in cost per outcome and maintains a lower failed guide delivery rate. The proposed test evaluates opening copy variations to determine if messaging impacts conversion efficiency.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"us_guide_performance\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"cta\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad_24 achieved a cost per outcome of 5.29 compared to 7.40 for ad_25. Both arms meet the secondary limit of 8 percent, with ad_24 at 4.65 percent and ad_25 at 6.38 percent. Ad_24 is the superior performer.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current opening copy\",\n        \"varied opening copy\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"cta\",\n        \"placement\",\n        \"spend_usd\"\n      ],\n      \"decision_rule\": \"The arm with the lower cost per outcome wins, provided the failed guide delivery rate remains below 8 percent.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"element\": \"on-screen text\",\n      \"reference\": \"Platform engineering tips for a growing API footprint.\",\n      \"proposed_change\": \"Test a variation focusing on API ownership governance to align with the guide's core value proposition.\",\n      \"reason\": \"The current copy is effective, but testing specific value propositions may further improve the cost per outcome.\",\n      \"source_id\": \"ad_24\"\n    }\n  ]\n}"
+}

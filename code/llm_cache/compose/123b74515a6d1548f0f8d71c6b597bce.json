@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_09",
+ "key": "123b74515a6d1548f0f8d71c6b597bce",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 2469,
+  "output_tokens": 856,
+  "thinking_tokens": 0,
+  "latency_s": 2.64,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The funding plan allocates $98 to California for ad_38 and $66 to New York for ad_40, totaling $164 within the $200 budget. Both selections minimize the cost per outcome while satisfying the secondary limit of under or equal to 12% disqualification rate. Ad_39 cannot change today's booking because its secondary metric is pending until 2026-11-08, which is after the cutoff.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_california_ad38_ad40\",\n      \"varied\": [\n        \"ad_38\",\n        \"ad_40\"\n      ],\n      \"held_fixed\": [\n        \"region California\",\n        \"scope scope_118\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"finding\": \"In California scope_118, ad_38 achieved a lower cost per outcome of $3.28 with a 5.26% secondary rate, meeting the limit. Ad_40 reached a cost per outcome of $3.85 with a 7.14% secondary rate. Ad_38 wins for California.\"\n    },\n    {\n      \"comparison_id\": \"comp_newyork_ad38_ad40\",\n      \"varied\": [\n        \"ad_38\",\n        \"ad_40\"\n      ],\n      \"held_fixed\": [\n        \"region New York\",\n        \"scope scope_90\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"finding\": \"In New York scope_90, ad_40 achieved a lower cost per outcome of $4.29 with a 5.56% secondary rate, meeting the limit. Ad_38 reached a cost per outcome of $4.46 with a 7.14% secondary rate. Ad_40 wins for New York.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_38\",\n        \"ad_40\"\n      ],\n      \"varied\": [\n        \"ad copy and CTA\"\n      ],\n      \"held_fixed\": [\n        \"audience California and New York\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Select the arm with the lower cost per outcome, provided its trade_in_estimate_disqualification_rate stays at or below 12% after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_38\",\n      \"element\": \"copy and cta\",\n      \"reference\": \"Thinking about an upgrade? Check the trade-in estimate for your current iPhone based on its model and condition. CTA: Shop Now\",\n      \"proposed_change\": \"Maintain ad_38 copy for California\",\n      \"reason\": \"Ad_38 emphasizes current iPhone upgrade estimates and meets the cost per outcome goal in California.\",\n      \"source_id\": \"ad_38\"\n    },\n    {\n      \"ad_variant_id\": \"ad_40\",\n      \"element\": \"copy and cta\",\n      \"reference\": \"Save on a new iPhone 18 Pro by trading in your current iPhone. CTA: Shop Now\",\n      \"proposed_change\": \"Maintain ad_40 copy for New York\",\n      \"reason\": \"Ad_40 emphasizes savings on a new iPhone 18 Pro via current iPhone trade-in and meets the cost per outcome goal in New York.\",\n      \"source_id\": \"ad_40\"\n    }\n  ]\n}"
+}

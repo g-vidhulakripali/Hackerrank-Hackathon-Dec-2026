@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_411",
+ "key": "d07d4731015a2899ec76a09081570168",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1491,
+  "output_tokens": 575,
+  "thinking_tokens": 0,
+  "latency_s": 2.35,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan prioritizes ad_171 for the Hyderabad region to maximize outcomes within the scope cap. This decision is based on the lower cost per outcome of $3.81 compared to $7.63 for ad_85, while both maintain a first-order delivery failure rate of 9.09%, meeting the 10% limit. The plan allocates $120 to this high-performing variant.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_411\",\n      \"varied\": [\n        \"Added an opening line to the existing ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Adding the opening line 'Check delivery for your PIN code before browsing the first-order offer.' improved outcomes from 84 to 168 and reduced cost per outcome from $7.63 to $3.81. Both arms met the 10% secondary limit at 9.09%. The improvement is credited to the added opening line as it was the only variable changed.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_171\",\n        \"ad_85\"\n      ],\n      \"varied\": [\n        \"opening line\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"decision_rule\": \"Select the arm with the lowest cost per outcome provided the first-order delivery failure rate remains <= 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_171\",\n      \"element\": \"opening line\",\n      \"reference\": \"Check delivery for your PIN code before browsing the first-order offer.\",\n      \"proposed_change\": \"Retain the opening line in future creative iterations.\",\n      \"reason\": \"The addition of this line resulted in a 100% increase in outcomes and a 50% reduction in cost per outcome.\",\n      \"source_id\": \"ad_171\"\n    }\n  ]\n}"
+}

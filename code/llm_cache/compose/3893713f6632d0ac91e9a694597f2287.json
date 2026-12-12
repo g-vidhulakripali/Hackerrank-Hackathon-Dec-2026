@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_164",
+ "key": "3893713f6632d0ac91e9a694597f2287",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1405,
+  "output_tokens": 346,
+  "thinking_tokens": 0,
+  "latency_s": 1.36,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad_01 gets the $120 budget for eligible New York City anchoring kit requests because it achieves a lower cost per outcome than ad_05. Both ads meet the secondary limit of less than or equal to 12 percent. The plan is supported by confirmed outcomes and secondary counts.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_01\",\n      \"varied\": [\n        \"ad_01\",\n        \"ad_05\"\n      ],\n      \"held_fixed\": [\n        \"New York City\",\n        \"scope_400\",\n        \"Learn More\",\n        \"111.83 spend_usd\"\n      ],\n      \"finding\": \"Ad_01 achieved 23 outcomes at $4.86 per outcome with a 9.3 percent secondary rate, while ad_05 achieved 17 outcomes at $6.58 per outcome with a 9.62 percent secondary rate. Both arms meet the secondary limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_01\",\n      \"element\": \"visual_description\",\n      \"reference\": \"still image\",\n      \"proposed_change\": \"Keep the power drill visual and woman holding it\",\n      \"reason\": \"It supports the winning ad_01 performance.\",\n      \"source_id\": \"ad_01\"\n    }\n  ]\n}"
+}

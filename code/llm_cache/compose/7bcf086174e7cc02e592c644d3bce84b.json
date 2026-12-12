@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_281",
+ "key": "7bcf086174e7cc02e592c644d3bce84b",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1197,
+  "output_tokens": 385,
+  "thinking_tokens": 0,
+  "latency_s": 1.43,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad 135 and ad 136 were tested under scope 469 in the Northeast region. Ad 136 spent 522.84 USD with 44 outcomes at 11.88 USD per outcome, while ad 135 spent 440.28 USD. Both ads met the secondary limit of 12 percent for first_exercise_test_failure_rate.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"case_281\",\n      \"varied\": [\n        \"ad_copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"scope\",\n        \"region\",\n        \"dates\",\n        \"audience\"\n      ],\n      \"finding\": \"Ad 136 yielded 44 outcomes at 11.88 USD per outcome with a secondary rate of 10.47 percent, meeting the secondary limit of less than or equal to 12 percent.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.\",\n      \"proposed_change\": \"Keep current copy as the settled cohort count is not zero.\",\n      \"reason\": \"The current cohort has a non-zero settled count so a follow-up test is not recommended.\",\n      \"source_id\": \"ad_135\"\n    }\n  ]\n}"
+}

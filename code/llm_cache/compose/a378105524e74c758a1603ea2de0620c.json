@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_477",
+ "key": "a378105524e74c758a1603ea2de0620c",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1241,
+  "output_tokens": 381,
+  "thinking_tokens": 0,
+  "latency_s": 1.4,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Seattle has two fixed Starbucks pickup bookings and reserves only ad_13 because it supports the most fulfilled first app orders while staying within the uninstall ceiling. Ad_13 achieved 253 outcomes at a cost per outcome of 4.68 USD with a secondary rate of 7.89 percent, which meets the 10 percent limit. Ad_12 is not chosen because it yields fewer outcomes.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_12_vs_ad_13\",\n      \"varied\": [\n        \"ad_13\"\n      ],\n      \"held_fixed\": [\n        \"Seattle\",\n        \"scope_568\",\n        \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\",\n        \"Install Now\",\n        \"2026-06-04\"\n      ],\n      \"finding\": \"Ad_13 delivered 253 outcomes versus 187 for ad_12, and both met the secondary limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"element\": \"copy\",\n      \"reference\": \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\",\n      \"proposed_change\": \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\",\n      \"reason\": \"Maintains the winning copy for the selected block.\",\n      \"source_id\": \"ad_13\"\n    }\n  ]\n}"
+}

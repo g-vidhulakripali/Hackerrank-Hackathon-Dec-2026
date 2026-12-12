@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_390",
+ "key": "364e9f62ff2f8c6cbafdf72447e5a8ae",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1187,
+  "output_tokens": 218,
+  "thinking_tokens": 0,
+  "latency_s": 1.23,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"We cannot commit the last $150 today because ad_117 has a pending outcome status and only evidence available by the cutoff counts. Ad_118 is funded for $75, meets the limit, and has confirmed outcomes. Ad_117 is blocked because its primary outcome is pending.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"element\": \"copy\",\n      \"reference\": \"Heading out for a walk or a workout? See how JBL Soundgear Clips sit on the ear in an everyday setting.\",\n      \"proposed_change\": \"Heading out for a walk or a workout? See how JBL Soundgear Clips sit on the ear in an everyday setting.\",\n      \"reason\": \"Retained Soundgear Clips orders\",\n      \"source_id\": \"ad_118\"\n    }\n  ]\n}"
+}

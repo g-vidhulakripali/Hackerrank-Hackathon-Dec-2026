@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_173",
+ "key": "22c1936d41eef1a50c7ec50dd2ee1d82",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1259,
+  "output_tokens": 379,
+  "thinking_tokens": 0,
+  "latency_s": 1.45,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates the $145 budget to ad_68 in Greater London because it achieved a lower cost per outcome of 4.43 compared to 11.62 for ad_67. Both variants met the secondary limit of 8% for stock-related cancellation rates. Ad_68 is the most efficient choice for fulfilled orders.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: Greater London\",\n        \"scope: scope_736\",\n        \"spend_usd: 929.6\"\n      ],\n      \"finding\": \"Ad_68 outperformed ad_67 with 210 outcomes versus 80. Both arms met the secondary limit, with ad_68 at 5.38% and ad_67 at 5.56%. Ad_68 is the more efficient variant.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.\",\n      \"proposed_change\": \"Maintain current copy as it yielded 22.59 outcomes per 100 USD.\",\n      \"reason\": \"This copy achieved the lowest cost per outcome and met all secondary limits.\",\n      \"source_id\": \"ad_68\"\n    }\n  ]\n}"
+}

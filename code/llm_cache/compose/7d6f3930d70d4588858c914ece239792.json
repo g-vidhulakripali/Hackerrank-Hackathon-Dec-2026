@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_215",
+ "key": "7d6f3930d70d4588858c914ece239792",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1249,
+  "output_tokens": 568,
+  "thinking_tokens": 0,
+  "latency_s": 1.8,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates 160 USD to ad_82 in scope_781 for Atlanta, which achieves the lowest cost per outcome of 4.17 USD while meeting the secondary limit of less than or equal to 10 percent with a substitution rate of 7.55 percent. This fits the objective of optimizing cost per outcome within the budget and limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_ad_81_vs_ad_82\",\n      \"varied\": [\n        \"ad_81\",\n        \"ad_82\"\n      ],\n      \"held_fixed\": [\n        \"Atlanta\",\n        \"scope_781\",\n        \"spend_usd 479.75\"\n      ],\n      \"finding\": \"ad_82 changed outcomes to 115 and cost per outcome to 4.17 USD while ad_81 delivered 50 outcomes at 9.60 USD per outcome. Both arms meet the secondary limit. A single element cannot be credited because copy and CTA both differ.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.\",\n        \"Restock the pantry with your first Amazon Grocery order. See which grocery staples are available for delivery where you live.\"\n      ],\n      \"varied\": [\n        \"ad copy\"\n      ],\n      \"held_fixed\": [\n        \"Atlanta\",\n        \"scope_781\",\n        \"CTA Shop Now\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Select the copy arm that achieves the lowest cost per outcome provided the substitution rate stays below 10 percent.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"element\": \"copy\",\n      \"reference\": \"Restock the pantry with your first Amazon Grocery order. See which grocery staples are available for delivery where you live.\",\n      \"proposed_change\": \"Restock the pantry with your first Amazon Grocery order. See which grocery staples are available for delivery where you live.\",\n      \"reason\": \"ad_82 generated 115 outcomes at 4.17 USD per outcome compared to ad_81.\",\n      \"source_id\": \"ad_82\"\n    }\n  ]\n}"
+}

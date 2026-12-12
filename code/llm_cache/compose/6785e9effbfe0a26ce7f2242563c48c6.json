@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_377",
+ "key": "6785e9effbfe0a26ce7f2242563c48c6",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1351,
+  "output_tokens": 557,
+  "thinking_tokens": 0,
+  "latency_s": 2.51,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan prioritizes ad_13 for Seattle due to its lower cost per outcome of 4.42 compared to 5.53 for ad_12. Both ads meet the secondary limit of 10% for the seven-day uninstall rate. The current allocation of 130 USD is confirmed for ad_13 to maximize first fulfilled orders.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_12\",\n        \"ad_13\"\n      ],\n      \"held_fixed\": [\n        \"region: Seattle\",\n        \"scope: scope_1266\",\n        \"spend_usd: 1414.72\"\n      ],\n      \"finding\": \"ad_13 achieved 320 outcomes at 4.42 cost per outcome, while ad_12 achieved 256 outcomes at 5.53 cost per outcome. Both arms meet the secondary limit, with ad_13 showing a lower seven-day uninstall rate of 6.52% versus 7.69% for ad_12.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current ad_13\",\n        \"Dunkin-inspired ad\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"region: Seattle\",\n        \"scope: scope_1266\",\n        \"CTA: Install Now\",\n        \"spend: 130 USD\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome wins, provided the seven-day uninstall rate remains below 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_17\",\n      \"element\": \"copy\",\n      \"reference\": \"Everything you want in one breakfast deal: a bacon, egg & cheese, medium coffee, and six hash browns for $6.\",\n      \"proposed_change\": \"Incorporate a specific bundle offer or value proposition similar to the Dunkin' breakfast deal.\",\n      \"reason\": \"The peer ad uses a clear, itemized value proposition which may improve engagement compared to the current generic Starbucks app copy.\",\n      \"source_id\": \"ad_17\"\n    }\n  ]\n}"
+}

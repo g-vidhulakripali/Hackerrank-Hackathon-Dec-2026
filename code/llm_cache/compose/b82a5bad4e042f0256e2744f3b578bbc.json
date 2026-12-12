@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_441",
+ "key": "b82a5bad4e042f0256e2744f3b578bbc",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1420,
+  "output_tokens": 341,
+  "thinking_tokens": 0,
+  "latency_s": 1.45,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan prioritizes ad_47 due to its lower cost per outcome compared to ad_46. We are allocating the full scope capacity of $60 in the Northeast and $35 in the West Coast to ad_47 to maximize total outcomes within the secondary limit of 8%. Remaining budget is unallocated as current performance data supports these specific market caps.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_46_vs_ad_47_northeast\",\n      \"varied\": [\n        \"ad_copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"ad_47 outperformed ad_46 with a cost per outcome of 3.62 versus 5.28. Both arms met the secondary limit of 8%. ad_47 is credited for the superior performance.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"element\": \"cta\",\n      \"reference\": \"Download\",\n      \"proposed_change\": \"Maintain current CTA\",\n      \"reason\": \"The download CTA in ad_47 correlates with a lower cost per outcome compared to the learn more CTA in ad_46.\",\n      \"source_id\": \"ad_47\"\n    }\n  ]\n}"
+}

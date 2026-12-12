@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_449",
+ "key": "929a144b88ba59044994b29d371aa7f3",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1562,
+  "output_tokens": 449,
+  "thinking_tokens": 0,
+  "latency_s": 1.69,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad_173 funds the plan because it yields 120 qualifying outcomes at $5.32 per outcome, meeting the outcome objective under the scope cap of $125.0. Both arms meet the <= 10% eligible air monarch iv return rate secondary limit. Ad_173 outperforms ad_92 by lowering the cost per outcome.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_449\",\n      \"varied\": [\n        \"The caption adds “Check available Air Monarch IV sizes before ordering.” before the original first sentence\"\n      ],\n      \"held_fixed\": [\n        \"audience or region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"finding\": \"arm_01 (ad_92): $638.85 spend, 65 qualifying outcomes, $9.83 per outcome; 9.35% eligible air monarch iv return rate (50 of 535), meets the <= 10% limit. arm_02 (ad_173): $638.85 spend, 120 qualifying outcomes, $5.32 per outcome, pooled from 2 deliveries; 9.17% eligible air monarch iv return rate (50 of 545), meets the <= 10% limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_173\",\n      \"element\": \"caption text\",\n      \"reference\": \"Check available Air Monarch IV sizes before ordering.\",\n      \"proposed_change\": \"Check available Air Monarch IV sizes before ordering.\",\n      \"reason\": \"The added text supports better sales results.\",\n      \"source_id\": \"ad_173\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_415",
+ "key": "5436008fd8462537662782fc768e8713",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1465,
+  "output_tokens": 414,
+  "thinking_tokens": 0,
+  "latency_s": 1.68,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan prioritizes ad_166 for Greater London as it achieved a lower cost per outcome of $4.24 compared to $6.96 for ad_67. Both variants met the 8% secondary limit for stock-related cancellation rates. The current allocation of $145 is fully committed to the winning variant, ad_166.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_415\",\n      \"varied\": [\n        \"Added an opening line to the existing ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"ad_166 outperformed ad_67 by reducing cost per outcome from $6.96 to $4.24 and lowering the cancellation rate from 7.29% to 6.6%. Both arms met the 8% secondary limit. The addition of the opening line is credited for the improved performance.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_166\",\n      \"element\": \"opening line\",\n      \"reference\": \"Check participating retailers for the featured multipack before the holidays.\",\n      \"proposed_change\": \"Retain the current opening line as it is part of the winning variant.\",\n      \"reason\": \"The addition of this line resulted in a lower cost per outcome and a lower cancellation rate compared to the version without it.\",\n      \"source_id\": \"ad_166\"\n    }\n  ]\n}"
+}

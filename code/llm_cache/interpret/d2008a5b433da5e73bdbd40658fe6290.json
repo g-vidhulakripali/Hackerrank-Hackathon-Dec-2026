@@ -1,0 +1,20 @@
+{
+ "task": "interpret",
+ "case_id": "case_118",
+ "key": "d2008a5b433da5e73bdbd40658fe6290",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 232,
+  "output_tokens": 90,
+  "thinking_tokens": 0,
+  "latency_s": 1.04,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"asks\": [\n    \"Commit the last $155\",\n    \"Create a plan for first completed eligible trade-in estimates\"\n  ],\n  \"wants_creative\": false,\n  \"wants_test\": false,\n  \"wants_peer\": false,\n  \"wants_booking_order\": false,\n  \"min_outcomes\": 8\n}"
+}

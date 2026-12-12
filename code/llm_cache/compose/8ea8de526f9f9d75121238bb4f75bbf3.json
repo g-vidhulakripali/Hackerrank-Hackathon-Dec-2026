@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_70",
+ "key": "8ea8de526f9f9d75121238bb4f75bbf3",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1169,
+  "output_tokens": 373,
+  "thinking_tokens": 0,
+  "latency_s": 1.98,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Commit the remaining $125 to ad_92 as it achieves a lower cost per outcome of $4.18 compared to ad_93 at $7.95. Both ads meet the secondary limit of under 10 percent. The plan prioritizes ad_92 for the final budget allocation.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_ad_92_vs_ad_93\",\n      \"varied\": [\n        \"ad_copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"ad_92 achieved 19 outcomes at a cost per outcome of $4.18 with a secondary rate of 7.89 percent, while ad_93 achieved 10 outcomes at a cost per outcome of $7.95 with a secondary rate of 7.69 percent. Both arms meet the secondary limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"element\": \"copy\",\n      \"reference\": \"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\",\n      \"proposed_change\": \"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\",\n      \"reason\": \"Lower cost per outcome of $4.18.\",\n      \"source_id\": \"ad_92\"\n    }\n  ]\n}"
+}

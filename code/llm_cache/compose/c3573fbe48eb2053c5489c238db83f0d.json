@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_224",
+ "key": "c3573fbe48eb2053c5489c238db83f0d",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1565,
+  "output_tokens": 483,
+  "thinking_tokens": 0,
+  "latency_s": 1.72,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates $75 to Texas for ad_98, leaving $55 unallocated. The creative comparison cannot change today's spend because the test is pending approval and only evidence available by the cutoff counts. The current allocation prioritizes the ad cap in Texas while maintaining the secondary metric limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_97_vs_ad_99\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"ad_99 achieved a lower cost per outcome of 3.93 compared to 5.5 for ad_97, but ad_99 failed the secondary limit with a 15% uninstall rate.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current opening 00:00-00:03\",\n        \"opens with the 00:03-00:04 phone shot\"\n      ],\n      \"varied\": [\n        \"first-order cue timing\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome wins, provided the seven-day uninstall rate remains below 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"element\": \"first-order cue\",\n      \"reference\": \"still image\",\n      \"proposed_change\": \"Move the first-order cue to the beginning of the ad sequence.\",\n      \"reason\": \"To determine if moving the first-order cue earlier reduces low-intent installs as requested.\",\n      \"source_id\": \"ad_98\"\n    }\n  ]\n}"
+}

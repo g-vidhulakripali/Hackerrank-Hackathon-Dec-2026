@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_434",
+ "key": "c25d81b3df38f2fdff1f8d866f0a1735",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1291,
+  "output_tokens": 535,
+  "thinking_tokens": 0,
+  "latency_s": 5.05,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates $140 to ad_64 in scope_918 because it delivers 17.61 outcomes per $100, which is more efficient than ad_63 in scope_916 at 10.56 outcomes per $100. Both arms meet the secondary limit of 5% for install_eligibility_rejection_rate. This allocation maximizes efficient delivery within the scope cap.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_63\",\n        \"ad_64\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"ad_64 in scope_918 achieved 17.61 outcomes per $100 compared to 10.56 for ad_63 in scope_916. Both arms meet the secondary limit. A single element cannot be credited as both ad copy and region differ.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_63 copy\",\n        \"ad_64 copy\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: designated area B\",\n        \"spend_usd: 140\",\n        \"dates: 2026-09-18\",\n        \"CTA: Install Now\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost_per_outcome wins, provided the install_eligibility_rejection_rate remains below 5%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\",\n      \"proposed_change\": \"Test copy focusing on first session experience to match ad_64 performance.\",\n      \"reason\": \"ad_63 is less efficient than ad_64 in the current data.\",\n      \"source_id\": \"ad_63\"\n    }\n  ]\n}"
+}

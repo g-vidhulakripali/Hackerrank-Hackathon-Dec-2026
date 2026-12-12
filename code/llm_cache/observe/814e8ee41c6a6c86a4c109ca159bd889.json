@@ -1,0 +1,20 @@
+{
+ "task": "observe",
+ "case_id": "case_121",
+ "key": "814e8ee41c6a6c86a4c109ca159bd889",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1140,
+  "output_tokens": 69,
+  "thinking_tokens": 0,
+  "latency_s": 1.38,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"on_screen_text\": [\n    \"AIR\",\n    \"MONARCH\"\n  ],\n  \"visual_description\": \"A side profile view of a black Nike Air Monarch sneaker against a plain white background.\",\n  \"product_or_action_shown\": \"Nike Air Monarch sneaker\"\n}"
+}

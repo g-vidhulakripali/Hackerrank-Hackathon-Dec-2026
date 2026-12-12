@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_43",
+ "key": "8c423d7f6c1a1cb0622efec768d4c9fa",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1199,
+  "output_tokens": 346,
+  "thinking_tokens": 0,
+  "latency_s": 1.31,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Commit the last $160 today to ad_41 because it achieves a lower cost per outcome. The plan satisfies the client objective for retained Fold8 switcher orders while respecting the secondary limit. All decisions rely strictly on evidence available by the cutoff.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comparison_ad_41_ad_42\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"finding\": \"ad_41 achieved 20 outcomes at 4.15 per outcome while ad_42 achieved 11 outcomes at 7.54 per outcome. Both arms meet the secondary limit. A single element cannot be credited because multiple copy details changed.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\",\n      \"proposed_change\": \"Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\",\n      \"reason\": \"It successfully drives confirmed outcomes within the required secondary limit.\",\n      \"source_id\": \"ad_41\"\n    }\n  ]\n}"
+}

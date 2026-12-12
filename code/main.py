@@ -20,8 +20,31 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from agent.data import DATASET_DIR, REPO_ROOT, Store, read_requests  # noqa: E402
-from agent.llm import GeminiClient  # noqa: E402
+from agent.llm import AllQuotasExhausted, LLMClient  # noqa: E402
 from agent.pipeline import COLUMNS, run_case, to_csv_row  # noqa: E402
+
+
+def probe(llm: LLMClient) -> int:
+    """Resolve models from each provider and make one tiny JSON call per resolved model."""
+    from pydantic import BaseModel
+
+    class Ping(BaseModel):
+        ok: bool
+
+    router = llm.router
+    print("resolved models:", json.dumps(router.status()["models"], indent=1))
+    for note in router.resolve_notes:
+        print("note:", note)
+    for ref, m in sorted(router.models.items()):
+        provider = ref.split(":")[0]
+        try:
+            res = router.adapters[provider].generate(m["id"], "Answer with JSON.", ['Return {"ok": true}.'],
+                                                     Ping.model_json_schema(), 20, None)
+            print(f"OK    {ref:28s} {m['id']}  -> {res.text[:40]}")
+        except Exception as exc:  # report and continue
+            print(f"FAIL  {ref:28s} {m['id']}  -> {type(exc).__name__}: {str(exc)[:120]}")
+    print("disabled:", router.state["disabled"])
+    return 0
 
 
 def main() -> int:
@@ -32,7 +55,15 @@ def main() -> int:
     ap.add_argument("--llm-mode", choices=["replay", "refresh", "offline"], default="replay")
     ap.add_argument("--cases", nargs="*", help="only these case_ids")
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--probe", action="store_true", help="check provider keys and models, then exit")
+    ap.add_argument("--quota-status", action="store_true", help="print today's usage per provider/model and exit")
     args = ap.parse_args()
+    if args.probe or args.quota_status:
+        llm = LLMClient(mode="replay")
+        if args.probe:
+            return probe(llm)
+        print(json.dumps(llm.router.status(), indent=1))
+        return 0
 
     req_path = DATASET_DIR / "sample_marketing_requests.csv" if args.samples else args.requests
     requests = read_requests(req_path)
@@ -43,12 +74,18 @@ def main() -> int:
     trace_dir = REPO_ROOT / "code" / "traces" / run_id
     trace_dir.mkdir(parents=True, exist_ok=True)
     store = Store()
-    llm = GeminiClient(mode=args.llm_mode, trace_path=trace_dir / "llm_calls.jsonl")
+    llm = LLMClient(mode=args.llm_mode, trace_path=trace_dir / "llm_calls.jsonl")
+    stop = {"reason": None}
 
     def work(req):
+        if stop["reason"]:
+            return req["case_id"], None, [{"step": "error", "error": "skipped: " + stop["reason"]}], RuntimeError(stop["reason"])
         try:
             row, trace = run_case(store, llm, req)
             return req["case_id"], row, trace, None
+        except AllQuotasExhausted as exc:  # stop starting new cases; a later rerun resumes from stored replies
+            stop["reason"] = f"free-tier quotas exhausted: {exc}"
+            return req["case_id"], None, [{"step": "error", "error": str(exc)[:500]}], exc
         except Exception as exc:  # keep going; stored replies make a rerun resume where this stopped
             return req["case_id"], None, [{"step": "error", "error": f"{type(exc).__name__}: {exc}"[:500]}], exc
 
@@ -77,10 +114,10 @@ def main() -> int:
                 writer.writerow(to_csv_row(results[req["case_id"]][0]))
 
     usage = llm.usage
-    summary = {"run_id": run_id, "requests": len(requests), "llm_mode": args.llm_mode, "model": llm.model,
+    summary = {"run_id": run_id, "requests": len(requests), "llm_mode": args.llm_mode,
                "api_calls": usage.calls, "cache_hits": usage.cache_hits, "input_tokens": usage.input_tokens,
                "output_tokens": usage.output_tokens, "thinking_tokens": usage.thinking_tokens,
-               "by_task": usage.by_task,
+               "by_task": usage.by_task, "by_model": usage.by_model,
                "rows_with_problems": sum(1 for r in results.values() for t in r[1]
                                          if t.get("step") == "validate" and t["problems"])}
     summary["failed_cases"] = sorted(failures)

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_394",
+ "key": "ff2363e53e5fd8b5617958a68fc3ae09",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 2082,
+  "output_tokens": 620,
+  "thinking_tokens": 0,
+  "latency_s": 1.69,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Seattle's pickup placement is funded with $130 under scope_896 using ad_193 because it achieves a lower cost per outcome of $15.62 compared to $21.19 for ad_192. Both arms meet the secondary seven day uninstall rate limit of <= 10%.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_394\",\n      \"varied\": [\n        \"Use the ad catalog and the delivery playback window to verify the treatment\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"region\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"finding\": \"arm_01 (ad_193): $593.44 spend, 38 qualifying outcomes, $15.62 per outcome; 6.54% seven day uninstall rate (35 of 535), meets the <= 10% limit. arm_02 (ad_192): $593.44 spend, 28 qualifying outcomes, $21.19 per outcome; 5.13% seven day uninstall rate (16 of 312), meets the <= 10% limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current opening 00:00-00:03\",\n        \"opens with the 00:03-00:04 phone shot\"\n      ],\n      \"varied\": [\n        \"opening window\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"cost_per_outcome must be lower for the winning arm, and the seven day uninstall rate must stay within the <= 10% limit after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_193\",\n      \"element\": \"on_screen_text\",\n      \"reference\": \"At participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details.\",\n      \"proposed_change\": \"At participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details.\",\n      \"reason\": \"Credit one first paid app order after an attributed new install once a participating store fulfills it.\",\n      \"source_id\": \"video-segment_515\"\n    }\n  ]\n}"
+}

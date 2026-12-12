@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_99",
+ "key": "6037412890ffa321a581df426c0aed62",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1304,
+  "output_tokens": 355,
+  "thinking_tokens": 0,
+  "latency_s": 1.84,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The current plan allocates $145 to ad_67 in Greater London to minimize cost per outcome. Ad_67 outperformed ad_68 in Greater London with a cost per outcome of 5.58 versus 7.18. Both ads meet the secondary limit of 8% for stock-related cancellation rates.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: Greater London\",\n        \"scope: scope_1111\",\n        \"spend_usd: 1406.72\"\n      ],\n      \"finding\": \"Ad_67 achieved 252 outcomes at 5.58 cost per outcome, while ad_68 achieved 196 outcomes at 7.18 cost per outcome. Both arms meet the secondary limit. Ad_67 is the superior performer.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\",\n      \"proposed_change\": \"None\",\n      \"reason\": \"Ad_67 is the current winning variant for the objective of cost per outcome.\",\n      \"source_id\": \"ad_67\"\n    }\n  ]\n}"
+}

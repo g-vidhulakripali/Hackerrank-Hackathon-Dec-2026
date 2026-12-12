@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_298",
+ "key": "fb05dc5e7cf2c0d454cf02a1a5ff3546",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1106,
+  "output_tokens": 232,
+  "thinking_tokens": 0,
+  "latency_s": 1.12,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"We commit the last $150 today to meet the client need for retained eligible case orders before the booking deadline of 2026-05-15. The plan funds confirmed candidate ad_34 because it has 13 confirmed outcomes, meeting the requirement of at least 11 confirmed outcomes before funding an unproven option. Ad_33 outcome status is pending and cannot change today's booking.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"element\": \"copy\",\n      \"reference\": \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\",\n      \"proposed_change\": \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\",\n      \"reason\": \"Matches the winning confirmed candidate copy line for retained case orders.\",\n      \"source_id\": \"ad_34\"\n    }\n  ]\n}"
+}

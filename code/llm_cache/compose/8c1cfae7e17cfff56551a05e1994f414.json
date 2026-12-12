@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_379",
+ "key": "8c1cfae7e17cfff56551a05e1994f414",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1734,
+  "output_tokens": 532,
+  "thinking_tokens": 0,
+  "latency_s": 3.11,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The Northeast account will book ad_207 because it achieved a lower cost per outcome of $11.27 compared to $15.26 for ad_206. Both ads meet the 12% secondary limit for first exercise test failure rates. This plan fits the $125 budget and scope cap.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_379\",\n      \"varied\": [\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"placement\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"finding\": \"ad_206 (Open the starter exercise) resulted in 31 outcomes at $15.26 each with an 8.96% failure rate. ad_207 (Sign Up) resulted in 42 outcomes at $11.27 each with an 8.7% failure rate. Both arms meet the 12% secondary limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current opening 00:00-00:01\",\n        \"varied opening 00:02-00:03\"\n      ],\n      \"varied\": [\n        \"opening window\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome wins, provided the first exercise test failure rate remains <= 12%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_207\",\n      \"element\": \"visual\",\n      \"reference\": \"00:02–00:03\",\n      \"proposed_change\": \"Maintain the current visual of a man in a dark sweater at a wooden desk with a MacBook laptop.\",\n      \"reason\": \"This segment is the best performing window for CTA clicks.\",\n      \"source_id\": \"best_video_segment\"\n    }\n  ]\n}"
+}

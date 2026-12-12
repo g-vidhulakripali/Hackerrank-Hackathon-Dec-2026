@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_432",
+ "key": "558043422aeec52c0a33a2885309ebdf",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1165,
+  "output_tokens": 384,
+  "thinking_tokens": 0,
+  "latency_s": 2.06,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The current budget plan allocates 135 USD to continue testing in scope 552. Ad 23 is confirmed with a cost per outcome of 8.13 USD, while ad 21 remains pending. We cannot change today's booking for ad 21 because its outcome status is pending and only evidence available by the cutoff counts.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"case_432\",\n      \"varied\": [\n        \"ad_21\",\n        \"ad_23\"\n      ],\n      \"held_fixed\": [\n        \"Greater London\",\n        \"scope_552\",\n        \"copy\",\n        \"cta\"\n      ],\n      \"finding\": \"Ad 23 is confirmed with 50 outcomes at 8.13 USD per outcome. Ad 21 is pending. Both arms meet the secondary limit of 8 percent, with ad 21 at 5.97 percent and ad 23 at 6.06 percent.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"element\": \"copy\",\n      \"reference\": \"What if you could send a free gift, in secret, to someone special? Look out for a poster near you…\",\n      \"proposed_change\": \"No change proposed until ad 21 outcomes are settled.\",\n      \"reason\": \"The account note requires a settled count of zero for ad 21 before recommending a follow-up test.\",\n      \"source_id\": \"ad_23\"\n    }\n  ]\n}"
+}

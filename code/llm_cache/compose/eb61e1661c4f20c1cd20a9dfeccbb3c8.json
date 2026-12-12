@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_351",
+ "key": "eb61e1661c4f20c1cd20a9dfeccbb3c8",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1256,
+  "output_tokens": 555,
+  "thinking_tokens": 0,
+  "latency_s": 7.66,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $155 to ad_38 in California, as it delivers the lowest cost per outcome of $3.91 compared to $12.39 for ad_37. Both ads meet the secondary limit of 8% for invalid estimate rates, but ad_38 provides superior efficiency with 25.56 outcomes per $100 USD. This allocation maximizes the primary objective within the defined scope cap.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: California\",\n        \"scope: scope_865\",\n        \"spend_usd: 743.3\"\n      ],\n      \"finding\": \"Ad_38 achieved a lower cost per outcome of $3.91 versus $12.39 for ad_37. Both arms meet the secondary limit of 8% for invalid estimate rates. A single element cannot be credited as the copy and CTA differ.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_38 copy with CTA Check trade-in value\",\n        \"ad_38 copy with CTA Shop Now\"\n      ],\n      \"varied\": [\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"region: California\",\n        \"scope: scope_865\",\n        \"copy: Thinking about an upgrade? Check the trade-in estimate for your current iPhone based on its model and condition.\",\n        \"dates: 2026-11-07\",\n        \"spend: 155\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome wins, provided the invalid estimate rate remains below 8%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_38\",\n      \"element\": \"CTA\",\n      \"reference\": \"Shop Now\",\n      \"proposed_change\": \"Test the CTA Check trade-in value to see if it improves conversion efficiency.\",\n      \"reason\": \"The current CTA Shop Now is performing well, but testing the specific trade-in value CTA may further optimize the cost per outcome.\",\n      \"source_id\": \"ad_38\"\n    }\n  ]\n}"
+}

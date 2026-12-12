@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_135",
+ "key": "de6762db38a2f30e33207e589f51afa5",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1257,
+  "output_tokens": 330,
+  "thinking_tokens": 0,
+  "latency_s": 1.42,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget allocates $135 to ad_61 because it achieved a lower cost per outcome of 5.72 compared to ad_58 at 7.48 within scope_384. Both arms meet the secondary limit of 12 percent. A workspace counts once its first announcement is confirmed live on both assigned channels.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_ad_58_vs_ad_61\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"cta\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"ad_61 improved cost per outcome to 5.72 while ad_58 reached 7.48. Both arms meet the secondary limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Open on the scheduled post preview\\nScheduling checklist\",\n      \"proposed_change\": \"Schedule a test post\\nOpen on the scheduled post preview\\nScheduling checklist\",\n      \"reason\": \"ad_61 performed better than ad_58.\",\n      \"source_id\": \"ad_61\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_147",
+ "key": "27df7947353760c78427d423247a679c",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1406,
+  "output_tokens": 348,
+  "thinking_tokens": 0,
+  "latency_s": 1.84,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget is allocated to ad_55 because it is the only creative that meets the secondary limit of a 20% no-show rate. Ad_54 failed the secondary limit with a 21% rate, making it ineligible for the current scope. Ad_55 remains the optimal choice to maintain performance within the defined constraints.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad_55 meets the secondary limit of 20% with an 18% rate, while ad_54 fails at 21%. Ad_55 is the only eligible creative for the $130 allocation.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"element\": \"on-screen text\",\n      \"reference\": \"still image\",\n      \"proposed_change\": \"Maintain current dashboard visuals showing 'AI token spend' and 'Total spend $106K' as these align with the successful conversion path.\",\n      \"reason\": \"Ad_55 is the only variant meeting the secondary limit for the current budget allocation.\",\n      \"source_id\": \"ad_55\"\n    }\n  ]\n}"
+}

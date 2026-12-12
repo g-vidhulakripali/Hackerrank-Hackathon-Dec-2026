@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_102",
+ "key": "417ef93ebf8e11b99d8165a0c98a8af7",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1191,
+  "output_tokens": 267,
+  "thinking_tokens": 0,
+  "latency_s": 1.35,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Commit the last $130 today to ad_13 in scope_361 to maximize first fulfilled orders. Ad_13 achieved 22 outcomes at a lower cost per outcome of $3.36, meeting the secondary limit of under 10 percent with a rate of 7.38 percent. Ad_12 is unproven with only 13 outcomes, falling short of the required 11 confirmed outcomes before funding an unproven option. Therefore, all $130 is allocated to ad_13.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"element\": \"copy\",\n      \"reference\": \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\",\n      \"proposed_change\": \"Keep the copy as is.\",\n      \"reason\": \"Ad_13 successfully delivered 22 confirmed outcomes at $3.36 each while keeping the secondary rate at 7.38 percent.\",\n      \"source_id\": \"ad_13\"\n    }\n  ]\n}"
+}

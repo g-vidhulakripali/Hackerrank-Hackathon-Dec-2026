@@ -1,0 +1,20 @@
+{
+ "task": "interpret",
+ "case_id": "case_164",
+ "key": "5aaaecf687fb40cfca1153635cefcf31",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 283,
+  "output_tokens": 130,
+  "thinking_tokens": 0,
+  "latency_s": 0.85,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"asks\": [\n    \"Determine which creative should get the money\",\n    \"Determine which reported counts support the plan\"\n  ],\n  \"wants_creative\": true,\n  \"wants_test\": false,\n  \"wants_peer\": false,\n  \"wants_booking_order\": false,\n  \"stress_extra_failures\": null,\n  \"min_outcomes\": null,\n  \"unit_values\": {},\n  \"shared_caps\": [],\n  \"test_pricing\": null,\n  \"named_ads\": []\n}"
+}

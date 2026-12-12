@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_261",
+ "key": "9e6f6b5b843040a8c87a5649a3486ff3",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1410,
+  "output_tokens": 386,
+  "thinking_tokens": 0,
+  "latency_s": 1.54,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan prioritizes ad_05 due to its lower cost per outcome compared to ad_01. We are funding ad_05 in New York City and Chicago up to their respective scope caps to maximize eligible kit requests. Both regions meet the secondary limit for kit eligibility rejection rates.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"nyc_ad_01_vs_ad_05\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: New York City\",\n        \"scope: scope_804\",\n        \"spend_usd: 328.35\"\n      ],\n      \"finding\": \"ad_05 outperformed ad_01 with a cost per outcome of 3.13 versus 4.38. Both arms meet the secondary limit, with ad_05 achieving a 9.38% rejection rate compared to 9.46% for ad_01. The change in copy is credited for the improved efficiency.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Anchoring furniture keeps homes safer Make your home safer Safer homes start here\",\n      \"proposed_change\": \"Maintain current copy as it demonstrates superior cost efficiency.\",\n      \"reason\": \"ad_05 achieved 105 outcomes at a cost of 3.13 per outcome, outperforming ad_01.\",\n      \"source_id\": \"ad_05\"\n    }\n  ]\n}"
+}

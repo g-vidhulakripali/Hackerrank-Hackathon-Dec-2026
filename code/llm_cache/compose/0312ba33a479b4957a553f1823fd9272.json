@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_448",
+ "key": "0312ba33a479b4957a553f1823fd9272",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1309,
+  "output_tokens": 636,
+  "thinking_tokens": 0,
+  "latency_s": 2.04,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates 130 USD to ad_97 in Colorado under scope_1292. This fits the objective of minimizing cost per outcome because ad_97 achieved a lower cost per outcome of 5.88 USD compared to ad_98 at 8.23 USD. Both arms meet the secondary limit of under 10 percent.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"delivery_2255\",\n      \"varied\": [\n        \"ad_97\",\n        \"ad_98\"\n      ],\n      \"held_fixed\": [\n        \"Colorado\",\n        \"scope_1292\",\n        \"scope_cap 130.0\",\n        \"spend_usd 822.9\",\n        \"Install Now\"\n      ],\n      \"finding\": \"ad_97 changed the cost per outcome to 5.88 USD and outcomes to 140 with a secondary rate of 8.51 percent. ad_98 changed the cost per outcome to 8.23 USD and outcomes to 100 with a secondary rate of 7.84 percent. Both arms meet the secondary limit. A single element cannot be credited because copy and ad variants differed.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.\",\n        \"Shopping PUMA on your phone? Open the app to browse what’s available and place your first app order.\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"Colorado\",\n        \"scope_1292\",\n        \"Install Now\",\n        \"spend_usd 822.9\",\n        \"dates\",\n        \"placement\",\n        \"offer\",\n        \"audience\"\n      ],\n      \"decision_rule\": \"Select the copy arm that achieves the lowest cost_per_outcome, provided seven_day_uninstall_rate stays below 10 percent after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"element\": \"copy\",\n      \"reference\": \"Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.\",\n      \"proposed_change\": \"Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.\",\n      \"reason\": \"This copy achieved 140 outcomes and a lower cost per outcome of 5.88 USD.\",\n      \"source_id\": \"ad_97\"\n    }\n  ]\n}"
+}

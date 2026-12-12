@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_73",
+ "key": "2125db8e40d2ea3d7b18c8eeb789a97f",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1332,
+  "output_tokens": 568,
+  "thinking_tokens": 0,
+  "latency_s": 2.35,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget is set to $125 allocated to ad_135 in scope_1100, which fits the primary objective of minimizing cost per outcome. This plan achieves a cost per outcome of $4.91, meeting the secondary limit of 12% with a confirmed secondary rate of 10%.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"delivery_1988\",\n      \"varied\": [\n        \"ad copy\",\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend\"\n      ],\n      \"finding\": \"ad_135 achieved lower cost per outcome of $4.91 compared to ad_136 at $6.22. Both arms meet the secondary limit under 12%, with ad_135 at 10% and ad_136 at 9.8%. A single element cannot be credited because multiple elements changed.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.\",\n        \"Try Cursor on the starter repository. Check that the assigned change passes the exercise tests before submitting your first review.\"\n      ],\n      \"varied\": [\n        \"ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Switch on cost per outcome and require the secondary metric to stay within its limit after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"element\": \"copy\",\n      \"reference\": \"Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.\",\n      \"proposed_change\": \"Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.\",\n      \"reason\": \"ad_135 produced a lower cost per outcome of $4.91.\",\n      \"source_id\": \"ad_135\"\n    }\n  ]\n}"
+}

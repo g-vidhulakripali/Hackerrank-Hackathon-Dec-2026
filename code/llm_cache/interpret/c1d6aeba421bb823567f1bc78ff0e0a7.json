@@ -1,0 +1,20 @@
+{
+ "task": "interpret",
+ "case_id": "case_225",
+ "key": "c1d6aeba421bb823567f1bc78ff0e0a7",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 235,
+  "output_tokens": 137,
+  "thinking_tokens": 0,
+  "latency_s": 0.84,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"asks\": [\n    \"Commit the last $150 today\",\n    \"Create a plan for receipt-verified eligible in-store purchases\"\n  ],\n  \"wants_creative\": false,\n  \"wants_test\": false,\n  \"wants_peer\": false,\n  \"wants_booking_order\": false,\n  \"stress_extra_failures\": null,\n  \"min_outcomes\": 8,\n  \"unit_values\": {},\n  \"shared_caps\": [],\n  \"test_pricing\": null,\n  \"named_ads\": []\n}"
+}

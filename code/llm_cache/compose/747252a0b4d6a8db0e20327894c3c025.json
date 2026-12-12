@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_388",
+ "key": "747252a0b4d6a8db0e20327894c3c025",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1646,
+  "output_tokens": 653,
+  "thinking_tokens": 0,
+  "latency_s": 2.11,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad_216 is funded with $120 under the scope cap to achieve the lowest cost per outcome of $5.47 in Hyderabad. Ad_216 recorded 93 qualifying outcomes and a 7.46% first order delivery failure rate, meeting the <= 10% secondary limit. Ad_217 recorded 69 outcomes at $7.38 per outcome with a 7.81% failure rate.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_388\",\n      \"varied\": [\n        \"Use the served ad catalog and export to verify the treatment\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"placement\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"finding\": \"arm_01 (ad_217): $509.04 spend, 69 qualifying outcomes, $7.38 per outcome; 7.81% first order delivery failure rate (35 of 448), meets the <= 10% limit. arm_02 (ad_216): $509.04 spend, 93 qualifying outcomes, $5.47 per outcome; 7.46% first order delivery failure rate (35 of 469), meets the <= 10% limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current copy 'New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.'\",\n        \"alternative copy 'ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.'\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\",\n        \"offer\",\n        \"CTA\",\n        \"destination\"\n      ],\n      \"decision_rule\": \"Switch on cost_per_outcome, requiring first_order_delivery_failure_rate to stay <= 10% after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_216\",\n      \"element\": \"on_screen_text\",\n      \"reference\": \"still image\",\n      \"proposed_change\": \"NIKE\",\n      \"reason\": \"The visual shows a man wearing a black Nike polo shirt against a plain white background with on_screen_text NIKE.\",\n      \"source_id\": \"ad_216\"\n    }\n  ]\n}"
+}

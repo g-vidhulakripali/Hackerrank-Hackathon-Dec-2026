@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_10",
+ "key": "6d566b5d01b39a68ecd443aa9fc5af7c",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 2912,
+  "output_tokens": 765,
+  "thinking_tokens": 0,
+  "latency_s": 2.55,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates 177 USD across scope_42 in California (103 USD) and scope_36 in Texas (74 USD) using ad_41, which meets the cost per outcome objective and stays under the secondary limit of 8 percent. Ad_41 achieves confirmed secondary return rates of 6.67 percent in California and 7.14 percent in Texas, both meeting the secondary limit. If finance released another dollar, scope_42 would still have room because it is capped at 103.0 USD but currently funded at 103 USD.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comparison_texas\",\n      \"varied\": [\"ad_41\", \"ad_42\", \"ad_43\", \"ad_45\"],\n      \"held_fixed\": [\"Texas\", \"scope_36\"],\n      \"finding\": \"In Texas, ad_41 moves to 4.92 cost_per_outcome and 7.14 percent secondary rate, meeting the secondary limit of 8 percent with a limit cushion of 0.86 percentage points. Ad_42, ad_43, and ad_45 fail the secondary limit or have pending status.\"\n    },\n    {\n      \"comparison_id\": \"comparison_california\",\n      \"varied\": [\"ad_41\", \"ad_42\", \"ad_43\", \"ad_45\"],\n      \"held_fixed\": [\"California\", \"scope_42\"],\n      \"finding\": \"In California, ad_41 moves to 4.57 cost_per_outcome and 6.67 percent secondary rate, meeting the secondary limit of 8 percent with a limit cushion of 1.33 percentage points. Ad_42, ad_43, and ad_45 fail the secondary limit or have pending status.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current ad_41 copy: Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\",\n        \"ad_43 copy: Switch teams, not group chats. Keep your crew and the conversations going on Galaxy Z Fold8. The all-new Galaxy Z Fold8 It’s time to switch\"\n      ],\n      \"varied\": [\"ad copy\"],\n      \"held_fixed\": [\"audience or region Texas and California\", \"CTA Learn More\", \"offer\", \"placement\", \"dates\", \"spend per arm\"],\n      \"decision_rule\": \"Select the ad variant that achieves the lowest cost_per_outcome, provided its fold8_switcher_return_rate stays at or below 8 percent after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"element\": \"ad copy\",\n      \"reference\": \"Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\",\n      \"proposed_change\": \"Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\",\n      \"reason\": \"Ad_41 is the winning creative that meets all secondary limits across funded regions.\",\n      \"source_id\": \"ad_41\"\n    }\n  ]\n}"
+}

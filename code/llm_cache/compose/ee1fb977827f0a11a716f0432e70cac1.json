@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_234",
+ "key": "ee1fb977827f0a11a716f0432e70cac1",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1574,
+  "output_tokens": 401,
+  "thinking_tokens": 0,
+  "latency_s": 1.66,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $145 to ad_114 in scope_788, which achieved the lowest cost per outcome of $5.25. This selection prioritizes efficiency while maintaining a post-publish verification failure rate of 6.67%, well within the 10% limit. Future spend will target this combination to maximize verified first published working projects.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"scope_788_ad_comparison\",\n      \"varied\": [\n        \"ad_113\",\n        \"ad_114\"\n      ],\n      \"held_fixed\": [\n        \"region: Northeast\",\n        \"scope: scope_788\",\n        \"spend_usd: 1207.7\"\n      ],\n      \"finding\": \"ad_114 outperformed ad_113 with a cost per outcome of $5.25 versus $12.08. Both arms met the secondary limit of 10%. ad_114 is the more efficient choice for verified first published working projects.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_114\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Start with the example brief and build a working version in Lovable. Check the starter workflow before you publish.\",\n      \"proposed_change\": \"Maintain current copy as it successfully drove the lowest cost per outcome.\",\n      \"reason\": \"The copy in ad_114 aligns with the objective of verifying the workflow and publishing, resulting in higher efficiency.\",\n      \"source_id\": \"ad_114\"\n    }\n  ]\n}"
+}

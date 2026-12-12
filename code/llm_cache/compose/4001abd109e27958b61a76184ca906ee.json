@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_86",
+ "key": "4001abd109e27958b61a76184ca906ee",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1729,
+  "output_tokens": 561,
+  "thinking_tokens": 0,
+  "latency_s": 1.73,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates $160 to ad_208 for the Northeast region. This ad is selected because it achieved a lower cost per outcome of $7.84 compared to $10.55 for ad_209, while maintaining a featured bar substitution rate of 6.52%, well within the 10% limit. This decision maximizes efficiency while meeting all secondary constraints.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_86\",\n      \"varied\": [\n        \"ad_209\",\n        \"ad_208\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"ad_208 outperformed ad_209 with 101 outcomes versus 75. Both arms met the 10% substitution rate limit, with ad_208 at 6.52% and ad_209 at 7.41%. ad_208 is the winning creative.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current opening 00:00-00:01\",\n        \"varied opening 00:02-00:03\"\n      ],\n      \"varied\": [\n        \"opening_window\"\n      ],\n      \"held_fixed\": [\n        \"ad_208\",\n        \"region\",\n        \"scope\",\n        \"copy\",\n        \"cta\",\n        \"spend_usd\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome wins, provided the featured bar substitution rate remains at or below 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_208\",\n      \"element\": \"opening_window\",\n      \"reference\": \"00:00–00:01\",\n      \"proposed_change\": \"Test the 00:02–00:03 window as the opening segment.\",\n      \"reason\": \"The 00:02–00:03 window currently shows the highest engagement with 0.67 CTA clicks per 100 playbacks.\",\n      \"source_id\": \"video-segment_608\"\n    }\n  ]\n}"
+}

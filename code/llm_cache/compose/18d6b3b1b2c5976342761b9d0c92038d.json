@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_31",
+ "key": "18d6b3b1b2c5976342761b9d0c92038d",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 2518,
+  "output_tokens": 413,
+  "thinking_tokens": 0,
+  "latency_s": 1.55,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The current plan funds ad_139 in the Northeast and West Coast regions as it is the only variant meeting the secondary limit of 6% workflow verification failure rate. Ad_139 maintains a cost per outcome of 3.06 USD in the Northeast and 3.75 USD in the West Coast. The Northeast booking can expand as it is currently limited by the scope cap rather than the budget.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"funded_cohorts_performance\",\n      \"varied\": [\n        \"ad_139 (Northeast)\",\n        \"ad_139 (West Coast)\"\n      ],\n      \"held_fixed\": [\n        \"ad_variant\",\n        \"objective\"\n      ],\n      \"finding\": \"Ad_139 in the Northeast achieved a cost per outcome of 3.06 USD with a 5.56% failure rate, while the West Coast cohort achieved 3.75 USD with a 5.88% failure rate. Both arms meet the secondary limit of 6%.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"element\": \"on-screen text\",\n      \"reference\": \"00:01–00:03\",\n      \"proposed_change\": \"Maintain current text 'GITHUB COPILOT APP', 'Put repetitive work on auto-repeat.', 'New automation', 'Set up automations', 'Start automating'.\",\n      \"reason\": \"This segment is associated with the highest CTA clicks per 100 playbacks (1.33) and meets the secondary limit.\",\n      \"source_id\": \"ad_139\"\n    }\n  ]\n}"
+}

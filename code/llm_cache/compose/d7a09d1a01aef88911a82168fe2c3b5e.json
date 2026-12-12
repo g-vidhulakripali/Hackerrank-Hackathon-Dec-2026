@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_27",
+ "key": "d7a09d1a01aef88911a82168fe2c3b5e",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 2318,
+  "output_tokens": 520,
+  "thinking_tokens": 0,
+  "latency_s": 1.8,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan funds ad_124 in New York and ad_123 in Massachusetts, maximizing net value within the scope caps and secondary return rate limits. Ad_125 and ad_123 in New York have pending secondary metrics expected on 2026-06-28, which cannot change today's booking because only evidence available by the cutoff counts. Ad_124 in Massachusetts and ad_126 in both regions fail the secondary limit, leaving the selected variants as the optimal choice.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_ny_ma\",\n      \"varied\": [\n        \"ad_124 in New York\",\n        \"ad_123 in Massachusetts\"\n      ],\n      \"held_fixed\": [\n        \"scope caps\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"finding\": \"Ad_124 in New York yielded 16 outcomes with a 5.88 percent return rate, and ad_123 in Massachusetts yielded 14 outcomes with a 6.67 percent return rate, both meeting the secondary limit of under or equal to 7 percent.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.\",\n      \"proposed_change\": \"Maintain exact copy line for Bose Sport Open Earbuds in the Coastal Collection\",\n      \"reason\": \"Meets secondary return rate limit and fulfills funded status.\",\n      \"source_id\": \"ad_123\"\n    },\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection\",\n      \"proposed_change\": \"Maintain exact copy line for QuietComfort Headphones (2nd Gen)\",\n      \"reason\": \"Meets secondary return rate limit and fulfills funded status.\",\n      \"source_id\": \"ad_124\"\n    }\n  ]\n}"
+}

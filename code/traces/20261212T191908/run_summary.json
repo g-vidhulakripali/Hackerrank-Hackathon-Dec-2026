@@ -1,0 +1,56 @@
+{
+ "run_id": "20261212T191908",
+ "requests": 500,
+ "llm_mode": "replay",
+ "api_calls": 652,
+ "cache_hits": 144,
+ "input_tokens": 785717,
+ "output_tokens": 250867,
+ "thinking_tokens": 0,
+ "by_task": {
+  "interpret": {
+   "calls": 120,
+   "cache_hits": 66,
+   "input_tokens": 32314,
+   "output_tokens": 18071,
+   "thinking_tokens": 0
+  },
+  "compose": {
+   "calls": 499,
+   "cache_hits": 0,
+   "input_tokens": 691731,
+   "output_tokens": 229049,
+   "thinking_tokens": 0
+  },
+  "observe": {
+   "calls": 33,
+   "cache_hits": 78,
+   "input_tokens": 61672,
+   "output_tokens": 3747,
+   "thinking_tokens": 0
+  }
+ },
+ "by_model": {
+  "gemini/gemini-3.1-flash-lite": {
+   "calls": 333,
+   "cache_hits": 89,
+   "input_tokens": 384679,
+   "output_tokens": 125480,
+   "thinking_tokens": 0
+  },
+  "gemini/gemini-3.5-flash-lite": {
+   "calls": 319,
+   "cache_hits": 55,
+   "input_tokens": 401038,
+   "output_tokens": 125387,
+   "thinking_tokens": 0
+  }
+ },
+ "rows_with_problems": 7,
+ "failed_cases": [
+  "case_553"
+ ],
+ "failure_reasons": [
+  "PermissionError: [WinError 5] Access is denied: 'D:\\\\01_Coding_Projects\\\\Git_Hub_Projects\\\\hackerrank-orchestrate-december26\\\\code\\\\llm_usage\\\\quota_state.tmp' -> 'D:\\\\01_Coding"
+ ]
+}

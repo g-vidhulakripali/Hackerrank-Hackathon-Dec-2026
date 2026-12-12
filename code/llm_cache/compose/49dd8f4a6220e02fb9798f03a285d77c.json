@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_392",
+ "key": "49dd8f4a6220e02fb9798f03a285d77c",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1611,
+  "output_tokens": 556,
+  "thinking_tokens": 0,
+  "latency_s": 1.63,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The current budget allocation assigns 80 dollars to ad_24 and 45 dollars to ad_25, leaving 15 unallocated dollars from the total 140 dollars. This plan fits the cost per outcome objective while keeping secondary rates below the 8 percent limit. Both arms meet the secondary limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_ad24_ad25\",\n      \"varied\": [\n        \"ad copy\",\n        \"region\",\n        \"scope\"\n      ],\n      \"held_fixed\": [\n        \"CTA\",\n        \"offer\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"finding\": \"ad_24 achieved 140 outcomes at a cost per outcome of 5.69 dollars with a secondary rate of 4.6 percent. ad_25 achieved 98 outcomes at a cost per outcome of 8.14 dollars with a secondary rate of 5.68 percent. Both arms meet the secondary limit of less than or equal to 8 percent.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current opening copy 'Building APIs in financial services? Get the FinServ edition...'\",\n        \"opens with generalized copy 'Teams building the same API twice? Download Postman\\\\'s...'\"\n      ],\n      \"varied\": [\n        \"ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience or region\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Select the arm with the lower cost per outcome, provided that the secondary metric stays within its limit after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_25\",\n      \"element\": \"copy\",\n      \"reference\": \"Building APIs in financial services? Get the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes.\",\n      \"proposed_change\": \"Building APIs in financial services? Get the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes.\",\n      \"reason\": \"Test if finance-specific examples make the right guide easier to recognize.\",\n      \"source_id\": \"ad_25\"\n    }\n  ]\n}"
+}

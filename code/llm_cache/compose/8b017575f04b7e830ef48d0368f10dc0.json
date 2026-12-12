@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_287",
+ "key": "8b017575f04b7e830ef48d0368f10dc0",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1310,
+  "output_tokens": 513,
+  "thinking_tokens": 0,
+  "latency_s": 1.83,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The current plan allocates $150 to Parbhani using ad_72, which achieves a lower cost per outcome of 5.52 compared to 7.53 in Nashik. Both regions meet the secondary limit of 10% for invalid campaign codes. The plan prioritizes the most efficient region within the scope cap.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"region_performance_comparison\",\n      \"varied\": [\n        \"region\",\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"spend_usd\",\n        \"secondary_limit_pct\"\n      ],\n      \"finding\": \"Parbhani (ad_72) achieved 18.12 outcomes per $100, outperforming Nashik (ad_71) at 13.29 outcomes per $100. Both arms meet the secondary limit of 10%.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current ad_72 copy\",\n        \"ad_71 copy applied to Parbhani\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: Parbhani\",\n        \"spend_usd: 150\",\n        \"dates: 2026-05-23 to 2026-05-25\"\n      ],\n      \"decision_rule\": \"Select the ad copy with the lowest cost per outcome, provided the invalid campaign code rate remains below 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"element\": \"copy\",\n      \"reference\": \"Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.\",\n      \"proposed_change\": \"Maintain current copy as it is associated with the lower cost per outcome.\",\n      \"reason\": \"The current copy in Parbhani is performing efficiently at 5.52 cost per outcome.\",\n      \"source_id\": \"ad_72\"\n    }\n  ]\n}"
+}

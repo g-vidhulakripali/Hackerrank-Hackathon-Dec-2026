@@ -1,0 +1,20 @@
+{
+ "task": "interpret",
+ "case_id": "case_199",
+ "key": "bfb9b4fee9da956b3612cbbd0947f638",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 213,
+  "output_tokens": 104,
+  "thinking_tokens": 0,
+  "latency_s": 0.94,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\"asks\": [\"Explain why playset carts and orders placed and the final result disagree\", \"Allocate the next $125\"], \"wants_creative\": false, \"wants_test\": false, \"wants_peer\": false, \"wants_booking_order\": false, \"stress_extra_failures\": null, \"min_outcomes\": null, \"unit_values\": {}, \"shared_caps\": [], \"test_pricing\": null, \"named_ads\": []}"
+}

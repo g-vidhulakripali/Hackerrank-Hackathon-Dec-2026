@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_94",
+ "key": "a50b24a618c5285d94558b40ac56234d",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1285,
+  "output_tokens": 338,
+  "thinking_tokens": 0,
+  "latency_s": 1.65,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $150 to ad_71 in Nashik, which delivers 14.21 outcomes per $100 USD. This outperforms the 8.12 outcomes per $100 USD seen in Parbhani. Both regions meet the secondary limit of 10% for invalid campaign codes.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"region\",\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"spend_usd\",\n        \"secondary_limit_pct\"\n      ],\n      \"finding\": \"Ad_71 in Nashik achieved 14.21 outcomes per $100 USD compared to 8.12 for ad_72 in Parbhani. Both arms meet the secondary limit of 10%.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"element\": \"copy\",\n      \"reference\": \"In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.\",\n      \"proposed_change\": \"Maintain current copy as it supports the most efficient delivery.\",\n      \"reason\": \"This ad variant is currently the most efficient performer.\",\n      \"source_id\": \"ad_71\"\n    }\n  ]\n}"
+}

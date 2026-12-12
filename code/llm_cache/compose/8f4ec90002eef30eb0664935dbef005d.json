@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_161",
+ "key": "8f4ec90002eef30eb0664935dbef005d",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1563,
+  "output_tokens": 660,
+  "thinking_tokens": 0,
+  "latency_s": 2.01,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad_92 is funded for California under scope_208 with a spend of $125 because ad_173 fails the secondary limit. Ad_92 meets the limit with a return rate of 9.35% against the 10% maximum. Ad_173 achieves a lower cost per outcome but misses the secondary limit at 10.46%.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_161\",\n      \"varied\": [\n        \"The caption adds “Check available Air Monarch IV sizes before ordering.” before the original first sentence\"\n      ],\n      \"held_fixed\": [\n        \"California\",\n        \"scope_208\",\n        \"CTA Shop Now\",\n        \"Offer\",\n        \"Placement\",\n        \"Dates\",\n        \"Spend per arm\"\n      ],\n      \"finding\": \"arm_01 (ad_92): $638.85 spend, 65 qualifying outcomes, $9.83 per outcome; 9.35% eligible air monarch iv return rate (50 of 535), meets the <= 10% limit. arm_02 (ad_173): $638.85 spend, 113 qualifying outcomes, $5.65 per outcome, pooled from 2 deliveries; 10.46% eligible air monarch iv return rate (57 of 545), misses the <= 10% limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_92 caption plus the phrase Check available Air Monarch IV sizes before ordering shortened\",\n        \"ad_92\"\n      ],\n      \"varied\": [\n        \"Check available Air Monarch IV sizes before ordering.\"\n      ],\n      \"held_fixed\": [\n        \"California\",\n        \"scope_208\",\n        \"CTA Shop Now\",\n        \"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\",\n        \"Placement\",\n        \"Dates\",\n        \"Spend per arm\"\n      ],\n      \"decision_rule\": \"Select the arm with the lowest cost per outcome provided the eligible_air_monarch_iv_return_rate remains <= 10% after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_173\",\n      \"element\": \"caption\",\n      \"reference\": \"Check available Air Monarch IV sizes before ordering.\",\n      \"proposed_change\": \"Check available Air Monarch IV sizes before ordering.\",\n      \"reason\": \"The added text increased returns past the secondary limit, so testing a shorter phrasing may retain sales volume while lowering the return rate.\",\n      \"source_id\": \"ad_173\"\n    }\n  ]\n}"
+}

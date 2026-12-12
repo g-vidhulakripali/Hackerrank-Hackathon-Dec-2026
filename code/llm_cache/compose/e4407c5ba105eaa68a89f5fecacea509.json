@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_452",
+ "key": "e4407c5ba105eaa68a89f5fecacea509",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1459,
+  "output_tokens": 238,
+  "thinking_tokens": 0,
+  "latency_s": 1.05,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad 71 is funded up to the scope cap of $150.0 to optimize the cost per outcome while keeping the invalid campaign code rate below the 10 percent limit. The secondary limit is respected, and no further evidence can change today's booking.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"element\": \"on_screen_text\",\n      \"reference\": \"PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136\",\n      \"proposed_change\": \"Update storefront creative and wording to reference Parbhani participating parlour.\",\n      \"reason\": \"Placement approval requires the shipped creative to use Parbhani participating parlour wording and storefront creative.\",\n      \"source_id\": \"ad_71\"\n    }\n  ]\n}"
+}

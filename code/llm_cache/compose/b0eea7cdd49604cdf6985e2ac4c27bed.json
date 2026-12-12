@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_629",
+ "key": "b0eea7cdd49604cdf6985e2ac4c27bed",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1211,
+  "output_tokens": 503,
+  "thinking_tokens": 0,
+  "latency_s": 2.71,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $77 to ad_76 in the West Midlands to maximize attended test drives while maintaining a dealer no-show rate below the 18% limit. Ad_75 is currently blocked by an ad cap of zero, preventing further spend despite its lower cost per outcome. The remaining $78 cannot be deployed before the cutoff due to current ad caps and eligibility constraints.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_copy\",\n        \"region\"\n      ],\n      \"held_fixed\": [\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad_75 achieved a cost per outcome of 3.31 and a no-show rate of 15.62%, while ad_76 achieved 4.55 and 15.07%. Both arms meet the secondary limit of 18%. No single element can be credited as both copy and region differ.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_75\",\n        \"ad_76\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"spend_usd\",\n        \"dates\"\n      ],\n      \"decision_rule\": \"The arm with the lower cost per outcome wins, provided the dealer no-show rate remains below 18%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.\",\n      \"proposed_change\": \"Test the current copy against the direct CTA used in ad_76.\",\n      \"reason\": \"Ad_75 has a lower cost per outcome of 3.31 compared to 4.55 for ad_76.\",\n      \"source_id\": \"ad_75\"\n    }\n  ]\n}"
+}

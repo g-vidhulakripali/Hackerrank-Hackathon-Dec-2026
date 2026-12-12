@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_158",
+ "key": "c77d530ffeae396a63216be9d80e977a",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1255,
+  "output_tokens": 617,
+  "thinking_tokens": 0,
+  "latency_s": 1.81,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $155 to ad_123 under scope_1387 to maximize the contribution from retained eligible units while preserving the service limit of 8 percent. Ad_123 delivers 22.07 outcomes per 100 dollars with a secondary rate of 5.13 percent, which meets the limit. Ad_124 yields a lower outcomes per 100 dollars of 17.65 despite a secondary rate of 4.17 percent.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_123_124\",\n      \"varied\": [\n        \"ad_copy\",\n        \"cta\",\n        \"product\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"finding\": \"ad_123 changed outcomes to 220 and cost per outcome to 4.53 USD while ad_124 achieved 176 outcomes and 5.66 USD cost per outcome; both arms meet the secondary limit, but multiple elements changed so a single element cannot be credited.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Bose Sport Open Earbuds with copy Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection. and CTA Shop Now\",\n        \"Bose Sport Open Earbuds with copy QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection and CTA Check availability\"\n      ],\n      \"varied\": [\n        \"ad_copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Select the arm with higher outcomes per 100 USD provided the secondary rate remains under 8 percent after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.\",\n      \"proposed_change\": \"Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.\",\n      \"reason\": \"This copy generates higher outcomes per 100 USD compared to ad_124.\",\n      \"source_id\": \"ad_123\"\n    }\n  ]\n}"
+}

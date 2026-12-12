@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_06",
+ "key": "3678e297c9ea0872d53c0c3ee5270f6a",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 2348,
+  "output_tokens": 557,
+  "thinking_tokens": 0,
+  "latency_s": 1.94,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad 27 is funded across the United States and Canada because it meets the secondary limit of a guide delivery failure rate under 7 percent and achieves the lowest reliable cost per outcome within the scope caps. The combined cost-per-download figure for ad 27 across the United States and Canada is $2.84, calculated from total spend of $105 divided by 37 total outcomes. The $160 budget is split into $74 for the United States under scope_02 and $86 for Canada under scope_104 based on each market's scope cap and failed-delivery check.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_01\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"dates\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad 27 meets the secondary limit in both markets while ad 24, ad 25, and ad 26 fail or remain pending.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current ad 27 copy\",\n        \"ad 26 copy\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Select the copy that achieves the lowest cost per outcome while keeping the guide delivery failure rate at or below 7 percent.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_27\",\n      \"element\": \"copy\",\n      \"reference\": \"Platform engineering leaders! This playbook demonstrates how short-term efficiency creates long-term debt, resulting in multiple implementations to maintain, governance that developers avoid, and breaking changes\",\n      \"proposed_change\": \"Platform engineering leaders! This playbook demonstrates how short-term efficiency creates long-term debt, resulting in multiple implementations to maintain, governance that developers avoid, and breaking changes\",\n      \"reason\": \"This copy version successfully meets the secondary delivery failure limit across both the United States and Canada.\",\n      \"source_id\": \"ad_27\"\n    }\n  ]\n}"
+}

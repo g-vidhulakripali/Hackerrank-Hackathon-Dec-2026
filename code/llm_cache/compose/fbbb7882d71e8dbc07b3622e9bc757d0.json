@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_332",
+ "key": "fbbb7882d71e8dbc07b3622e9bc757d0",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1512,
+  "output_tokens": 490,
+  "thinking_tokens": 0,
+  "latency_s": 1.81,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The current plan allocates $105 of the $120 budget to support unique confirmed AI factory guide downloads. Ad_46 is prioritized due to its lower cost per outcome of $4.83 compared to $6.45 for ad_47. Both ads meet the secondary limit of 8% for failed guide delivery rates.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"case_332_comparison\",\n      \"varied\": [\n        \"ad_copy\",\n        \"visual_description\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad_46 achieved 96 outcomes at a cost of $4.83 per outcome, while ad_47 achieved 72 outcomes at $6.45 per outcome. Both arms meet the secondary limit of 8%.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current ad_47\",\n        \"ad_47 with explicit audience\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"visual_description\",\n        \"CTA\",\n        \"spend_usd\"\n      ],\n      \"decision_rule\": \"The variant with the lower cost per outcome wins, provided the failed guide delivery rate remains below 8%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.\",\n      \"proposed_change\": \"Update copy to explicitly mention the target audience, such as 'Infrastructure managers: Sizing your next AI deployment? Download the NVIDIA DGX guide.'\",\n      \"reason\": \"The draft creative question asks if the sizing guide should show its audience more explicitly.\",\n      \"source_id\": \"ad_47\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "interpret",
+ "case_id": "case_233",
+ "key": "3f3d8d1306e2eef27e8f1fde69229b8b",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 304,
+  "output_tokens": 236,
+  "thinking_tokens": 0,
+  "latency_s": 0.94,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"asks\": [\n    \"Recommend a test to qualify households with fewer than four eligible phones earlier\",\n    \"Fund rollout placements in Dallas–Fort Worth and Houston up to their caps\",\n    \"Assess a separate test slot in Dallas–Fort Worth using the remaining balance\",\n    \"Specify the comparison and justification for switching\",\n    \"Evaluate if the budget and review date support the test\"\n  ],\n  \"wants_creative\": false,\n  \"wants_test\": true,\n  \"wants_peer\": false,\n  \"wants_booking_order\": false,\n  \"stress_extra_failures\": null,\n  \"min_outcomes\": null,\n  \"unit_values\": {},\n  \"shared_caps\": [],\n  \"test_pricing\": {\n    \"per_arm_usd\": 32,\n    \"one_time_fee_usd\": null,\n    \"result_needed_by\": \"2026-03-15\"\n  },\n  \"named_ads\": []\n}"
+}

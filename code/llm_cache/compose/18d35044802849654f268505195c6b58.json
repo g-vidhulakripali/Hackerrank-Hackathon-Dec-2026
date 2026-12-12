@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_336",
+ "key": "18d35044802849654f268505195c6b58",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1310,
+  "output_tokens": 401,
+  "thinking_tokens": 0,
+  "latency_s": 1.52,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates the budget of $140 to ad_63 in designated area A under scope_1246, because ad_63 achieves a lower cost per outcome while meeting the secondary limit. Past delivery_2191 is noted, but the current comparison confirms ad_63 outperforms ad_64 on outcomes.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comparison_ad63_vs_ad64\",\n      \"varied\": [\n        \"ad_63\",\n        \"ad_64\"\n      ],\n      \"held_fixed\": [\n        \"region designated area A\",\n        \"scope scope_1246\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"finding\": \"ad_63 achieved 171 outcomes at a cost per outcome of $4.34, whereas ad_64 achieved 135 outcomes at $5.49. Both arms meet the secondary limit of <= 5 percent, with secondary rates of 2.56 percent and 2.08 percent respectively.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"element\": \"copy\",\n      \"reference\": \"Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\",\n      \"proposed_change\": \"Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\",\n      \"reason\": \"ad_63 yields a better cost per outcome than ad_64.\",\n      \"source_id\": \"ad_63\"\n    }\n  ]\n}"
+}

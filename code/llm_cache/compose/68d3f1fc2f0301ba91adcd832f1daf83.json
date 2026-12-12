@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_468",
+ "key": "68d3f1fc2f0301ba91adcd832f1daf83",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1185,
+  "output_tokens": 385,
+  "thinking_tokens": 0,
+  "latency_s": 1.79,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Calculate additional spend for net contribution from retained Coastal Collection orders using paid, fulfilled orders for a featured Coastal Collection product after accounting for returns. The plan funds ad_123 up to the scope cap of 155.0 USD in New York, fitting the objective of net_value while keeping the secondary rate at 4.76 percent below the 8 percent limit. This ensures the budget allocation strictly meets all operational criteria before the deadline.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_ad_123_ad_124\",\n      \"varied\": [\n        \"ad_123\",\n        \"ad_124\"\n      ],\n      \"held_fixed\": [\n        \"spend_usd\"\n      ],\n      \"finding\": \"ad_123 yielded 253 outcomes at a cost per outcome of 3.18 USD and a secondary rate of 4.76 percent, while ad_124 yielded 187 outcomes at a cost per outcome of 4.30 USD and a secondary rate of 4.35 percent. Both arms meet the secondary limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"element\": \"copy\",\n      \"reference\": \"Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.\",\n      \"proposed_change\": \"Maintain the current text\",\n      \"reason\": \"Successfully meets the primary and secondary criteria.\",\n      \"source_id\": \"ad_123\"\n    }\n  ]\n}"
+}

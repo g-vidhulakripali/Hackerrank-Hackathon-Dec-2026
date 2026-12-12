@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_406",
+ "key": "8df06c298799f2634b89aca525134100",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1217,
+  "output_tokens": 484,
+  "thinking_tokens": 0,
+  "latency_s": 2.17,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The current plan allocates $72 to ad_114 in the Northeast to optimize cost per outcome. Ad_113 remains pending and cannot change today's booking as its primary outcome is not yet settled. The secondary failure rate for both ads is below the 10% limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"case_406_initial\",\n      \"varied\": [\n        \"ad_113\",\n        \"ad_114\"\n      ],\n      \"held_fixed\": [\n        \"Northeast\",\n        \"scope_534\"\n      ],\n      \"finding\": \"Ad_114 is confirmed with a 7.48% failure rate, while ad_113 is pending with a 7.41% failure rate. Both meet the secondary limit of 10%.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_113\",\n        \"ad_114\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"Northeast\",\n        \"scope_534\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome wins, provided the post_publish_verification_failure_rate remains below 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_113\",\n      \"element\": \"copy\",\n      \"reference\": \"Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.\",\n      \"proposed_change\": \"Align copy to emphasize the verification step as the primary action for the builder.\",\n      \"reason\": \"The current outcome for ad_113 is pending, and the test is required to determine if the copy effectively drives verified first published working projects.\",\n      \"source_id\": \"ad_113\"\n    }\n  ]\n}"
+}

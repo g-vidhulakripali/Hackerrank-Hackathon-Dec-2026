@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_17",
+ "key": "edd7946d0066ce4943122278d3b7a7d9",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 3217,
+  "output_tokens": 514,
+  "thinking_tokens": 0,
+  "latency_s": 1.76,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates a total of $128.0 across Parbhani and Nashik, fitting the objective of minimizing cost per outcome while keeping the secondary metric within the 12% limit. Ad ad_73 is funded in Parbhani at $69 limited by scope cap, and ad ad_71 is funded in Nashik at $59 limited by budget. Both chosen variants meet all eligibility and limit criteria as of the cutoff date.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_73_71\",\n      \"varied\": [\n        \"ad copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend\"\n      ],\n      \"finding\": \"Ad ad_73 achieved 18 outcomes at $3.11 per outcome with a 5.26% secondary rate, while ad ad_71 achieved 17 outcomes at $3.65 per outcome with a pending secondary rate. Ad ad_73 meets the secondary limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_71 current copy\",\n        \"ad_73 copy variant\"\n      ],\n      \"varied\": [\n        \"ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Switch to the arm with the lowest cost per outcome, provided the secondary metric stays within the 12% limit after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_73\",\n      \"element\": \"on-screen text\",\n      \"reference\": \"ALL OF AMUL. ALL IN ONE PLACE.\",\n      \"proposed_change\": \"Keep the headline text 'ALL OF AMUL. ALL IN ONE PLACE.' for travel to the other parlour ad slot.\",\n      \"reason\": \"This message successfully travels and meets the secondary limit.\",\n      \"source_id\": \"ad_73\"\n    }\n  ]\n}"
+}

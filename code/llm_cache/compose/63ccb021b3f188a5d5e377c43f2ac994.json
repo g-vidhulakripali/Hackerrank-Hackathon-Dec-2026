@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_54",
+ "key": "63ccb021b3f188a5d5e377c43f2ac994",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1381,
+  "output_tokens": 571,
+  "thinking_tokens": 0,
+  "latency_s": 1.59,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $160 across California for scope_336 using ad_42 and ad_41. Ad_42 funds $71 and ad_41 funds $89 to maximize confirmed outcomes under the scope cap. Both arms meet the secondary return rate limit of less than or equal to 10 percent.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comparison_ad_42_vs_ad_41\",\n      \"varied\": [\n        \"ad copy\",\n        \"ad variant id\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"finding\": \"Ad_42 achieved 156 outcomes at a cost of $9.31 per outcome and a secondary rate of 7.41 percent. Ad_41 achieved 108 outcomes at a cost of $13.45 per outcome and a secondary rate of 7.63 percent. Both arms meet the secondary limit of 10 percent.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Share photos with your friends on different phones. See how Quick Share works on the Galaxy Z Fold8.\",\n        \"Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\"\n      ],\n      \"varied\": [\n        \"ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"CTA\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Choose the arm with max_confirmed_outcomes and require the eligible_fold8_return_rate to stay at or below 10 percent after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_42\",\n      \"element\": \"ad copy\",\n      \"reference\": \"Share photos with your friends on different phones. See how Quick Share works on the Galaxy Z Fold8.\",\n      \"proposed_change\": \"Share photos with your friends on different phones. See how Quick Share works on the Galaxy Z Fold8.\",\n      \"reason\": \"Ad_42 produced more outcomes and a better cost per outcome than ad_41.\",\n      \"source_id\": \"ad_42\"\n    }\n  ]\n}"
+}

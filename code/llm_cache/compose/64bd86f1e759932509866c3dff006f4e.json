@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_160",
+ "key": "64bd86f1e759932509866c3dff006f4e",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1351,
+  "output_tokens": 498,
+  "thinking_tokens": 0,
+  "latency_s": 2.0,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates 135 USD to ad_21 for confirmed free-gift claims within scope_1144 in Greater London. This fits the objective of minimizing cost per outcome, achieving 8.11 USD per outcome while staying under the secondary limit. Peer ads from Lindt cannot be used to set an engagement target because only evidence available by the cutoff counts.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"delivery_2050\",\n      \"varied\": [\n        \"ad\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"finding\": \"ad_21 achieved a lower cost per outcome of 8.11 USD compared to ad_23 at 11.35 USD. Both arms met the secondary limit. A single element can be credited because copy and CTA were held fixed.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current opening 00:00-00:03\",\n        \"opens with the 00:03-00:04 phone shot\"\n      ],\n      \"varied\": [\n        \"opening visual\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Select the arm with the lower cost per outcome provided the secondary metric stays below 8%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_20\",\n      \"element\": \"copy\",\n      \"reference\": \"Find something they'll love this Christmas. Wrapped, ready and delivered straight to their door.\",\n      \"proposed_change\": \"Add holiday messaging: Find something they'll love this Christmas.\",\n      \"reason\": \"Peer creative uses holiday positioning that can improve engagement.\",\n      \"source_id\": \"peer_ads\"\n    }\n  ]\n}"
+}

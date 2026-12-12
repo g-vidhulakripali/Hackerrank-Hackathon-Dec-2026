@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_518",
+ "key": "2201e29ad84eeeebc2219af5d0028efb",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1408,
+  "output_tokens": 380,
+  "thinking_tokens": 0,
+  "latency_s": 1.34,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad 128 offers the larger positive contribution on retained baskets in the Northeast region. It achieved 154 outcomes with a cost per outcome of $4.09, while ad 127 achieved 126 outcomes at a cost per outcome of $5. Both arms meet the secondary limit of less than or equal to 10 percent.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comparison_northeast_creme\",\n      \"varied\": [\n        \"ad_127\",\n        \"ad_128\"\n      ],\n      \"held_fixed\": [\n        \"Northeast region\",\n        \"scope_594\",\n        \"dates\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad 128 increased outcomes to 154 and lowered cost per outcome to $4.09, while ad 127 yielded 126 outcomes at $5 per outcome.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"element\": \"copy\",\n      \"reference\": \"Trying the HERSHEY’S Creme Bars? Start with Salted Caramel, or look for Affogato at a participating retailer.\",\n      \"proposed_change\": \"Trying the HERSHEY’S Creme Bars? Start with Salted Caramel, or look for Affogato at a participating retailer.\",\n      \"reason\": \"It successfully drove 154 outcomes in the Northeast region.\",\n      \"source_id\": \"ad_128\"\n    }\n  ]\n}"
+}

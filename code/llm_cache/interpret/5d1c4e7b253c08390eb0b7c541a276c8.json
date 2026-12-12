@@ -1,0 +1,20 @@
+{
+ "task": "interpret",
+ "case_id": "case_392",
+ "key": "5d1c4e7b253c08390eb0b7c541a276c8",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 330,
+  "output_tokens": 196,
+  "thinking_tokens": 0,
+  "latency_s": 0.83,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"asks\": [\n    \"Determine budget allocation for unique intended PDF downloads\",\n    \"Recommend a comparison to test the second variant\"\n  ],\n  \"wants_creative\": true,\n  \"wants_test\": true,\n  \"wants_peer\": false,\n  \"wants_booking_order\": false,\n  \"stress_extra_failures\": null,\n  \"min_outcomes\": null,\n  \"unit_values\": {},\n  \"shared_caps\": [\n    {\n      \"ads\": [\n        \"ad_24\",\n        \"ad_25\"\n      ],\n      \"cap_usd\": 125\n    }\n  ],\n  \"test_pricing\": null,\n  \"named_ads\": [\n    \"ad_24\",\n    \"ad_25\"\n  ]\n}"
+}

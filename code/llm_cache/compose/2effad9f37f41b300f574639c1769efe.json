@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_319",
+ "key": "2effad9f37f41b300f574639c1769efe",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1572,
+  "output_tokens": 605,
+  "thinking_tokens": 0,
+  "latency_s": 1.84,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"We split $155 across two approved markets by allocating $92 to ad_37 in California, leaving $63 unallocated because ad_38 in New York is blocked due to the scope having no spend cap. Creative comparisons cannot affect today's spend because the test is awaiting approval and counts only evidence available by the cutoff. Ad_37 meets the secondary limit of invalid_estimate_rate <= 8 with a rate of 6.25% while ad_154 fails at 13.4%.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_154_vs_ad_37\",\n      \"varied\": [\n        \"ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"finding\": \"Ad_154 changed copy to include 'Check whether your Android model qualifies before starting an estimate.' Both metrics moved: outcomes changed from 133 to 189 and secondary rate moved from 6.25% to 13.4%. Ad_37 meets the secondary limit while ad_154 fails. A single element can be credited because copy is the only difference.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Check whether your Android model qualifies before starting an estimate. Save on a new iPhone 18 Pro by trading in your Android phone.\",\n        \"Save on a new iPhone 18 Pro by trading in your Android phone.\"\n      ],\n      \"varied\": [\n        \"ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Choose the arm with the lower cost_per_outcome, requiring invalid_estimate_rate to stay at or below 8% after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_154\",\n      \"element\": \"ad copy\",\n      \"reference\": \"Check whether your Android model qualifies before starting an estimate.\",\n      \"proposed_change\": \"Check whether your Android model qualifies before starting an estimate.\",\n      \"reason\": \"To test if a more explicit model check avoids low-quality starts.\",\n      \"source_id\": \"ad_154\"\n    }\n  ]\n}"
+}

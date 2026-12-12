@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_528",
+ "key": "ab99c2058bca54aa353db908630837fa",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1500,
+  "output_tokens": 434,
+  "thinking_tokens": 0,
+  "latency_s": 2.33,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $130 to ad_174 for Colorado, as it achieved a lower cost per outcome of $3.31 compared to $5.80 for ad_97. Both variants met the 10% secondary limit for the seven-day uninstall rate. The team can apply the creative edit as it is already the winning version in the current plan.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_528\",\n      \"varied\": [\n        \"The caption opens with “Check the PUMA app for products you can order during the drop.”\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"ad_174 outperformed ad_97 with 147 outcomes versus 84. Both arms met the 10% secondary limit, with ad_174 at 8.85% and ad_97 at 9.47%. The addition of the opening sentence in ad_174 is credited for the improved performance.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_174\",\n      \"element\": \"opening copy\",\n      \"reference\": \"Check the PUMA app for products you can order during the drop.\",\n      \"proposed_change\": \"Retain the current opening sentence as it is the winning variant.\",\n      \"reason\": \"The variant including this sentence achieved a lower cost per outcome of $3.31 compared to $5.80 for the variant without it.\",\n      \"source_id\": \"ad_174\"\n    }\n  ]\n}"
+}

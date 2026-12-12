@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_08",
+ "key": "4b819d29781dc35a657df15087d85e58",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 2381,
+  "output_tokens": 425,
+  "thinking_tokens": 0,
+  "latency_s": 1.64,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad 36 is the funded Stack Leatherette variant for Mumbai scope_119, meeting the secondary limit with a 6.25% return rate and 15 outcomes. Stress-testing with one additional return raises the rate to 12.5%, which fails the secondary limit of <=9% and halts release approval. Unused dollars of 49 USD sit in unallocated funds, while eligible orders kept after the return window total 15.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_36\",\n      \"varied\": [\n        \"ad_36\"\n      ],\n      \"held_fixed\": [\n        \"Mumbai\",\n        \"scope_119\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"finding\": \"Ad 36 is funded with 15 outcomes and a 6.25% compatible case return rate.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_36 baseline\",\n        \"ad_36 stress test\"\n      ],\n      \"varied\": [\n        \"return count\"\n      ],\n      \"held_fixed\": [\n        \"Mumbai\",\n        \"scope_119\",\n        \"spend\"\n      ],\n      \"decision_rule\": \"If cost per outcome remains optimal and the compatible case return rate stays <=9%, approve release.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_36\",\n      \"element\": \"copy\",\n      \"reference\": \"ad_36\",\n      \"proposed_change\": \"Maintain approved copy\",\n      \"reason\": \"Meets limit and secures funded volume\",\n      \"source_id\": \"ad_36\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_12",
+ "key": "9eb5d431c12b3755c56577404760eda6",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 2317,
+  "output_tokens": 547,
+  "thinking_tokens": 0,
+  "latency_s": 1.89,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Barnes & Noble commits $125 before the shipping cutoff, funding ad_53 in Midwest scope_101 ($75) and Northeast scope_46 ($50) to maximize net value. This plan fits the objective while keeping the secondary playset return rate below the 13% limit. Ad_52 cannot change today's booking because its secondary metric is pending.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_midwest_53_vs_others\",\n      \"varied\": [\n        \"ad_copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"region Midwest\",\n        \"scope scope_101\",\n        \"spend\"\n      ],\n      \"finding\": \"Ad_53 meets the secondary limit with 6.25% return rate while ad_51 fails at 18.18%.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.\",\n        \"Welcome to imaginative learning! 🏠 The Red Roof Country Home playset inspires creative storytelling, nurturing social skills & emotional intelligence.\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Select the copy arm that achieves the highest net contribution per dollar of ad spend while keeping the playset return rate at or below 13% after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_53\",\n      \"element\": \"copy\",\n      \"reference\": \"Welcome to imaginative learning! 🏠 The Red Roof Country Home playset inspires creative storytelling, nurturing social skills & emotional intelligence.\",\n      \"proposed_change\": \"Retain Welcome to imaginative learning! 🏠 The Red Roof Country Home playset inspires creative storytelling, nurturing social skills & emotional intelligence.\",\n      \"reason\": \"Ad_53 is the bookable winner meeting the secondary limit.\",\n      \"source_id\": \"ad_53\"\n    }\n  ]\n}"
+}

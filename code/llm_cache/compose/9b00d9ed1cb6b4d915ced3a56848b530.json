@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_133",
+ "key": "9b00d9ed1cb6b4d915ced3a56848b530",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1313,
+  "output_tokens": 590,
+  "thinking_tokens": 0,
+  "latency_s": 1.75,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates 130 USD to ad_54 in scope_1130 for the Northeast region to minimize cost per outcome. This fits the objective because ad_54 achieved a lower cost per outcome of 4.6 compared to ad_55 at 5.75. Both arms meet the secondary limit of under 20 percent.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"delivery_2031\",\n      \"varied\": [\n        \"ad_54\",\n        \"ad_55\"\n      ],\n      \"held_fixed\": [\n        \"region Northeast\",\n        \"scope scope_1130\",\n        \"dates\",\n        \"spend_usd 276.24\"\n      ],\n      \"finding\": \"ad_54 achieved 60 outcomes at 4.6 cost per outcome with an 18.42 secondary rate, while ad_55 achieved 48 outcomes at 5.75 cost per outcome with a 15.69 secondary rate. Both arms meet the secondary limit of 20 percent.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\",\n        \"Give Finance a clearer view of connected AI spend across supported providers with Ramp Token Spend Management. Explore it in a demo.\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"audience Northeast\",\n        \"region Northeast\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Select the copy arm with the lowest cost per outcome, requiring the secondary rate to stay below 20 percent after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"element\": \"copy\",\n      \"reference\": \"Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\",\n      \"proposed_change\": \"Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\",\n      \"reason\": \"ad_54 is the winning arm for cost per outcome.\",\n      \"source_id\": \"ad_54\"\n    }\n  ]\n}"
+}

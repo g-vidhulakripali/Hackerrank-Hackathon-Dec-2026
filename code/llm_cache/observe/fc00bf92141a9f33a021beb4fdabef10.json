@@ -1,0 +1,20 @@
+{
+ "task": "observe",
+ "case_id": "case_264",
+ "key": "fc00bf92141a9f33a021beb4fdabef10",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1140,
+  "output_tokens": 137,
+  "thinking_tokens": 0,
+  "latency_s": 1.33,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"on_screen_text\": [\n    \"POSTMAN\",\n    \"A faster way to tame API sprawl.\",\n    \"Platform engineering tips for a growing API footprint.\",\n    \"Read the guide\",\n    \"POSTMAN\",\n    \"API Platform Engineering:\",\n    \"From API Sprawl to Governed by Default\"\n  ],\n  \"visual_description\": \"A digital advertisement for Postman featuring a book cover illustration on the right side, which depicts various icons related to API management, and text on the left side promoting a guide.\",\n  \"product_or_action_shown\": \"Postman guide\"\n}"
+}

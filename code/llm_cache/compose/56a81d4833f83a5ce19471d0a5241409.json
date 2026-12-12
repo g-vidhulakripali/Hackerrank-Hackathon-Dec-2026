@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_350",
+ "key": "56a81d4833f83a5ce19471d0a5241409",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1297,
+  "output_tokens": 520,
+  "thinking_tokens": 0,
+  "latency_s": 1.84,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget is allocated to ad_81 in Atlanta because it achieved a lower cost per outcome of 3.52 compared to 4.35 for ad_82. Both ads meet the secondary substitution rate limit of 10 percent. The past campaign report cannot serve as a benchmark because it is not included in the provided fact sheet.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_81_vs_ad_82_atlanta\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: Atlanta\",\n        \"scope: scope_1249\",\n        \"spend_usd: 960.57\"\n      ],\n      \"finding\": \"Ad_81 outperformed ad_82 with a cost per outcome of 3.52 versus 4.35. Both ads meet the secondary limit, with ad_81 at 6.25 percent and ad_82 at 7.94 percent. Ad_81 is the winning element.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_81\",\n        \"ad_82\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: Atlanta\",\n        \"scope: scope_1249\",\n        \"spend_usd: 160\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome wins, provided the substitution rate remains below 10 percent.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.\",\n      \"proposed_change\": \"Maintain current copy as it is associated with the lower cost per outcome.\",\n      \"reason\": \"Ad_81 achieved a cost per outcome of 3.52, which is more efficient than ad_82.\",\n      \"source_id\": \"ad_81\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_501",
+ "key": "11d5ab2ce399df47b2793c685fe265e3",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1484,
+  "output_tokens": 550,
+  "thinking_tokens": 0,
+  "latency_s": 1.36,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates $140 to ad_164, which achieved a lower cost per outcome of $3.19 compared to $6.63 for ad_63. Both ads met the secondary limit of 5% for install eligibility rejection rates. This allocation maximizes outcomes within the scope cap.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_501\",\n      \"varied\": [\n        \"Added an opening line to the existing ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Adding the opening line 'Eligible adults can open the fantasy app to see the Battle Royale format.' to ad_164 improved outcomes to 162 from 78 and reduced cost per outcome to $3.19 from $6.63. Both arms met the secondary limit, with ad_164 at 3.74% and ad_63 at 3.66%.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_164\",\n        \"ad_63\"\n      ],\n      \"varied\": [\n        \"opening line\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome wins, provided the install eligibility rejection rate remains <= 5%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_164\",\n      \"element\": \"opening line\",\n      \"reference\": \"Eligible adults can open the fantasy app to see the Battle Royale format.\",\n      \"proposed_change\": \"Retain the opening line in future creative to maintain the lower cost per outcome.\",\n      \"reason\": \"The addition of this line is credited with the improvement in eligible attributed first app opens.\",\n      \"source_id\": \"ad_164\"\n    }\n  ]\n}"
+}

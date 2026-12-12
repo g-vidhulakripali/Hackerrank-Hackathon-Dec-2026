@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_407",
+ "key": "b6661ae3fc5311b0b0c9aabb7e1b9ed9",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1287,
+  "output_tokens": 502,
+  "thinking_tokens": 0,
+  "latency_s": 2.5,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan funds ad_51 for the Northeast region as it meets the secondary limit of 8% for late gift delivery rates. Ad_51 is selected over ad_50 because it focuses on the Country Home playset as required by placement guidelines. The budget is capped at $125 per the scope limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_50_vs_ad_51\",\n      \"varied\": [\n        \"ad_copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Both ads achieved 77 outcomes at a cost of $8.92 each. Ad_51 achieved a lower late gift delivery rate of 4.92% compared to 5.77% for ad_50. Both arms meet the secondary limit of 8%.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_51 with delivery promise\",\n        \"ad_51 without delivery promise\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"cta\",\n        \"spend_usd\",\n        \"dates\"\n      ],\n      \"decision_rule\": \"The arm with the higher net_value outcomes wins, provided the late gift delivery rate remains below 8%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Set the scene for a new story with the Calico Critters Country Home playset.\",\n      \"proposed_change\": \"Add a delivery promise callout such as 'Order by Dec 20 for holiday delivery' to the existing copy.\",\n      \"reason\": \"To determine if a delivery promise helps late gift shoppers while maintaining the required focus on the Country Home playset.\",\n      \"source_id\": \"ad_51\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_579",
+ "key": "4bc9facb137b4937b5087a1606f4f7dc",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1659,
+  "output_tokens": 588,
+  "thinking_tokens": 0,
+  "latency_s": 1.67,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad 210 is funded with 140 USD for the United States under scope 1342 because it achieved a lower cost per outcome of 6.07 USD. Both ad 210 and ad 211 meet the secondary limit with confirmed failed guide delivery rates below the 8 percent threshold. Ad 210 goes live today based on cost per outcome.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_579\",\n      \"varied\": [\n        \"Use the served ad catalog and export to verify the treatment\"\n      ],\n      \"held_fixed\": [\n        \"United States audience\",\n        \"scope_1342\",\n        \"558.46 spend\"\n      ],\n      \"finding\": \"arm_01 (ad_211): 558.46 USD spend, 68 qualifying outcomes, 8.21 USD per outcome; 5.56 percent failed guide delivery rate, meets the <= 8 percent limit. arm_02 (ad_210): 558.46 USD spend, 92 qualifying outcomes, 6.07 USD per outcome; 5.88 percent failed guide delivery rate, meets the <= 8 percent limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current opening ad_210 cover Platform Engineering for Financial Services\",\n        \"proposed opening alternative guide cover\"\n      ],\n      \"varied\": [\n        \"guide cover text\"\n      ],\n      \"held_fixed\": [\n        \"United States audience\",\n        \"scope_1342\",\n        \"copy Download the assigned Postman guide to managing API sprawl.\",\n        \"CTA Download\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Select the arm with the lower cost per outcome, provided its failed guide delivery rate remains at or below 8 percent after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_210\",\n      \"element\": \"on_screen_text\",\n      \"reference\": \"Platform Engineering for Financial Services: From API Sprawl to Governed by Default\",\n      \"proposed_change\": \"Keep the guide title visible on screen.\",\n      \"reason\": \"It matches the advertised guide successfully delivered to eligible users.\",\n      \"source_id\": \"ad_210\"\n    }\n  ]\n}"
+}

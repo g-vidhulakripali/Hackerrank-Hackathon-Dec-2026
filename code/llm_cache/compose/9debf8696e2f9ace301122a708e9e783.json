@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_367",
+ "key": "9debf8696e2f9ace301122a708e9e783",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1180,
+  "output_tokens": 230,
+  "thinking_tokens": 0,
+  "latency_s": 1.16,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates 65 USD to ad_12 in Boston because ad_13 is blocked by an ad cap of zero. This fits the objective of cost per outcome while keeping the secondary rate of 6.45 percent below the limit of 10 percent. Only evidence available by the cutoff counts, so pending or blocked options cannot change today's booking.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"element\": \"ad copy\",\n      \"reference\": \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\",\n      \"proposed_change\": \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\",\n      \"reason\": \"Matches the exact copy line from the fact sheet for ad_12.\",\n      \"source_id\": \"ad_12\"\n    }\n  ]\n}"
+}

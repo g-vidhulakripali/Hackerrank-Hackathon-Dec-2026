@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_569",
+ "key": "32188ee72bccdf8426c68875c1127694",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1277,
+  "output_tokens": 368,
+  "thinking_tokens": 0,
+  "latency_s": 1.7,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates $125 to ad_51 to maximize net value. Ad_51 yields a higher signed contribution per unit of $25 compared to $18 for ad_50, resulting in a higher projected net value despite the lower outcome volume. Both ads remain well within the 8% secondary limit for late gift delivery rates.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"case_569_comparison\",\n      \"varied\": [\n        \"product_featured\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad_50 achieved 28.23 outcomes per $100 USD, while ad_51 achieved 22.58. Ad_51 is selected because its $25 contribution per unit outweighs the volume advantage of ad_50. Both arms meet the secondary limit of 8%.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"element\": \"copy\",\n      \"reference\": \"Set the scene for a new story with the Calico Critters Country Home playset. See what comes in the set at Barnes & Noble.\",\n      \"proposed_change\": \"Maintain current copy to emphasize the Country Home playset.\",\n      \"reason\": \"This copy aligns with the product selected for the $125 budget allocation.\",\n      \"source_id\": \"ad_51\"\n    }\n  ]\n}"
+}

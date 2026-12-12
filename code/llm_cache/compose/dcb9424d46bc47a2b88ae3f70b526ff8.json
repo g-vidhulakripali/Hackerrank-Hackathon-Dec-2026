@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_04",
+ "key": "dcb9424d46bc47a2b88ae3f70b526ff8",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 2618,
+  "output_tokens": 226,
+  "thinking_tokens": 0,
+  "latency_s": 1.4,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan funds ad_16 for Seattle under scope_69 up to the scope cap to achieve the lowest cost per outcome among eligible ads that meet the secondary limit. Ad_15 cannot change today's booking because its secondary metric is pending until 2026-05-27, which is after today's cutoff. Boston is closed for this buy.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_16\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Order in the app and pay your way: App, cash or card. Whatever you use, you earn Rewards. 🤩\",\n      \"proposed_change\": \"Keep copy as is\",\n      \"reason\": \"Meets all limits and yields the best cost per outcome for today's funded booking.\",\n      \"source_id\": \"ad_16\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_397",
+ "key": "b84c08472e80b77eb638383cf30912ff",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1730,
+  "output_tokens": 600,
+  "thinking_tokens": 0,
+  "latency_s": 1.92,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget is allocated to ad_208 because it achieved a lower cost per outcome of $7.84 compared to ad_209 at $10.55 while keeping the featured bar substitution rate at 6.52%, which meets the 10% limit. Ad_208 fits the primary objective of cost_per_outcome and is fully funded up to the scope cap of $160.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_397\",\n      \"varied\": [\n        \"Use the ad catalog and the delivery playback window to verify the treatment\"\n      ],\n      \"held_fixed\": [],\n      \"finding\": \"arm_01 (ad_208): $791.44 spend, 101 qualifying outcomes, $7.84 per outcome; 6.52% featured bar substitution rate (24 of 368), meets the <= 10% limit. arm_02 (ad_209): $791.44 spend, 75 qualifying outcomes, $10.55 per outcome; 7.41% featured bar substitution rate (32 of 432), meets the <= 10% limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current opening 00:00-00:01\",\n        \"opens with the 00:02-00:03 video segment\"\n      ],\n      \"varied\": [\n        \"video segment\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"The decision switches on cost_per_outcome and requires the featured_bar_substitution_rate to stay within its limit after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_208\",\n      \"element\": \"visual description\",\n      \"reference\": \"00:02–00:03\",\n      \"proposed_change\": \"A blonde woman wearing glasses and a yellow top stands on a subway train, holding a chocolate bar and dancing while looking at the camera.\",\n      \"reason\": \"This specific segment and visual is approved for the rollout-ready creative.\",\n      \"source_id\": \"video-segment_611\"\n    }\n  ]\n}"
+}

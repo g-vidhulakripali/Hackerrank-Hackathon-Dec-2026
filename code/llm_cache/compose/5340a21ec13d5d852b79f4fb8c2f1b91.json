@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_636",
+ "key": "5340a21ec13d5d852b79f4fb8c2f1b91",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1287,
+  "output_tokens": 596,
+  "thinking_tokens": 0,
+  "latency_s": 2.14,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The Copilot ad ad_139 is booked up to the Northeast rollout cap of $90.0 because it meets the secondary limit of 6 percent while ad_142 fails it. A controlled test is drafted to isolate the verification sentence using the remaining unallocated budget of $60.0, which leaves $10.0 above the experiment minimum of $50.0.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_139_vs_ad_142\",\n      \"varied\": [\n        \"ad copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"region Northeast\",\n        \"scope scope_327\"\n      ],\n      \"finding\": \"Ad ad_139 moved to 5 percent secondary rate and meets the limit, while ad_142 moved to 8.33 percent and fails the secondary limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current sentence Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\",\n        \"test sentence Turn merged PRs into release notes automatically. Schedule the GitHub Copilot app to summarize the week’s key changes and draft an update.\"\n      ],\n      \"varied\": [\n        \"sentence about verification\"\n      ],\n      \"held_fixed\": [\n        \"audience Northeast\",\n        \"region Northeast\",\n        \"copy remainder\",\n        \"CTA Download\",\n        \"offer none\",\n        \"placement default\",\n        \"dates 2026-11-22 to 2026-12-05\",\n        \"spend per arm $25\"\n      ],\n      \"decision_rule\": \"Select the arm with the lowest cost per outcome provided its workflow verification failure rate is less than or equal to 6 percent after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"element\": \"sentence about verification\",\n      \"reference\": \"Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\",\n      \"proposed_change\": \"Turn merged PRs into release notes automatically. Schedule the GitHub Copilot app to summarize the week’s key changes and draft an update.\",\n      \"reason\": \"Test if changing the verification sentence improves outcomes while staying under the secondary limit.\",\n      \"source_id\": \"ad_139\"\n    }\n  ]\n}"
+}

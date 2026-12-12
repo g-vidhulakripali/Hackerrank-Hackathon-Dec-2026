@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_232",
+ "key": "efff96a45f335fbe24d0dcd6822275c2",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1235,
+  "output_tokens": 458,
+  "thinking_tokens": 0,
+  "latency_s": 3.36,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The current plan allocates $67 to ad_101 in Los Angeles, which is the only eligible and confirmed ad variant. Ad_102 remains pending and cannot inform today's booking. We will maintain the current allocation until ad_102 results settle.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"pending_ad_102_evaluation\",\n      \"varied\": [\n        \"ad_variant\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"ad_copy\"\n      ],\n      \"finding\": \"Ad_102 results are pending and cannot be used to change the current booking. Ad_101 is the only confirmed variant meeting the secondary limit of 8% with a 5.94% cancellation rate.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_101\",\n        \"ad_102\"\n      ],\n      \"varied\": [\n        \"ad_variant\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"ad_copy\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"decision_rule\": \"The variant with the lowest cost_per_outcome wins, provided the secondary_metric remains below 8%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\",\n      \"proposed_change\": \"No change recommended until ad_102 results settle.\",\n      \"reason\": \"Ad_101 is currently meeting performance objectives and the secondary limit.\",\n      \"source_id\": \"ad_101\"\n    }\n  ]\n}"
+}

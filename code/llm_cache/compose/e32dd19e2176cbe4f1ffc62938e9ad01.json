@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_49",
+ "key": "e32dd19e2176cbe4f1ffc62938e9ad01",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1217,
+  "output_tokens": 532,
+  "thinking_tokens": 0,
+  "latency_s": 1.75,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates 150 USD to Parbhani using ad_72, which achieved an outcome cost of 5.98 USD and met the secondary limit of less than or equal to 10 percent with an invalid campaign code rate of 7.59 percent. This fits the objective of lowest cost per outcome while respecting the secondary limit and budget cap of 150 USD.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_parbhani_nashik\",\n      \"varied\": [\n        \"region\",\n        \"ad copy\"\n      ],\n      \"held_fixed\": [\n        \"spend\",\n        \"dates\",\n        \"CTA\",\n        \"placement\"\n      ],\n      \"finding\": \"ad_72 in Parbhani achieved 16.72 outcomes per 100 USD at 5.98 USD per outcome, while ad_71 in Nashik achieved 11.49 outcomes per 100 USD at 8.70 USD per outcome. Both arms met the secondary limit. A single element cannot be credited because region and copy changed together.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_72 copy\",\n        \"ad_71 copy\"\n      ],\n      \"varied\": [\n        \"ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Choose the arm with the lowest cost per outcome once both settle, provided the invalid campaign code rate remains at or below 10 percent.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"element\": \"copy\",\n      \"reference\": \"Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.\",\n      \"proposed_change\": \"Keep the winning copy in Parbhani.\",\n      \"reason\": \"Parbhani produced a lower cost per outcome of 5.98 USD.\",\n      \"source_id\": \"ad_72\"\n    }\n  ]\n}"
+}

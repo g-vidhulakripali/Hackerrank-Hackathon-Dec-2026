@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_361",
+ "key": "d30479dc2159dfb74312b95239c4b508",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1328,
+  "output_tokens": 314,
+  "thinking_tokens": 0,
+  "latency_s": 1.36,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad 85 earns the next $120 because it achieves a lower cost per outcome of $3.79 compared to ad 86 at $5.37, while both meet the secondary limit of 10%. Ad 85 is funded with $120 under the scope cap in scope 513.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_ad_85_vs_ad_86\",\n      \"varied\": [\n        \"ad copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend\"\n      ],\n      \"finding\": \"Ad 85 improved cost per outcome to 3.79 and secondary rate to 10 percent, whereas ad 86 reached 5.37 and 8 percent. Both arms meet the secondary limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"element\": \"on_screen_text\",\n      \"reference\": \"still image\",\n      \"proposed_change\": \"NIKE\",\n      \"reason\": \"Maintains the successful creative elements of ad 85.\",\n      \"source_id\": \"ad_85\"\n    }\n  ]\n}"
+}

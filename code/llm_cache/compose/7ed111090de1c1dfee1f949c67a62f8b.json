@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_123",
+ "key": "7ed111090de1c1dfee1f949c67a62f8b",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1494,
+  "output_tokens": 552,
+  "thinking_tokens": 0,
+  "latency_s": 2.0,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan prioritizes ad_176 for Los Angeles to maximize fulfilled paid featured-drink orders while maintaining a paid pickup cancellation rate below the 8% limit. Ad_176 outperformed ad_102 with a lower cost per outcome of $3.74 compared to $7.77. This allocation fits the $135 budget cap for the scope.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_123\",\n      \"varied\": [\n        \"CTA inclusion\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Ad_176 improved outcomes to 162 from 78 and reduced cost per outcome to $3.74 from $7.77. Both arms met the 8% secondary limit, with ad_176 at 7.5% and ad_102 at 6.6%. The addition of the 'Learn More' CTA is credited for the performance improvement.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_176 (with CTA)\",\n        \"ad_102 (with CTA)\"\n      ],\n      \"varied\": [\n        \"CTA presence\"\n      ],\n      \"held_fixed\": [\n        \"Los Angeles region\",\n        \"scope_217\",\n        \"body copy\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"decision_rule\": \"Select the arm with the lowest cost per outcome, provided the paid pickup cancellation rate remains <= 8%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_176\",\n      \"element\": \"CTA\",\n      \"reference\": \"Learn More\",\n      \"proposed_change\": \"Apply the 'Learn More' CTA to other regional ad variants to test if the performance lift is consistent.\",\n      \"reason\": \"The addition of the CTA correlated with a significant increase in fulfilled orders and a lower cost per outcome.\",\n      \"source_id\": \"ad_176\"\n    }\n  ]\n}"
+}

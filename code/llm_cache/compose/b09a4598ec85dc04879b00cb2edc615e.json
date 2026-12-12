@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_143",
+ "key": "b09a4598ec85dc04879b00cb2edc615e",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1353,
+  "output_tokens": 522,
+  "thinking_tokens": 0,
+  "latency_s": 1.79,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The remaining $145 budget is allocated to support verified first published working projects by funding ad_113 with $82 and ad_114 with $63. This plan prioritizes the lower cost-per-outcome of ad_113 while maintaining both variants within the 10% secondary limit for post-publish verification failures. The allocation is constrained by the current $145 shared cap.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_113_vs_ad_114\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"ad_113 achieved 16.44 outcomes per $100 USD compared to 10.64 for ad_114. Both arms meet the secondary limit of 10% with failure rates of 7.69% and 7.45% respectively.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_114_original\",\n        \"ad_114_varied\"\n      ],\n      \"varied\": [\n        \"workflow_check_timing\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend_per_arm\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost-per-outcome wins, provided the post-publish verification failure rate remains below 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_114\",\n      \"element\": \"workflow check timing\",\n      \"reference\": \"Check the starter workflow before you publish.\",\n      \"proposed_change\": \"Move the workflow check instruction to the end of the ad copy.\",\n      \"reason\": \"The draft creative question asks when the workflow check should appear; testing placement will determine if it improves verification rates.\",\n      \"source_id\": \"ad_114\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_333",
+ "key": "ecbfaabba9699500e1c1672317e68abe",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1538,
+  "output_tokens": 380,
+  "thinking_tokens": 0,
+  "latency_s": 1.3,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"A total of 65 dollars can go into next week's budget to support receipt-verified eligible in-store purchases. This plan fits the cost_per_outcome goal within the ad cap and secondary limit. The current rollout allocation is 65 dollars for ad_71 in Nashik.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current opening still image\",\n        \"opens with the correct parlour name first\"\n      ],\n      \"varied\": [\n        \"correct parlour name first\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"choose the arm with lower cost_per_outcome provided invalid_campaign_code_rate stays below 10 percent after both arms settle\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"element\": \"on_screen_text\",\n      \"reference\": \"PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136\",\n      \"proposed_change\": \"show the correct parlour name first to reduce location errors\",\n      \"reason\": \"would showing the correct parlour name first reduce location errors\",\n      \"source_id\": \"ad_71\"\n    }\n  ]\n}"
+}

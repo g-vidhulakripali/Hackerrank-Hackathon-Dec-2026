@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_431",
+ "key": "51cfca5f3af3c7d8676e4a25f4a52868",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1339,
+  "output_tokens": 474,
+  "thinking_tokens": 0,
+  "latency_s": 1.56,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan reserves $140 for ad_24 in the United States, as it is the only ad meeting the 84% secondary limit for intended audience share. Ad_25 is excluded due to failing the secondary limit with a rate of 78.69%. Ad_24 is ranked first with a cost per outcome of $9.44.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"us_guide_ads_performance\",\n      \"varied\": [\n        \"ad_24\",\n        \"ad_25\"\n      ],\n      \"held_fixed\": [\n        \"region: United States\",\n        \"spend_usd: 518.95\"\n      ],\n      \"finding\": \"Ad_24 achieved an intended audience share of 85.71%, meeting the 84% limit. Ad_25 achieved 78.69%, failing the limit. Ad_24 is the only eligible ad for the US audience audit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"element\": \"copy\",\n      \"reference\": \"Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.\",\n      \"proposed_change\": \"None\",\n      \"reason\": \"Ad_24 meets the secondary limit and is the selected ad for the US audience audit.\",\n      \"source_id\": \"ad_24\"\n    },\n    {\n      \"ad_variant_id\": \"ad_25\",\n      \"element\": \"copy\",\n      \"reference\": \"Building APIs in financial services? Get the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes.\",\n      \"proposed_change\": \"None\",\n      \"reason\": \"Ad_25 failed the secondary limit and is not included in the current booking.\",\n      \"source_id\": \"ad_25\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,71 @@
+{
+ "run_id": "20261212T191137",
+ "requests": 37,
+ "llm_mode": "replay",
+ "api_calls": 1,
+ "cache_hits": 0,
+ "input_tokens": 2634,
+ "output_tokens": 431,
+ "thinking_tokens": 0,
+ "by_task": {
+  "compose": {
+   "calls": 1,
+   "cache_hits": 0,
+   "input_tokens": 2634,
+   "output_tokens": 431,
+   "thinking_tokens": 0
+  }
+ },
+ "by_model": {
+  "gemini/gemini-3.5-flash-lite": {
+   "calls": 1,
+   "cache_hits": 0,
+   "input_tokens": 2634,
+   "output_tokens": 431,
+   "thinking_tokens": 0
+  }
+ },
+ "rows_with_problems": 0,
+ "failed_cases": [
+  "case_01",
+  "case_02",
+  "case_04",
+  "case_05",
+  "case_06",
+  "case_07",
+  "case_08",
+  "case_09",
+  "case_10",
+  "case_11",
+  "case_12",
+  "case_13",
+  "case_14",
+  "case_15",
+  "case_16",
+  "case_17",
+  "case_18",
+  "case_19",
+  "case_20",
+  "case_21",
+  "case_22",
+  "case_23",
+  "case_24",
+  "case_25",
+  "case_26",
+  "case_27",
+  "case_28",
+  "case_29",
+  "case_30",
+  "case_31",
+  "case_32",
+  "case_33",
+  "case_34",
+  "case_35",
+  "case_636",
+  "case_637"
+ ],
+ "failure_reasons": [
+  "AllQuotasExhausted: no free-tier model left today for task 'interpret' (tried [])",
+  "RuntimeError: free-tier quotas exhausted: no free-tier model left today for task 'interpret' (tried [])"
+ ]
+}

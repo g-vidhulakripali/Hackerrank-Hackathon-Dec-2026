@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_47",
+ "key": "f860c0d8a3e93ec82049241170dc88d0",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1469,
+  "output_tokens": 615,
+  "thinking_tokens": 0,
+  "latency_s": 1.65,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $135.00 to ad_162 in scope_177 to minimize the cost per outcome, which meets the client's objective. Ad_162 achieved $4.36 per outcome while keeping the two-channel publication failure rate at 10.75%, well within the 12% limit. This funding fits within the scope cap and maximizes confirmed outcomes.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_47\",\n      \"varied\": [\n        \"Added an opening line to the existing ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"arm_01 (ad_58): $453.12 spend, 48 qualifying outcomes, $9.44 per outcome; 11.24% two channel publication failure rate (40 of 356), meets the <= 12% limit. arm_02 (ad_162): $453.12 spend, 104 qualifying outcomes, $4.36 per outcome; 10.75% two channel publication failure rate (40 of 372), meets the <= 12% limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current opening copy\",\n        \"opens with the added line\"\n      ],\n      \"varied\": [\n        \"Added an opening line to the existing ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"CTA label\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Select the arm with the lowest cost per outcome provided its two channel publication failure rate stays at or below 12 percent.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_162\",\n      \"element\": \"Opening line\",\n      \"reference\": \"Open the preview and check both publishing destinations.\",\n      \"proposed_change\": \"Open the preview and check both publishing destinations.\",\n      \"reason\": \"The added opening line is credited with improving first verified two-channel cross-posts.\",\n      \"source_id\": \"ad_162\"\n    }\n  ]\n}"
+}

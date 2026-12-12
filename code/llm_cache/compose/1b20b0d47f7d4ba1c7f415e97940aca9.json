@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_148",
+ "key": "1b20b0d47f7d4ba1c7f415e97940aca9",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1189,
+  "output_tokens": 434,
+  "thinking_tokens": 0,
+  "latency_s": 3.33,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $60 to ad_47 for the West Coast region to optimize cost per outcome. Ad_46 is currently blocked by an ad cap of zero, preventing further spend. Both ads meet the secondary limit of 8% for failed guide delivery rates.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"case_148_comparison\",\n      \"varied\": [\n        \"ad_copy\",\n        \"cta\",\n        \"region\"\n      ],\n      \"held_fixed\": [\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad_46 achieved a cost per outcome of 5.52 with a secondary rate of 5.56%, while ad_47 achieved 8.28 with a secondary rate of 5.73%. Both arms meet the secondary limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_46\",\n        \"ad_47\"\n      ],\n      \"varied\": [\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"copy\",\n        \"spend_usd\",\n        \"dates\"\n      ],\n      \"decision_rule\": \"The arm with the lower cost per outcome wins, provided the secondary metric remains below 8%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"element\": \"cta\",\n      \"reference\": \"Download\",\n      \"proposed_change\": \"Test Learn more\",\n      \"reason\": \"Ad_46 uses Learn more and has a lower cost per outcome of 5.52 compared to ad_47's 8.28.\",\n      \"source_id\": \"ad_47\"\n    }\n  ]\n}"
+}

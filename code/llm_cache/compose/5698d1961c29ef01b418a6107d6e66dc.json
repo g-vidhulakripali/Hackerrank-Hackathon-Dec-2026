@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_541",
+ "key": "5698d1961c29ef01b418a6107d6e66dc",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1589,
+  "output_tokens": 724,
+  "thinking_tokens": 0,
+  "latency_s": 2.36,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan funds ad_139 for scope_250 in the Northeast with $130, selected for the lowest cost per outcome of $6.55 while keeping the workflow verification failure rate at 10.87%, meeting the <= 12% limit. Ad_139 achieved 65 outcomes within the scope cap of $130.0.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_541\",\n      \"varied\": [\n        \"The caption adds “Verify the assigned workflow result before finishing the exercise.” before the original first sentence\"\n      ],\n      \"held_fixed\": [\n        \"Northeast region\",\n        \"scope_250\"\n      ],\n      \"finding\": \"arm_01 (ad_139): $425.85 spend, 65 qualifying outcomes, $6.55 per outcome; 10.87% workflow verification failure rate (30 of 276), meets the <= 12% limit. arm_02 (ad_187): $255.5 spend, 30 qualifying outcomes, $8.52 per outcome, excluded delivery_713; 11.11% workflow verification failure rate (30 of 270), meets the <= 12% limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_139\",\n        \"ad_187\"\n      ],\n      \"varied\": [\n        \"The caption adds “Verify the assigned workflow result before finishing the exercise.” before the original first sentence\"\n      ],\n      \"held_fixed\": [\n        \"audience or region: Northeast\",\n        \"copy: Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\",\n        \"CTA: Download\",\n        \"offer: first_verified_assigned_workflow_after_install\",\n        \"placement: scope_250\",\n        \"dates: 2026-11-14 through 2026-11-17\",\n        \"spend per arm: $130\"\n      ],\n      \"decision_rule\": \"Select the arm with the lower cost_per_outcome provided the secondary metric workflow_verification_failure_rate stays within its limit of <= 12% after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\",\n      \"proposed_change\": \"Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\",\n      \"reason\": \"Ad_139 achieves a lower cost per outcome than ad_187 while meeting the verification failure rate limit.\",\n      \"source_id\": \"ad_139\"\n    }\n  ]\n}"
+}

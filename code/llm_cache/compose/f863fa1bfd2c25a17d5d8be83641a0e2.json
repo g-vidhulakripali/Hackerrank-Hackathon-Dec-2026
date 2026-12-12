@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_38",
+ "key": "f863fa1bfd2c25a17d5d8be83641a0e2",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1147,
+  "output_tokens": 254,
+  "thinking_tokens": 0,
+  "latency_s": 1.18,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad 67 earns the next $145 budget allocation because it delivers a lower cost per outcome of $2.62 compared to Ad 68's $3.31. Both ads meet the secondary limit of an 8% stock-related cancellation rate, with Ad 67 at 8% and Ad 68 at 6%. The budget of $145 is allocated fully to Ad 67.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"element\": \"copy\",\n      \"reference\": \"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\",\n      \"proposed_change\": \"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\",\n      \"reason\": \"Ad 67 achieves the lower cost per outcome of $2.62 while keeping the secondary rate at the 8% limit.\",\n      \"source_id\": \"ad_67\"\n    }\n  ]\n}"
+}

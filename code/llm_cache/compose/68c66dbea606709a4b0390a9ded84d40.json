@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_240",
+ "key": "68c66dbea606709a4b0390a9ded84d40",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1329,
+  "output_tokens": 597,
+  "thinking_tokens": 0,
+  "latency_s": 2.09,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates 125 USD to ad_135 in scope_1184 under the Northeast region. This choice fits the primary objective of minimizing cost per outcome, achieving a cost per outcome of 5.60 USD compared to 7.09 USD for ad_136. Both options meet the secondary limit of 12 percent with confirmed status.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"delivery_2106\",\n      \"varied\": [\n        \"ad copy\",\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend\",\n        \"dates\"\n      ],\n      \"finding\": \"ad_135 changed cost per outcome to 5.60 USD and secondary rate to 10 percent. ad_136 resulted in a cost per outcome of 7.09 USD and secondary rate of 9.8 percent. Both arms meet the secondary limit. A single element cannot be credited because multiple elements changed.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.\",\n        \"Try Cursor on the starter repository. Check that the assigned change passes the exercise tests before submitting your first review.\"\n      ],\n      \"varied\": [\n        \"ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Choose the arm with the lower cost per outcome provided the secondary rate remains below or equal to 12 percent after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"element\": \"ad copy\",\n      \"reference\": \"Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.\",\n      \"proposed_change\": \"Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.\",\n      \"reason\": \"This copy achieved a lower cost per outcome of 5.60 USD while keeping the secondary rate at 10 percent.\",\n      \"source_id\": \"ad_135\"\n    }\n  ]\n}"
+}

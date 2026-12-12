@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_494",
+ "key": "3cb93b28ebb932166e58458a38573b34",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1535,
+  "output_tokens": 519,
+  "thinking_tokens": 0,
+  "latency_s": 1.99,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan prioritizes ad_09 in the Twin Cities to maximize net fulfilled Apple units within the scope cap. Ad_09 achieved a lower cost per outcome of 3.74 compared to 4.67 for ad_11, while maintaining a secondary late gift fulfillment rate of 2.7%, well below the 6% limit. Best Buy cannot be used to set an engagement target because peer data is not available in the fact sheet.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_01\",\n      \"varied\": [\n        \"ad_09\",\n        \"ad_11\"\n      ],\n      \"held_fixed\": [\n        \"Twin Cities\",\n        \"scope_1318\",\n        \"spend_usd 1195.36\"\n      ],\n      \"finding\": \"Ad_09 outperformed ad_11 with 320 outcomes versus 256. Both arms met the secondary limit of 6%. A single element cannot be credited as the ads differ in product and copy.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_09\",\n        \"ad_11\"\n      ],\n      \"varied\": [\n        \"product_featured\"\n      ],\n      \"held_fixed\": [\n        \"Twin Cities\",\n        \"scope_1318\",\n        \"CTA Shop Now\",\n        \"spend_usd 1195.36\"\n      ],\n      \"decision_rule\": \"Select the ad with the highest net fulfilled featured Apple units provided the late gift fulfillment rate remains below 6%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_10\",\n      \"element\": \"copy\",\n      \"reference\": \"When you give a Garmin, they get new ways to track their health and wellness. And new reasons for holiday joy.\",\n      \"proposed_change\": \"Incorporate emotional benefit language regarding holiday joy into Apple Watch ad copy.\",\n      \"reason\": \"The peer ad focuses on the emotional outcome of the gift rather than just technical specifications.\",\n      \"source_id\": \"ad_10\"\n    }\n  ]\n}"
+}

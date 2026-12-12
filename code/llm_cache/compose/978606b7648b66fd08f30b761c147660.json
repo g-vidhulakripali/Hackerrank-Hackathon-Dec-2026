@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_613",
+ "key": "978606b7648b66fd08f30b761c147660",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1481,
+  "output_tokens": 452,
+  "thinking_tokens": 0,
+  "latency_s": 1.57,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $145.00 to ad_180 in the Northeast under scope_225, chosen for its superior cost per outcome of $4.48. This fits the primary objective of minimizing cost per outcome while keeping the post-publish verification failure rate of 9.38% well within the 10% secondary limit. Evidence available by the cutoff fully supports this booking.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_613\",\n      \"varied\": [\n        \"The CTA changed from no label to “Learn More”\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"arm_01 (ad_113): $783.37 spend, 77 qualifying outcomes, $10.17 per outcome; 8.8% post publish verification failure rate (77 of 875), meets the <= 10% limit. arm_02 (ad_180): $783.37 spend, 175 qualifying outcomes, $4.48 per outcome; 9.38% post publish verification failure rate (84 of 896), meets the <= 10% limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_180\",\n      \"element\": \"cta\",\n      \"reference\": \"Learn More\",\n      \"proposed_change\": \"Learn More\",\n      \"reason\": \"Adding the CTA improved the cost per outcome and outcome volume while keeping the secondary metric within the limit.\",\n      \"source_id\": \"ad_180\"\n    }\n  ]\n}"
+}

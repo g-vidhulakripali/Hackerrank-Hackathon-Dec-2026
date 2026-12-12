@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_417",
+ "key": "4f9d9a5e134009590dde0a96cac365ba",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1147,
+  "output_tokens": 404,
+  "thinking_tokens": 0,
+  "latency_s": 1.75,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad 24 earns the next $140 budget allocation because it achieves a lower cost per outcome of 4 compared to ad 25's 5.25. Both ads meet the secondary limit of an 8% failed guide delivery rate, but ad 24 delivers a higher efficiency with 25.01 outcomes per 100 USD. The budget plan allocates the 140 USD unallocated funds accordingly.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_24_vs_ad_25\",\n      \"varied\": [\n        \"ad_24\",\n        \"ad_25\"\n      ],\n      \"held_fixed\": [\n        \"United States\",\n        \"scope_540\",\n        \"Download\"\n      ],\n      \"finding\": \"Ad 24 changed the cost per outcome to 4 and secondary rate to 8%, while ad 25 changed it to 5.25 and 6%. Both arms meet the secondary limit. Ad 24 is credited for the better cost per outcome.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"element\": \"copy\",\n      \"reference\": \"Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.\",\n      \"proposed_change\": \"Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.\",\n      \"reason\": \"Ad 24 has a lower cost per outcome of 4 and meets the secondary limit.\",\n      \"source_id\": \"ad_24\"\n    }\n  ]\n}"
+}

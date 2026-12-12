@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_467",
+ "key": "a4db8d2d681eb64e997b4d78d6b5bb21",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1170,
+  "output_tokens": 333,
+  "thinking_tokens": 0,
+  "latency_s": 1.16,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $130 to ad_13 in Seattle to maximize first fulfilled orders. This selection is based on the lower cost per outcome of $6.32 compared to $9.23 for ad_12. Both ads meet the secondary limit of a seven-day uninstall rate below 10%.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"case_467\",\n      \"varied\": [\n        \"region\",\n        \"ad\"\n      ],\n      \"held_fixed\": [\n        \"copy\",\n        \"cta\"\n      ],\n      \"finding\": \"ad_13 in Seattle achieved 209 outcomes at a cost of $6.32 per outcome, while ad_12 in Boston achieved 143 outcomes at $9.23 per outcome. Both arms meet the secondary limit of 10% for the seven-day uninstall rate.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"element\": \"copy\",\n      \"reference\": \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\",\n      \"proposed_change\": \"None\",\n      \"reason\": \"The current copy is performing effectively within the winning arm.\",\n      \"source_id\": \"ad_13\"\n    }\n  ]\n}"
+}

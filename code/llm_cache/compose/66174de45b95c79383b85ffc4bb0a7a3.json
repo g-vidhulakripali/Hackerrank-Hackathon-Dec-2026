@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_414",
+ "key": "66174de45b95c79383b85ffc4bb0a7a3",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1687,
+  "output_tokens": 452,
+  "thinking_tokens": 0,
+  "latency_s": 2.01,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"We funded approved rollout placements in California and New York up to their applicable caps using mature evidence. The plan allocates seventy-three dollars to ad_ninety_two in California and seventy dollars to ad_ninety_three in New York, totaling one hundred forty-three dollars. This fits the goal of minimizing cost per outcome while keeping the secondary rate at or below ten percent.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comparison_rollout\",\n      \"varied\": [\n        \"region\",\n        \"ad copy\",\n        \"creative\"\n      ],\n      \"held_fixed\": [\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"finding\": \"Approved rollout placements in California and New York meet applicable caps.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current opening standard copy\",\n        \"opens with the see available sizes copy\"\n      ],\n      \"varied\": [\n        \"ad copy size cue\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Switch to the arm with the lower cost per outcome, provided the eligible air monarch iv return rate stays at or below ten percent after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"element\": \"ad copy\",\n      \"reference\": \"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\",\n      \"proposed_change\": \"Get the gear not afraid to put in the work. See available sizes for the Nike Air Monarch IV.\",\n      \"reason\": \"Give buyers a size cue earlier.\",\n      \"source_id\": \"ad_92\"\n    }\n  ]\n}"
+}

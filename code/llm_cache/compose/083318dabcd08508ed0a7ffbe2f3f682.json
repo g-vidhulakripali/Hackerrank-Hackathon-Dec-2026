@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_346",
+ "key": "083318dabcd08508ed0a7ffbe2f3f682",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1406,
+  "output_tokens": 354,
+  "thinking_tokens": 0,
+  "latency_s": 1.76,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget is allocated to ad_92 for the California scope_504 reservation. This selection maximizes net value while maintaining the return rate below the 10% limit. Ad_93 is excluded due to lower outcomes per dollar and higher cost per outcome.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"california_ad_92_vs_ad_93\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\",\n        \"dates\"\n      ],\n      \"finding\": \"Ad_92 achieved 207 outcomes at a 7.14% return rate, while ad_93 achieved 153 outcomes at a 7% return rate. Both arms meet the secondary limit of 10%. Ad_92 is the superior performer for net value.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"element\": \"copy\",\n      \"reference\": \"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\",\n      \"proposed_change\": \"Maintain current copy as it drives higher outcome volume.\",\n      \"reason\": \"Ad_92 yielded 207 outcomes compared to 153 for ad_93.\",\n      \"source_id\": \"ad_92\"\n    }\n  ]\n}"
+}

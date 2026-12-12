@@ -1,0 +1,20 @@
+{
+ "task": "observe",
+ "case_id": "case_276",
+ "key": "628ed8dc50f1997f2c692ebe0b15a3ad",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1124,
+  "output_tokens": 65,
+  "thinking_tokens": 0,
+  "latency_s": 2.01,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"on_screen_text\": [],\n  \"visual_description\": \"A woman with long braided red hair stands in a server room and opens a large server rack with the NVIDIA logo visible on the handle.\",\n  \"product_or_action_shown\": \"NVIDIA server rack\"\n}"
+}

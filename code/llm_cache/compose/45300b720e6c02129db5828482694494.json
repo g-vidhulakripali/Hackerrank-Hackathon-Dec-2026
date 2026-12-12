@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_121",
+ "key": "45300b720e6c02129db5828482694494",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1692,
+  "output_tokens": 556,
+  "thinking_tokens": 0,
+  "latency_s": 2.4,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Approved rollout placements in California and New York are funded up to their applicable caps using mature evidence. The budget and review date support the test because the estimated result date of 2026-10-07 arrives after the decision deadline of 2026-09-26, so pending evidence cannot change today's booking. The remaining budget of $62 assesses a separate test slot in California.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_ad_92_vs_ad_93_ca\",\n      \"varied\": [\n        \"ad copy\",\n        \"cta\",\n        \"creative\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"scope\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"finding\": \"Ad 92 achieved outcomes at a cost of 3.54 USD per outcome with a secondary rate of 7.55 pct, meeting the secondary limit of less than or equal to 10 pct. Ad 93 achieved outcomes at a cost of 2.79 USD per outcome with a secondary rate of 13.11 pct, which fails the secondary limit. A single element cannot be credited because multiple elements varied.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_92 copy with size cue\",\n        \"ad_92 current copy\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"scope\",\n        \"cta\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Switch to the arm with the lower cost per outcome, provided the secondary rate stays at or below 10 pct after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"element\": \"ad copy\",\n      \"reference\": \"See available sizes for the Nike Air Monarch IV.\",\n      \"proposed_change\": \"Move the size cue earlier in the copy text.\",\n      \"reason\": \"To test giving buyers a size cue earlier while keeping other elements fixed.\",\n      \"source_id\": \"ad_92\"\n    }\n  ]\n}"
+}

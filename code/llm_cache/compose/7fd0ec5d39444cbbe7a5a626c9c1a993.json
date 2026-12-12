@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_32",
+ "key": "7fd0ec5d39444cbbe7a5a626c9c1a993",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1357,
+  "output_tokens": 478,
+  "thinking_tokens": 0,
+  "latency_s": 2.0,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates the $40 budget to ad_102, which achieved a lower cost per outcome of $2 compared to $3 for ad_101. Both ads met the secondary limit of 8% for paid pickup cancellation rates. This allocation maximizes fulfilled orders within the scope cap.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_32\",\n      \"varied\": [\n        \"product image cup composition\",\n        \"featured flavor\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"caption\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"ad_102 generated 18 outcomes at $2 per outcome with a 2% cancellation rate, while ad_101 generated 12 outcomes at $3 per outcome with a 3% cancellation rate. Both arms met the 8% secondary limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"single-cup framing\",\n        \"multi-cup framing\"\n      ],\n      \"varied\": [\n        \"framing of the product\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome wins, provided the paid pickup cancellation rate remains at or below 8%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"element\": \"product image\",\n      \"reference\": \"still image\",\n      \"proposed_change\": \"Maintain the current single-cup composition for the $40 budget.\",\n      \"reason\": \"ad_102 outperformed ad_101 in cost efficiency and total outcomes.\",\n      \"source_id\": \"ad_102\"\n    }\n  ]\n}"
+}

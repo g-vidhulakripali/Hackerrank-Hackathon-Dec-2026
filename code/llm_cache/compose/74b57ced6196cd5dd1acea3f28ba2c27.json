@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_502",
+ "key": "74b57ced6196cd5dd1acea3f28ba2c27",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1301,
+  "output_tokens": 511,
+  "thinking_tokens": 0,
+  "latency_s": 1.88,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates $120 to ad_01 in New York City to maximize confirmed eligible kit requests. This choice is based on ad_01 achieving a lower cost per outcome of 5.34 compared to 7.12 for ad_05. Both variants meet the secondary limit of 12% for kit eligibility rejection rates.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_01\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: New York City\",\n        \"scope: scope_1321\",\n        \"spend_usd: 341.72\"\n      ],\n      \"finding\": \"ad_01 outperformed ad_05 with a cost per outcome of 5.34 versus 7.12. Both arms meet the secondary limit, with ad_01 at 9.09% and ad_05 at 9.23%. A single element cannot be credited as the copy differs entirely.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_01 copy\",\n        \"ad_05 copy\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"region: New York City\",\n        \"CTA: Learn More\",\n        \"spend: 341.72\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome wins, provided the kit eligibility rejection rate remains below 12%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_01\",\n      \"element\": \"copy\",\n      \"reference\": \"Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.\",\n      \"proposed_change\": \"Maintain current copy as it is the primary driver of lower cost per outcome.\",\n      \"reason\": \"This copy achieved 64 outcomes at a cost of 5.34 per outcome.\",\n      \"source_id\": \"ad_01\"\n    }\n  ]\n}"
+}

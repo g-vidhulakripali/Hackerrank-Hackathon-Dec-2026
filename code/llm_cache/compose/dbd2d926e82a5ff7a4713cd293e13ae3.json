@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_470",
+ "key": "dbd2d926e82a5ff7a4713cd293e13ae3",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1398,
+  "output_tokens": 401,
+  "thinking_tokens": 0,
+  "latency_s": 1.29,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates 135.0 USD to ad_101 in Los Angeles under scope_564 because it delivers more outcomes and better cost per outcome than ad_102. Both arms meet the secondary limit of 8%. Ad_101 is worth reserving as it fits the objective and stays within the limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comparison_ad_101_ad_102\",\n      \"varied\": [\n        \"ad_101\",\n        \"ad_102\"\n      ],\n      \"held_fixed\": [\n        \"Los Angeles\",\n        \"scope_564\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"finding\": \"Ad_101 moved outcomes to 144 and cost per outcome to 6.86 USD, while ad_102 moved outcomes to 108 and cost per outcome to 9.15 USD. Both arms meet the secondary limit. A single element cannot be credited.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"element\": \"ad copy\",\n      \"reference\": \"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\",\n      \"proposed_change\": \"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\",\n      \"reason\": \"Maintains the successful winning copy from ad_101.\",\n      \"source_id\": \"ad_101\"\n    }\n  ]\n}"
+}

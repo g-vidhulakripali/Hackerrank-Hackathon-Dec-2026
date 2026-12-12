@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_122",
+ "key": "1569b492d86d4bb26460a6b746466591",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1887,
+  "output_tokens": 554,
+  "thinking_tokens": 0,
+  "latency_s": 2.45,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan funds rollout placements in Los Angeles and Orange County up to their respective caps, totaling $139. The remaining $37 is insufficient to fund the $54 estimated cost for the requested product crop test, so the test cannot be initiated today. The rollout prioritizes ad_102 in Los Angeles and ad_101 in Orange County based on their performance against the cost-per-outcome objective and secondary cancellation limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"product_crop_size\"\n      ],\n      \"held_fixed\": [\n        \"region: Los Angeles\",\n        \"copy: Which tiramisu tea are you picking up?\",\n        \"spend: $106\"\n      ],\n      \"finding\": \"Ad_101 (Matcha) had a cost-per-outcome of $3.79 but failed the secondary limit with a 10.71% cancellation rate. Ad_102 (Da Hong Pao) had a higher cost-per-outcome of $5.05 but met the secondary limit at 4.17%. Ad_102 is the only eligible arm for rollout in Los Angeles.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current product crop\",\n        \"varied product crop\"\n      ],\n      \"varied\": [\n        \"product_crop_size\"\n      ],\n      \"held_fixed\": [\n        \"region: Los Angeles\",\n        \"copy: Which tiramisu tea are you picking up?\",\n        \"placement: CHAGEE shop\",\n        \"spend: $27 per arm\"\n      ],\n      \"decision_rule\": \"Select the arm with the lowest cost-per-outcome provided the secondary cancellation rate remains <= 8%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"element\": \"product_crop_size\",\n      \"reference\": \"still image\",\n      \"proposed_change\": \"Increase the crop size of the Da Hong Pao tea cup to occupy 75% of the frame.\",\n      \"reason\": \"To test if a larger visual representation of the product increases fulfilled order rates.\",\n      \"source_id\": \"ad_102\"\n    }\n  ]\n}"
+}

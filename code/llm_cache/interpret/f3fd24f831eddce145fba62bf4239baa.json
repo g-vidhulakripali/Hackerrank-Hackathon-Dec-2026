@@ -1,0 +1,20 @@
+{
+ "task": "interpret",
+ "case_id": "case_333",
+ "key": "f3fd24f831eddce145fba62bf4239baa",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 332,
+  "output_tokens": 231,
+  "thinking_tokens": 0,
+  "latency_s": 0.86,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"asks\": [\n    \"Determine how many dollars can go into next week's budget to support receipt-verified eligible in-store purchases\",\n    \"Explain how to test the second variant later\",\n    \"Give the current rollout allocation\",\n    \"Recommend a comparison if it addresses the question\"\n  ],\n  \"wants_creative\": true,\n  \"wants_test\": true,\n  \"wants_peer\": false,\n  \"wants_booking_order\": false,\n  \"stress_extra_failures\": null,\n  \"min_outcomes\": null,\n  \"unit_values\": {},\n  \"shared_caps\": [\n    {\n      \"ads\": [\n        \"ad_72\",\n        \"ad_71\"\n      ],\n      \"cap_usd\": 135\n    }\n  ],\n  \"test_pricing\": null,\n  \"named_ads\": [\n    \"ad_72\",\n    \"ad_71\"\n  ]\n}"
+}

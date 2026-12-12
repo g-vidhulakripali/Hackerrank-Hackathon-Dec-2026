@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_198",
+ "key": "57f84052736f4c1ef3f09dc57d273f0f",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1299,
+  "output_tokens": 469,
+  "thinking_tokens": 0,
+  "latency_s": 1.65,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates 160 USD to ad_81 in scope_1167, fitting the objective of cost per outcome while keeping outcomes and secondary rates within confirmed limits. A past campaign report cannot change today's booking because only evidence available by the cutoff counts. Ad_81 achieved 25.09 outcomes per 100 USD with a cost per outcome of 3.99 USD, while ad_82 achieved 20.31 outcomes per 100 USD with a cost per outcome of 4.92 USD.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_ad_81_vs_ad_82\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"finding\": \"Ad_81 improved cost per outcome to 3.99 USD and lowered the secondary rate to 6.25 percent compared to ad_82 at 4.92 USD and 7.94 percent. Both arms meet the secondary limit of 10 percent. A single element cannot be credited because copy and outcomes differ across the full text.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.\",\n      \"proposed_change\": \"Keep Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.\",\n      \"reason\": \"Ad_81 delivered 25.09 outcomes per 100 USD and a lower cost per outcome of 3.99 USD.\",\n      \"source_id\": \"ad_81\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "interpret",
+ "case_id": "case_490",
+ "key": "aeef0715367825fc0723d1a37d6565ef",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 300,
+  "output_tokens": 231,
+  "thinking_tokens": 0,
+  "latency_s": 2.18,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"asks\": [\n    \"Recommend an A/B test of a clearer booking cue\",\n    \"Fund approved rollout placements in Greater London and West Midlands up to their applicable caps\",\n    \"Assess a separate test slot in Greater London using the remaining balance\",\n    \"Specify the comparison and justification for switching\",\n    \"Confirm if budget and review date support the test\"\n  ],\n  \"wants_creative\": false,\n  \"wants_test\": true,\n  \"wants_peer\": false,\n  \"wants_booking_order\": false,\n  \"stress_extra_failures\": null,\n  \"min_outcomes\": null,\n  \"unit_values\": {},\n  \"shared_caps\": [],\n  \"test_pricing\": {\n    \"per_arm_usd\": 28,\n    \"one_time_fee_usd\": null,\n    \"result_needed_by\": \"2026-04-26\"\n  },\n  \"named_ads\": []\n}"
+}

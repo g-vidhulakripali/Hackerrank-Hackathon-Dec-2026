@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_575",
+ "key": "b368d32b12ee081f196da2adaac481b9",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1416,
+  "output_tokens": 314,
+  "thinking_tokens": 0,
+  "latency_s": 1.65,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"We fund ad_34 with 75.0 USD in Mumbai and 35.0 USD in Delhi NCR. This plan fits the objective of cost per outcome by deploying the budget to the winning ad version while respecting scope caps and keeping the secondary rate below the 10 percent limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_ad_33_ad_34_mumbai\",\n      \"varied\": [\n        \"ad_34\"\n      ],\n      \"held_fixed\": [\n        \"Mumbai\",\n        \"scope_1029\",\n        \"copy\",\n        \"spend_usd\",\n        \"dates\"\n      ],\n      \"finding\": \"ad_34 improved outcomes and cost per outcome compared to ad_33 while meeting the secondary limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"element\": \"copy\",\n      \"reference\": \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\",\n      \"proposed_change\": \"Keep current copy\",\n      \"reason\": \"ad_34 delivers better cost per outcome and meets the limit.\",\n      \"source_id\": \"ad_34\"\n    }\n  ]\n}"
+}

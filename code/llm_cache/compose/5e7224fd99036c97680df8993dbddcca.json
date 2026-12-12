@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_454",
+ "key": "5e7224fd99036c97680df8993dbddcca",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1612,
+  "output_tokens": 513,
+  "thinking_tokens": 0,
+  "latency_s": 3.36,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $155 to ad_215 for the California region, as it achieved a lower cost per outcome of $7.04 compared to ad_214. Both arms met the secondary invalid estimate rate limit of 8%. This plan maximizes outcomes within the scope cap.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_454\",\n      \"varied\": [\n        \"ad_215\",\n        \"ad_214\"\n      ],\n      \"held_fixed\": [\n        \"California region\",\n        \"scope_1299\",\n        \"spend_usd 703.52\"\n      ],\n      \"finding\": \"ad_215 outperformed ad_214 with 100 outcomes at $7.04 per outcome versus 74 outcomes at $9.51 per outcome. Both arms met the 8% invalid estimate rate limit, with ad_215 at 5.97% and ad_214 at 4.76%.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_215 current image\",\n        \"ad_215 alternative smartphone render\"\n      ],\n      \"varied\": [\n        \"product image\"\n      ],\n      \"held_fixed\": [\n        \"California region\",\n        \"scope_1299\",\n        \"ad_copy\",\n        \"CTA\",\n        \"spend\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome will be selected, provided the invalid estimate rate remains below 8%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_215\",\n      \"element\": \"product image\",\n      \"reference\": \"still image showing two white smartphones side by side\",\n      \"proposed_change\": \"Test an alternative smartphone render to ensure alignment with inventory requirements.\",\n      \"reason\": \"The current image shows two white smartphones, which should be validated against the specific eligible model inventory.\",\n      \"source_id\": \"ad_215\"\n    }\n  ]\n}"
+}

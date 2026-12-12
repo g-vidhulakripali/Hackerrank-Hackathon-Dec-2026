@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_303",
+ "key": "cb1cae9807c8dca6f4fd0831cbe86d19",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1276,
+  "output_tokens": 515,
+  "thinking_tokens": 0,
+  "latency_s": 1.68,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates 150.00 USD to ad_34 in Mumbai under scope_1225. This plan fits the objective of lowest cost_per_outcome at 4.42 USD while keeping the secondary rate at 7.55%, safely below the 10% secondary limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_33_34\",\n      \"varied\": [\n        \"ad_33\",\n        \"ad_34\"\n      ],\n      \"held_fixed\": [\n        \"scope_1225\",\n        \"Mumbai\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Both arms achieved 112 outcomes at 4.42 USD per outcome, with ad_34 achieving a secondary rate of 7.55% and ad_33 achieving 8%. Both meet the limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current gallery view\",\n        \"in-hand shot view\"\n      ],\n      \"varied\": [\n        \"gallery versus in-hand shot\"\n      ],\n      \"held_fixed\": [\n        \"Mumbai\",\n        \"scope_1225\",\n        \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Choose the arm with the lower cost_per_outcome provided the eligible_case_return_rate remains under 10% after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"element\": \"copy\",\n      \"reference\": \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\",\n      \"proposed_change\": \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\",\n      \"reason\": \"Matches the selected winning ad_34 copy.\",\n      \"source_id\": \"ad_34\"\n    }\n  ]\n}"
+}

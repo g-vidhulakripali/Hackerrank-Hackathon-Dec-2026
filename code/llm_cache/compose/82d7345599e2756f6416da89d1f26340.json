@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_546",
+ "key": "82d7345599e2756f6416da89d1f26340",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1454,
+  "output_tokens": 547,
+  "thinking_tokens": 0,
+  "latency_s": 1.92,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan funds ad_29 in Dallas–Fort Worth and Houston using available room where delivery-level results support it, fitting the primary goal of lowest cost per outcome while staying under the secondary limit. Ad_29 yields a lower cost per outcome than ad_28 in Dallas–Fort Worth, and both deployed cells meet the secondary limit of 10 percent. The total allocated budget is $107 with $38 remaining unallocated.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_ad28_ad29_dfw\",\n      \"varied\": [\n        \"ad_copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"dates\",\n        \"spend\",\n        \"audience\"\n      ],\n      \"finding\": \"Ad_29 changed the copy and CTA, resulting in a lower cost per outcome of $4.12 versus $5.67 for ad_28. Both arms meet the secondary limit. A single element cannot be credited because multiple elements changed.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers. Shop Now\",\n        \"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers. Learn More\"\n      ],\n      \"varied\": [\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"ad_copy\",\n        \"region\",\n        \"scope\",\n        \"dates\",\n        \"spend\",\n        \"audience\"\n      ],\n      \"decision_rule\": \"Select the arm with the lower cost per outcome, provided the number_transfer_failure_rate remains at or below 10 percent after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"element\": \"cta\",\n      \"reference\": \"Learn More\",\n      \"proposed_change\": \"Learn More\",\n      \"reason\": \"Ad_29 achieved a lower cost per outcome of $4.12 compared to ad_28.\",\n      \"source_id\": \"ad_29\"\n    }\n  ]\n}"
+}

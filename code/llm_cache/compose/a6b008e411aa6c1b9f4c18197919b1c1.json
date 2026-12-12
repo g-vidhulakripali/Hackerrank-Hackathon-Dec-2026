@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_182",
+ "key": "a6b008e411aa6c1b9f4c18197919b1c1",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1568,
+  "output_tokens": 531,
+  "thinking_tokens": 0,
+  "latency_s": 7.24,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates $60 to ad_54 in the Northeast and $73 to ad_55 in the West Coast, adhering to all caps and secondary limits. The remaining $63 budget supports a new test in the Northeast, which is feasible given the $60 estimated cost. This plan is fully supported by the $196 budget and the January 17, 2026, decision deadline.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"Northeast_Ad_Performance\",\n      \"varied\": [\n        \"ad_54\",\n        \"ad_55\"\n      ],\n      \"held_fixed\": [\n        \"Northeast region\",\n        \"scope_307\"\n      ],\n      \"finding\": \"ad_54 meets the secondary limit of 20% with a 17.31% rate, while ad_55 fails at 23.33%. ad_54 is the winner for the Northeast rollout.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_54 (cost-ownership example)\",\n        \"ad_55 (general finance view)\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"Northeast region\",\n        \"scope_307\",\n        \"CTA\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Switch to the ad variant with the lowest cost_per_outcome, provided the secondary_metric (qualified_demo_no_show_rate) remains <= 20%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"element\": \"copy\",\n      \"reference\": \"Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\",\n      \"proposed_change\": \"Maintain this concrete cost-ownership example as the control for the test.\",\n      \"reason\": \"This copy successfully met the secondary limit in the Northeast, unlike the general finance view in ad_55.\",\n      \"source_id\": \"ad_54\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_02",
+ "key": "bed23c9e5606f0f931e3f80fd40047f1",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 2511,
+  "output_tokens": 240,
+  "thinking_tokens": 0,
+  "latency_s": 1.27,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates $154 total between New York City and Chicago using funded ads ad_05 and ad_04 up to their scope caps, leaving $17 unallocated from the $171 budget. This fits the cost_per_outcome objective while meeting the secondary kit request rejection rate limit of under or equal to 8 percent. The 30 Chicago kit requests came from scope_35, which is not eligible and blocked.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_04\",\n      \"element\": \"copy\",\n      \"reference\": \"Looking after little ones also means keeping them safe. Anchoring helps. Safer homes start here\",\n      \"proposed_change\": \"Looking after little ones also means keeping them safe. Anchoring helps. Safer homes start here\",\n      \"reason\": \"Matches the funded ad copy for Chicago scope_40\",\n      \"source_id\": \"ad_04\"\n    }\n  ]\n}"
+}

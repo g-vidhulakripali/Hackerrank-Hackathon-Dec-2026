@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_364",
+ "key": "f495e22ed399f00faa70555abe459999",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1337,
+  "output_tokens": 513,
+  "thinking_tokens": 0,
+  "latency_s": 1.76,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates the full $155 budget to ad_123 in New York, as it delivers a lower cost per outcome of 4.32 compared to 5.47 for ad_124. Both ads meet the secondary limit for return rates, but ad_123 provides a higher efficiency of 23.17 outcomes per $100 spent. Delivery_2207 serves as the benchmark for this performance evaluation.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"delivery_2207\",\n      \"varied\": [\n        \"ad_copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad_123 achieved 266 outcomes at a 4.55% return rate, while ad_124 achieved 210 outcomes at a 6.35% return rate. Both arms meet the secondary limit of 8%. Ad_123 is the superior performer for net contribution.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_123\",\n        \"ad_124\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"cta\",\n        \"spend_usd\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome wins, provided the return rate remains below 8%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.\",\n      \"proposed_change\": \"Maintain current copy as it drives higher outcomes per $100.\",\n      \"reason\": \"Ad_123 outperforms ad_124 in cost efficiency and return rate.\",\n      \"source_id\": \"ad_123\"\n    }\n  ]\n}"
+}

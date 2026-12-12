@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_550",
+ "key": "b93010828fa9fa39820e59af530cdb18",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1515,
+  "output_tokens": 510,
+  "thinking_tokens": 0,
+  "latency_s": 1.66,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $125 to ad_145 in the Twin Cities under scope_131, which maximizes confirmed outcomes at a lower cost per outcome while meeting the <= 6% late gift fulfillment rate limit. Ad_145 generated 154 qualifying outcomes at $5.61 per outcome and a 5.36% late gift fulfillment rate, outperforming ad_09. This decision fits the goal of maximizing net fulfilled featured Apple units within the budget and limit constraints.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_550\",\n      \"varied\": [\n        \"The caption opens with “Check holiday pickup availability for this Apple Watch before you order.” The button reads “Shop Now”\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"arm_01 (ad_09): $864.64 spend, 91 qualifying outcomes, $9.5 per outcome; 5.49% late gift fulfillment rate (35 of 637), meets the <= 6% limit. arm_02 (ad_145): $864.64 spend, 154 qualifying outcomes, $5.61 per outcome; 5.36% late gift fulfillment rate (42 of 784), meets the <= 6% limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_145\",\n      \"element\": \"caption opening\",\n      \"reference\": \"Check holiday pickup availability for this Apple Watch before you order.\",\n      \"proposed_change\": \"Check holiday pickup availability for this Apple Watch before you order.\",\n      \"reason\": \"Ad_145 achieved a higher outcome count and lower cost per outcome while keeping the late gift fulfillment rate within the limit.\",\n      \"source_id\": \"ad_145\"\n    }\n  ]\n}"
+}

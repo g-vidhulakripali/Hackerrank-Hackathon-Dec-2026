@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_227",
+ "key": "0d0115e2f2aeca840a1cd90472d80008",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1192,
+  "output_tokens": 210,
+  "thinking_tokens": 0,
+  "latency_s": 1.3,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"We commit $77 to ad_124 today because it has confirmed outcomes meeting the limit, while ad_123 has a pending outcome status and cannot be funded yet. The plan fits the net value goal within the ad cap and secondary return rate limit of 8%. Evidence available by the cutoff counts today.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"element\": \"copy\",\n      \"reference\": \"QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection\",\n      \"proposed_change\": \"QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection\",\n      \"reason\": \"Matches the winning ad copy.\",\n      \"source_id\": \"ad_124\"\n    }\n  ]\n}"
+}

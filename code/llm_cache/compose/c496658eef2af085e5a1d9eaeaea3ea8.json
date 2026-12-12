@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_241",
+ "key": "c496658eef2af085e5a1d9eaeaea3ea8",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1659,
+  "output_tokens": 603,
+  "thinking_tokens": 0,
+  "latency_s": 1.81,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad_210 is funded with 140 USD for the United States under scope_1186, limited by the scope cap. It fits the cost per outcome goal at 6.07 USD per outcome and meets the failed guide delivery rate limit of 8 percent with a rate of 5.88 percent. Ad_210 is live today.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_241\",\n      \"varied\": [\n        \"Use the served ad catalog and export to verify the treatment\"\n      ],\n      \"held_fixed\": [\n        \"United States audience\",\n        \"placement\",\n        \"spend\",\n        \"dates\"\n      ],\n      \"finding\": \"arm_01 (ad_211): 558.46 USD spend, 68 qualifying outcomes, 8.21 USD per outcome; 5.56 percent failed guide delivery rate, meets the <= 8 percent limit. arm_02 (ad_210): 558.46 USD spend, 92 qualifying outcomes, 6.07 USD per outcome; 5.88 percent failed guide delivery rate, meets the <= 8 percent limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current opening title Platform Engineering for Financial Services\",\n        \"proposed opening title A faster way to tame API sprawl\"\n      ],\n      \"varied\": [\n        \"guide cover title text\"\n      ],\n      \"held_fixed\": [\n        \"United States\",\n        \"scope_1186\",\n        \"copy Download the assigned Postman guide to managing API sprawl.\",\n        \"CTA Download\",\n        \"dates\",\n        \"placement\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Select the arm with the lower cost_per_outcome, provided its failed_guide_delivery_rate stays within <= 8 percent after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_210\",\n      \"element\": \"guide title text\",\n      \"reference\": \"Platform Engineering for Financial Services: From API Sprawl to Governed by Default\",\n      \"proposed_change\": \"Platform Engineering for Financial Services: From API Sprawl to Governed by Default\",\n      \"reason\": \"Ad_210 is the winning ad variant with 6.07 USD cost per outcome and 92 outcomes.\",\n      \"source_id\": \"ad_210\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_168",
+ "key": "2db216e81714dae3fe065d6db6db9756",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1188,
+  "output_tokens": 367,
+  "thinking_tokens": 0,
+  "latency_s": 1.24,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad_28 and ad_29 are funded under scope_404 in Dallas–Fort Worth, adhering to the cost_per_outcome objective and the secondary limit of 10 percent. Ad_29 achieved outcomes at 9.32 USD per outcome while meeting the secondary limit. Unallocated spend of 145 USD remains available.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_ad28_ad29\",\n      \"varied\": [\n        \"ad_copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad_29 moved outcomes and cost per outcome with a confirmed secondary rate of 7.55 percent, meeting the limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.\",\n      \"proposed_change\": \"Update copy to match the winning ad_29 wording: Moving four lines to AT&T? Check which of your household's unlocked phones work with the offer before you switch.\",\n      \"reason\": \"Ad_28 should adopt ad_29's copy structure as requested by the client.\",\n      \"source_id\": \"ad_28\"\n    }\n  ]\n}"
+}

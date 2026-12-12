@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_570",
+ "key": "7a8cf5ce97b536148ca8ef422d2c2e47",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1289,
+  "output_tokens": 578,
+  "thinking_tokens": 0,
+  "latency_s": 1.97,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates $130 to ad_12 for the Seattle region to meet the cost_per_outcome objective. Ad_12 is selected because it meets the secondary limit of 10% for the seven-day uninstall rate with a lower rate of 6.52% compared to ad_13. Both ads are currently funded within the scope cap.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_12\",\n        \"ad_13\"\n      ],\n      \"held_fixed\": [\n        \"region: Seattle\",\n        \"copy: On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\",\n        \"cta: Install Now\",\n        \"spend_usd: 732.08\"\n      ],\n      \"finding\": \"Ad_12 and ad_13 have identical outcomes and cost per outcome. Ad_12 is preferred as it maintains a lower seven-day uninstall rate of 6.52% versus 7.84% for ad_13. Both arms meet the secondary limit of 10%.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_12\",\n        \"ad_13\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"region: Seattle\",\n        \"cta: Install Now\",\n        \"placement: pickup\",\n        \"dates: 2026-06-04 to 2026-06-06\",\n        \"spend: $130\"\n      ],\n      \"decision_rule\": \"Select the arm with the lowest cost_per_outcome provided the seven-day uninstall rate remains below 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"element\": \"copy\",\n      \"reference\": \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\",\n      \"proposed_change\": \"Order ahead in the Starbucks app to skip the line and pick up your favorites at a time that works for you.\",\n      \"reason\": \"The current copy is functional but a more benefit-driven message may improve engagement while maintaining the secondary limit.\",\n      \"source_id\": \"ad_12\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "observe",
+ "case_id": "case_34",
+ "key": "dc6fa3252a2f5c74e511b9842b96b563",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 3361,
+  "output_tokens": 203,
+  "thinking_tokens": 0,
+  "latency_s": 10.73,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"on_screen_text\": [\n    \"STARBUCKS REWARDS\",\n    \"[FUNKY MUSIC]\",\n    \"Pick the time that works for you\",\n    \"Pickup time\",\n    \"3-6 mins or schedule\",\n    \"ASAP in 3-6 mins\",\n    \"11:10-11:15\",\n    \"11:15-11:20\",\n    \"Download the app and join\",\n    \"At participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details.\"\n  ],\n  \"visual_description\": \"The video features a close-up, slow-motion shot of coffee being poured, with text overlays appearing to promote the Starbucks Rewards app and its scheduling feature. The background remains a consistent, swirling coffee texture throughout the sequence.\",\n  \"product_or_action_shown\": \"Starbucks mobile app interface\"\n}"
+}

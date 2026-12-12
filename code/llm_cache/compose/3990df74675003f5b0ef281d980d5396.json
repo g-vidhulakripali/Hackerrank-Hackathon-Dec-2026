@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_374",
+ "key": "3990df74675003f5b0ef281d980d5396",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1477,
+  "output_tokens": 522,
+  "thinking_tokens": 0,
+  "latency_s": 1.95,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan funds ad_33 in Mumbai and ad_34 in Delhi NCR to their respective caps, prioritizing cost per outcome while maintaining the secondary return rate limit. The remaining budget of $37 is insufficient to cover the $56 required for a new test, meaning no additional testing can be funded before the decision deadline. Current evidence confirms ad_33 meets the secondary limit in Mumbai, whereas ad_34 failed the limit in that region.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"mumbai_ad33_vs_ad34\",\n      \"varied\": [\n        \"ad_variant\"\n      ],\n      \"held_fixed\": [\n        \"region: Mumbai\",\n        \"scope: scope_305\",\n        \"dates\",\n        \"spend_usd: 100\"\n      ],\n      \"finding\": \"ad_33 achieved a secondary return rate of 6.38%, meeting the 10% limit, while ad_34 failed with 12.73%. ad_33 is the only viable option for Mumbai.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current copy\",\n        \"compatibility-first copy\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"region: Mumbai\",\n        \"scope: scope_305\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend_usd: 20 per arm\"\n      ],\n      \"decision_rule\": \"Switch to compatibility-first copy if cost per outcome improves while the secondary return rate remains below 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"element\": \"copy\",\n      \"reference\": \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\",\n      \"proposed_change\": \"Start with: 'Check your phone model first.' followed by the existing copy.\",\n      \"reason\": \"To test if explicitly leading with compatibility reduces returns.\",\n      \"source_id\": \"ad_33\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_209",
+ "key": "208e38818462b4c4ca0a4e8985e66a16",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1327,
+  "output_tokens": 384,
+  "thinking_tokens": 0,
+  "latency_s": 2.05,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad 55 was selected because it meets the secondary limit of 80% with an audited rate of 82.5%, whereas ad_54 fails the secondary limit at 77.5%. The plan allocates $130 to ad_55 to buy demos efficiently within the scope cap. Audited bookings for ad_55 reached intended buyers successfully.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comparison_ad54_ad55\",\n      \"varied\": [\n        \"ad_54\",\n        \"ad_55\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"finding\": \"Ad 54 achieved a cost per outcome of 2.84 USD with a secondary rate of 77.5% failing the limit, while ad_55 achieved 3.73 USD with a secondary rate of 82.5% meeting the limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"element\": \"copy\",\n      \"reference\": \"Give Finance a clearer view of connected AI spend across supported providers with Ramp Token Spend Management. Explore it in a demo.\",\n      \"proposed_change\": \"Give Finance a clearer view of connected AI spend across supported providers with Ramp Token Spend Management. Explore it in a demo.\",\n      \"reason\": \"Meets the secondary limit of 80% target company share.\",\n      \"source_id\": \"ad_55\"\n    }\n  ]\n}"
+}

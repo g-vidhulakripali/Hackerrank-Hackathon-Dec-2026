@@ -1,0 +1,20 @@
+{
+ "task": "interpret",
+ "case_id": "case_636",
+ "key": "cb47dac772c69a8a290b8455f5d6b0a5",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 254,
+  "output_tokens": 234,
+  "thinking_tokens": 0,
+  "latency_s": 3.22,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"asks\": [\n    \"Book the Copilot ad\",\n    \"Draft a controlled test of the sentence about verification\",\n    \"Calculate remaining budget above the experiment minimum\"\n  ],\n  \"wants_creative\": true,\n  \"wants_test\": true,\n  \"wants_peer\": false,\n  \"wants_booking_order\": true,\n  \"stress_extra_failures\": null,\n  \"min_outcomes\": null,\n  \"unit_values\": {},\n  \"shared_caps\": [\n    {\n      \"ads\": [\n        \"Copilot\"\n      ],\n      \"cap_usd\": 150\n    }\n  ],\n  \"test_pricing\": {\n    \"per_arm_usd\": 25,\n    \"one_time_fee_usd\": null,\n    \"result_needed_by\": \"2026-11-25\"\n  },\n  \"named_ads\": [\n    \"Copilot\"\n  ]\n}"
+}

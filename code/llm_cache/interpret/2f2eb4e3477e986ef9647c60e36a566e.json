@@ -1,0 +1,20 @@
+{
+ "task": "interpret",
+ "case_id": "case_606",
+ "key": "2f2eb4e3477e986ef9647c60e36a566e",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 234,
+  "output_tokens": 151,
+  "thinking_tokens": 0,
+  "latency_s": 0.93,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"asks\": [\n    \"Determine if the past campaign report provides a usable benchmark\",\n    \"Identify where to spend for net contribution from retained eligible playsets\"\n  ],\n  \"wants_creative\": false,\n  \"wants_test\": true,\n  \"wants_peer\": false,\n  \"wants_booking_order\": false,\n  \"stress_extra_failures\": null,\n  \"min_outcomes\": null,\n  \"unit_values\": {},\n  \"shared_caps\": [],\n  \"test_pricing\": null,\n  \"named_ads\": [\n    \"delivery_2352\"\n  ]\n}"
+}

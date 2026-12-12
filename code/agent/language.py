@@ -1,4 +1,4 @@
-"""Gemini-backed steps: question interpretation, creative inspection and plan wording.
+"""LLM-backed steps (free-tier router): question interpretation, creative inspection and plan wording.
 
 Each step has a schema, a fixed prompt (versioned through config prompt_version) and a
 deterministic fallback, so the pipeline still produces a complete row offline.
@@ -6,12 +6,11 @@ deterministic fallback, so the pipeline still produces a complete row offline.
 from __future__ import annotations
 
 import json
-import mimetypes
 
 from pydantic import BaseModel, Field
 
 from .data import DATASET_DIR
-from .llm import GeminiClient, MediaPart
+from .llm import LLMClient, MediaPart
 from .spec import RequestSpec, extract_rules, numbers_in_question
 
 # ---- interpreter --------------------------------------------------------------------------------
@@ -23,10 +22,21 @@ Return JSON matching the schema. Rules:
 - Leave a field empty or null when the question does not state it."""
 
 
-def interpret(llm: GeminiClient, req: dict) -> tuple[RequestSpec, list[str]]:
+import re as _re
+
+# Only questions that state a number-bearing constraint need the model's reading; the rest are fully
+# covered by rule extraction, and the composer reads the question itself (saves ~60% of these calls).
+CONSTRAINT_TRIGGER = _re.compile(r"\$\d|at least \d|\bcap\b|per (?:qualifying )?unit|per arm|each arm|\bfee\b|"
+                                 r"contribution|one (?:additional|more)|second \w+ inside|review date|by 20\d\d-", _re.I)
+
+
+def interpret(llm: LLMClient, req: dict) -> tuple[RequestSpec, list[str]]:
     """Rule extraction merged with the model's reading. Returns (spec, notes)."""
     rules = extract_rules(req)
     notes = []
+    if not CONSTRAINT_TRIGGER.search(req["question"]):
+        notes.append("interpreter: skipped, no stated constraint; rule extraction only")
+        return rules, notes
     prompt = (f"Cutoff date (as_of): {req['as_of']}\nDecision deadline: {req['decision_deadline']}\n"
               f"Budget USD: {req['budget_usd']}\nObjective: {req['objective']}\n"
               f"Success event: {req['success_event']}\nSecondary limit: {req['secondary_metric']} "
@@ -69,15 +79,15 @@ CREATIVE_SYSTEM = """You describe an ad creative precisely and briefly. Report o
 audible in the supplied media. Quote on-screen text verbatim. Do not guess at performance."""
 
 
-def observe(llm: GeminiClient, media_path: str, case_id: str, start_ms: int | None = None,
+def observe(llm: LLMClient, media_path: str, case_id: str, start_ms: int | None = None,
             end_ms: int | None = None) -> CreativeObservation | None:
     path = DATASET_DIR / media_path
     if not path.exists():
         return None
-    mime = mimetypes.guess_type(path.name)[0] or ("video/mp4" if path.suffix == ".mp4" else "image/jpeg")
-    part = MediaPart(path, mime, start_ms / 1000 if start_ms is not None else None,
+    part = MediaPart(path, start_ms / 1000 if start_ms is not None else None,
                      end_ms / 1000 if end_ms is not None else None)
-    window = f" Focus on {start_ms / 1000:g}s to {end_ms / 1000:g}s." if start_ms is not None else ""
+    window = (f" The images are keyframes from {start_ms / 1000:g}s to {end_ms / 1000:g}s of the video."
+              if start_ms is not None else " The image is the ad's still.")
     return llm.generate("observe", CREATIVE_SYSTEM, [part, f"Describe this creative.{window}"],
                         CreativeObservation, case_id=case_id)
 
@@ -133,10 +143,22 @@ Rules:
   When creative_observations include on-screen text, quote it verbatim in proposed_change or reference.
 - The rationale answers the asks in order. When a result is pending or arrives after the cutoff, say that it
   cannot change today's booking because only evidence available by the cutoff counts.
+- If "asks" is empty, derive the asks from request.question yourself.
+- Do no arithmetic. Totals, gaps to the limit, outcomes per $100, stress-test rates and failure counts are
+  in "derived" and "stress_tests"; quote those values. If a needed figure is missing, describe it in words.
 - Plain, short sentences. No marketing hype."""
 
 
-def compose(llm: GeminiClient, case_id: str, facts: dict) -> Composition | None:
-    return llm.generate("compose", COMPOSER_SYSTEM,
-                        ["Fact sheet (JSON):\n" + json.dumps(facts, ensure_ascii=False, sort_keys=True, default=str)],
-                        Composition, case_id=case_id)
+def _compact(x):
+    """Drop nulls, empty containers and false flags to keep the prompt small."""
+    if isinstance(x, dict):
+        out = {k: _compact(v) for k, v in x.items()}
+        return {k: v for k, v in out.items() if v not in (None, [], {}, "", False)}
+    if isinstance(x, list):
+        return [_compact(v) for v in x]
+    return x
+
+
+def compose(llm: LLMClient, case_id: str, facts: dict) -> Composition | None:
+    sheet = json.dumps(_compact(facts), ensure_ascii=False, sort_keys=True, default=str, separators=(",", ":"))
+    return llm.generate("compose", COMPOSER_SYSTEM, ["Fact sheet (JSON):\n" + sheet], Composition, case_id=case_id)

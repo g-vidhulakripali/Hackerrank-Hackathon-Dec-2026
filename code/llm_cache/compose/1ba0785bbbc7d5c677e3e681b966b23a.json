@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_419",
+ "key": "1ba0785bbbc7d5c677e3e681b966b23a",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1410,
+  "output_tokens": 571,
+  "thinking_tokens": 0,
+  "latency_s": 1.57,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget allocates 95 USD to fund ad_01 in New York City with 60 USD and ad_05 in Chicago with 35 USD, leaving 25 USD unallocated. This plan fits the objective to minimize cost per outcome, staying within the total budget of 120 USD while keeping the secondary metric below the 12 percent limit. Both funded arms meet the secondary limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_01\",\n      \"varied\": [\n        \"ad copy\",\n        \"region\"\n      ],\n      \"held_fixed\": [\n        \"CTA\",\n        \"spend per arm\",\n        \"dates\",\n        \"placement\",\n        \"offer\",\n        \"audience\"\n      ],\n      \"finding\": \"ad_01 changed copy and region relative to ad_05, moving cost per outcome from 4.98 to 3.56 and the secondary rate from 9.38 percent to 9.46 percent. Both arms meet the secondary limit of 12 percent. A single element cannot be credited because multiple elements changed.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.\",\n        \"Anchoring furniture keeps homes safer Make your home safer Safer homes start here\"\n      ],\n      \"varied\": [\n        \"ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Select the arm with the lower cost_per_outcome after both arms settle, provided the kit_eligibility_rejection_rate stays below 12 percent.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_01\",\n      \"element\": \"ad copy\",\n      \"reference\": \"Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.\",\n      \"proposed_change\": \"Retain the current copy for ad_01.\",\n      \"reason\": \"ad_01 achieves a lower cost per outcome of 3.56 compared to ad_05.\",\n      \"source_id\": \"ad_01\"\n    }\n  ]\n}"
+}

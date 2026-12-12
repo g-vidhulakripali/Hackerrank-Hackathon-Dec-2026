@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_229",
+ "key": "9c1e115d751d834920b44c74e92df886",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1352,
+  "output_tokens": 495,
+  "thinking_tokens": 0,
+  "latency_s": 1.99,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan prioritizes ad_21 in Greater London due to its lower cost per outcome of 8.03 USD compared to ad_23. Both ads meet the secondary limit of 8 percent for rejected eligible area claims. Future spending remains focused on ad_21 to maximize confirmed gift claims within the scope cap.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_21\",\n        \"ad_23\"\n      ],\n      \"held_fixed\": [\n        \"Greater London\",\n        \"scope_1177\",\n        \"1011.24 USD spend\"\n      ],\n      \"finding\": \"ad_21 achieved a lower cost per outcome of 8.03 USD versus 11.24 USD for ad_23. Both arms meet the secondary limit of 8 percent, with ad_21 at 4 percent and ad_23 at 5.77 percent.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_21\",\n        \"ad_20\"\n      ],\n      \"varied\": [\n        \"copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"Greater London\",\n        \"scope_1177\",\n        \"135 USD budget\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome wins, provided the rejected eligible area claim rate remains below 8 percent.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_20\",\n      \"element\": \"copy\",\n      \"reference\": \"Wrapped, ready and delivered straight to their door.\",\n      \"proposed_change\": \"Incorporate the benefit of delivery convenience into the ad_21 copy to test if it improves engagement.\",\n      \"reason\": \"The peer ad highlights the convenience of delivery, which may increase the appeal of the free gift offer.\",\n      \"source_id\": \"ad_20\"\n    }\n  ]\n}"
+}

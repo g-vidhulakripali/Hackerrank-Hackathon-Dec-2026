@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_34",
+ "key": "0563072afc3f0e4f7f65f03c5f3197dd",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1065,
+  "output_tokens": 638,
+  "thinking_tokens": 0,
+  "latency_s": 2.29,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The current budget plan for Seattle is confirmed with a cost per outcome of 6 USD. The secondary metric, seven-day uninstall rate, is at 7.14%, which is within the 10% limit. Future tests will focus on optimizing the opening segment to improve conversion efficiency.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"cta_click_performance_comparison\",\n      \"varied\": [\n        \"opening_window_00:00-00:03\",\n        \"pickup_time_selector_window_00:04-00:08\"\n      ],\n      \"held_fixed\": [\n        \"ad_13\",\n        \"region_Seattle\"\n      ],\n      \"finding\": \"The pickup-time selector window (00:04-00:08) achieved 5.28 CTA clicks per 100 playbacks, significantly outperforming the opening window (00:00-00:03) which had 0.71 clicks. Both segments meet the secondary uninstall rate limit of 10%.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current opening 00:00-00:03\",\n        \"pickup-time selector opening 00:00-00:03\"\n      ],\n      \"varied\": [\n        \"opening segment content\"\n      ],\n      \"held_fixed\": [\n        \"audience_Seattle\",\n        \"copy_ad_13\",\n        \"CTA_Install_Now\",\n        \"placement_delivery_520\",\n        \"dates_post_cutoff\",\n        \"spend_per_arm_54_USD\"\n      ],\n      \"decision_rule\": \"The arm with the lower cost per first fulfilled attributed app order wins, provided the seven-day uninstall rate remains below 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"element\": \"opening segment\",\n      \"reference\": \"00:04–00:08\",\n      \"proposed_change\": \"Replace the 00:00-00:03 opening with the visual and text elements from the 00:04-00:08 window, specifically the Starbucks mobile app interface and the text 'Pick the time that works for you'.\",\n      \"reason\": \"The 00:04-00:08 segment demonstrates higher engagement with 5.28 CTA clicks per 100 playbacks compared to 0.71 in the opening.\",\n      \"source_id\": \"video-segment_473\"\n    }\n  ]\n}"
+}

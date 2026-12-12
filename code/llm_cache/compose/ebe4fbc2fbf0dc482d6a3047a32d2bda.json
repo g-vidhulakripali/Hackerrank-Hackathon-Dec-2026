@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_599",
+ "key": "ebe4fbc2fbf0dc482d6a3047a32d2bda",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1271,
+  "output_tokens": 462,
+  "thinking_tokens": 0,
+  "latency_s": 1.64,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan funds ad_61 for $135 to meet the scope cap for scope_1358. Ad_61 is selected because it meets the secondary limit of 12% for the two-channel publication failure rate. Ad_58 is not funded as it is less efficient regarding the secondary metric.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_58_vs_ad_61\",\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\",\n        \"cta\"\n      ],\n      \"finding\": \"Ad_61 achieved a lower secondary failure rate of 8.2% compared to 9.68% for ad_58. Both arms meet the secondary limit of 12%. The change in copy from calendar-focused to checklist-focused correlates with the improved secondary metric.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_58\",\n        \"ad_61\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\",\n        \"cta\"\n      ],\n      \"decision_rule\": \"Select the arm with the lowest cost_per_outcome provided the secondary_metric remains <= 12%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"element\": \"copy\",\n      \"reference\": \"Schedule a test post\\nOpen on the calendar\",\n      \"proposed_change\": \"Keep the calendar-first text proof visible as required by placement approval.\",\n      \"reason\": \"Placement approval requires the shipped creative to use calendar-first text proof with no checklist.\",\n      \"source_id\": \"ad_58\"\n    }\n  ]\n}"
+}

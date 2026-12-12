@@ -1,0 +1,20 @@
+{
+ "task": "observe",
+ "case_id": "case_212",
+ "key": "440a553d32672574a22151a5f15723d7",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1124,
+  "output_tokens": 95,
+  "thinking_tokens": 0,
+  "latency_s": 2.96,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"on_screen_text\": [\n    \"Flex a cool hue\",\n    \"BOSE\",\n    \"Sport Open Earbuds\"\n  ],\n  \"visual_description\": \"A split-screen image showing a person wearing blue Bose Sport Open Earbuds, with a close-up view of the earbud on the bottom half.\",\n  \"product_or_action_shown\": \"Bose Sport Open Earbuds\"\n}"
+}

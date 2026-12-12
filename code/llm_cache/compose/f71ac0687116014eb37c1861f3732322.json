@@ -1,0 +1,22 @@
+{
+ "task": "compose",
+ "case_id": "case_276",
+ "key": "f71ac0687116014eb37c1861f3732322",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1338,
+  "output_tokens": 461,
+  "thinking_tokens": 0,
+  "latency_s": 1.92,
+  "fallbacks": [
+   "gemini:flash-lite-3.5"
+  ],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan funds ad_46 for the Northeast region to meet the cost_per_outcome objective within the scope_1204 cap. Ad_46 is selected because it aligns with the required AI factory build and infrastructure guide messaging. Both ads meet the secondary limit of 8% for failed guide delivery rates.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_46_vs_ad_47\",\n      \"varied\": [\n        \"ad_copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Both ads achieved an identical cost_per_outcome of 4.45. Ad_46 resulted in a 5% secondary rate, while ad_47 resulted in a 6.12% secondary rate. Both arms meet the secondary limit of 8%.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_46 copy\",\n        \"ad_47 copy\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"cta\",\n        \"placement\",\n        \"dates\",\n        \"spend_usd\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost_per_outcome wins, provided the secondary_metric remains below 8%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"element\": \"visual\",\n      \"reference\": \"still image\",\n      \"proposed_change\": \"Keep the NVIDIA server rack visible as it aligns with the AI factory build message.\",\n      \"reason\": \"The current visual effectively supports the required AI factory build messaging.\",\n      \"source_id\": \"ad_46\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_426",
+ "key": "c9a178c52622a213081d15c65e0e05e3",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1399,
+  "output_tokens": 449,
+  "thinking_tokens": 0,
+  "latency_s": 2.12,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan prioritizes cost-per-outcome by funding ad_21 in Greater London and ad_23 in West Midlands. These selections meet the secondary limit of 8% for rejected eligible area claims. A test regarding poster instruction timing cannot be completed by the December 13 review because the current evidence does not isolate that variable.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"london_ad_comparison\",\n      \"varied\": [\n        \"ad_variant\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad_21 achieved a secondary rate of 5.88%, meeting the 8% limit, while ad_23 failed at 10.17%. Ad_21 is the only eligible variant for Greater London.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current poster instruction timing\",\n        \"earlier poster instruction timing\"\n      ],\n      \"varied\": [\n        \"timing of poster instructions\"\n      ],\n      \"held_fixed\": [\n        \"ad_copy\",\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost_per_outcome is selected, provided the secondary_metric remains <= 8%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"element\": \"poster instructions\",\n      \"reference\": \"Look out for a poster near you…\",\n      \"proposed_change\": \"Move the poster instruction line to an earlier timestamp in the creative sequence.\",\n      \"reason\": \"To test if earlier placement improves engagement or outcome rates while maintaining the secondary limit.\",\n      \"source_id\": \"ad_21\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_91",
+ "key": "81b7e9585682894eb041a62f379b741c",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1522,
+  "output_tokens": 455,
+  "thinking_tokens": 0,
+  "latency_s": 2.17,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan funds ad_58 in US Eastern and ad_61 in US Pacific up to their respective caps to optimize cost per outcome. The remaining $27 balance is insufficient to meet the $48 requirement for a new test slot. Therefore, no new test can be funded before the April 10 deadline.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_58_vs_ad_61_us_eastern\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\"\n      ],\n      \"finding\": \"ad_58 achieved a 9.43% failure rate, meeting the 12% limit, while ad_61 failed at 14.75%. ad_58 is the winner.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_58\",\n        \"ad_61\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"budget\",\n        \"dates\"\n      ],\n      \"decision_rule\": \"Switch to the arm with the lowest cost per outcome, provided the two-channel publication failure rate remains at or below 12%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Schedule a test post\\nOpen on the scheduled post preview\\nScheduling checklist\",\n      \"proposed_change\": \"Simplify copy to focus on the two-channel publication requirement.\",\n      \"reason\": \"The current copy in ad_61 correlates with a higher failure rate exceeding the 12% limit.\",\n      \"source_id\": \"ad_61\"\n    }\n  ]\n}"
+}

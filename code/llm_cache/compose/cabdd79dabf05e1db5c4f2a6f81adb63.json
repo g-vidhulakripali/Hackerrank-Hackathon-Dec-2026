@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_469",
+ "key": "cabdd79dabf05e1db5c4f2a6f81adb63",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1298,
+  "output_tokens": 528,
+  "thinking_tokens": 0,
+  "latency_s": 2.2,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget is allocated to ad_37 in California because it achieved a lower cost per outcome of 5.31 compared to 7.24 for ad_38. Both ads meet the secondary limit of 8% for invalid estimate rates. The plan prioritizes the most efficient ad within the scope cap.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_37\",\n        \"ad_38\"\n      ],\n      \"held_fixed\": [\n        \"California\",\n        \"scope_1309\",\n        \"spend_usd 796.6\"\n      ],\n      \"finding\": \"ad_37 outperformed ad_38 with a cost per outcome of 5.31 versus 7.24. Both arms meet the secondary limit, with ad_37 at 5.41% and ad_38 at 5.88%. A single element cannot be credited as the copy and CTA differ.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_37 copy with ad_38 CTA\",\n        \"ad_37 copy with ad_37 CTA\"\n      ],\n      \"varied\": [\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"ad_37 copy\",\n        \"California\",\n        \"scope_1309\",\n        \"spend_usd 796.6\"\n      ],\n      \"decision_rule\": \"Choose the arm with the lowest cost per outcome provided the invalid estimate rate remains below 8%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_37\",\n      \"element\": \"copy\",\n      \"reference\": \"Save on a new iPhone 18 Pro by trading in your Android phone.\",\n      \"proposed_change\": \"Maintain current copy as it is associated with the lower cost per outcome.\",\n      \"reason\": \"ad_37 achieved 18.83 outcomes per 100 USD compared to 13.81 for ad_38.\",\n      \"source_id\": \"ad_37\"\n    }\n  ]\n}"
+}

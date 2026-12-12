@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_641",
+ "key": "3bc6c1007e0fb06405ffb54e2177fa5a",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1511,
+  "output_tokens": 586,
+  "thinking_tokens": 0,
+  "latency_s": 2.13,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $120 to ad_190 in Hyderabad based on the objective of lowest cost per outcome, within the scope cap of $120 and meeting the secondary limit of <= 10% first order delivery failure rate. The Telugu version earned better first-order results in Hyderabad, achieving $3.23 per outcome compared to $6.46 for the English version. The plan fits the goal while respecting all limits.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_641\",\n      \"varied\": [\n        \"The CTA changed from \\u2011Shop Now\\u2011 to \\u2011Learn More\\u2011\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"destination\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"arm_01 (ad_85): $723.84 spend, 112 qualifying outcomes, $6.46 per outcome; 9.09% first order delivery failure rate (72 of 792), meets the <= 10% limit. arm_02 (ad_190): $723.84 spend, 224 qualifying outcomes, $3.23 per outcome; 8.85% first order delivery failure rate (80 of 904), meets the <= 10% limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_190\",\n      \"element\": \"copy\",\n      \"reference\": \"ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.\",\n      \"proposed_change\": \"Keep the Telugu copy line \\u2011ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.\\u2011 as it generated better first-order results.\",\n      \"reason\": \"The Telugu version earned better first-order results with $3.23 per outcome.\",\n      \"source_id\": \"ad_190\"\n    }\n  ]\n}"
+}

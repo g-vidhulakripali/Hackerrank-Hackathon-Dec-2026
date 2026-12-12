@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_19",
+ "key": "89304cbc9533b9b0ca9b22b4b14a92f8",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 2878,
+  "output_tokens": 546,
+  "thinking_tokens": 0,
+  "latency_s": 2.46,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan commits $81 to ad_82 in Atlanta, which is the only candidate meeting the cost-per-outcome objective and the 7% secondary substitution rate limit. Ad_84 in Atlanta remains pending until its substitution rate clears, so it cannot be included in today's booking. Ad_84 is worth revisiting if its rate clears, as it currently shows a competitive cost-per-outcome of 3.18.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"atlanta_scope_74_performance\",\n      \"varied\": [\n        \"ad_81\",\n        \"ad_82\",\n        \"ad_83\",\n        \"ad_84\"\n      ],\n      \"held_fixed\": [\n        \"region: Atlanta\",\n        \"scope: scope_74\"\n      ],\n      \"finding\": \"Ad_82 is the only eligible candidate meeting the secondary limit of 7% with a substitution rate of 4.76%. Ad_81 failed the limit at 18.52%, while ad_84 remains pending.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_82\",\n        \"ad_84\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: Atlanta\",\n        \"scope: scope_74\",\n        \"dates: 2026-07-07 to 2026-07-10\"\n      ],\n      \"decision_rule\": \"Select the ad with the lowest cost_per_outcome, provided the substitution_rate is below 7%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"element\": \"copy\",\n      \"reference\": \"Restock the pantry with your first Amazon Grocery order. See which grocery staples are available for delivery where you live.\",\n      \"proposed_change\": \"None required; this variant currently meets all performance criteria.\",\n      \"reason\": \"This copy is associated with the winning ad_82 which maintains a substitution rate of 4.76%, well within the 7% limit.\",\n      \"source_id\": \"ad_82\"\n    }\n  ]\n}"
+}

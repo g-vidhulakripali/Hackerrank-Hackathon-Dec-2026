@@ -1,0 +1,20 @@
+{
+ "task": "observe",
+ "case_id": "case_101",
+ "key": "cef60fa1f3f07b1074c127da8d2d6df9",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1124,
+  "output_tokens": 150,
+  "thinking_tokens": 0,
+  "latency_s": 0.97,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"on_screen_text\": [\n    \"CHAGEE\",\n    \"tea'ramisu Matcha Latte\",\n    \"(earthy, creamy, smooth)\",\n    \"tiramisu base\",\n    \"Matcha tea base\",\n    \"silky cap\",\n    \"tea'ramisu Matcha Latte with Cap\",\n    \"(layered, creamy, indulgent)\"\n  ],\n  \"visual_description\": \"An advertisement for CHAGEE showcasing two versions of a tea'ramisu Matcha Latte, highlighting the layered ingredients like matcha tea base and tiramisu base.\",\n  \"product_or_action_shown\": \"Chagee tea'ramisu Matcha Latte drinks\"\n}"
+}

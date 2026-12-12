@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_22",
+ "key": "24e0c56a5d0603d16599d8d871c55b63",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 2929,
+  "output_tokens": 728,
+  "thinking_tokens": 0,
+  "latency_s": 2.54,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan prioritizes ad_100 in Colorado and ad_99 in Texas based on their performance against the cost-per-outcome objective while remaining within the 8% secondary limit. Remaining funds are unallocated as current evidence for other variants is either pending or fails the secondary limit. This plan ensures all active ads meet the secondary metric threshold.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"Colorado_performance\",\n      \"varied\": [\n        \"ad_100\",\n        \"ad_97\",\n        \"ad_98\",\n        \"ad_99\"\n      ],\n      \"held_fixed\": [\n        \"Colorado\",\n        \"scope_109\"\n      ],\n      \"finding\": \"ad_100 and ad_99 meet the secondary limit, while ad_98 fails. ad_97 is pending. ad_100 is selected for Colorado due to its performance.\"\n    },\n    {\n      \"comparison_id\": \"Texas_performance\",\n      \"varied\": [\n        \"ad_100\",\n        \"ad_97\",\n        \"ad_98\",\n        \"ad_99\"\n      ],\n      \"held_fixed\": [\n        \"Texas\",\n        \"scope_23\"\n      ],\n      \"finding\": \"ad_98 and ad_99 meet the secondary limit, while ad_100 fails. ad_97 is pending. ad_99 is selected for Texas due to its performance.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_97_Colorado\",\n        \"ad_97_Texas\"\n      ],\n      \"varied\": [\n        \"region\"\n      ],\n      \"held_fixed\": [\n        \"ad_97\",\n        \"scope_cap 78.0\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"decision_rule\": \"Select the region with the lowest cost_per_outcome provided the secondary_rate_pct is <= 8%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_100\",\n      \"element\": \"copy\",\n      \"reference\": \"Early Access and much more are waiting for you on the PUMA App PUMA APP\",\n      \"proposed_change\": \"Maintain current copy as it meets the secondary limit in Colorado.\",\n      \"reason\": \"The ad successfully balances install volume with a 2.56% secondary rate.\",\n      \"source_id\": \"ad_100\"\n    },\n    {\n      \"ad_variant_id\": \"ad_99\",\n      \"element\": \"copy\",\n      \"reference\": \"Shop the PUMA App for exclusive drops, offers, and more. It's Better On The App\",\n      \"proposed_change\": \"Maintain current copy as it meets the secondary limit in Texas.\",\n      \"reason\": \"The ad successfully balances install volume with a 3.12% secondary rate.\",\n      \"source_id\": \"ad_99\"\n    }\n  ]\n}"
+}

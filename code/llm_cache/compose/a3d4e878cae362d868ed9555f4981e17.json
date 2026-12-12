@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_620",
+ "key": "a3d4e878cae362d868ed9555f4981e17",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1430,
+  "output_tokens": 389,
+  "thinking_tokens": 0,
+  "latency_s": 1.94,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan funds ad_64 in both designated area A and designated area B to maximize eligible attributed first app opens. This choice is based on the superior cost_per_outcome performance of ad_64 compared to ad_63 in area A. Both regions remain within the secondary limit of 5% for install_eligibility_rejection_rate.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_63\",\n        \"ad_64\"\n      ],\n      \"held_fixed\": [\n        \"region: designated area A\",\n        \"scope: scope_1068\",\n        \"spend_usd: 700.8\"\n      ],\n      \"finding\": \"ad_64 achieved 120 outcomes at a cost_per_outcome of 5.84, while ad_63 achieved 72 outcomes at 9.73. Both arms meet the secondary limit. A single element cannot be credited as the copy differs entirely.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.\",\n      \"proposed_change\": \"None required as this version is the current winner.\",\n      \"reason\": \"This copy version demonstrated a lower cost_per_outcome of 5.84 compared to ad_63.\",\n      \"source_id\": \"ad_64\"\n    }\n  ]\n}"
+}

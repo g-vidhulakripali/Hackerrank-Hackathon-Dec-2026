@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_479",
+ "key": "21ed7b4292326ad638ac9251a950936b",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1515,
+  "output_tokens": 479,
+  "thinking_tokens": 0,
+  "latency_s": 1.47,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan funds ad_181 in California up to the scope cap of $150 to minimize the cost per outcome. This plan fits the primary objective of lowering cost per outcome while keeping the eligible soundgear clips return rate below the 10% limit. Both arms meet the secondary limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_479\",\n      \"varied\": [\n        \"The caption opens with “See how the clip sits around your ear before choosing a pair.” The button reads “Shop now”\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"arm_01 (ad_117): $1109.88 spend, 108 qualifying outcomes, $10.28 per outcome; 9.32% eligible soundgear clips return rate (44 of 472), meets the <= 10% limit. arm_02 (ad_181): $1109.88 spend, 189 qualifying outcomes, $5.87 per outcome; 8.74% eligible soundgear clips return rate (54 of 618), meets the <= 10% limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_181\",\n      \"element\": \"caption opening\",\n      \"reference\": \"See how the clip sits around your ear before choosing a pair.\",\n      \"proposed_change\": \"Keep caption opening 'See how the clip sits around your ear before choosing a pair.'\",\n      \"reason\": \"ad_181 delivered a lower cost per outcome and met the secondary return rate limit.\",\n      \"source_id\": \"ad_181\"\n    }\n  ]\n}"
+}

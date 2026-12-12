@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_593",
+ "key": "3e6f0662c1adda1703b88dd6d59c624c",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1359,
+  "output_tokens": 490,
+  "thinking_tokens": 0,
+  "latency_s": 2.16,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $130 to ad_139 in the Northeast region for scope_1041. This selection is based on the lowest cost per outcome of 3.76, which meets the secondary limit of 12% for workflow verification failure rate. Ad_139 outperformed ad_140 in efficiency while maintaining a compliant failure rate.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_139_vs_ad_140_scope_1041\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad_139 achieved a cost per outcome of 3.76 compared to 5.91 for ad_140. Both arms meet the secondary limit of 12%. Ad_139 is the more efficient choice.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_139\",\n        \"ad_140\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"decision_rule\": \"Select the ad with the lowest cost per outcome provided the workflow verification failure rate remains below 12%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\",\n      \"proposed_change\": \"Maintain current copy as it yielded the lowest cost per outcome.\",\n      \"reason\": \"This copy resulted in 66 outcomes at a cost of 3.76 per outcome.\",\n      \"source_id\": \"ad_139\"\n    }\n  ]\n}"
+}

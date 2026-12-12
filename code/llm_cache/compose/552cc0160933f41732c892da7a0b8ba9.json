@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_250",
+ "key": "552cc0160933f41732c892da7a0b8ba9",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1492,
+  "output_tokens": 480,
+  "thinking_tokens": 0,
+  "latency_s": 1.49,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad_161 is funded with $130 in the Northeast region under scope_175 to minimize cost per outcome. It fits the goal by achieving a lower cost per outcome of $3.88 compared to ad_54 at $8.82. Both arms meet the secondary limit of 20% with ad_161 at 19.09% and ad_54 at 18.75%.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_250\",\n      \"varied\": [\n        \"The CTA changed from “Learn More” to “See Details”\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"arm_01 (ad_54): $291.06 spend, 33 qualifying outcomes, $8.82 per outcome; 18.75% qualified demo no show rate (39 of 208), meets the <= 20% limit. arm_02 (ad_161): $291.06 spend, 75 qualifying outcomes, $3.88 per outcome; 19.09% qualified demo no show rate (21 of 110), meets the <= 20% limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_161\",\n      \"element\": \"CTA\",\n      \"reference\": \"See Details\",\n      \"proposed_change\": \"Use the CTA text “See Details”\",\n      \"reason\": \"Ad_161 achieved a lower cost per outcome of $3.88 compared to ad_54 at $8.82.\",\n      \"source_id\": \"ad_161\"\n    }\n  ]\n}"
+}

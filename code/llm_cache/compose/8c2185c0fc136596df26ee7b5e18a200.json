@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_20",
+ "key": "8c2185c0fc136596df26ee7b5e18a200",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 3159,
+  "output_tokens": 337,
+  "thinking_tokens": 0,
+  "latency_s": 1.99,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan prioritizes ad_87 as it consistently delivers the lowest cost per outcome while maintaining a first-delivery failure rate well below the 11% limit. Ad_87 is funded for both Pune and Hyderabad scopes to maximize efficiency within the established budget. Other ads were excluded due to higher costs, failure to meet the secondary limit, or pending status.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_87_performance_review\",\n      \"varied\": [\n        \"ad_87\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\"\n      ],\n      \"finding\": \"Ad_87 achieved a first-delivery failure rate of 5.26% in Pune (scope_09) and 4.76% in Hyderabad (scope_34), both meeting the secondary limit. It is the most cost-effective option across both regions.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_87\",\n      \"element\": \"CTA\",\n      \"reference\": \"See first-order offer\",\n      \"proposed_change\": \"None required\",\n      \"reason\": \"The CTA 'See first-order offer' in ad_87 is associated with the lowest cost per outcome and successful secondary metric performance.\",\n      \"source_id\": \"ad_87\"\n    }\n  ]\n}"
+}

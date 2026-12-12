@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_114",
+ "key": "5f228ab5a1aa075abaefe0737e850da7",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1181,
+  "output_tokens": 479,
+  "thinking_tokens": 0,
+  "latency_s": 1.75,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates the remaining $160 to ad_81, which achieved a lower cost per outcome of 5.43 compared to 9.51 for ad_82. Both ads meet the secondary substitution rate limit of 10%. This allocation maximizes fulfilled first grocery orders within the scope cap.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_81_vs_ad_82\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"ad_81 outperformed ad_82 with 21 outcomes versus 12. Both ads met the secondary limit, with ad_81 at 7.89% and ad_82 at 7.53%.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_81\",\n        \"ad_82\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region Atlanta\",\n        \"scope scope_372\",\n        \"CTA Shop Now\",\n        \"spend_usd 114.08\"\n      ],\n      \"decision_rule\": \"Select the ad with the lowest cost_per_outcome provided the substitution_rate remains <= 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.\",\n      \"proposed_change\": \"Maintain current copy as it yielded 18.41 outcomes per $100.\",\n      \"reason\": \"This copy drove higher efficiency in outcomes compared to the pantry-focused alternative.\",\n      \"source_id\": \"ad_81\"\n    }\n  ]\n}"
+}

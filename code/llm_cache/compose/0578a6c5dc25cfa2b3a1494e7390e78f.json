@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_02",
+ "key": "0578a6c5dc25cfa2b3a1494e7390e78f",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 3212,
+  "output_tokens": 312,
+  "thinking_tokens": 0,
+  "latency_s": 1.63,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget of $171 is allocated between New York and Chicago using funded ads ad_05 in New York City ($77) and ad_04 in Chicago ($77), leaving $17 unallocated. This fits the cost per outcome objective while keeping secondary rejection rates within the 8 percent limit. City name alone is insufficient because different scopes within the same city have varying eligibility and performance.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comparison_city_allocation\",\n      \"varied\": [\n        \"region\"\n      ],\n      \"held_fixed\": [\n        \"ad\",\n        \"scope\"\n      ],\n      \"finding\": \"Different scopes within the same city yield disparate eligibility and performance results.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_03\",\n      \"element\": \"copy\",\n      \"reference\": \"Looking after little ones also means keeping them safe. Anchoring helps. Safer homes start here\",\n      \"proposed_change\": \"Maintain approved copy\",\n      \"reason\": \"Source delivery origin for the 30 Chicago kit requests comes from scope_35 ad_03 which is blocked because the scope is not eligible.\",\n      \"source_id\": \"ad_03\"\n    }\n  ]\n}"
+}

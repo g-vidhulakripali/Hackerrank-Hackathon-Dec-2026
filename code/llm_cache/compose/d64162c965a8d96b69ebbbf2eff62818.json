@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_636",
+ "key": "d64162c965a8d96b69ebbbf2eff62818",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1061,
+  "output_tokens": 468,
+  "thinking_tokens": 0,
+  "latency_s": 2.29,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan books ad_139 to its $90 cap in the Northeast to prioritize the lowest cost per outcome while meeting the secondary verification failure limit. A controlled test is proposed to isolate the impact of the verification sentence on workflow success. After reserving $50 for the experiment, $10 remains from the $60 unallocated budget.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_139_vs_ad_142\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad_139 achieved a 5% verification failure rate, meeting the 6% limit, while ad_142 failed at 8.33%. Ad_139 is the only eligible candidate for booking.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_139 with verification sentence\",\n        \"ad_139 without verification sentence\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"CTA\",\n        \"spend_usd\",\n        \"dates\"\n      ],\n      \"decision_rule\": \"Select the arm with the lowest cost per outcome provided the workflow verification failure rate remains below 6%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"element\": \"verification sentence\",\n      \"reference\": \"Run the assigned steps and check the result in your practice organization.\",\n      \"proposed_change\": \"Remove the sentence to test if it impacts the verification failure rate.\",\n      \"reason\": \"The team needs to isolate the effect of this specific instruction on the secondary metric.\",\n      \"source_id\": \"ad_139\"\n    }\n  ]\n}"
+}

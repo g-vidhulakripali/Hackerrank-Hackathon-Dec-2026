@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_35",
+ "key": "8878ed9624944e2338871ece64d78d49",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1228,
+  "output_tokens": 356,
+  "thinking_tokens": 0,
+  "latency_s": 1.61,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Allocate $50 to ad_76 and $20 to ad_75 to fully utilize the $70 budget while respecting the ad caps. Reopen West Midlands scope_126 to absorb the unused funds based on historical performance. Both ads meet the secondary limit.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"element\": \"copy\",\n      \"reference\": \"Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.\",\n      \"proposed_change\": \"Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.\",\n      \"reason\": \"Historical cost per attended drive is $3 for ad_75.\",\n      \"source_id\": \"ad_75\"\n    },\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"element\": \"copy\",\n      \"reference\": \"Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.\",\n      \"proposed_change\": \"Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.\",\n      \"reason\": \"Historical cost per attended drive is $5 for ad_76.\",\n      \"source_id\": \"ad_76\"\n    }\n  ]\n}"
+}

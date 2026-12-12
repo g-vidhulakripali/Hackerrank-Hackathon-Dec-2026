@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_486",
+ "key": "55c93d8355bb446cd2eea1b2a411b3e7",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1484,
+  "output_tokens": 490,
+  "thinking_tokens": 0,
+  "latency_s": 1.44,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates $140 to ad_165 in designated area A, which fits the objective of minimizing cost per outcome at $3.25 per outcome while staying under the scope cap of $140.0. Both tested arms meet the secondary limit of <= 5%. Ad_165 achieved a 4.35% install eligibility rejection rate, which is below the secondary limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_486\",\n      \"varied\": [\n        \"The CTA changed from “Install Now” to “Learn More”\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"arm_01 (ad_63): $614.18 spend, 91 qualifying outcomes, $6.75 per outcome; 3.66% install eligibility rejection rate (15 of 410), meets the <= 5% limit. arm_02 (ad_165): $614.18 spend, 189 qualifying outcomes, $3.25 per outcome; 4.35% install eligibility rejection rate (24 of 552), meets the <= 5% limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_165\",\n      \"element\": \"cta\",\n      \"reference\": \"Eligible adults can open the fantasy app to see the Battle Royale format.\\nWant to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\",\n      \"proposed_change\": \"Learn More\",\n      \"reason\": \"The CTA change from Install Now to Learn More improved eligible attributed first app opens and reduced cost per outcome to $3.25.\",\n      \"source_id\": \"ad_165\"\n    }\n  ]\n}"
+}

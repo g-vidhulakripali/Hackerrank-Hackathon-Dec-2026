@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_520",
+ "key": "18a8c8e92b7e5427060c09b08ca7b568",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1233,
+  "output_tokens": 416,
+  "thinking_tokens": 0,
+  "latency_s": 1.39,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates the remaining unallocated budget to ad_12 in Seattle, as it achieves a lower cost per outcome than ad_13 while meeting the secondary limit. This fits the goal of maximizing confirmed outcomes within the budget constraint of 130 USD and the ten percent secondary limit. Both ads meet the secondary limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_ad_12_ad_13\",\n      \"varied\": [\n        \"cost_per_outcome\",\n        \"outcomes\",\n        \"secondary_rate_pct\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\",\n        \"ad_copy\",\n        \"cta\"\n      ],\n      \"finding\": \"ad_12 achieved 119 outcomes at 6.82 cost per outcome and a 7.14 percent secondary rate. ad_13 achieved 91 outcomes at 8.92 cost per outcome and a 7.89 percent secondary rate. Both arms meet the secondary limit of 10 percent. A single element cannot be credited because multiple metrics changed.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"element\": \"copy\",\n      \"reference\": \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\",\n      \"proposed_change\": \"Keep copy as On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\",\n      \"reason\": \"ad_12 yields lower cost per outcome while maintaining the secondary rate within the limit.\",\n      \"source_id\": \"ad_12\"\n    }\n  ]\n}"
+}

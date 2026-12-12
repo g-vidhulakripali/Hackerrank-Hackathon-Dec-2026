@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_596",
+ "key": "e7705d51bc16f12ae02ce44b83aabbd1",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1576,
+  "output_tokens": 597,
+  "thinking_tokens": 0,
+  "latency_s": 1.71,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $160 to ad_41 for California, as it achieved a lower cost per outcome of $7.28 compared to $8.74 for ad_156. Both variants met the secondary limit of 10% for the eligible fold8 return rate. Ad_41 is the confirmed winner for the next booking.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_596\",\n      \"varied\": [\n        \"The caption adds “See what happens to your group chats when you switch to the Fold8.” before the original first sentence\"\n      ],\n      \"held_fixed\": [\n        \"region: California\",\n        \"scope: scope_162\",\n        \"CTA: Learn More\"\n      ],\n      \"finding\": \"Ad_41 outperformed ad_156 with a cost per outcome of $7.28 versus $8.74. Both arms met the secondary limit of 10% with return rates of 8.7% and 8% respectively. The addition of the introductory sentence in ad_156 correlates with higher costs per outcome.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_41\",\n        \"ad_156\"\n      ],\n      \"varied\": [\n        \"The caption adds “See what happens to your group chats when you switch to the Fold8.” before the original first sentence\"\n      ],\n      \"held_fixed\": [\n        \"region: California\",\n        \"scope: scope_162\",\n        \"CTA: Learn More\",\n        \"dates: 2026-03-27 to 2026-03-30\",\n        \"spend: $160\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome wins, provided the eligible fold8 return rate remains <= 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"element\": \"copy\",\n      \"reference\": \"Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\",\n      \"proposed_change\": \"Maintain current copy as it yielded the lowest cost per outcome.\",\n      \"reason\": \"Ad_41 achieved a cost per outcome of $7.28, which is more efficient than the variant including the additional introductory sentence.\",\n      \"source_id\": \"ad_41\"\n    }\n  ]\n}"
+}

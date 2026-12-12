@@ -1,0 +1,20 @@
+{
+ "task": "observe",
+ "case_id": "case_562",
+ "key": "116f1a0f01d169e229e0c5f3a44d36dd",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1124,
+  "output_tokens": 195,
+  "thinking_tokens": 0,
+  "latency_s": 2.36,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"on_screen_text\": [\n    \"ramp\",\n    \"AI costs.\",\n    \"Clearer ownership.\",\n    \"See spend by team, project or key where available.\",\n    \"$884K spent this week\",\n    \"AI\",\n    \"Opus 4.6\",\n    \"Highest spend\",\n    \"Claude Opus 4.6\",\n    \"$598,400\",\n    \"984M\",\n    \"Total tokens consumed\"\n  ],\n  \"visual_description\": \"A digital interface graphic displays AI spending metrics, including a total weekly spend of $884K, a breakdown for 'Claude Opus 4.6', and a total token consumption count of 984M, set against a blurred green background.\",\n  \"product_or_action_shown\": \"Ramp financial software dashboard\"\n}"
+}

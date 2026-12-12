@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_55",
+ "key": "c433d3f71254cc8a1f11b5272b9b2dd4",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1224,
+  "output_tokens": 170,
+  "thinking_tokens": 0,
+  "latency_s": 1.07,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates sixty dollars to ad_47 in the Northeast, limited by the ad cap. Ad_47 fits the primary goal with confirmed outcomes while meeting the secondary limit of eight percent failed guide delivery rate. No test is proposed because the current cohort does not have a settled count of zero.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"element\": \"cta\",\n      \"reference\": \"Download\",\n      \"proposed_change\": \"Download\",\n      \"reason\": \"Confirmed positive outcomes for ad_47.\",\n      \"source_id\": \"ad_47\"\n    }\n  ]\n}"
+}

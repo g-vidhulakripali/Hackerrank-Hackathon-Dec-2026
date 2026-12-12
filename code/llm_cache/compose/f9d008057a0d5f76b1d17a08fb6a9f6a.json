@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_150",
+ "key": "f9d008057a0d5f76b1d17a08fb6a9f6a",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1446,
+  "output_tokens": 333,
+  "thinking_tokens": 0,
+  "latency_s": 1.35,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan funds ad_50 in the Northeast and ad_51 in the Midwest to maximize net value within scope caps. Both versions meet the secondary limit for late gift delivery rates. This allocation uses $97 of the $125 budget, leaving $28 unallocated.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"In the Northeast, ad_50 achieved 31.23 outcomes per $100 compared to 23.08 for ad_51. Both arms meet the secondary limit of 8%. Ad_50 is credited for higher net contribution.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.\",\n      \"proposed_change\": \"None\",\n      \"reason\": \"Ad_50 is the higher performing version in the Northeast and is selected for funding.\",\n      \"source_id\": \"ad_50\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_297",
+ "key": "73711d07ffa396392e7ad6412931e14e",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1612,
+  "output_tokens": 487,
+  "thinking_tokens": 0,
+  "latency_s": 2.46,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan prioritizes ad_127 in scope_831 due to its superior cost per outcome of 6.28. This selection maximizes efficiency while maintaining a secondary substitution rate of 8.21%, which is well within the 10% limit. Future spend will focus on this high-performing segment to ensure optimal delivery.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"scope_831_ad_comparison\",\n      \"varied\": [\n        \"ad_127\",\n        \"ad_128\"\n      ],\n      \"held_fixed\": [\n        \"Northeast region\",\n        \"scope_831\",\n        \"1494.22 USD spend\"\n      ],\n      \"finding\": \"ad_127 achieved a lower cost per outcome of 6.28 compared to 11.86 for ad_128. Both arms met the secondary limit of 10%.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_127\",\n        \"ad_128\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"Northeast region\",\n        \"scope_832\",\n        \"1494.22 USD spend\"\n      ],\n      \"decision_rule\": \"Select the ad with the lowest cost per outcome provided the secondary substitution rate remains below 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"element\": \"copy\",\n      \"reference\": \"Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order.\",\n      \"proposed_change\": \"Maintain current copy as it drives the most efficient outcomes in the primary scope.\",\n      \"reason\": \"This copy is associated with the lowest cost per outcome in the confirmed plan.\",\n      \"source_id\": \"ad_127\"\n    }\n  ]\n}"
+}

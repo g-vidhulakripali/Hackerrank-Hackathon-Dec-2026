@@ -1,0 +1,20 @@
+{
+ "task": "observe",
+ "case_id": "case_126",
+ "key": "b6e9993e9c2bd01a0c381193d8f7ab3a",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 3284,
+  "output_tokens": 87,
+  "thinking_tokens": 0,
+  "latency_s": 1.31,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"on_screen_text\": [\n    \"Still sorting shifts in the group chat?\",\n    \"Create a shared shift schedule with attendance and leave\"\n  ],\n  \"visual_description\": \"A digital interface shows a text prompt being typed into a chat box, followed by a cursor clicking the send button.\",\n  \"product_or_action_shown\": \"AI chat interface\"\n}"
+}

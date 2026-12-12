@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_179",
+ "key": "c0f19f548bfd0a7f142cbb4bd275d1e0",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1181,
+  "output_tokens": 361,
+  "thinking_tokens": 0,
+  "latency_s": 1.05,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The next $125 budget allocation is assigned to ad_09. This creative maximizes net fulfilled featured Apple units with 22.75 outcomes per $100 USD. It meets the secondary limit of 6% for the late gift fulfillment rate, ensuring compliance with the client's objective.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_09_vs_ad_11\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"ad_09 achieved 198 outcomes compared to 153 for ad_11. Both arms meet the secondary limit of 6%, with ad_09 at 6% and ad_11 at 4%. ad_09 is the superior performer for the primary objective.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Apple Watch Series 12. Buy now & save 5% with Target Circle Card.\",\n      \"proposed_change\": \"Maintain current copy as it is the highest performing variant.\",\n      \"reason\": \"ad_09 delivers 22.75 outcomes per $100 USD, outperforming ad_11.\",\n      \"source_id\": \"ad_09\"\n    }\n  ]\n}"
+}

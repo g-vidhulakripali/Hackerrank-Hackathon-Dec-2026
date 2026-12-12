@@ -1,0 +1,20 @@
+{
+ "task": "interpret",
+ "case_id": "case_389",
+ "key": "5242d4315a96d8c67f2bd08715c2cd7d",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 267,
+  "output_tokens": 102,
+  "thinking_tokens": 0,
+  "latency_s": 1.06,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\"asks\": [\"Find the Northeast Ramp ad that should get the next budget at the lowest cost per attended qualifying demo\"], \"wants_creative\": false, \"wants_test\": false, \"wants_peer\": false, \"wants_booking_order\": false, \"stress_extra_failures\": null, \"min_outcomes\": null, \"unit_values\": {}, \"shared_caps\": [], \"test_pricing\": null, \"named_ads\": []}"
+}

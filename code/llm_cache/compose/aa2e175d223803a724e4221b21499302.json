@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_322",
+ "key": "aa2e175d223803a724e4221b21499302",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1266,
+  "output_tokens": 406,
+  "thinking_tokens": 0,
+  "latency_s": 1.59,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates the next $135 to ad_102 because it achieves a lower cost per outcome of 4.34 compared to 5.69 for ad_101. Both ads meet the secondary limit of 8% for the paid pickup cancellation rate. Ad_102 is the most efficient choice for the Los Angeles scope.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_101\",\n        \"ad_102\"\n      ],\n      \"held_fixed\": [\n        \"region: Los Angeles\",\n        \"scope: scope_488\",\n        \"copy: Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\"\n      ],\n      \"finding\": \"Ad_102 outperformed ad_101 with a cost per outcome of 4.34 versus 5.69. Both ads meet the secondary limit, with ad_101 at 6% and ad_102 at 8%.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"element\": \"copy\",\n      \"reference\": \"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\",\n      \"proposed_change\": \"No change required as ad_102 is the top performer.\",\n      \"reason\": \"Ad_102 is the most efficient creative for the objective.\",\n      \"source_id\": \"ad_102\"\n    }\n  ]\n}"
+}

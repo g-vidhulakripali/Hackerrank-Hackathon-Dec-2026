@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_602",
+ "key": "ea29156685a6865a87618cc46c4f5062",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1348,
+  "output_tokens": 538,
+  "thinking_tokens": 0,
+  "latency_s": 2.64,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates $120 to ad_131 in Texas under scope_1047 because it achieves the lowest cost per outcome of 3.49. This selection prioritizes efficiency while maintaining a secondary failure rate of 4.88%, well below the 10% limit. Other candidates were excluded due to scope eligibility constraints.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_1047_131_132\",\n      \"varied\": [\n        \"ad_131\",\n        \"ad_132\"\n      ],\n      \"held_fixed\": [\n        \"region: Texas\",\n        \"scope: scope_1047\",\n        \"spend_usd: 384.1\"\n      ],\n      \"finding\": \"ad_131 outperformed ad_132 with a cost per outcome of 3.49 versus 5.49. Both arms met the secondary limit of 10%, with ad_131 at 4.88% and ad_132 at 7.53%.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_131\",\n        \"ad_132\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: Texas\",\n        \"scope: scope_1047\",\n        \"dates: 2026-08-28\",\n        \"spend_usd: 384.1\"\n      ],\n      \"decision_rule\": \"Select the ad with the lowest cost per outcome provided the secondary failure rate remains below 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"element\": \"copy\",\n      \"reference\": \"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\",\n      \"proposed_change\": \"Maintain current copy as it is associated with the most efficient outcome delivery.\",\n      \"reason\": \"This copy directly addresses the objective of verified first sandbox campaigns.\",\n      \"source_id\": \"ad_131\"\n    }\n  ]\n}"
+}

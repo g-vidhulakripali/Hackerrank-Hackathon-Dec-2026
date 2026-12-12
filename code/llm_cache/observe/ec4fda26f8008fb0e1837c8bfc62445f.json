@@ -1,0 +1,20 @@
+{
+ "task": "observe",
+ "case_id": "case_147",
+ "key": "ec4fda26f8008fb0e1837c8bfc62445f",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1124,
+  "output_tokens": 186,
+  "thinking_tokens": 0,
+  "latency_s": 1.89,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"on_screen_text\": [\n    \"ramp\",\n    \"AI spend changed. Know why.\",\n    \"Trace changes by provider and model.\",\n    \"Cursor\",\n    \"$1,090\",\n    \"Insights\",\n    \"AI token spend\",\n    \"Overview\",\n    \"Briefing\",\n    \"API keys\",\n    \"People\",\n    \"2.46B\",\n    \"Output tokens\",\n    \"Total spend\",\n    \"$106K\",\n    \"Price per million tokens\",\n    \"$9.51\"\n  ],\n  \"visual_description\": \"A digital advertisement for Ramp featuring a dashboard interface that displays AI token spending metrics, including total spend and price per million tokens.\",\n  \"product_or_action_shown\": \"Ramp financial software dashboard\"\n}"
+}

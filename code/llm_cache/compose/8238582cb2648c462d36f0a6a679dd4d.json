@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_33",
+ "key": "8238582cb2648c462d36f0a6a679dd4d",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1039,
+  "output_tokens": 442,
+  "thinking_tokens": 0,
+  "latency_s": 1.87,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan funds ad_85 in Hyderabad with a $50 budget to optimize cost per outcome. Peer performance cannot set a benchmark because Meesho ads operate under different brand contexts and audience segments. The current booking is approved as it meets the secondary limit of 10% for delivery failure rates.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"peer_benchmark_analysis\",\n      \"varied\": [\n        \"brand\",\n        \"incentive_structure\"\n      ],\n      \"held_fixed\": [\n        \"objective\"\n      ],\n      \"finding\": \"Peer ads from Meesho include bundled incentives like free delivery and cash-on-delivery, but these cannot serve as a benchmark due to differing brand equity and market positioning.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current delivery message\",\n        \"bundled delivery and COD message\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome wins, provided the first_order_delivery_failure_rate remains below 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"element\": \"incentive\",\n      \"reference\": \"Get up to 35% off on your first order! Also enjoy 🚚 Free Delivery\",\n      \"proposed_change\": \"Incorporate free delivery messaging into the existing first-order offer copy.\",\n      \"reason\": \"The peer ad ad_91 bundles free delivery with first-order discounts to drive conversion.\",\n      \"source_id\": \"ad_91\"\n    }\n  ]\n}"
+}

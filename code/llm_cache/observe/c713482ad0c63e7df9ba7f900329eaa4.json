@@ -1,0 +1,20 @@
+{
+ "task": "observe",
+ "case_id": "case_237",
+ "key": "c713482ad0c63e7df9ba7f900329eaa4",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 3364,
+  "output_tokens": 172,
+  "thinking_tokens": 0,
+  "latency_s": 4.52,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"on_screen_text\": [\n    \"Send a free gift secretly to someone special.\",\n    \"Cadbury Secret Santa\",\n    \"Search Cadbury Secret Santa\",\n    \"UK 18+. Ends 20/12/2025. Daily redemption cap applies. Scan QR code. Max 1 bar p/mobile number. Visit - www.cadbury.co.uk/terms-and-conditions for full T&Cs + privacy notice.\"\n  ],\n  \"visual_description\": \"A purple background with falling white snowflakes features a cartoon Santa Claus who moves from the right side of the screen to the center, holding a finger to his lips in a shushing gesture.\",\n  \"product_or_action_shown\": \"Cadbury Secret Santa promotion\"\n}"
+}

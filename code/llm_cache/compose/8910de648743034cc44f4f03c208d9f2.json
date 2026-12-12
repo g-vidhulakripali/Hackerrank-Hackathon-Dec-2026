@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_603",
+ "key": "8910de648743034cc44f4f03c208d9f2",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1336,
+  "output_tokens": 514,
+  "thinking_tokens": 0,
+  "latency_s": 2.12,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $145 to ad_67 in scope_1050 to maximize fulfilled featured multipack orders at the lowest cost per outcome. This selection prioritizes efficiency while maintaining a stock-related cancellation rate of 5.35%, well within the 8% limit. Other candidates were excluded due to scope eligibility or higher costs per outcome.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_67\",\n        \"ad_68\"\n      ],\n      \"held_fixed\": [\n        \"Greater London\",\n        \"scope_1050\",\n        \"spend_usd 430.25\"\n      ],\n      \"finding\": \"Ad_67 achieved 85 outcomes at $5.06 per outcome, while ad_68 achieved 45 outcomes at $9.56 per outcome. Both arms met the secondary limit of 8%. Ad_67 is the more efficient choice.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_67\",\n        \"ad_68\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"Greater London\",\n        \"scope_1051\",\n        \"spend_usd 430.25\"\n      ],\n      \"decision_rule\": \"Select the ad with the lowest cost per outcome provided the stock-related cancellation rate remains below 8%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"element\": \"copy\",\n      \"reference\": \"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\",\n      \"proposed_change\": \"Maintain current holiday-themed copy as it correlates with higher outcome efficiency.\",\n      \"reason\": \"Ad_67 outperformed ad_68 in scope_1050 with a cost per outcome of $5.06 versus $9.56.\",\n      \"source_id\": \"ad_67\"\n    }\n  ]\n}"
+}

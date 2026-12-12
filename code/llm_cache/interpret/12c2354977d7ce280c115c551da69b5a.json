@@ -1,0 +1,20 @@
+{
+ "task": "interpret",
+ "case_id": "case_343",
+ "key": "12c2354977d7ce280c115c551da69b5a",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 304,
+  "output_tokens": 167,
+  "thinking_tokens": 0,
+  "latency_s": 3.38,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"asks\": [\n    \"Check signed per-basket contribution\",\n    \"Check per-order offer credit\",\n    \"Check approved substitution rate\",\n    \"Project whole qualifying outcomes\",\n    \"Calculate net value for each reservation\",\n    \"Allocate budget only if net value is positive\"\n  ],\n  \"wants_creative\": false,\n  \"wants_test\": false,\n  \"wants_peer\": false,\n  \"wants_booking_order\": false,\n  \"stress_extra_failures\": null,\n  \"min_outcomes\": 1,\n  \"unit_values\": {},\n  \"shared_caps\": [],\n  \"test_pricing\": null,\n  \"named_ads\": []\n}"
+}

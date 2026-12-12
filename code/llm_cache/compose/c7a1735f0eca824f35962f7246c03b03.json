@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_195",
+ "key": "c7a1735f0eca824f35962f7246c03b03",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1584,
+  "output_tokens": 291,
+  "thinking_tokens": 0,
+  "latency_s": 1.39,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\"rationale\":\"We split 160 dollars across the two approved markets using ad_127 with 60 dollars in the Northeast and ad_128 with 90 dollars in the Midwest, leaving 10 dollars unallocated. This plan fits the objective to minimize cost per outcome while keeping the secondary rate below the 10 percent limit. The proposed creative comparison is awaiting approval and cannot affect today's spend because only evidence available by the cutoff counts.\",\"analyzed\":[],\"proposed_tests\":[{\"arms\":[\"ad_127\",\"ad_129\"],\"varied\":[\"copy\"],\"held_fixed\":[\"audience or region Northeast\",\"CTA Shop Now\",\"offer\",\"placement\",\"dates\",\"spend per arm 1593.44 USD\"],\"decision_rule\":\"if cost_per_outcome decreases and secondary rate stays below 10 percent limit choose the arm\"}],\"creative\":[{\"ad_variant_id\":\"ad_127\",\"element\":\"copy\",\"reference\":\"Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer.\",\"proposed_change\":\"Trying the HERSHEY’S Creme Bars? Start with Salted Caramel, or look for Affogato at a participating retailer.\",\"reason\":\"Test if a different opening copy improves qualified orders while meeting limits.\",\"source_id\":\"ad_127\"}]}"
+}

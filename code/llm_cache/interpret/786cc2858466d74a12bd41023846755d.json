@@ -1,0 +1,20 @@
+{
+ "task": "interpret",
+ "case_id": "case_569",
+ "key": "786cc2858466d74a12bd41023846755d",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 287,
+  "output_tokens": 192,
+  "thinking_tokens": 0,
+  "latency_s": 0.87,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"asks\": [\n    \"Allocate $125 budget to Barnes & Noble\",\n    \"Determine which product should lead to maximize net value\",\n    \"Calculate value using signed contribution per qualifying unit\"\n  ],\n  \"wants_creative\": false,\n  \"wants_test\": false,\n  \"wants_peer\": false,\n  \"wants_booking_order\": true,\n  \"stress_extra_failures\": null,\n  \"min_outcomes\": null,\n  \"unit_values\": {\n    \"ad_50\": 18,\n    \"ad_51\": 25\n  },\n  \"shared_caps\": [],\n  \"test_pricing\": null,\n  \"named_ads\": [\n    \"ad_50\",\n    \"ad_51\"\n  ]\n}"
+}

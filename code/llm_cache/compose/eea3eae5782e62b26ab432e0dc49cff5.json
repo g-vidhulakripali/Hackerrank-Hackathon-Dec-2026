@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_145",
+ "key": "eea3eae5782e62b26ab432e0dc49cff5",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1432,
+  "output_tokens": 327,
+  "thinking_tokens": 0,
+  "latency_s": 2.4,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates the $125 media block to ad_93 because it delivers higher outcomes per dollar and maintains a lower return rate. Both ads meet the secondary limit of 10% for the return rate. Ad_93 is selected to maximize net value within the California scope.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: California\",\n        \"scope: scope_389\",\n        \"spend_usd: 1480.87\"\n      ],\n      \"finding\": \"Ad_93 achieved 289 outcomes compared to 221 for ad_92. Ad_93 has a secondary return rate of 7% versus 7.14% for ad_92. Both arms meet the secondary limit of 10%.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"element\": \"CTA\",\n      \"reference\": \"See available sizes\",\n      \"proposed_change\": \"None required\",\n      \"reason\": \"Ad_93 is the top performer for the media block.\",\n      \"source_id\": \"ad_93\"\n    }\n  ]\n}"
+}

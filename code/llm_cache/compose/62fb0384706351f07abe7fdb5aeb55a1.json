@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_378",
+ "key": "62fb0384706351f07abe7fdb5aeb55a1",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1492,
+  "output_tokens": 564,
+  "thinking_tokens": 0,
+  "latency_s": 2.35,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan prioritizes ad_175 for Los Angeles to maximize fulfilled paid featured-drink orders. This variant achieved a lower cost per outcome of $3.93 compared to $8.17 for ad_102. Both variants remain within the 8% secondary limit for paid pickup cancellation rates.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_378\",\n      \"varied\": [\n        \"Added an opening line to the existing ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Adding the opening line 'Picking up one tiramisu tea? Check which drinks your shop has available.' improved outcomes from 78 to 162 and reduced cost per outcome from $8.17 to $3.93. Both arms meet the 8% secondary limit, with ad_175 at 7.41% and ad_102 at 6.6%. The improvement is credited to the added opening line.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_175\",\n        \"ad_102\"\n      ],\n      \"varied\": [\n        \"opening line\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome wins, provided the paid pickup cancellation rate remains <= 8%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_175\",\n      \"element\": \"opening line\",\n      \"reference\": \"Picking up one tiramisu tea? Check which drinks your shop has available.\",\n      \"proposed_change\": \"Retain the opening line in future creative to maintain the observed efficiency in order fulfillment.\",\n      \"reason\": \"The addition of this line correlated with a significant increase in outcomes and a reduction in cost per outcome.\",\n      \"source_id\": \"ad_175\"\n    }\n  ]\n}"
+}

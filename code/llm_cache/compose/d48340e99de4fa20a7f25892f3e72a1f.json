@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_267",
+ "key": "d48340e99de4fa20a7f25892f3e72a1f",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1335,
+  "output_tokens": 217,
+  "thinking_tokens": 0,
+  "latency_s": 0.92,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan funds ad_46 with 120 USD because it fits the objective of cost per outcome and meets the limit. Ad_46 achieves a cost per outcome of 3.88 USD and a secondary rate of 5 percent, which satisfies the secondary limit of 8 percent. Ad_49 is blocked because scope is not eligible.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"element\": \"visual_description\",\n      \"reference\": \"still image\",\n      \"proposed_change\": \"A woman with long braided red hair stands in a server room and opens a large server rack with the NVIDIA logo visible on the handle.\",\n      \"reason\": \"Placement approval requires the shipped creative to use cost and capacity sizing guide message.\",\n      \"source_id\": \"ad_46\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "interpret",
+ "case_id": "case_383",
+ "key": "246fc968dd4e1a0b7a089c58caa0f5bf",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 338,
+  "output_tokens": 177,
+  "thinking_tokens": 0,
+  "latency_s": 1.18,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"asks\": [\n    \"Allocate remaining budget for next week\",\n    \"Propose a test for the second variant\",\n    \"Provide current rollout allocation\",\n    \"Recommend a comparison to address PIN-code eligibility\"\n  ],\n  \"wants_creative\": true,\n  \"wants_test\": true,\n  \"wants_peer\": false,\n  \"wants_booking_order\": false,\n  \"shared_caps\": [\n    {\n      \"ads\": [\n        \"ad_85\",\n        \"ad_86\"\n      ],\n      \"cap_usd\": 120\n    }\n  ],\n  \"named_ads\": [\n    \"ad_85\",\n    \"ad_86\"\n  ]\n}"
+}

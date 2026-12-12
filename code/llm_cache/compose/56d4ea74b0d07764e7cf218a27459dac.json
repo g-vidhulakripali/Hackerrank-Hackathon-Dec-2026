@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_129",
+ "key": "56d4ea74b0d07764e7cf218a27459dac",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1187,
+  "output_tokens": 225,
+  "thinking_tokens": 0,
+  "latency_s": 1.24,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan commits $70 to ad_25, which meets the cost per outcome objective and stays under the secondary limit. Ad_24 outcome status is pending, so it cannot change today's booking because only evidence available by the cutoff counts. We commit the available funds while respecting the ad cap and minimum confirmed outcomes rule.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_25\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Building APIs in financial services? Get the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes.\",\n      \"proposed_change\": \"Building APIs in financial services? Get the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes.\",\n      \"reason\": \"Confirmed outcomes and meets limit.\",\n      \"source_id\": \"ad_25\"\n    }\n  ]\n}"
+}

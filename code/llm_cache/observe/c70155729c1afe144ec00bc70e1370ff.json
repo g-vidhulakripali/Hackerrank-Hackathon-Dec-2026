@@ -1,0 +1,20 @@
+{
+ "task": "observe",
+ "case_id": "case_64",
+ "key": "c70155729c1afe144ec00bc70e1370ff",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1151,
+  "output_tokens": 97,
+  "thinking_tokens": 0,
+  "latency_s": 2.94,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"on_screen_text\": [\n    \"Cut the bull$pend.\",\n    \"Linked in\"\n  ],\n  \"visual_description\": \"A woman in a rust-colored sweater stands in an office setting, looking upward as steam rises from a small glass vessel on a wooden base surrounded by coffee beans. She holds a white mug in her hand.\",\n  \"product_or_action_shown\": \"LinkedIn branding\"\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_634",
+ "key": "735f3bfe8c8835f84fb666fa51c64d2f",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1158,
+  "output_tokens": 456,
+  "thinking_tokens": 0,
+  "latency_s": 1.49,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The remaining $155 budget is allocated to ad_37 because it achieves a lower cost per outcome of $4.97 compared to $9.44 for ad_38. Both ads meet the secondary limit of 8% for invalid estimate rates. Ad_37 is the proven performer for the primary objective.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_37_vs_ad_38\",\n      \"varied\": [\n        \"copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad_37 achieved 19 outcomes at $4.97 per outcome, while ad_38 achieved 10 outcomes at $9.44 per outcome. Both arms meet the secondary limit of 8%.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_37\",\n        \"ad_38\"\n      ],\n      \"varied\": [\n        \"copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"dates\",\n        \"spend_usd\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome wins, provided the invalid estimate rate remains below 8%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_37\",\n      \"element\": \"copy\",\n      \"reference\": \"Save on a new iPhone 18 Pro by trading in your Android phone.\",\n      \"proposed_change\": \"Maintain current copy as it is the primary driver of outcomes.\",\n      \"reason\": \"Ad_37 has a lower cost per outcome than ad_38.\",\n      \"source_id\": \"ad_37\"\n    }\n  ]\n}"
+}

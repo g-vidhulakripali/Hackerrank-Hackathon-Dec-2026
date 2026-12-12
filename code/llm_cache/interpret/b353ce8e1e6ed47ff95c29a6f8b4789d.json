@@ -1,0 +1,20 @@
+{
+ "task": "interpret",
+ "case_id": "case_285",
+ "key": "b353ce8e1e6ed47ff95c29a6f8b4789d",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 235,
+  "output_tokens": 147,
+  "thinking_tokens": 0,
+  "latency_s": 0.69,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"asks\": [\n    \"Analyze past campaign report as a benchmark\",\n    \"Determine spending allocation for net contribution from retained Coastal Collection orders\"\n  ],\n  \"wants_creative\": false,\n  \"wants_test\": true,\n  \"wants_peer\": false,\n  \"wants_booking_order\": true,\n  \"stress_extra_failures\": null,\n  \"min_outcomes\": null,\n  \"unit_values\": {},\n  \"shared_caps\": [],\n  \"test_pricing\": null,\n  \"named_ads\": [\n    \"delivery_2147\"\n  ]\n}"
+}

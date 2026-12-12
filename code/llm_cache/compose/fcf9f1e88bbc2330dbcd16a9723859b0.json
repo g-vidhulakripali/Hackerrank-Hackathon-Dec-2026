@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_421",
+ "key": "fcf9f1e88bbc2330dbcd16a9723859b0",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1198,
+  "output_tokens": 147,
+  "thinking_tokens": 0,
+  "latency_s": 0.94,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\"rationale\":\"We commit the last $140 today to ad_24 because it achieves a lower cost per outcome. This plan fits the objective of minimizing cost per outcome while keeping the secondary rate below the 8% limit. All constraints are met within the booking deadline.\",\"analyzed\":[],\"proposed_tests\":[],\"creative\":[{\"ad_variant_id\":\"ad_24\",\"element\":\"copy\",\"reference\":\"Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.\",\"proposed_change\":\"Keep current copy\",\"reason\":\"Ad 24 meets the objective with a lower cost per outcome.\",\"source_id\":\"ad_24\"}]}"
+}

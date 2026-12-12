@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_33",
+ "key": "e99d121c016915e746097b733b1ec914",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1177,
+  "output_tokens": 394,
+  "thinking_tokens": 0,
+  "latency_s": 1.67,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Funding ad_85 in Hyderabad with fifty dollars fits the objective of optimizing cost per outcome while keeping the secondary rate below the ten percent limit. Peer performance from Meesho cannot set a fair benchmark because those ads bundle multiple incentives together without isolated metrics. The booking is fully funded as specified.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current delivery messaging\",\n        \"delivery-message test variant\"\n      ],\n      \"varied\": [\n        \"delivery messaging\"\n      ],\n      \"held_fixed\": [\n        \"Hyderabad\",\n        \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\",\n        \"Shop Now\",\n        \"first-order offer\",\n        \"Hyderabad placement\",\n        \"2026-11-18 to 2026-11-21\",\n        \"50\"\n      ],\n      \"decision_rule\": \"Select the arm with the lowest cost per outcome provided the first_order_delivery_failure_rate stays at or below ten percent after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"element\": \"delivery message\",\n      \"reference\": \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\",\n      \"proposed_change\": \"Test an isolated delivery message inspired by peer creative\",\n      \"reason\": \"Peer ad_91 bundles free delivery, cash-on-delivery, and easy returns together.\",\n      \"source_id\": \"ad_85\"\n    }\n  ]\n}"
+}

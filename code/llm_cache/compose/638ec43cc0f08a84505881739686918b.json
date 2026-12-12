@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_313",
+ "key": "638ec43cc0f08a84505881739686918b",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1524,
+  "output_tokens": 429,
+  "thinking_tokens": 0,
+  "latency_s": 2.69,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget of $160 is allocated to maximize fulfilled first grocery orders while maintaining a substitution rate below 10%. Ad 81 receives $95 in Atlanta and Ad 82 receives $65 in Chicago. Ad 84 is excluded due to failing the secondary limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_81_vs_ad_84\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad 81 meets the secondary limit of 6.67%, while Ad 84 fails at 14.95%. Ad 81 is the preferred creative for the Atlanta market.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ZIP check first\",\n        \"basket example first\"\n      ],\n      \"varied\": [\n        \"copy order\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"CTA\",\n        \"spend\",\n        \"dates\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome wins, provided the substitution rate remains below 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"element\": \"copy\",\n      \"reference\": \"Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.\",\n      \"proposed_change\": \"Move the ZIP code check to the start of the copy.\",\n      \"reason\": \"To test if prioritizing the availability check improves conversion efficiency.\",\n      \"source_id\": \"ad_81\"\n    }\n  ]\n}"
+}

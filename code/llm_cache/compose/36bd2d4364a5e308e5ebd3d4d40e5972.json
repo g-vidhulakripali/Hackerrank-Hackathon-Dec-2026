@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_584",
+ "key": "36bd2d4364a5e308e5ebd3d4d40e5972",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1434,
+  "output_tokens": 341,
+  "thinking_tokens": 0,
+  "latency_s": 1.31,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"We fund ad_42 with $80 in California and $35 in Texas to minimize cost per outcome while keeping the secondary rate below the 10 percent limit. Ad_42 delivers outcomes more efficiently than ad_41 in California and meets all limits in both regions.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comparison_scope_1033\",\n      \"varied\": [\n        \"ad_41\",\n        \"ad_42\"\n      ],\n      \"held_fixed\": [\n        \"scope_1033\",\n        \"California\"\n      ],\n      \"finding\": \"Ad_42 changed outcomes to 154 and cost per outcome to $6.16 while ad_41 had 88 outcomes and $10.77 cost per outcome. Both arms meet the secondary limit. A single element can be credited.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_42\",\n      \"element\": \"copy\",\n      \"reference\": \"Share photos with your friends on different phones. See how Quick Share works on the Galaxy Z Fold8.\",\n      \"proposed_change\": \"Keep the winning copy focusing on Quick Share.\",\n      \"reason\": \"Ad_42 achieves a lower cost per outcome than ad_41.\",\n      \"source_id\": \"ad_42\"\n    }\n  ]\n}"
+}

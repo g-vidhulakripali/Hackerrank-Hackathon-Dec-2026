@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_435",
+ "key": "065d2832bac5d27089b9b60a8262d262",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1708,
+  "output_tokens": 588,
+  "thinking_tokens": 0,
+  "latency_s": 1.93,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates $160 to ad_220 for the Atlanta region to maximize fulfilled first-basket orders. This ad outperformed ad_221 in cost efficiency while maintaining a substitution rate of 7.41%, well within the 10% limit. The decision is final based on the confirmed outcome status and cost-per-outcome performance.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_435\",\n      \"varied\": [\n        \"ad_221\",\n        \"ad_220\"\n      ],\n      \"held_fixed\": [\n        \"Atlanta region\",\n        \"scope_1289\",\n        \"$664.08 spend\"\n      ],\n      \"finding\": \"ad_220 achieved 110 outcomes at $6.04 per outcome, while ad_221 achieved 82 outcomes at $8.1 per outcome. Both arms met the 10% substitution rate limit, with ad_220 at 7.41% and ad_221 at 6.38%.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current opening 00:05-00:07\",\n        \"varied opening 00:09-00:10\"\n      ],\n      \"varied\": [\n        \"opening_window\"\n      ],\n      \"held_fixed\": [\n        \"ad_220\",\n        \"Atlanta region\",\n        \"scope_1289\",\n        \"Shop Now CTA\",\n        \"Check delivery for your ZIP code before building your first Amazon Grocery basket copy\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost_per_outcome wins, provided the substitution_rate remains <= 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_220\",\n      \"element\": \"visual_content\",\n      \"reference\": \"00:09–00:10\",\n      \"proposed_change\": \"Maintain the current scene showing a man in a grey sweater drinking a green smoothie and a woman in a black shirt drinking from a white mug.\",\n      \"reason\": \"This segment is the best-performing window for ad_220, yielding 0.98 CTA clicks per 100 playbacks.\",\n      \"source_id\": \"video-segment_626\"\n    }\n  ]\n}"
+}

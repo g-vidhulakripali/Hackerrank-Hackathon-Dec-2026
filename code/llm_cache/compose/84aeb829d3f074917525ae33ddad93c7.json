@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_251",
+ "key": "84aeb829d3f074917525ae33ddad93c7",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1495,
+  "output_tokens": 468,
+  "thinking_tokens": 0,
+  "latency_s": 1.49,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates 160 USD to ad_183 in the Northeast region under scope_235. This fits the primary objective of minimizing cost per outcome by choosing the best-performing eligible ad while maintaining the secondary limit of <= 10% for the featured bar substitution rate.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_251\",\n      \"varied\": [\n        \"Added an opening line to the existing ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"arm_01 (ad_127): $596.4 spend, 98 qualifying outcomes, $6.09 per outcome; 8.79% featured bar substitution rate (40 of 455), meets the <= 10% limit. arm_02 (ad_183): $596.4 spend, 161 qualifying outcomes, $3.7 per outcome; 8.77% featured bar substitution rate (35 of 399), meets the <= 10% limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_183\",\n      \"element\": \"opening line\",\n      \"reference\": \"Look for the Affogato Creme Bar in your retailer’s current stock.\",\n      \"proposed_change\": \"Look for the Affogato Creme Bar in your retailer’s current stock.\",\n      \"reason\": \"Ad_183 achieved a lower cost per outcome of $3.7 compared to ad_127's $6.09 after adding this opening line.\",\n      \"source_id\": \"ad_183\"\n    }\n  ]\n}"
+}

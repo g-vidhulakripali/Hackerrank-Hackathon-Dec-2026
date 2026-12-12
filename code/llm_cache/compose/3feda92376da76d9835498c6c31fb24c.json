@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_586",
+ "key": "3feda92376da76d9835498c6c31fb24c",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1258,
+  "output_tokens": 591,
+  "thinking_tokens": 0,
+  "latency_s": 1.99,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad 76 yields the larger qualifying count while respecting the no-show ceiling and fitting the objective of max confirmed outcomes. Ad 76 achieves 120 outcomes at a cost per outcome of 3.79 USD, whereas ad 75 achieves 96 outcomes at 4.74 USD. Both meet the secondary limit of 18 percent with rates of 15.31 percent and 15.66 percent respectively.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_75_vs_ad_76\",\n      \"varied\": [\n        \"ad_copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad 76 moved outcomes to 120 and cost per outcome to 3.79 USD, while ad 75 reached 96 outcomes and 4.74 USD. Both arms meet the secondary limit. A single element cannot be credited because multiple copy and CTA elements changed.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current copy Could the Kangoo E-Tech electric work for your next route?\",\n        \"copy Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend_usd\"\n      ],\n      \"decision_rule\": \"If outcomes for ad_76 exceed ad_75 and secondary rate is <= 18, select ad_76.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"element\": \"copy\",\n      \"reference\": \"Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.\",\n      \"proposed_change\": \"Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.\",\n      \"reason\": \"Yields the larger qualifying count and lower cost per outcome.\",\n      \"source_id\": \"ad_76\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_16",
+ "key": "2c046548cc429e6dc3ac3382a392143c",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 2398,
+  "output_tokens": 490,
+  "thinking_tokens": 0,
+  "latency_s": 3.04,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan prioritizes ad_69 in Greater London and ad_70 in West Midlands to maximize outcomes while staying under the 10% secondary limit. Ad_69 is the cheapest qualifying ad in London, followed by ad_70 for the remaining capacity. The budget is fully allocated to meet the objective of minimizing cost per outcome.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_69\",\n        \"ad_70\"\n      ],\n      \"held_fixed\": [\n        \"Greater London\",\n        \"scope_93\"\n      ],\n      \"finding\": \"Ad_69 achieved a cost per outcome of 3.62 with a 5.88% cancellation rate, while ad_70 had a cost of 6.64 with an 8.33% rate. Both meet the secondary limit, but ad_69 is more efficient.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_69\",\n        \"ad_70\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"Greater London\",\n        \"scope_93\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"decision_rule\": \"Select the ad with the lowest cost per outcome provided the cancellation rate remains below 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_69\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"A season full of plans? Red Bull gives you wiiings to do it all and make the most of every festive moment. Red Bull\",\n      \"proposed_change\": \"Maintain current copy as it is the most efficient performer in the London region.\",\n      \"reason\": \"Ad_69 demonstrates the lowest cost per outcome among eligible ads in the target scope.\",\n      \"source_id\": \"ad_69\"\n    }\n  ]\n}"
+}

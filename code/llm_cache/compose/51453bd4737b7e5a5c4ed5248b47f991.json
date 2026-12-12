@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_238",
+ "key": "51453bd4737b7e5a5c4ed5248b47f991",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1199,
+  "output_tokens": 288,
+  "thinking_tokens": 0,
+  "latency_s": 1.16,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Commit the last $130 today to ad_97 because it meets the objective and limit. The plan fits the goal, budget and limit. Created a plan before the booking deadline.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_97_vs_ad_98\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"finding\": \"ad_97 achieved a lower cost per outcome and met the secondary limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"element\": \"copy\",\n      \"reference\": \"Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.\",\n      \"proposed_change\": \"Keep current copy\",\n      \"reason\": \"ad_97 successfully met the primary objective.\",\n      \"source_id\": \"ad_97\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_461",
+ "key": "59611c91a62384b1abd260e7e889baf4",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1157,
+  "output_tokens": 407,
+  "thinking_tokens": 0,
+  "latency_s": 1.17,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget of $130 is allocated to ad_97 because it achieves a lower cost per outcome of $3.69 compared to $4.85 for ad_98. Both ads meet the secondary limit of a 10% seven-day uninstall rate, but ad_97 delivers 27.08 outcomes per $100 compared to 20.63 for ad_98. This allocation maximizes fulfilled first app orders within the established constraints.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_97_vs_ad_98\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\",\n        \"cta\"\n      ],\n      \"finding\": \"ad_97 achieved a lower cost per outcome of $3.69 versus $4.85 for ad_98. Both ads meet the secondary limit of 10% uninstall rate, with ad_97 at 10% and ad_98 at 8%. ad_97 is the winner.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.\",\n      \"proposed_change\": \"None required as ad_97 is the current winner.\",\n      \"reason\": \"ad_97 provides the lowest cost per outcome while remaining within the secondary limit.\",\n      \"source_id\": \"ad_97\"\n    }\n  ]\n}"
+}

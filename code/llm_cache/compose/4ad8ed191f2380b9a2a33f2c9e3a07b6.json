@@ -1,0 +1,22 @@
+{
+ "task": "compose",
+ "case_id": "case_249",
+ "key": "4ad8ed191f2380b9a2a33f2c9e3a07b6",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 2088,
+  "output_tokens": 592,
+  "thinking_tokens": 0,
+  "latency_s": 2.34,
+  "fallbacks": [
+   "gemini:flash-lite-3.5"
+  ],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $130 to ad_193 for the Seattle scope, as it achieved a lower cost per outcome of $15.62 compared to $21.19 for ad_192. Both arms met the secondary limit of a 10% seven-day uninstall rate. This decision prioritizes the objective of minimizing cost per outcome while maintaining acceptable secondary metric performance.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_249\",\n      \"varied\": [\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"ad_copy\",\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"ad_193 (Install Now) outperformed ad_192 (Learn More) by achieving 38 outcomes at $15.62 each, versus 28 outcomes at $21.19 each. Both arms met the secondary limit, with ad_193 at 6.54% and ad_192 at 5.13% uninstall rates.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_193 with current opening 00:00-00:03\",\n        \"ad_193 with opening 00:03-00:04 phone shot\"\n      ],\n      \"varied\": [\n        \"opening_window\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend_usd\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome wins, provided the seven-day uninstall rate remains at or below 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_193\",\n      \"element\": \"on-screen text\",\n      \"reference\": \"00:07–00:10\",\n      \"proposed_change\": \"Maintain the current on-screen text 'Pick the time that works for you' and 'Pickup time' as these align with the high-performing segment.\",\n      \"reason\": \"This segment achieved 0.95 CTA clicks per 100 playbacks, the highest engagement for the ad.\",\n      \"source_id\": \"video-segment_512\"\n    }\n  ]\n}"
+}

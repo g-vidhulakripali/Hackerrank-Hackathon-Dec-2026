@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_515",
+ "key": "d96eed065642aa529c7c437761f92c5a",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1505,
+  "output_tokens": 330,
+  "thinking_tokens": 0,
+  "latency_s": 1.52,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates $65 to ad_71 for Nashik, limited by the ad cap, while $85 remains unallocated. This fits the goal of minimizing cost per outcome while keeping the secondary rate below the 10 percent limit. Evidence available by the cutoff supports this allocation.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current opening showing ad_71 copy\",\n        \"opens with ad_72 copy\"\n      ],\n      \"varied\": [\n        \"ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Switch on cost per outcome and require invalid campaign code rate to stay below 10 percent after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"element\": \"on_screen_text\",\n      \"reference\": \"YOUR FAVOURITE FLAVOURS, NOW CLOSER TO YOU.\",\n      \"proposed_change\": \"Update to show correct parlour name first\",\n      \"reason\": \"Would showing the correct parlour name first reduce location errors?\",\n      \"source_id\": \"ad_71\"\n    }\n  ]\n}"
+}

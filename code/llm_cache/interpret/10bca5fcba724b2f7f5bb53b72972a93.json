@@ -1,0 +1,20 @@
+{
+ "task": "interpret",
+ "case_id": "case_442",
+ "key": "10bca5fcba724b2f7f5bb53b72972a93",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 431,
+  "output_tokens": 164,
+  "thinking_tokens": 0,
+  "latency_s": 0.82,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"asks\": [\n    \"Build tomorrow's Starbucks rollout to maximize expected first fulfilled app orders with $120 available\",\n    \"State the planned counts and which option you would book\"\n  ],\n  \"wants_creative\": false,\n  \"wants_test\": false,\n  \"wants_peer\": false,\n  \"wants_booking_order\": false,\n  \"stress_extra_failures\": null,\n  \"min_outcomes\": null,\n  \"unit_values\": {},\n  \"shared_caps\": [],\n  \"test_pricing\": null,\n  \"named_ads\": [\n    \"ad_13\",\n    \"ad_12\"\n  ]\n}"
+}

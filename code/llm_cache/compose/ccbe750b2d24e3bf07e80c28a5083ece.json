@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_360",
+ "key": "ccbe750b2d24e3bf07e80c28a5083ece",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1153,
+  "output_tokens": 374,
+  "thinking_tokens": 0,
+  "latency_s": 1.71,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\"rationale\":\"Ad 68 earns the next $145 budget allocation because it meets the secondary limit of 8% with a stock-related cancellation rate of 6%, whereas ad 67 exceeds the limit at 9%. Ad 68 achieves 31.39 outcomes per $100 compared to ad 67 at 39.66 outcomes per $100. Both ads maintain a spend of $786.76 in Greater London under scope_511.\",\"analyzed\":[{\"comparison_id\":\"comp_ad_67_ad_68\",\"varied\":[\"ad copy\"],\"held_fixed\":[\"region Greater London\",\"scope scope_511\",\"spend usd 786.76\"],\"finding\":\"Ad 67 changed copy to Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer, moving cost per outcome to 2.52 and secondary rate to 9%. Ad 68 changed copy to Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer, moving cost per outcome to 3.19 and secondary rate to 6%. Ad 68 meets the secondary limit. A single element cannot be credited.\"}],\"proposed_tests\":[],\"creative\":[{\"ad_variant_id\":\"ad_68\",\"element\":\"ad copy\",\"reference\":\"Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.\",\"proposed_change\":\"Use the copy from ad 68 for the next $145 budget allocation\",\"reason\":\"Ad 68 meets the secondary limit of 8% with a 6% stock-related cancellation rate.\",\"source_id\":\"ad_68\"}]}"
+}

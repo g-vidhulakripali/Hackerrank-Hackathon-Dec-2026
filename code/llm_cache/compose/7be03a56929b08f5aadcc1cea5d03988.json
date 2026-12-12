@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_25",
+ "key": "7be03a56929b08f5aadcc1cea5d03988",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 2190,
+  "output_tokens": 359,
+  "thinking_tokens": 0,
+  "latency_s": 1.39,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad 113 is funded for West Coast scope 94 with a spend of 65 USD. It meets the secondary limit of 94 percent with a 94 percent published workflow verification rate. This fits the objective to minimize cost per outcome while respecting the budget and limits.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comparison_west_coast_ad_113_ad_114\",\n      \"varied\": [\n        \"ad_114\"\n      ],\n      \"held_fixed\": [\n        \"West Coast\",\n        \"scope_94\"\n      ],\n      \"finding\": \"Ad 113 achieved 15 outcomes at 3.33 USD per outcome with a 94 percent secondary rate meeting the limit. Ad 114 had a pending secondary status and higher cost per outcome at 4.38 USD.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_113\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.\",\n      \"proposed_change\": \"Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.\",\n      \"reason\": \"Matches the successful ad copy for ad_113.\",\n      \"source_id\": \"ad_113\"\n    }\n  ]\n}"
+}

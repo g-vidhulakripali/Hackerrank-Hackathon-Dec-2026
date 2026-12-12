@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_235",
+ "key": "52e994d760f78a1cb465f90f0a656e62",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1169,
+  "output_tokens": 354,
+  "thinking_tokens": 0,
+  "latency_s": 1.89,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The current budget plan prioritizes ad_55 for its confirmed outcome status and cost efficiency. Ad_54 remains pending and cannot inform today's booking decisions. Both ads currently meet the secondary limit of 20% for the qualified demo no-show rate.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend\"\n      ],\n      \"finding\": \"Ad_55 achieved 50 outcomes with a cost per outcome of 9.86 and a no-show rate of 18.06%. Ad_54 is pending with a no-show rate of 17.65%. Both arms meet the secondary limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"element\": \"copy\",\n      \"reference\": \"Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\",\n      \"proposed_change\": \"Update copy to focus on demo attendance benefits.\",\n      \"reason\": \"The current outcome status for ad_54 is pending, and the account note requires a settled count of zero to proceed with a test.\",\n      \"source_id\": \"ad_54\"\n    }\n  ]\n}"
+}

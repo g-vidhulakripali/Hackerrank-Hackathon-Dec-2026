@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_236",
+ "key": "da90307f28b58a5f1e35332a33b24ab1",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1289,
+  "output_tokens": 505,
+  "thinking_tokens": 0,
+  "latency_s": 1.68,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates the remaining $130 budget to ad_12 for the Seattle region. This selection is based on its lower seven-day uninstall rate of 6.52% compared to ad_13's 7.84%, ensuring both remain within the 10% secondary limit. Ad_12 is the optimal choice to maximize outcomes while maintaining performance stability.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"none\"\n      ],\n      \"held_fixed\": [\n        \"copy\",\n        \"cta\",\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad_12 and ad_13 share identical copy and CTA. Ad_12 achieved a 6.52% uninstall rate, while ad_13 reached 7.84%. Both arms meet the 10% secondary limit. Ad_12 is preferred due to the lower uninstall rate.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_12\",\n        \"ad_13\"\n      ],\n      \"varied\": [\n        \"none\"\n      ],\n      \"held_fixed\": [\n        \"copy\",\n        \"cta\",\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"decision_rule\": \"Select the arm with the lowest cost_per_outcome provided the seven_day_uninstall_rate remains below 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"element\": \"opening sequence\",\n      \"reference\": \"On a tight break? Order in the Starbucks app\",\n      \"proposed_change\": \"Incorporate the app ordering interface into the first 00:03 of the video.\",\n      \"reason\": \"The current copy emphasizes the convenience of ordering on a break, which aligns with the primary objective of driving first fulfilled attributed app orders.\",\n      \"source_id\": \"ad_12\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_17",
+ "key": "b628f7fec1e7d36589f337058e91c540",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 2637,
+  "output_tokens": 503,
+  "thinking_tokens": 0,
+  "latency_s": 1.85,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $128.0 total across Parbhani and Nashik using verified purchases and confirmed metrics. Ad 73 runs in Parbhani under scope 114 with a spend of $69, and ad 71 runs in Nashik under scope 63 with a spend of $59. Both selections meet the cost per outcome objective and stay within the secondary limit of 12%.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_1\",\n      \"varied\": [\n        \"ad copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend\",\n        \"dates\",\n        \"placement\",\n        \"offer\",\n        \"CTA\"\n      ],\n      \"finding\": \"Ad 73 achieved a cost per outcome of 3.11 with a secondary rate of 5.26%, meeting the limit. Ad 72 failed the secondary limit with 18.52%.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_73 copy\",\n        \"ad_71 copy\"\n      ],\n      \"varied\": [\n        \"ad copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend\",\n        \"dates\",\n        \"placement\",\n        \"offer\",\n        \"CTA\"\n      ],\n      \"decision_rule\": \"Switch to the ad copy with the lower cost_per_outcome, provided the parlour_code_rejection_rate stays <= 12% after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_73\",\n      \"element\": \"on_screen_text\",\n      \"reference\": \"ALL OF AMUL. ALL IN ONE PLACE.\",\n      \"proposed_change\": \"Use 'ALL OF AMUL. ALL IN ONE PLACE.' in travel messaging.\",\n      \"reason\": \"Meets the secondary limit and achieves efficient outcomes.\",\n      \"source_id\": \"ad_73\"\n    }\n  ]\n}"
+}

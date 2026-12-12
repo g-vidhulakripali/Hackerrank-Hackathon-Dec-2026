@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_226",
+ "key": "79859367137008bdefcae82969648a27",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1402,
+  "output_tokens": 319,
+  "thinking_tokens": 0,
+  "latency_s": 1.2,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget is allocated to ad_76 because it is the only creative that meets the 18% dealer no-show rate limit. Ad_75 is excluded due to its 19% no-show rate, which exceeds the secondary limit. This plan prioritizes test drive attendance while maintaining compliance with the dealer reliability constraint.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad_76 achieved a 16% no-show rate, meeting the 18% limit, while ad_75 failed at 19%. Ad_76 is the only eligible creative for the next budget allocation.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"element\": \"CTA\",\n      \"reference\": \"Book Now\",\n      \"proposed_change\": \"Maintain current CTA\",\n      \"reason\": \"Ad_76 is the only variant meeting the secondary limit for dealer no-show rates.\",\n      \"source_id\": \"ad_76\"\n    }\n  ]\n}"
+}

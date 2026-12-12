@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_169",
+ "key": "a10a2e8d4d6e5f71b184c0d8ff94884b",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1569,
+  "output_tokens": 609,
+  "thinking_tokens": 0,
+  "latency_s": 1.91,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates 120.0 USD to ad_47 in scope_733, which fits the objective to minimize cost per outcome while keeping the secondary failure rate below 8 percent. This choice is backed by the most efficient qualified delivery for unique confirmed AI factory guide downloads. Both eligible options meet the secondary limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"scope_733_ad_46_vs_ad_47\",\n      \"varied\": [\n        \"ad_46\",\n        \"ad_47\"\n      ],\n      \"held_fixed\": [\n        \"scope_733\",\n        \"region Northeast\",\n        \"spend_usd 231.81\"\n      ],\n      \"finding\": \"Ad 47 achieved 63 outcomes at a cost per outcome of 3.68 USD with a secondary rate of 6.29 percent, while ad_46 achieved 24 outcomes at 9.66 USD with a secondary rate of 5.63 percent. Both arms meet the secondary limit of 8 percent. A single element can be credited because copy and CTA were the only differences.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.\",\n        \"Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region Northeast\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend_usd 231.81\"\n      ],\n      \"decision_rule\": \"Select the arm with the lowest cost per outcome provided the secondary failure rate stays below 8 percent after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"element\": \"copy\",\n      \"reference\": \"Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.\",\n      \"proposed_change\": \"Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.\",\n      \"reason\": \"Ad 47 delivered a lower cost per outcome of 3.68 USD compared to ad_46.\",\n      \"source_id\": \"ad_47\"\n    }\n  ]\n}"
+}

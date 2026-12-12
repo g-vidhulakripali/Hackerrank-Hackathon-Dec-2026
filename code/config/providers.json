@@ -1,0 +1,321 @@
+{
+  "_comment": "Free-tier providers only. Model IDs are resolved at runtime from each provider's model list using the regex in 'match', so renamed models are picked up and retired ones are skipped. Limits are conservative defaults from public sources checked on 2026-12-12; edit them to match your account's limits pages. A null limit means none known. Prices are 0 because only free tiers are used.",
+  "safety_margin": 0.9,
+  "providers": {
+    "groq": {
+      "enabled": false,
+      "kind": "openai_compatible",
+      "base_url": "https://api.groq.com/openai/v1",
+      "api_key_env": "GROQ_API_KEY",
+      "reset_timezone": "UTC",
+      "limits": {
+        "rpm": null,
+        "rpd": null,
+        "tpm": null,
+        "tpd": null
+      },
+      "note": "Disabled: on 2026-12-12 the account owner found Groq was not free for their account, although public sources described a free tier. Not used for any call in the submitted run.",
+      "models": {
+        "gpt-oss-120b": {
+          "match": "^openai/gpt-oss-120b$",
+          "caps": [
+            "text"
+          ],
+          "quality": 3,
+          "limits": {
+            "rpm": 30,
+            "rpd": 1000,
+            "tpm": 8000,
+            "tpd": 200000
+          }
+        },
+        "qwen-27b": {
+          "match": "^qwen/qwen3[.\\d]*-27b",
+          "caps": [
+            "text"
+          ],
+          "quality": 2,
+          "limits": {
+            "rpm": 30,
+            "rpd": 1000,
+            "tpm": 8000,
+            "tpd": 200000
+          }
+        },
+        "gpt-oss-20b": {
+          "match": "^openai/gpt-oss-20b$",
+          "caps": [
+            "text"
+          ],
+          "quality": 1,
+          "limits": {
+            "rpm": 30,
+            "rpd": 1000,
+            "tpm": 8000,
+            "tpd": 200000
+          }
+        },
+        "vision": {
+          "match": "llama-4-(scout|maverick)|vision",
+          "caps": [
+            "text",
+            "image"
+          ],
+          "quality": 2,
+          "limits": {
+            "rpm": 30,
+            "rpd": 1000,
+            "tpm": 6000,
+            "tpd": 200000
+          }
+        }
+      }
+    },
+    "gemini": {
+      "enabled": true,
+      "kind": "gemini",
+      "api_key_env": "GEMINI_API_KEY",
+      "reset_timezone": "America/Los_Angeles",
+      "limits": {
+        "rpm": null,
+        "rpd": null,
+        "tpm": null,
+        "tpd": null
+      },
+      "note": "Free tier, limits per model per project, daily reset at midnight Pacific. gemini-3.8-flash is 20/day (confirmed by a 429 on 2026-12-12). Reserved for image and video work; text tasks use it only as a late fallback.",
+      "models": {
+        "flash-lite-3.5": {
+          "match": "^(models/)?gemini-3\\.5-flash-lite$",
+          "caps": [
+            "text",
+            "image",
+            "video"
+          ],
+          "quality": 2,
+          "limits": {
+            "rpm": 15,
+            "rpd": 500,
+            "tpm": 250000,
+            "tpd": null
+          }
+        },
+        "flash-lite-3.1": {
+          "match": "^(models/)?gemini-3\\.1-flash-lite$",
+          "caps": [
+            "text",
+            "image",
+            "video"
+          ],
+          "quality": 2,
+          "limits": {
+            "rpm": 15,
+            "rpd": 500,
+            "tpm": 250000,
+            "tpd": null
+          }
+        },
+        "flash-3.8": {
+          "match": "^(models/)?gemini-3\\.8-flash$",
+          "caps": [
+            "text",
+            "image",
+            "video"
+          ],
+          "quality": 3,
+          "limits": {
+            "rpm": 5,
+            "rpd": 20,
+            "tpm": 250000,
+            "tpd": null
+          }
+        }
+      }
+    },
+    "nvidia": {
+      "enabled": true,
+      "kind": "openai_compatible",
+      "base_url": "https://integrate.api.nvidia.com/v1",
+      "api_key_env": "NVIDIA_API_KEY",
+      "reset_timezone": "UTC",
+      "limits": {
+        "rpm": 35,
+        "rpd": null,
+        "tpm": null,
+        "tpd": null
+      },
+      "note": "Free hosted API, about 40 requests/min per account (unpublished; 35 used here). NVIDIA's API trial terms allow testing and evaluation use, not production.",
+      "models": {
+        "gpt-oss-120b": {
+          "match": "^openai/gpt-oss-120b$",
+          "caps": [
+            "text"
+          ],
+          "quality": 3,
+          "limits": {}
+        },
+        "llama-70b": {
+          "match": "^meta/llama-3\\.3-70b-instruct$",
+          "caps": [
+            "text"
+          ],
+          "quality": 2,
+          "limits": {}
+        },
+        "vision": {
+          "match": "^meta/llama-4-maverick|^meta/llama-3\\.2-90b-vision|^nvidia/.*-vl",
+          "caps": [
+            "text",
+            "image"
+          ],
+          "quality": 2,
+          "limits": {}
+        }
+      }
+    },
+    "openrouter": {
+      "enabled": true,
+      "kind": "openai_compatible",
+      "base_url": "https://openrouter.ai/api/v1",
+      "api_key_env": "OPENROUTER_API_KEY",
+      "reset_timezone": "UTC",
+      "limits": {
+        "rpm": 20,
+        "rpd": 50,
+        "tpm": null,
+        "tpd": null
+      },
+      "note": "Only ':free' models. 50 requests/day and 20/min shared across all free models without purchased credits (official pricing page). Buying credits is a paid step and is not used.",
+      "models": {
+        "free-text": {
+          "match": ":free$",
+          "caps": [
+            "text"
+          ],
+          "quality": 2,
+          "limits": {},
+          "pick": "largest_context"
+        },
+        "free-vision": {
+          "match": ":free$",
+          "caps": [
+            "text",
+            "image"
+          ],
+          "quality": 2,
+          "limits": {},
+          "pick": "image_input"
+        }
+      }
+    },
+    "mistral": {
+      "enabled": true,
+      "kind": "openai_compatible",
+      "base_url": "https://api.mistral.ai/v1",
+      "api_key_env": "MISTRAL_API_KEY",
+      "reset_timezone": "UTC",
+      "limits": {
+        "rpm": 30,
+        "rpd": 500,
+        "tpm": null,
+        "tpd": null
+      },
+      "verify_before_use": true,
+      "note": "Free mode limits are unpublished and some reports say chat calls return 402 until billing is enabled. Used only if the live probe succeeds; a 402 disables it for the run.",
+      "models": {
+        "small": {
+          "match": "^mistral-small-latest$",
+          "caps": [
+            "text",
+            "image"
+          ],
+          "quality": 2,
+          "limits": {}
+        },
+        "medium": {
+          "match": "^mistral-medium-latest$",
+          "caps": [
+            "text"
+          ],
+          "quality": 3,
+          "limits": {}
+        }
+      }
+    },
+    "cerebras": {
+      "enabled": false,
+      "kind": "openai_compatible",
+      "base_url": "https://api.cerebras.ai/v1",
+      "api_key_env": "CEREBRAS_API_KEY",
+      "reset_timezone": "UTC",
+      "limits": {},
+      "note": "Disabled: no permanent free tier as of 2026-12 (one-time trial credit that requires a payment card).",
+      "models": {}
+    }
+  },
+  "routes": {
+    "interpret": {
+      "needs": [
+        "text"
+      ],
+      "min_quality": 1,
+      "max_output_tokens": 700,
+      "order": [
+        "groq:gpt-oss-20b",
+        "groq:qwen-27b",
+        "nvidia:llama-70b",
+        "mistral:small",
+        "openrouter:free-text",
+        "gemini:flash-lite-3.1",
+        "gemini:flash-lite-3.5"
+      ]
+    },
+    "compose": {
+      "needs": [
+        "text"
+      ],
+      "min_quality": 2,
+      "max_output_tokens": 1800,
+      "order": [
+        "groq:gpt-oss-120b",
+        "nvidia:gpt-oss-120b",
+        "groq:qwen-27b",
+        "mistral:medium",
+        "nvidia:llama-70b",
+        "openrouter:free-text",
+        "gemini:flash-lite-3.5",
+        "gemini:flash-lite-3.1",
+        "gemini:flash-3.8"
+      ]
+    },
+    "observe": {
+      "needs": [
+        "image"
+      ],
+      "min_quality": 2,
+      "max_output_tokens": 500,
+      "order": [
+        "gemini:flash-lite-3.5",
+        "gemini:flash-lite-3.1",
+        "nvidia:vision",
+        "groq:vision",
+        "mistral:small",
+        "openrouter:free-vision",
+        "gemini:flash-3.8"
+      ]
+    },
+    "judge": {
+      "needs": [
+        "text"
+      ],
+      "min_quality": 2,
+      "max_output_tokens": 600,
+      "order": [
+        "nvidia:llama-70b",
+        "groq:qwen-27b",
+        "groq:gpt-oss-20b",
+        "mistral:small",
+        "gemini:flash-lite-3.1"
+      ]
+    }
+  }
+}

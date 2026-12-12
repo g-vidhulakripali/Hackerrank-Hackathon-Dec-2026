@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_547",
+ "key": "491ce9a1ad9bd4142772ab3be73bc91a",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1606,
+  "output_tokens": 361,
+  "thinking_tokens": 0,
+  "latency_s": 1.4,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates 155 dollars to ad_124 under scope_1011 in New York, achieving 30.89 outcomes per 100 dollars with a confirmed secondary rate of 5 percent, which is below the 8 percent limit. This selection targets the most efficient qualified delivery for net contribution from retained Coastal Collection orders under the active scope cap.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"scope_1011_ad_123_vs_ad_124\",\n      \"varied\": [\"ad_123\", \"ad_124\"],\n      \"held_fixed\": [\"New York\", \"scope_1011\", \"spend_usd\", \"dates\", \"offer\", \"placement\", \"copy\", \"CTA\", \"audience\"],\n      \"finding\": \"Ad_124 delivered 30.89 outcomes per 100 dollars while ad_123 delivered 15.45. Both arms met the secondary limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"element\": \"copy\",\n      \"reference\": \"QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection\",\n      \"proposed_change\": \"Maintain the current winning copy variant.\",\n      \"reason\": \"This variant achieves higher efficiency under the funded scope.\",\n      \"source_id\": \"ad_124\"\n    }\n  ]\n}"
+}

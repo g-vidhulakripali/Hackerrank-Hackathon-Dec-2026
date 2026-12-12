@@ -1,0 +1,20 @@
+{
+ "task": "interpret",
+ "case_id": "case_153",
+ "key": "f88dfa212f11356b465f462394dc01b1",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 296,
+  "output_tokens": 243,
+  "thinking_tokens": 0,
+  "latency_s": 1.41,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"asks\": [\n    \"Design a comparison that tests whether a concrete cost-ownership example makes the offer clearer\",\n    \"Fund the approved rollout placements in Northeast and West Coast up to their applicable caps using mature evidence\",\n    \"Assess a separate test slot in Northeast using the balance after those rollout allocations\",\n    \"Specify the comparison\",\n    \"Specify what would justify switching\",\n    \"Specify whether the budget and any stated review date support it\"\n  ],\n  \"wants_creative\": false,\n  \"wants_test\": true,\n  \"wants_peer\": false,\n  \"wants_booking_order\": false,\n  \"stress_extra_failures\": null,\n  \"min_outcomes\": null,\n  \"unit_values\": {},\n  \"shared_caps\": [],\n  \"test_pricing\": {\n    \"per_arm_usd\": 24.0,\n    \"one_time_fee_usd\": 12.0,\n    \"result_needed_by\": null\n  },\n  \"named_ads\": []\n}"
+}

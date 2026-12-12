@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_625",
+ "key": "983f905fc732ed83ddbe28eff0105dc4",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1399,
+  "output_tokens": 477,
+  "thinking_tokens": 0,
+  "latency_s": 1.92,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $155 to ad_75 for the Greater London region. This unit is selected because it meets the cost-per-outcome objective and remains within the secondary dealer no-show rate limit of 18%. Ad_76 is not funded in the current plan.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\",\n        \"outcomes\"\n      ],\n      \"finding\": \"Both ad_75 and ad_76 achieved an identical cost-per-outcome of 6.27. Ad_75 has a secondary rate of 14% and ad_76 has a rate of 14.29%. Both arms meet the secondary limit of 18%. No single element can be credited as both copy and CTA differ.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_75\",\n        \"ad_76\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"cta\",\n        \"spend_usd\",\n        \"dates\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost-per-outcome wins, provided the secondary dealer no-show rate remains below 18%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"element\": \"on-screen text\",\n      \"reference\": \"RENAULT KANGOO VAN\",\n      \"proposed_change\": \"Include the specific electric trim designation in the on-screen text.\",\n      \"reason\": \"The objective requires counting one attended test drive in the featured electric trim per eligible business.\",\n      \"source_id\": \"ad_75\"\n    }\n  ]\n}"
+}

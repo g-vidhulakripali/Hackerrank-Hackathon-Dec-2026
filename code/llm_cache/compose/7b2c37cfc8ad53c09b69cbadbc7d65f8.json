@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_533",
+ "key": "7b2c37cfc8ad53c09b69cbadbc7d65f8",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1505,
+  "output_tokens": 528,
+  "thinking_tokens": 0,
+  "latency_s": 2.04,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $90 to ad_42 in Texas, leaving $70 unallocated. The creative comparison between ad_41 and ad_45 does not affect today's spend because the test is awaiting approval and only evidence available by the cutoff counts. The current rollout is limited by the ad cap for ad_42.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_41_vs_ad_45\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"ad_45 achieved 330 outcomes at a cost of 3.4 per outcome, while ad_41 achieved 242 outcomes at 4.63 per outcome. ad_41 meets the secondary limit of 10%, whereas ad_45 exceeds it at 15%.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current opening 00:00-00:03\",\n        \"opens with the 00:03-00:04 workflow shot\"\n      ],\n      \"varied\": [\n        \"workflow_timing\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend_per_arm\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost_per_outcome wins, provided the secondary_metric remains below 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_45\",\n      \"element\": \"copy\",\n      \"reference\": \"Quick Share is AirDrop capable on Galaxy Z Fold8.\",\n      \"proposed_change\": \"Test moving the workflow demonstration to the 00:03-00:04 window.\",\n      \"reason\": \"The current copy highlights AirDrop capability, but the workflow timing needs validation to improve qualified orders.\",\n      \"source_id\": \"ad_45\"\n    }\n  ]\n}"
+}

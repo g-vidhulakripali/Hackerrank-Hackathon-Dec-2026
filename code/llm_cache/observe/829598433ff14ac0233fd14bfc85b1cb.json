@@ -1,0 +1,20 @@
+{
+ "task": "observe",
+ "case_id": "case_319",
+ "key": "829598433ff14ac0233fd14bfc85b1cb",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1140,
+  "output_tokens": 68,
+  "thinking_tokens": 0,
+  "latency_s": 2.32,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"on_screen_text\": [],\n  \"visual_description\": \"An image showing two black smartphones, one facing the back with a triple camera setup and Apple logo, and the other facing the front with a dark abstract wallpaper.\",\n  \"product_or_action_shown\": \"Apple iPhone\"\n}"
+}

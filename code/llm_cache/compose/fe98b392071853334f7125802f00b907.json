@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_571",
+ "key": "fe98b392071853334f7125802f00b907",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1162,
+  "output_tokens": 355,
+  "thinking_tokens": 0,
+  "latency_s": 1.53,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The current budget plan allocates the remaining 135 USD to scale the confirmed ad_21, which achieved a lower cost per outcome than ad_23. Both ads meet the secondary limit of 8 percent for rejected eligible area claims. No further creative testing is recommended at this time as the current cohort has settled counts above zero.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_21\",\n        \"ad_23\"\n      ],\n      \"held_fixed\": [\n        \"Greater London\",\n        \"scope_628\",\n        \"Learn More CTA\"\n      ],\n      \"finding\": \"Ad_21 outperformed ad_23 in cost efficiency. Both arms meet the secondary limit of 8 percent, with ad_21 at 5.97 percent and ad_23 at 6.06 percent.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"element\": \"copy\",\n      \"reference\": \"What if you could send a free gift, in secret, to someone special? Look out for a poster near you…\",\n      \"proposed_change\": \"Maintain current copy as ad_21 is the confirmed performer.\",\n      \"reason\": \"The ad meets the secondary limit and is the most cost-effective option.\",\n      \"source_id\": \"ad_21\"\n    }\n  ]\n}"
+}

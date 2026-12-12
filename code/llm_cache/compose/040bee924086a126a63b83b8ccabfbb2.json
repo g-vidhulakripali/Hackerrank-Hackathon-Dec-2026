@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_90",
+ "key": "040bee924086a126a63b83b8ccabfbb2",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1359,
+  "output_tokens": 367,
+  "thinking_tokens": 0,
+  "latency_s": 1.35,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates $125 to ad_09 in Twin Cities (scope_683) to maximize net fulfilled featured Apple units. This selection is based on the lower cost per outcome of 4.96 compared to 8.57 for ad_11. Both ads meet the secondary limit of 6% for late gift fulfillment.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_01\",\n      \"varied\": [\n        \"ad_09\",\n        \"ad_11\"\n      ],\n      \"held_fixed\": [\n        \"Twin Cities\",\n        \"scope_683\",\n        \"spend_usd 188.62\"\n      ],\n      \"finding\": \"ad_09 achieved 38 outcomes at 4.96 per outcome, while ad_11 achieved 22 outcomes at 8.57 per outcome. Both arms meet the secondary limit, with ad_09 at 3.28% and ad_11 at 3.36%.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"element\": \"copy\",\n      \"reference\": \"Apple Watch Series 12. Buy now & save 5% with Target Circle Card.\",\n      \"proposed_change\": \"None\",\n      \"reason\": \"ad_09 is the most efficient performer for the objective.\",\n      \"source_id\": \"ad_09\"\n    }\n  ]\n}"
+}

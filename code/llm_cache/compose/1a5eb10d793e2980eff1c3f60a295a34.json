@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_433",
+ "key": "1a5eb10d793e2980eff1c3f60a295a34",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1146,
+  "output_tokens": 429,
+  "thinking_tokens": 0,
+  "latency_s": 1.79,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates $110 to ad_24 in the United States to maximize unique confirmed guide downloads. This ad meets the secondary limit of 8% for failed guide delivery with a rate of 5.56%. No further tests are possible as only one ad variant is eligible and funded within the current scope.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"none\",\n      \"varied\": [],\n      \"held_fixed\": [],\n      \"finding\": \"Only ad_24 is eligible and funded in the United States, preventing a comparative test.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current opening\",\n        \"platform engineering lead opening\"\n      ],\n      \"varied\": [\n        \"first line of copy\"\n      ],\n      \"held_fixed\": [\n        \"region: United States\",\n        \"copy: Download Postman's platform engineering guide for ways to improve API ownership and governance.\",\n        \"CTA: Download\",\n        \"dates: 2026-02-22 to 2026-02-25\",\n        \"spend: $110\"\n      ],\n      \"decision_rule\": \"Choose the arm with the lowest cost_per_outcome provided the failed_guide_delivery_rate remains below 8%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"element\": \"first line of copy\",\n      \"reference\": \"Teams building the same API twice?\",\n      \"proposed_change\": \"Replace with a line specifically addressing platform engineering leads.\",\n      \"reason\": \"The current copy is generic; a targeted opening may improve engagement with the intended audience.\",\n      \"source_id\": \"ad_24\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_180",
+ "key": "43279c8e0dd823459320cc70cfcfeab0",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1263,
+  "output_tokens": 381,
+  "thinking_tokens": 0,
+  "latency_s": 1.38,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget is allocated to ad_50 because it achieves a higher outcome rate of 19.94 per $100 compared to 14.69 for ad_51. Ad_50 meets the secondary limit of 8% late gift delivery rate, ensuring it remains within the client's quality constraints. This allocation maximizes net contribution while adhering to the $125 scope cap.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_50_vs_ad_51_northeast\",\n      \"varied\": [\n        \"ad_copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad_50 outperformed ad_51 with 19.94 outcomes per $100 versus 14.69. Both arms meet the secondary limit of 8% late gift delivery rate, with ad_50 at 8% and ad_51 at 6%.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.\",\n      \"proposed_change\": \"None\",\n      \"reason\": \"Ad_50 is the winning creative based on the primary objective of net contribution.\",\n      \"source_id\": \"ad_50\"\n    }\n  ]\n}"
+}

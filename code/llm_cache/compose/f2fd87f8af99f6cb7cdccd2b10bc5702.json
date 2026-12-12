@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_299",
+ "key": "f2fd87f8af99f6cb7cdccd2b10bc5702",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1282,
+  "output_tokens": 374,
+  "thinking_tokens": 0,
+  "latency_s": 1.87,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad 135 earns the next $125 because it achieves a lower cost per outcome than Ad 136 while meeting the secondary limit. The booking stays within the scope cap of 125 USD for region Northeast under scope scope_478. Evidence available by the cutoff counts.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comparison_northeast_ad_135_ad_136\",\n      \"varied\": [\n        \"ad_copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"dates\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad 135 improved cost per outcome compared to Ad 136. Both arms meet the secondary limit. Multiple elements changed so a single element cannot be credited.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.\",\n      \"proposed_change\": \"Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.\",\n      \"reason\": \"This creative achieved a lower cost per outcome while keeping the failure rate at 12 percent.\",\n      \"source_id\": \"ad_135\"\n    }\n  ]\n}"
+}

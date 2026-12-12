@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_617",
+ "key": "fda161792e869beb3d7642e56b97db9a",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1178,
+  "output_tokens": 347,
+  "thinking_tokens": 0,
+  "latency_s": 1.27,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates 125 USD to ad_92 in California under scope_1066. This fits the goal of minimizing cost per outcome because ad_92 achieved a lower cost per outcome of 3.96 compared to ad_93. Both arms meet the secondary limit of <= 10 percent.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"case_617\",\n      \"varied\": [\n        \"ad_92\",\n        \"ad_93\"\n      ],\n      \"held_fixed\": [],\n      \"finding\": \"ad_92 moved cost per outcome to 3.96 and secondary rate to 7.41 percent. ad_93 moved cost per outcome to 5.95 and secondary rate to 7.64 percent. Both arms meet the secondary limit. A single element cannot be credited because multiple elements differ.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"element\": \"copy\",\n      \"reference\": \"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\",\n      \"proposed_change\": \"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\",\n      \"reason\": \"Retain winning copy for ad_92.\",\n      \"source_id\": \"ad_92\"\n    }\n  ]\n}"
+}

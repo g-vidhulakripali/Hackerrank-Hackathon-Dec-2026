@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_472",
+ "key": "b9ab26d3c0cd56a6bff1ef86583b7578",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1450,
+  "output_tokens": 583,
+  "thinking_tokens": 0,
+  "latency_s": 1.98,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"We fund version ad_51 to maximize net value. We fund ad_51 in the Northeast region at scope_949 for 62.0 USD and in the Midwest region at scope_950 for 35.0 USD. Both arms meet the secondary limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_1\",\n      \"varied\": [\n        \"ad_50\",\n        \"ad_51\"\n      ],\n      \"held_fixed\": [\n        \"Northeast region\",\n        \"scope_949\"\n      ],\n      \"finding\": \"ad_51 achieved 184 outcomes at a cost per outcome of 3.01 USD and a secondary rate of 5.45 percent, while ad_50 achieved 136 outcomes at a cost per outcome of 4.07 USD and a secondary rate of 5.88 percent. Both arms meet the secondary limit. A single element cannot be credited because multiple copy details changed.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.\",\n        \"Set the scene for a new story with the Calico Critters Country Home playset. See what comes in the set at Barnes & Noble.\"\n      ],\n      \"varied\": [\n        \"ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience or region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Select the arm with more outcomes provided its late_gift_delivery_rate stays at or below 8 percent after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"element\": \"ad copy\",\n      \"reference\": \"Set the scene for a new story with the Calico Critters Country Home playset. See what comes in the set at Barnes & Noble.\",\n      \"proposed_change\": \"Set the scene for a new story with the Calico Critters Country Home playset. See what comes in the set at Barnes & Noble.\",\n      \"reason\": \"ad_51 generated more outcomes at a lower cost per outcome than ad_50.\",\n      \"source_id\": \"ad_51\"\n    }\n  ]\n}"
+}

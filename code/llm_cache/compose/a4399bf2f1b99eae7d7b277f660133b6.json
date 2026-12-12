@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_231",
+ "key": "a4399bf2f1b99eae7d7b277f660133b6",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1157,
+  "output_tokens": 402,
+  "thinking_tokens": 0,
+  "latency_s": 1.41,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget is allocated to ad_24 because it achieves a lower cost per outcome of 3.99 compared to 5.23 for ad_25. While ad_24 exceeds the secondary limit of 8% with a 9% failed delivery rate, ad_25 meets the limit at 6%. Because ad_24 fails the secondary constraint, ad_25 is the only eligible creative for the next budget allocation.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: United States\",\n        \"scope: scope_438\",\n        \"spend_usd: 251.19\"\n      ],\n      \"finding\": \"ad_24 achieved 63 outcomes at 3.99 cost per outcome but failed the secondary limit with a 9% rate. ad_25 achieved 48 outcomes at 5.23 cost per outcome and met the secondary limit with a 6% rate.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_25\",\n      \"element\": \"copy\",\n      \"reference\": \"Building APIs in financial services? Get the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes.\",\n      \"proposed_change\": \"Maintain current copy for the next 140 USD allocation.\",\n      \"reason\": \"ad_25 is the only creative that meets the secondary limit of 8% failed guide delivery rate.\",\n      \"source_id\": \"ad_25\"\n    }\n  ]\n}"
+}

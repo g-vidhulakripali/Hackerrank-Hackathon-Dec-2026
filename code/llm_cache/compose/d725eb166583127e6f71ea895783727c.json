@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_457",
+ "key": "d725eb166583127e6f71ea895783727c",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1710,
+  "output_tokens": 450,
+  "thinking_tokens": 0,
+  "latency_s": 1.7,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $150 to ad_167 for the Nashik region, as it achieved a lower cost per outcome of $4.35 compared to $7.34 for ad_71. Both ads met the secondary limit of 10% for invalid campaign code rates. This allocation maximizes outcomes within the scope cap.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_457\",\n      \"varied\": [\n        \"The caption adds “Visit the Panchvati parlour in Nashik for this campaign.” before the original first sentence\"\n      ],\n      \"held_fixed\": [\n        \"Region: Nashik\",\n        \"Spend: $352.23\",\n        \"CTA: Learn more\"\n      ],\n      \"finding\": \"ad_167 outperformed ad_71 with 81 outcomes versus 48. Both arms met the 10% secondary limit, with ad_167 at 8.41% and ad_71 at 9.17%. The addition of the specific location instruction in ad_167 is credited for the improved performance.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_167\",\n      \"element\": \"on-screen text\",\n      \"reference\": \"PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136\",\n      \"proposed_change\": \"Update the on-screen address to reflect the specific Panchvati, Nashik location mentioned in the ad copy.\",\n      \"reason\": \"The current artwork displays a Sambhajinagar address, which contradicts the Nashik-specific campaign copy.\",\n      \"source_id\": \"ad_167\"\n    }\n  ]\n}"
+}

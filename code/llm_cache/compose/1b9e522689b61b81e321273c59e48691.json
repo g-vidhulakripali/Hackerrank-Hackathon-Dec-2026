@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_221",
+ "key": "1b9e522689b61b81e321273c59e48691",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1386,
+  "output_tokens": 416,
+  "thinking_tokens": 0,
+  "latency_s": 1.55,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates $75 to ad_139 and $40 to ad_140 for a total of $115 out of the available $130, leaving $15 unallocated. This fits the cost per outcome goal while respecting the shared cap of $115 published on 2026-11-10. Both ads meet the secondary limit.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Install the GitHub Copilot app, open the assigned workflow in your practice organization, and verify its output.\",\n        \"Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\"\n      ],\n      \"varied\": [\n        \"ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Switch on cost per outcome and require workflow verification failure rate to stay below or equal to 12% after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\",\n      \"proposed_change\": \"Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\",\n      \"reason\": \"Test if a result verification cue improves completed practice runs.\",\n      \"source_id\": \"ad_139\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_156",
+ "key": "032898b3c9c97584f0cb7dc85b88d823",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1452,
+  "output_tokens": 665,
+  "thinking_tokens": 0,
+  "latency_s": 2.42,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan funds ad_09 in Twin Cities with 62 USD and ad_11 in Chicago with 35 USD, allocating 97 USD out of 125 USD to maximize confirmed outcomes. This allocation fits the goal by prioritizing approved markets with available room where delivery-level results support it. Both candidates meet the secondary limit of under 6 percent for late_gift_fulfillment_rate.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_01\",\n      \"varied\": [\n        \"ad_09\",\n        \"ad_11\"\n      ],\n      \"held_fixed\": [\n        \"Twin Cities\",\n        \"scope_725\",\n        \"dates\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Comparing ad_09 and ad_11 in Twin Cities, ad_09 moved to 187 outcomes with a 5.83 USD cost per outcome and a 2.41 percent secondary rate, while ad_11 moved to 121 outcomes with a 9.01 USD cost per outcome and a 3.70 percent secondary rate. Both arms meet the secondary limit. A single element cannot be credited because multiple creative elements changed.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Apple Watch Series 12. Buy now & save 5% with Target Circle Card. Restrictions apply. See Target.com/CircleCard for details. Available at Target\",\n        \"Listening. Remastered. Shop AirPods Max 2 and save 5% with Target Circle Card. Restrictions apply. See Target.com/CircleCard for details. Available at Target\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"Twin Cities\",\n        \"scope_725\",\n        \"Shop Now\",\n        \"Target Circle Card offer\",\n        \"placement\",\n        \"dates\",\n        \"spend_usd\"\n      ],\n      \"decision_rule\": \"Select the arm with higher confirmed outcomes as long as its late_gift_fulfillment_rate stays below 6 percent after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"element\": \"copy\",\n      \"reference\": \"Apple Watch Series 12. Buy now & save 5% with Target Circle Card. Restrictions apply. See Target.com/CircleCard for details. Available at Target\",\n      \"proposed_change\": \"Apple Watch Series 12. Buy now & save 5% with Target Circle Card. Restrictions apply. See Target.com/CircleCard for details. Available at Target\",\n      \"reason\": \"It achieves lower cost per outcome and higher outcomes in Twin Cities.\",\n      \"source_id\": \"ad_09\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_539",
+ "key": "23e0ed92414caaf9f927789b0538a9b1",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1486,
+  "output_tokens": 456,
+  "thinking_tokens": 0,
+  "latency_s": 1.79,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $120 to ad_143 in New York City because it achieves the lowest cost per outcome of $3.67 while keeping the kit eligibility rejection rate at 11.02%, which meets the <= 12% limit. This plan maximizes confirmed eligible kit requests within the scope cap of $120.0.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_539\",\n      \"varied\": [\n        \"Added an opening line to the existing ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"arm_01 (ad_01): $668.01 spend, 84 qualifying outcomes, $7.95 per outcome; 10.71% kit eligibility rejection rate (63 of 588), meets the <= 12% limit. arm_02 (ad_143): $668.01 spend, 182 qualifying outcomes, $3.67 per outcome; 11.02% kit eligibility rejection rate (78 of 708), meets the <= 12% limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_143\",\n      \"element\": \"copy\",\n      \"reference\": \"Check your dresser model before requesting the free anchoring kit.\",\n      \"proposed_change\": \"Check your dresser model before requesting the free anchoring kit.\",\n      \"reason\": \"Ad_143 successfully improved verified eligible kit requests with this opening line.\",\n      \"source_id\": \"ad_143\"\n    }\n  ]\n}"
+}

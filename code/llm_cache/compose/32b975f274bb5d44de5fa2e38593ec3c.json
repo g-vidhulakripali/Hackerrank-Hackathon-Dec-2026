@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_62",
+ "key": "32b975f274bb5d44de5fa2e38593ec3c",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1211,
+  "output_tokens": 513,
+  "thinking_tokens": 0,
+  "latency_s": 1.41,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $62 to ad_136 for the West Coast region to drive first submitted reviews. This selection prioritizes the objective of cost per outcome while maintaining the secondary failure rate below the 12% limit. Remaining funds cannot be allocated today as the current ad cap for ad_136 limits further spend before the next cutoff.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_135_vs_ad_136\",\n      \"varied\": [\n        \"ad_copy\",\n        \"region\"\n      ],\n      \"held_fixed\": [\n        \"spend_usd\"\n      ],\n      \"finding\": \"ad_135 achieved a cost per outcome of 4.07 with a 9.72% failure rate, while ad_136 achieved 5.59 with a 10.34% failure rate. Both arms meet the secondary limit of 12%. No single element can be credited due to multiple variations.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_135_copy\",\n        \"ad_136_copy\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"spend_usd\",\n        \"cta\"\n      ],\n      \"decision_rule\": \"The arm with the lower cost per outcome wins, provided the secondary failure rate remains below 12%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.\",\n      \"proposed_change\": \"Maintain current copy as it demonstrates a lower cost per outcome of 4.07.\",\n      \"reason\": \"The current copy in ad_135 is associated with a more efficient cost per outcome compared to ad_136.\",\n      \"source_id\": \"ad_135\"\n    }\n  ]\n}"
+}

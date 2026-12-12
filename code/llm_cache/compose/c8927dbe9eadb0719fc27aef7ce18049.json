@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_380",
+ "key": "c8927dbe9eadb0719fc27aef7ce18049",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1323,
+  "output_tokens": 359,
+  "thinking_tokens": 0,
+  "latency_s": 3.97,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates the $135 budget to ad_21 in Greater London because it is the only eligible cut that meets the 85% secondary limit. Ad_23 is excluded due to failing the secondary limit, and the Dublin scope is ineligible. This selection prioritizes the primary objective of cost per outcome while maintaining compliance with the secondary metric.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"london_ad_21_vs_ad_23\",\n      \"varied\": [\n        \"ad_variant\"\n      ],\n      \"held_fixed\": [\n        \"region: Greater London\",\n        \"scope: scope_521\",\n        \"spend_usd: 538.79\"\n      ],\n      \"finding\": \"Ad_21 achieved a secondary rate of 88.33%, meeting the 85% limit, while ad_23 failed with 81.67%. Ad_21 is the only eligible option.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"element\": \"copy\",\n      \"reference\": \"What if you could send a free gift, in secret, to someone special? Look out for a poster near you…\",\n      \"proposed_change\": \"None\",\n      \"reason\": \"The current copy is performing within the required secondary limit for the Greater London scope.\",\n      \"source_id\": \"ad_21\"\n    }\n  ]\n}"
+}

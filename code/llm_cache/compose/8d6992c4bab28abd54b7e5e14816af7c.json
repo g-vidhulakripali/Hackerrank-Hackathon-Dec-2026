@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_26",
+ "key": "8d6992c4bab28abd54b7e5e14816af7c",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 2563,
+  "output_tokens": 368,
+  "thinking_tokens": 0,
+  "latency_s": 1.52,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"This plan follows the required spending order by allocating Florida ad_120 to its ad cap, filling the best California slot with ad_120, and placing the remaining Florida balance into ad_117. It fits the cost per outcome goal while respecting the secondary limit and budget. A total of 114 paid fulfilled Soundgear Clips orders are counted across the confirmed candidate rows.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_120\",\n      \"element\": \"copy\",\n      \"reference\": \"Somehow this turned into sister training camp 😭 @jblaudio Soundgear Clips keeping the vibes up #JBLPartner Kyra Megan Green\",\n      \"proposed_change\": \"Somehow this turned into sister training camp 😭 @jblaudio Soundgear Clips keeping the vibes up #JBLPartner Kyra Megan Green\",\n      \"reason\": \"Top performing variant in California and Florida slots.\",\n      \"source_id\": \"ad_120\"\n    },\n    {\n      \"ad_variant_id\": \"ad_117\",\n      \"element\": \"copy\",\n      \"reference\": \"Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\",\n      \"proposed_change\": \"Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\",\n      \"reason\": \"Used for the remaining Florida delivery balance.\",\n      \"source_id\": \"ad_117\"\n    }\n  ]\n}"
+}

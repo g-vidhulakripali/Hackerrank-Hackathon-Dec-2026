@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_189",
+ "key": "fce7347a6f5dbb2d72b3885815f9030b",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1313,
+  "output_tokens": 522,
+  "thinking_tokens": 0,
+  "latency_s": 1.62,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"We fund the Northeast workflow with the lowest cost per verified first completion while checking the practice-organization audit before booking. Because ad_140 has a pending secondary metric audit as of the 2026-11-13 cutoff, it is deferred. We fund ad_139 instead, which meets the 82% secondary limit with a confirmed rate of 83.33%.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_northeast_workflow\",\n      \"varied\": [\n        \"ad copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend\"\n      ],\n      \"finding\": \"ad_139 achieved an 83.33% secondary rate, meeting the limit, while ad_140 is pending.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Install the GitHub Copilot app, open the assigned workflow in your practice organization, and verify its output.\",\n        \"Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\"\n      ],\n      \"varied\": [\n        \"ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Select the arm with the lowest cost per outcome, provided the secondary metric meets or exceeds 82% once settled.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"element\": \"copy\",\n      \"reference\": \"Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\",\n      \"proposed_change\": \"Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\",\n      \"reason\": \"Matches the verified winning text for ad_139.\",\n      \"source_id\": \"ad_139\"\n    }\n  ]\n}"
+}

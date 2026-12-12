@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_19",
+ "key": "0307867e588a066cec65505e44bd8680",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 2290,
+  "output_tokens": 562,
+  "thinking_tokens": 0,
+  "latency_s": 22.64,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates $81 to ad_82 in Atlanta, which is the only candidate meeting the secondary substitution rate limit of 7% within the scope_74 cap. Other candidates in this scope either exceed the limit or have pending metrics that cannot be verified by the cutoff. The remaining $101 is unallocated as no other eligible candidates meet the criteria.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"atlanta_scope_74_performance\",\n      \"varied\": [\n        \"ad_81\",\n        \"ad_82\",\n        \"ad_83\",\n        \"ad_84\"\n      ],\n      \"held_fixed\": [\n        \"region: Atlanta\",\n        \"scope: scope_74\"\n      ],\n      \"finding\": \"ad_82, ad_83, and ad_84 meet the secondary limit. ad_81 fails the limit at 18.52%. ad_82 is the most cost-effective at $3.45 per outcome among those meeting the limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_84 current\",\n        \"ad_82 current\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: Atlanta\",\n        \"scope: scope_74\",\n        \"spend: $54 for ad_84, $69 for ad_82\"\n      ],\n      \"decision_rule\": \"If ad_84 substitution rate clears below 7%, it is worth revisiting as it may offer a lower cost per outcome than ad_82.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_84\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Fibermaxxing leading to walletmaxxing? Spend less on your latest health trends on Amazon Grocery. 🥬🍎🥕 Spend Less. Amazon Grocery. Shop 1000+ items under $5\",\n      \"proposed_change\": \"Maintain current copy pending substitution rate verification.\",\n      \"reason\": \"The candidate is currently blocked by a pending secondary metric; if it clears the 7% limit, its cost per outcome of $3.18 is competitive.\",\n      \"source_id\": \"ad_84\"\n    }\n  ]\n}"
+}

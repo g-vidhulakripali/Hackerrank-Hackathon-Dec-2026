@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_175",
+ "key": "262d0bd51a86c4d1cd4176e7552a7526",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1281,
+  "output_tokens": 405,
+  "thinking_tokens": 0,
+  "latency_s": 1.5,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates $130 to ad_140 in the Northeast for scope_742. This variant is selected because it delivers the lowest cost per outcome of 3.32 and the highest efficiency of 30.13 outcomes per $100. Both variants meet the secondary limit of 12% for workflow verification failure rates.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_139_vs_ad_140_scope_742\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: Northeast\",\n        \"scope: scope_742\",\n        \"spend_usd: 604.1\"\n      ],\n      \"finding\": \"ad_140 achieved 182 outcomes compared to 91 for ad_139. The cost per outcome for ad_140 is 3.32 versus 6.64 for ad_139. Both arms meet the secondary limit, with ad_140 at 10% and ad_139 at 10.08%.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_140\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Install the GitHub Copilot app, open the assigned workflow in your practice organization, and verify its output.\",\n      \"proposed_change\": \"None\",\n      \"reason\": \"This copy is associated with the winning performance of 3.32 cost per outcome.\",\n      \"source_id\": \"ad_140\"\n    }\n  ]\n}"
+}

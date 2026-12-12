@@ -9,7 +9,7 @@ from .allocator import allocate, gate
 from .data import Store
 from .evidence import build
 from .language import compose, interpret, observe
-from .llm import GeminiClient
+from .llm import LLMClient
 from .spec import RequestSpec
 
 MAX_ROUNDS = 3
@@ -21,7 +21,7 @@ def _plan_key(plan) -> list:
     return sorted((f.cell.ad, f.cell.scope, f.usd) for f in plan)
 
 
-def investigate(store: Store, llm: GeminiClient, req: dict, trace: list) -> tuple:
+def investigate(store: Store, llm: LLMClient, req: dict, trace: list) -> tuple:
     """Round 0: rules-only spec. Round 1+: model reading of the question; re-plan only if it changes constraints."""
     from .spec import extract_rules
     ev = build(store, req)
@@ -58,12 +58,87 @@ def _test_feasibility(ev, spec: RequestSpec, plan, left: float) -> dict:
     return out
 
 
+def fix_source(rec: dict, store: Store, ev, seg: dict | None) -> dict:
+    """Map a fact-sheet section name used as source_id to the record it came from."""
+    import re
+    sid = rec.get("source_id") or ""
+    known = sid in store.ads or sid in store.delivery_by_id or sid in store.scope_by_id or \
+        any(sid == s["segment_report_id"] for segs in ev.segments.values() for s in segs) or sid in ev.ab_tests
+    if known:
+        return rec
+    text = " ".join(str(rec.get(k) or "") for k in ("reference", "proposed_change", "reason"))
+    if sid in ("creative_observations", "best_video_segment") and seg:
+        rec["source_id"] = seg["segment_id"]
+    elif sid == "peer_ads" and ev.peer_ads:
+        named = [a["ad_id"] for a in ev.peer_ads if a["ad_id"] in text or a["brand"].lower() in text.lower()]
+        rec["source_id"] = named[0] if named else ev.peer_ads[0]["ad_id"]
+    elif rec.get("ad_variant_id") in store.ads:
+        rec["source_id"] = rec["ad_variant_id"]
+    else:
+        ids = re.findall(r"ad_\d+", text)
+        rec["source_id"] = ids[0] if ids else None
+    return rec
+
+
+PRIMARY_WORDS = {"cost_per_outcome": "cost per", "net_value": "net value", "max_confirmed_outcomes": "confirmed"}
+
+
+def guard_rule(rule: str, req: dict) -> str:
+    """Make sure a proposed test's decision rule names the primary metric and the secondary limit."""
+    import re
+    rule = rule.strip().rstrip(".")
+    limit = report.num(float(req["secondary_limit_pct"]))
+    needs_limit = not re.search(rf"\b{re.escape(str(limit))}\s*%", rule)
+    needs_primary = PRIMARY_WORDS[req["objective"]] not in rule.lower()
+    if needs_primary:
+        metric = {"cost_per_outcome": f"lower cost per {report.human(req['success_event'])}",
+                  "net_value": "higher net value per dollar",
+                  "max_confirmed_outcomes": f"more confirmed {report.human(req['success_event'])} outcomes"}[req["objective"]]
+        rule += f"; the winning arm must show {metric}"
+    if needs_limit:
+        rule += (f"; {report.human(req['secondary_metric'])} must stay {req['secondary_operator']} {limit}% "
+                 "after both arms settle")
+    return rule + "."
+
+
+def derived_values(ev, plan, left) -> dict:
+    """Figures analysts quote that are arithmetic on the evidence; computed here so the writer never does math."""
+    import math
+    out = {"total_allocated_usd": report.num(sum(f.usd for f in plan)), "unallocated_usd": report.num(left),
+           "per_cell": []}
+    for c in ev.cells:
+        if c.ad_source != "campaign" or c.eligible != 1:
+            continue
+        d = {"ad": c.ad, "scope": c.scope}
+        if c.cpo:
+            d["outcomes_per_100_usd"] = report.num(100.0 * c.outcomes / c.spend)
+        if c.rate is not None:
+            gap = (ev.limit - c.rate) if ev.operator == "<=" else (c.rate - ev.limit)
+            d["limit_cushion_pct_points"] = report.num(gap)  # negative = misses the limit by this much
+            if ev.operator == "<=" and c.sec_den:
+                d["max_failures_within_limit"] = math.floor(ev.limit * c.sec_den / 100 + 1e-9)
+                d["rate_with_one_more_failure_pct"] = report.num(100.0 * (c.sec_num + 1) / c.sec_den)
+            elif c.sec_den:
+                d["min_successes_for_floor"] = math.ceil(ev.limit * c.sec_den / 100 - 1e-9)
+                d["rate_with_one_fewer_success_pct"] = report.num(100.0 * (c.sec_num - 1) / c.sec_den)
+        if len(d) > 2:
+            out["per_cell"].append(d)
+    return out
+
+
 def facts_for(ev, spec, plan, left, comparisons, seg, observations) -> dict:
     cells = []
+    funded = {f.cell.key for f in plan}
     for c in ev.cells:
         if c.ad_source != "campaign":
             continue
+        if c.eligible != 1 and not (c.cpo and plan and c.cpo < min(f.cell.cpo for f in plan)):
+            # Ineligible scopes matter only when they look better than what was funded (the trap to explain).
+            cells.append({"ad": c.ad, "scope": c.scope, "region": c.region, "eligible": False,
+                          "blocked_because": gate(c, spec)})
+            continue
         cells.append({"ad": c.ad, "scope": c.scope, "region": c.region, "eligible": c.eligible == 1,
+                      "funded": c.key in funded,
                       "spend_usd": report.num(c.spend), "outcomes": c.outcomes, "outcome_status": c.outcome_status,
                       "cost_per_outcome": report.num(c.cpo), "secondary_rate_pct": report.num(c.rate),
                       "secondary_counts": [c.sec_num, c.sec_den], "secondary_status": c.sec_status,
@@ -90,15 +165,16 @@ def facts_for(ev, spec, plan, left, comparisons, seg, observations) -> dict:
         "completed_comparisons": [{k: v for k, v in c.items() if k != "_arms"} for c in comparisons],
         "best_video_segment": seg,
         "creative_observations": observations,
-        "ad_copy": {c.ad: {"copy": None} for c in ev.cells},
+        "ad_copy": {},
         "peer_ads": [{"ad_id": a["ad_id"], "brand": a["brand"], "copy": a["ad_copy"], "cta": a["cta"]}
                      for a in ev.peer_ads] if spec.wants_peer else [],
         "stress_tests": stress,
+        "derived": derived_values(ev, plan, left),
         "test_feasibility": _test_feasibility(ev, spec, plan, left),
     }
 
 
-def run_case(store: Store, llm: GeminiClient, req: dict) -> tuple[dict, list]:
+def run_case(store: Store, llm: LLMClient, req: dict) -> tuple[dict, list]:
     trace: list = []
     ev, spec, plan, left, cert = investigate(store, llm, req, trace)
     comparisons = report.analyzed_comparisons(store, ev)
@@ -136,8 +212,10 @@ def run_case(store: Store, llm: GeminiClient, req: dict) -> tuple[dict, list]:
     trace.append({"step": "probes", "creative": bool(seg or observations), "comparisons": len(comparisons)})
 
     facts = facts_for(ev, spec, plan, left, comparisons, seg, observations)
-    for c in ev.cells:
-        facts["ad_copy"][c.ad] = {"copy": store.ads[c.ad]["ad_copy"], "cta": store.ads[c.ad]["cta"]}
+    # Copy only for ads the write-up may discuss: funded, eligible candidates, or named in the question.
+    relevant = {c.ad for c in ev.cells if c.ad_source == "campaign" and c.eligible == 1} | set(spec.named_ads)
+    for ad in sorted(relevant & set(store.ads)):
+        facts["ad_copy"][ad] = {"copy": store.ads[ad]["ad_copy"], "cta": store.ads[ad]["cta"]}
     composition = compose(llm, req["case_id"], facts)
 
     comparisons_out = []
@@ -165,7 +243,7 @@ def run_case(store: Store, llm: GeminiClient, req: dict) -> tuple[dict, list]:
         for t in composition.proposed_tests:
             comparisons_out.append({"status": "proposed", "comparison_id": None, "arms": t.arms,
                                     "varied": t.varied, "held_fixed": t.held_fixed,
-                                    "decision_rule": t.decision_rule, **feas})
+                                    "decision_rule": guard_rule(t.decision_rule, req), **feas})
     elif seg or feas:
         comparisons_out.append({
             "status": "proposed", "comparison_id": None,
@@ -179,7 +257,7 @@ def run_case(store: Store, llm: GeminiClient, req: dict) -> tuple[dict, list]:
 
     creative_out = []
     if composition:
-        creative_out = [c.model_dump() for c in composition.creative]
+        creative_out = [fix_source(c.model_dump(), store, ev, seg) for c in composition.creative]
     elif seg:
         creative_out = [{"ad_variant_id": seg["ad"], "element": "video opening", "reference": seg["window"],
                          "proposed_change": f"Test a cut that opens with the {seg['window']} scene.",

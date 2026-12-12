@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_255",
+ "key": "781815dab035966c9be8ae6d24951580",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1260,
+  "output_tokens": 388,
+  "thinking_tokens": 0,
+  "latency_s": 1.45,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates the full $135 budget to ad_61 because it delivers the lowest cost per outcome at $2.79. Both ad_58 and ad_61 meet the secondary limit of 12% for two-channel publication failure rates. Ad_61 is the most efficient choice for first verified two-channel cross-posts.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_58_vs_ad_61\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad_61 achieved 92 outcomes compared to 40 for ad_58. Both arms meet the secondary limit, with ad_61 at 9.88% and ad_58 at 9.38%. Ad_61 is more efficient with 35.84 outcomes per $100 versus 15.58 for ad_58.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"element\": \"copy\",\n      \"reference\": \"Schedule a test post\\nOpen on the scheduled post preview\\nScheduling checklist\",\n      \"proposed_change\": \"Maintain current copy as it drives higher outcome volume.\",\n      \"reason\": \"Ad_61 outperformed ad_58 in cost per outcome and total outcomes while remaining under the secondary failure rate limit.\",\n      \"source_id\": \"ad_61\"\n    }\n  ]\n}"
+}

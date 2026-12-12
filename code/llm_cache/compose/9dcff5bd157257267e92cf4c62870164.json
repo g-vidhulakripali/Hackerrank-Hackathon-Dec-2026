@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_618",
+ "key": "9dcff5bd157257267e92cf4c62870164",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1510,
+  "output_tokens": 377,
+  "thinking_tokens": 0,
+  "latency_s": 1.23,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan splits $160 across the two approved markets by allocating $90 to ad_42 in Texas, leaving $70 unallocated. Creative comparison results are awaiting approval and cannot change today's booking because only evidence available by the cutoff counts. Ad_42 meets the secondary limit of 10 percent with a secondary rate of 6.67 percent.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current workflow opening\",\n        \"earlier workflow opening\"\n      ],\n      \"varied\": [\n        \"workflow timestamp\"\n      ],\n      \"held_fixed\": [\n        \"audience or region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"choose the arm with the lower cost_per_outcome, provided the eligible_fold8_return_rate stays at or below 10 percent after both arms settle\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_45\",\n      \"element\": \"workflow copy\",\n      \"reference\": \"Easy sharing takes weight off your chest. Quick Share is AirDrop capable on Galaxy Z Fold8. The all-new Galaxy Z Fold8 It’s time to switch\",\n      \"proposed_change\": \"Move the Quick Share AirDrop capability description to the opening line.\",\n      \"reason\": \"Test whether showing the exact workflow earlier changes qualified orders.\",\n      \"source_id\": \"ad_45\"\n    }\n  ]\n}"
+}

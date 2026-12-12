@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_444",
+ "key": "23ab5ddf6d40e89cafeba3e71d2ea712",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1434,
+  "output_tokens": 523,
+  "thinking_tokens": 0,
+  "latency_s": 2.34,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"We fund ad_85 in Hyderabad with 60 USD and ad_86 in Pune with 35 USD based on cost per outcome and available room within the scope caps. This fits the goal of minimizing cost per outcome while keeping the secondary rate below the 10 percent limit. Unallocated budget remains at 25 USD.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_ad_85_vs_ad_86_hyd\",\n      \"varied\": [\n        \"ad copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"spend\",\n        \"scope\",\n        \"dates\"\n      ],\n      \"finding\": \"ad_85 achieved a lower cost per outcome of 3.83 USD compared to ad_86 at 5.36 USD in Hyderabad. Both arms met the secondary limit, and ad_85 is credited for the better performance.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\",\n        \"Start with something for your home. Check delivery to your PIN code and review the first-order offer in the Flipkart app.\"\n      ],\n      \"varied\": [\n        \"ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Select the copy variant that achieves the lower cost per outcome, provided the secondary rate remains under 10% after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"element\": \"copy\",\n      \"reference\": \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\",\n      \"proposed_change\": \"Keep the winning copy in Hyderabad.\",\n      \"reason\": \"ad_85 generated outcomes more efficiently than ad_86.\",\n      \"source_id\": \"ad_85\"\n    }\n  ]\n}"
+}

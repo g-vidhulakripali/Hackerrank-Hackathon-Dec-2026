@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_601",
+ "key": "a7a870c3633ddf9927a1b30f057e2dd3",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1347,
+  "output_tokens": 585,
+  "thinking_tokens": 0,
+  "latency_s": 2.02,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates $130 to ad_13 in Seattle, which achieved the lowest cost per outcome of $4.58 while maintaining a seven-day uninstall rate of 6.52%. This performance meets the secondary limit of 10% and maximizes outcomes per $100 spent at 21.84. The budget is constrained by the scope cap of 130 outcomes.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"case_601_comparison\",\n      \"varied\": [\n        \"ad_12\",\n        \"ad_13\"\n      ],\n      \"held_fixed\": [\n        \"region: Seattle\",\n        \"scope: scope_1361\",\n        \"spend: $732.72\"\n      ],\n      \"finding\": \"ad_13 outperformed ad_12 with a lower cost per outcome of $4.58 versus $5.72 and a lower seven-day uninstall rate of 6.52% versus 7.69%. Both arms met the secondary limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current ad_13\",\n        \"ad_13 with Dunkin-style bundle offer\"\n      ],\n      \"varied\": [\n        \"offer\"\n      ],\n      \"held_fixed\": [\n        \"region: Seattle\",\n        \"copy: On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\",\n        \"CTA: Install Now\",\n        \"placement: app\",\n        \"dates: 2026-06-06\",\n        \"spend: $130\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome wins, provided the seven-day uninstall rate remains below 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_17\",\n      \"element\": \"offer\",\n      \"reference\": \"a bacon, egg & cheese, medium coffee, and six hash browns for $6\",\n      \"proposed_change\": \"Incorporate a specific meal bundle offer into the Starbucks ad copy to test if a value-driven proposition improves first fulfilled order rates.\",\n      \"reason\": \"The peer ad uses a clear, high-value bundle to drive engagement, which may improve conversion rates compared to the current generic call to order.\",\n      \"source_id\": \"ad_17\"\n    }\n  ]\n}"
+}

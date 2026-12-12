@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_462",
+ "key": "8281c9b4e7182494e3cc64da8f980cb2",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1166,
+  "output_tokens": 495,
+  "thinking_tokens": 0,
+  "latency_s": 1.46,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan prioritizes ad_09 due to its higher efficiency in generating net fulfilled featured Apple units. Ad_09 achieved 17.7 outcomes per $100 compared to 11.06 for ad_11, while maintaining a secondary late gift fulfillment rate of 1.96%, well within the 6% limit. The remaining $125 budget is allocated to scale the higher-performing ad_09.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_01\",\n      \"varied\": [\n        \"ad_09\",\n        \"ad_11\"\n      ],\n      \"held_fixed\": [\n        \"spend_usd: 994.18\"\n      ],\n      \"finding\": \"Ad_09 outperformed ad_11 with 176 outcomes versus 110. Both arms meet the secondary limit of 6%. No single element can be credited as the ads differ in both product copy and region.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_09\",\n        \"ad_11\"\n      ],\n      \"varied\": [\n        \"product_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: Twin Cities\",\n        \"spend: 994.18\",\n        \"CTA: Shop Now\"\n      ],\n      \"decision_rule\": \"Select the ad with the highest net fulfilled featured Apple units provided the late gift fulfillment rate remains below 6%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"element\": \"product_copy\",\n      \"reference\": \"Apple Watch Series 12\",\n      \"proposed_change\": \"Maintain current copy as it is the primary driver of the higher outcome rate.\",\n      \"reason\": \"Ad_09 achieved 17.7 outcomes per $100 compared to 11.06 for ad_11.\",\n      \"source_id\": \"ad_09\"\n    }\n  ]\n}"
+}

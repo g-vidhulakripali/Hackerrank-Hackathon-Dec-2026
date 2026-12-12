@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_597",
+ "key": "ce80c8027c1796fc6831df733eeaf60e",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1215,
+  "output_tokens": 531,
+  "thinking_tokens": 0,
+  "latency_s": 2.09,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan commits the remaining $63 to ad_11, as ad_09 has a pending outcome status and does not meet the 10 confirmed outcome threshold. Ad_11 is the only eligible option that meets the secondary limit of 6% for late gift fulfillment. This allocation maximizes confirmed outcomes while adhering to the established budget and performance constraints.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"case_597_comparison\",\n      \"varied\": [\n        \"ad_09\",\n        \"ad_11\"\n      ],\n      \"held_fixed\": [\n        \"region: Twin Cities\",\n        \"scope: scope_642\",\n        \"spend_usd: 87.76\"\n      ],\n      \"finding\": \"Ad_11 achieved 12 confirmed outcomes with a 3.54% late gift fulfillment rate, meeting the secondary limit. Ad_09 remains pending with 4 secondary counts and a 2.96% rate, but cannot be funded due to the 10-outcome requirement.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_09\",\n        \"ad_11\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: Twin Cities\",\n        \"scope: scope_642\",\n        \"spend_usd: 87.76\",\n        \"dates: 2026-12-16\"\n      ],\n      \"decision_rule\": \"The arm with the highest number of confirmed net fulfilled featured Apple units wins, provided the late gift fulfillment rate remains below 6%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Apple Watch Series 12. Buy now & save 5% with Target Circle Card.\",\n      \"proposed_change\": \"Maintain current copy until outcome status is confirmed.\",\n      \"reason\": \"The current copy is under evaluation and cannot be changed until the primary outcome status is no longer pending.\",\n      \"source_id\": \"ad_09\"\n    }\n  ]\n}"
+}

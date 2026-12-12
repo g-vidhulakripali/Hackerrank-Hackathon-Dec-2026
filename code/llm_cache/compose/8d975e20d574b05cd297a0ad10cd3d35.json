@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_273",
+ "key": "8d975e20d574b05cd297a0ad10cd3d35",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1346,
+  "output_tokens": 252,
+  "thinking_tokens": 0,
+  "latency_s": 1.32,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates 125 USD to ad_50 in scope_1199 to maximize net contribution from retained eligible playsets. This fits the objective, respects the 125 USD budget, and keeps the late_gift_delivery_rate below the 8 percent limit. Past campaign report delivery_2128 cannot provide a usable benchmark because only evidence available by the cutoff counts.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"element\": \"copy\",\n      \"reference\": \"Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.\",\n      \"proposed_change\": \"Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.\",\n      \"reason\": \"Retain the current copy for ad_50 as funded in scope_1199.\",\n      \"source_id\": \"ad_50\"\n    }\n  ]\n}"
+}

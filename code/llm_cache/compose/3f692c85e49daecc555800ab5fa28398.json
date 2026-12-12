@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_507",
+ "key": "3f692c85e49daecc555800ab5fa28398",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1243,
+  "output_tokens": 398,
+  "thinking_tokens": 0,
+  "latency_s": 1.86,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\"rationale\": \"Ad 37 earns the next $155 because it delivers a lower cost per outcome of $5.47 compared to Ad 38 at $7.42. Both ads meet the invalid estimate rate limit of 8% or less. Ad 37 stays within budget under the scope cap of $155.\", \"analyzed\": [{\"comparison_id\": \"ad_37_vs_ad_38\", \"varied\": [\"ad_copy\", \"cta\"], \"held_fixed\": [\"region\", \"scope\", \"spend_usd\", \"dates\"], \"finding\": \"Ad 37 achieved 209 outcomes at a cost per outcome of $5.47 with an 8% secondary rate, while Ad 38 achieved 154 outcomes at $7.42 with a 6% secondary rate. Both arms meet the secondary limit of 8%. A single element cannot be credited because copy and CTA both varied.\"}], \"proposed_tests\": [{\"arms\": [\"ad_37 copy with ad_38 cta\", \"ad_37\"], \"varied\": [\"cta\"], \"held_fixed\": [\"audience\", \"region\", \"copy\", \"offer\", \"placement\", \"dates\", \"spend per arm\"], \"decision_rule\": \"Switch to the arm with the lower cost per outcome once both arms settle and the secondary rate stays at or below 8%.\"}], \"creative\": [{\"ad_variant_id\": \"ad_37\", \"element\": \"ad_copy\", \"reference\": \"Save on a new iPhone 18 Pro by trading in your Android phone.\", \"proposed_change\": \"Save on a new iPhone 18 Pro by trading in your Android phone.\", \"reason\": \"Ad 37 wins on cost per outcome.\", \"source_id\": \"ad_37\"}]}"
+}

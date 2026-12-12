@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_214",
+ "key": "2c159846ccb544eff86f5e944f1e413c",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1277,
+  "output_tokens": 411,
+  "thinking_tokens": 0,
+  "latency_s": 2.52,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates $120 to ad_86 in Hyderabad for scope_778, as it delivers the lowest cost per outcome at 4.16 USD. This choice maximizes efficiency while maintaining a first-order delivery failure rate of 7.73%, which is well within the 10% secondary limit. Ad_86 is the clear winner for the current budget cycle.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_85_vs_ad_86_scope_778\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: Hyderabad\",\n        \"scope: scope_778\",\n        \"spend_usd: 956.3\"\n      ],\n      \"finding\": \"Ad_86 achieved 230 outcomes at 4.16 USD per outcome, while ad_85 achieved 100 outcomes at 9.56 USD per outcome. Both arms meet the secondary limit of 10%. Ad_86 is more efficient.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Start with something for your home. Check delivery to your PIN code and review the first-order offer in the Flipkart app.\",\n      \"proposed_change\": \"Maintain current copy as it is the most efficient performer.\",\n      \"reason\": \"Ad_86 yields 24.05 outcomes per 100 USD compared to 10.46 for ad_85.\",\n      \"source_id\": \"ad_86\"\n    }\n  ]\n}"
+}

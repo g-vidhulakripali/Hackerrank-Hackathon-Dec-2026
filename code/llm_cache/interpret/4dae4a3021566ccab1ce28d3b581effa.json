@@ -1,0 +1,20 @@
+{
+ "task": "interpret",
+ "case_id": "case_180",
+ "key": "4dae4a3021566ccab1ce28d3b581effa",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 221,
+  "output_tokens": 124,
+  "thinking_tokens": 0,
+  "latency_s": 0.67,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"asks\": [\n    \"Identify the creative for the next $125 budget allocation\"\n  ],\n  \"wants_creative\": true,\n  \"wants_test\": false,\n  \"wants_peer\": false,\n  \"wants_booking_order\": false,\n  \"stress_extra_failures\": null,\n  \"min_outcomes\": null,\n  \"unit_values\": {},\n  \"shared_caps\": [],\n  \"test_pricing\": null,\n  \"named_ads\": []\n}"
+}

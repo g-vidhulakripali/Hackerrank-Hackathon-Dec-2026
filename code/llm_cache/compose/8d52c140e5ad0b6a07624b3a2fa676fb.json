@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_113",
+ "key": "8d52c140e5ad0b6a07624b3a2fa676fb",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1529,
+  "output_tokens": 542,
+  "thinking_tokens": 0,
+  "latency_s": 1.83,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan funds approved rollout placements in US Eastern and US Pacific up to their applicable caps, and assesses a separate test slot in US Eastern using the remaining balance. It fits the objective of cost per outcome while keeping the secondary metric within its limit. The budget and review date fully support the test.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comparison_58_61\",\n      \"varied\": [\n        \"ad_58\",\n        \"ad_61\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend\"\n      ],\n      \"finding\": \"Comparing ad_58 and ad_61 in US Eastern shows that ad_58 achieves a cost per outcome of 4.19 with outcomes of 26 and a secondary rate of 9.43 percent, meeting the secondary limit. Ad_61 achieves 3.3 per outcome with outcomes of 33, but fails the secondary limit with a rate of 14.75 percent. A single element cannot be credited because multiple copy lines changed.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Schedule a test post Open on the calendar\",\n        \"Schedule a test post Open on the scheduled post preview Scheduling checklist\"\n      ],\n      \"varied\": [\n        \"ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"cta\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Switch to ad_61 if its primary metric cost per outcome is lower and its secondary metric two_channel_publication_failure_rate stays within the 12 percent limit after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"element\": \"copy\",\n      \"reference\": \"Schedule a test post\\nOpen on the calendar\",\n      \"proposed_change\": \"Schedule a test post\\nOpen on the scheduled post preview\\nScheduling checklist\",\n      \"reason\": \"Test the additional prompt text lines to evaluate impact on two-channel publication failure rate.\",\n      \"source_id\": \"ad_58\"\n    }\n  ]\n}"
+}

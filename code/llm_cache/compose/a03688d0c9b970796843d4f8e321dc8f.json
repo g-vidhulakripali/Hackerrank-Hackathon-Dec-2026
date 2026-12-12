@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_141",
+ "key": "a03688d0c9b970796843d4f8e321dc8f",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1275,
+  "output_tokens": 378,
+  "thinking_tokens": 0,
+  "latency_s": 1.46,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget is allocated to ad_101 because it is the only creative that meets the 8% secondary limit for paid pickup cancellations in the Los Angeles scope. Ad_102 fails the secondary limit in this scope with a 9% cancellation rate. Ad_101 remains the eligible choice for the next $135.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_101\",\n        \"ad_102\"\n      ],\n      \"held_fixed\": [\n        \"region: Los Angeles\",\n        \"scope: scope_387\",\n        \"copy: Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\"\n      ],\n      \"finding\": \"Ad_101 meets the secondary limit at 6% while ad_102 fails at 9%. Ad_101 is the only eligible creative for the current scope.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"element\": \"copy\",\n      \"reference\": \"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\",\n      \"proposed_change\": \"None required.\",\n      \"reason\": \"Ad_101 is currently meeting the secondary limit and is the only eligible creative for the budget.\",\n      \"source_id\": \"ad_101\"\n    }\n  ]\n}"
+}

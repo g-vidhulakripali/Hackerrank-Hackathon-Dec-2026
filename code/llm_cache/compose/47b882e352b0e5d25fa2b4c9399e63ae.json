@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_628",
+ "key": "47b882e352b0e5d25fa2b4c9399e63ae",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1536,
+  "output_tokens": 514,
+  "thinking_tokens": 0,
+  "latency_s": 2.17,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget is split $60 to ad_81 in Atlanta and $90 to ad_82 in Chicago, totaling $150 with $10 unallocated. This allocation prioritizes ads meeting the 10% substitution rate limit. The creative comparison cannot change today's spend because the test is awaiting approval and only evidence available by the cutoff counts.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_81_vs_ad_84\",\n      \"varied\": [\n        \"ad_81\",\n        \"ad_84\"\n      ],\n      \"held_fixed\": [\n        \"region: Atlanta\",\n        \"scope: scope_1449\"\n      ],\n      \"finding\": \"ad_81 meets the secondary limit of 10% with a 6.67% rate, while ad_84 fails at 14.95%. ad_81 is the preferred creative for the Atlanta market.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ZIP check first\",\n        \"Basket example first\"\n      ],\n      \"varied\": [\n        \"order of ZIP availability check and basket example\"\n      ],\n      \"held_fixed\": [\n        \"audience: Atlanta\",\n        \"region: Atlanta\",\n        \"copy: ad_81\",\n        \"CTA: Shop Now\",\n        \"dates: 2026-07-01 to 2026-07-05\",\n        \"spend: $60 per arm\"\n      ],\n      \"decision_rule\": \"Choose the arm with the lowest cost_per_outcome provided the substitution_rate remains <= 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"element\": \"ZIP availability check\",\n      \"reference\": \"check delivery for your ZIP code\",\n      \"proposed_change\": \"Move the ZIP availability check to the beginning of the ad copy.\",\n      \"reason\": \"To test if prioritizing location availability improves conversion efficiency.\",\n      \"source_id\": \"ad_81\"\n    }\n  ]\n}"
+}

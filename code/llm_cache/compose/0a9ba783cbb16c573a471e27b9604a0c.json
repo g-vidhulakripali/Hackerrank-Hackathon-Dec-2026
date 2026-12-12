@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_423",
+ "key": "0a9ba783cbb16c573a471e27b9604a0c",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1170,
+  "output_tokens": 205,
+  "thinking_tokens": 0,
+  "latency_s": 0.99,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates 70 USD to ad_64 in designated area B because ad_63 is blocked due to no spend cap. Ad_64 meets the cost per outcome goal and keeps the secondary metric below the limit. Only evidence available by the cutoff counts.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"element\": \"copy\",\n      \"reference\": \"Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\",\n      \"proposed_change\": \"Use copy from ad_63\",\n      \"reason\": \"Ad_63 achieved a lower cost per outcome of 3.86 compared to ad_64.\",\n      \"source_id\": \"ad_63\"\n    }\n  ]\n}"
+}

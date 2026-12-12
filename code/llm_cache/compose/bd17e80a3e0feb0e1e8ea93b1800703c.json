@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_614",
+ "key": "bd17e80a3e0feb0e1e8ea93b1800703c",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1283,
+  "output_tokens": 442,
+  "thinking_tokens": 0,
+  "latency_s": 1.63,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad 23 is funded because it meets the primary objective and stays within the secondary limit. It achieves 18.7 outcomes per 100 dollars with a secondary rate of 4.55 percent, satisfying the secondary limit of 8 percent. The decision relies strictly on available confirmed data up to the cutoff date.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_ad_21_ad_23\",\n      \"varied\": [\n        \"ad_21\",\n        \"ad_23\"\n      ],\n      \"held_fixed\": [\n        \"Greater London\",\n        \"scope_1373\",\n        \"What if you could send a free gift, in secret, to someone special? Look out for a poster near you…\",\n        \"Learn More\",\n        \"confirmed_eligible_gift_claim\",\n        \"770.24 spend\"\n      ],\n      \"finding\": \"Ad 21 and Ad 23 have identical outcomes at 144 and identical cost per outcome at 5.35 dollars. Ad 23 achieves a lower secondary rate of 4.55 percent compared to ad_21 at 5 percent. Both arms meet the secondary limit of 8 percent.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"element\": \"copy\",\n      \"reference\": \"What if you could send a free gift, in secret, to someone special? Look out for a poster near you…\",\n      \"proposed_change\": \"Keep the opening line 'What if you could send a free gift, in secret, to someone special?'\",\n      \"reason\": \"This establishes the core premise for the shorter version while preserving the messaging that yielded confirmed claims.\",\n      \"source_id\": \"ad_23\"\n    }\n  ]\n}"
+}

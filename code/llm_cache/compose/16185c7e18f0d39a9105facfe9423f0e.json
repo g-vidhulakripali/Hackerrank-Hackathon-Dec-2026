@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_424",
+ "key": "16185c7e18f0d39a9105facfe9423f0e",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1488,
+  "output_tokens": 600,
+  "thinking_tokens": 0,
+  "latency_s": 1.88,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates 120 USD to ad_157, which achieves the lowest cost per outcome at 5.04 USD while meeting the secondary limit of 8.2 percent. This fits the objective of minimizing cost per outcome within the scope cap of 120 USD. Both arms in the completed comparison met the secondary limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_424\",\n      \"varied\": [\n        \"Added an opening line to the existing ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"arm_01 (ad_46) spent 544.24 USD with 52 outcomes at 10.47 USD per outcome and a 7.14% failed guide delivery rate (24 of 336), meeting the <= 8% limit. arm_02 (ad_157) spent 544.24 USD with 108 outcomes at 5.04 USD per outcome and a 7.07% failed guide delivery rate (28 of 396), meeting the <= 8% limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_46 copy\",\n        \"ad_157 copy\"\n      ],\n      \"varied\": [\n        \"Added an opening line to the existing ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Select the arm with the lowest cost per outcome, provided its failed guide delivery rate stays at or below 8 percent after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_157\",\n      \"element\": \"Opening line\",\n      \"reference\": \"Start here if you are planning AI factory infrastructure.\",\n      \"proposed_change\": \"Start here if you are planning AI factory infrastructure.\",\n      \"reason\": \"The added opening line is credited with improving unique confirmed AI factory guide downloads.\",\n      \"source_id\": \"ad_157\"\n    }\n  ]\n}"
+}

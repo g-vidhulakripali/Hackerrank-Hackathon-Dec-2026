@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_58",
+ "key": "2163c3fe51d1c5fa9decbd5a6f397455",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1406,
+  "output_tokens": 616,
+  "thinking_tokens": 0,
+  "latency_s": 1.64,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan assigns 120 USD to ad_131 in Texas under scope_241, hitting the scope cap. This fits the primary objective of cost_per_outcome because ad_131 has confirmed outcomes and meets the secondary limit of <= 10% first sandbox publish failure rate. ad_184 is pending and cannot change today's booking.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_58\",\n      \"varied\": [\n        \"The caption adds “Create a draft in the sandbox, then publish your first test campaign.” before the original first sentence\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"finding\": \"arm_01 (ad_131): $615.9 spend, 55 qualifying outcomes, $11.2 per outcome; 8.89% first sandbox publish failure rate (28 of 315), meets the <= 10% limit. arm_02 (ad_184) primary result pending.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_131\",\n        \"ad_184\"\n      ],\n      \"varied\": [\n        \"The caption adds “Create a draft in the sandbox, then publish your first test campaign.” before the original first sentence\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Select the arm with the lower cost_per_outcome, provided that the first_sandbox_publish_failure_rate remains <= 10% after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_184\",\n      \"element\": \"copy\",\n      \"reference\": \"Create a draft in the sandbox, then publish your first test campaign.\\nNew to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\",\n      \"proposed_change\": \"Create a draft in the sandbox, then publish your first test campaign.\\nNew to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\",\n      \"reason\": \"Evaluates the pending edit once the primary outcome arrives.\",\n      \"source_id\": \"ad_184\"\n    }\n  ]\n}"
+}

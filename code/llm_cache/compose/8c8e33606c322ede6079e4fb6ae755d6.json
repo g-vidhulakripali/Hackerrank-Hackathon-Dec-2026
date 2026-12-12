@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_76",
+ "key": "8c8e33606c322ede6079e4fb6ae755d6",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1300,
+  "output_tokens": 439,
+  "thinking_tokens": 0,
+  "latency_s": 1.47,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The London budget supports ad_23 to meet the campaign objective and stay within the secondary limit. Ad_23 achieves a cost per confirmed gift claim of 6.43 USD and an approved poster share of 88.18 percent, meeting the 88 percent secondary limit. Ad_21 is blocked because it fails the secondary limit with 83.33 percent.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_ad_21_ad_23\",\n      \"varied\": [\n        \"ad_21\",\n        \"ad_23\"\n      ],\n      \"held_fixed\": [\n        \"Greater London\",\n        \"scope_353\",\n        \"Learn More\",\n        \"What if you could send a free gift, in secret, to someone special? Look out for a poster near you…\",\n        \"1234.08 USD\"\n      ],\n      \"finding\": \"Ad_23 moved cost per confirmed gift claim to 6.43 USD while ad_21 achieved 4.29 USD. Ad_23 meets the secondary limit at 88.18 percent, whereas ad_21 fails at 83.33 percent.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"What if you could send a free gift, in secret, to someone special? Look out for a poster near you…\",\n      \"proposed_change\": \"What if you could send a free gift, in secret, to someone special? Look out for a poster near you…\",\n      \"reason\": \"Maintains the verified messaging that meets the secondary limit in Greater London.\",\n      \"source_id\": \"ad_23\"\n    }\n  ]\n}"
+}

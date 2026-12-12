@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_349",
+ "key": "961cd6df89fccf95c9aca876f7ad142c",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1318,
+  "output_tokens": 508,
+  "thinking_tokens": 0,
+  "latency_s": 2.72,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates $140 to ad_25 for the United States market. This ad is the only candidate that meets the 80% secondary limit for intended audience share, ensuring compliance with quality standards while minimizing cost per confirmed download within the scope cap.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_24\",\n        \"ad_25\"\n      ],\n      \"held_fixed\": [\n        \"region: United States\",\n        \"scope: scope_507\",\n        \"spend_usd: 631.08\"\n      ],\n      \"finding\": \"ad_24 achieved a cost per outcome of 5.01 but failed the secondary limit with a 77.5% rate. ad_25 achieved a cost per outcome of 7.01 and met the secondary limit with an 80% rate. ad_25 is the only eligible ad.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_24 copy\",\n        \"ad_25 copy\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"region: United States\",\n        \"CTA: Download\",\n        \"placement: scope_507\",\n        \"spend: 631.08\"\n      ],\n      \"decision_rule\": \"Select the ad with the lowest cost per outcome provided the secondary metric remains >= 80%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_25\",\n      \"element\": \"copy\",\n      \"reference\": \"Building APIs in financial services? Get the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes.\",\n      \"proposed_change\": \"Maintain current copy to ensure the 80% audience audit pass rate is sustained.\",\n      \"reason\": \"This copy successfully targets the intended audience, meeting the secondary limit required for the campaign.\",\n      \"source_id\": \"ad_25\"\n    }\n  ]\n}"
+}

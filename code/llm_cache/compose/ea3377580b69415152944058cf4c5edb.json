@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_447",
+ "key": "ea3377580b69415152944058cf4c5edb",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1264,
+  "output_tokens": 488,
+  "thinking_tokens": 0,
+  "latency_s": 1.78,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates 120 USD to ad_05 in scope_930 within New York City. This fits the cost_per_outcome objective by delivering the lowest cost per outcome among eligible candidates while meeting the secondary limit of 12 percent. The budget fully funds the scope cap of 120 USD.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_01\",\n      \"varied\": [\n        \"ad copy\",\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"scope\",\n        \"spend\"\n      ],\n      \"finding\": \"ad_05 changed the copy and moved outcomes and cost per outcome to 84 outcomes at 3.09 USD, while ad_01 reached 32 outcomes at 8.12 USD. Both arms met the secondary limit. A single element cannot be credited because multiple elements changed.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Anchoring furniture keeps homes safer\",\n        \"Own an eligible IKEA dresser and need a replacement wall anchor?\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Select the arm with the lower cost_per_outcome, provided the secondary metric stays within the secondary limit after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"element\": \"copy\",\n      \"reference\": \"Anchoring furniture keeps homes safer Make your home safer Safer homes start here\",\n      \"proposed_change\": \"Anchoring furniture keeps homes safer Make your home safer Safer homes start here\",\n      \"reason\": \"ad_05 generated superior cost efficiency and outcomes.\",\n      \"source_id\": \"ad_05\"\n    }\n  ]\n}"
+}

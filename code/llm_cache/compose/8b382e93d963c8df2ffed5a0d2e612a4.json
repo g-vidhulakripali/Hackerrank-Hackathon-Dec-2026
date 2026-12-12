@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_277",
+ "key": "8b382e93d963c8df2ffed5a0d2e612a4",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1322,
+  "output_tokens": 584,
+  "thinking_tokens": 0,
+  "latency_s": 1.59,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates 130 USD to ad_139 in scope_1207 for Northeast, chosen because it has a lower cost per outcome than ad_140 while keeping the secondary failure rate below the 12 percent limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comparison_ad_139_vs_ad_140\",\n      \"varied\": [\n        \"ad_copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"scope\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"finding\": \"ad_139 achieved 96 outcomes at 4.51 USD cost per outcome with a 10.53 percent secondary rate, while ad_140 achieved 72 outcomes at 6.01 USD cost per outcome with a 9.38 percent secondary rate. Both arms meet the secondary limit, but a single element cannot be credited because multiple copy elements changed.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\",\n        \"Install the GitHub Copilot app, open the assigned workflow in your practice organization, and verify its output.\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"scope\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Select the arm with the lower cost per outcome, provided its workflow_verification_failure_rate remains at or below 12 percent after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\",\n      \"proposed_change\": \"Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\",\n      \"reason\": \"This copy achieved a lower cost per outcome of 4.51 USD.\",\n      \"source_id\": \"ad_139\"\n    }\n  ]\n}"
+}

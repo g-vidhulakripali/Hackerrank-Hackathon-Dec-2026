@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_627",
+ "key": "4c1f87c695c3eec967d04a22e147dcab",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 2034,
+  "output_tokens": 574,
+  "thinking_tokens": 0,
+  "latency_s": 1.79,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates $130 to ad_203 for the Northeast region, as it achieved a lower cost per outcome of $6.55 compared to $8.92 for ad_202. Both arms met the 12% secondary limit for workflow verification failure rates. This decision maximizes outcomes within the scope cap.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_627\",\n      \"varied\": [\n        \"ad_202\",\n        \"ad_203\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"ad_203 outperformed ad_202 with 64 outcomes at $6.55 each versus 47 outcomes at $8.92. Both arms met the 12% secondary limit, with ad_203 at 8.16% and ad_202 at 8.2%.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current opening 00:09-00:10\",\n        \"varied opening 00:11-00:12\"\n      ],\n      \"varied\": [\n        \"opening_window\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend_usd\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome wins, provided the workflow verification failure rate remains below 12%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_203\",\n      \"element\": \"opening_window\",\n      \"reference\": \"00:09–00:10\",\n      \"proposed_change\": \"Test the 00:11–00:12 window which shows the GitHub Copilot App interface.\",\n      \"reason\": \"The 00:11–00:12 segment achieved 0.86 CTA clicks per 100 playbacks, suggesting higher engagement than the current 00:09–00:10 opening.\",\n      \"source_id\": \"video-segment_578\"\n    }\n  ]\n}"
+}

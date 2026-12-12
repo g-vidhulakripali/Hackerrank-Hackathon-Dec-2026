@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_270",
+ "key": "0d6ecbd191b3617958cbc99273ee44ec",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1590,
+  "output_tokens": 386,
+  "thinking_tokens": 0,
+  "latency_s": 1.81,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad 102 is funded in scope scope_812 with a spend of 135 USD because it delivers the most efficient qualified cost per outcome of 8.92 USD while keeping the secondary metric within the limit. Both arms meet the secondary limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"scope_812\",\n      \"varied\": [\n        \"ad\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"dates\",\n        \"spend\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\"\n      ],\n      \"finding\": \"Ad 102 moved cost per outcome to 8.92 USD and secondary rate to 5.08 percent. Ad 101 moved cost per outcome to 19.12 USD and secondary rate to 5.5 percent. Both arms meet the secondary limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"element\": \"copy\",\n      \"reference\": \"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\",\n      \"proposed_change\": \"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\",\n      \"reason\": \"This copy achieved the efficient cost per outcome of 8.92 USD for ad_102.\",\n      \"source_id\": \"ad_102\"\n    }\n  ]\n}"
+}

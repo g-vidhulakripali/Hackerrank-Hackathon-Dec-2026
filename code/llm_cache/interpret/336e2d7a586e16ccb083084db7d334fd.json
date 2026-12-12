@@ -1,0 +1,20 @@
+{
+ "task": "interpret",
+ "case_id": "case_08",
+ "key": "336e2d7a586e16ccb083084db7d334fd",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 248,
+  "output_tokens": 139,
+  "thinking_tokens": 0,
+  "latency_s": 0.99,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"asks\": [\n    \"Select the funded Stack Leatherette variant\",\n    \"Stress-test the reviewed return rate by counting one additional return\",\n    \"Explain implications for release approval\",\n    \"Show location of unused dollars\",\n    \"Count eligible Stack Leatherette orders\"\n  ],\n  \"wants_creative\": false,\n  \"wants_test\": true,\n  \"wants_peer\": false,\n  \"wants_booking_order\": false,\n  \"stress_extra_failures\": 1,\n  \"named_ads\": [\n    \"Stack Leatherette\"\n  ]\n}"
+}

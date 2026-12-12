@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_621",
+ "key": "d554dba1d9bb3dfdebadeb9b8642d3f4",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1208,
+  "output_tokens": 205,
+  "thinking_tokens": 0,
+  "latency_s": 0.85,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"We commit the last $120 today to ad_85 in Hyderabad under scope_648 because it meets the objective with a lower cost per outcome and stays within the secondary limit. This plan fits the primary goal, uses the exact budget, and respects the secondary limit of 10 percent before the booking deadline.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"element\": \"copy\",\n      \"reference\": \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\",\n      \"proposed_change\": \"Keep current copy\",\n      \"reason\": \"ad_85 meets the primary objective and secondary limit\",\n      \"source_id\": \"ad_85\"\n    }\n  ]\n}"
+}

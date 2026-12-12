@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_193",
+ "key": "9d7a2321f4aade256ad17fe91014efbb",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1601,
+  "output_tokens": 508,
+  "thinking_tokens": 0,
+  "latency_s": 1.57,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan funds ad_102 at 135 USD under scope_1164 in Los Angeles, matching the scope cap. It fits the cost per outcome goal and keeps the secondary metric below the limit. Only evidence available by the cutoff counts.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comparison_ad_101_ad_102_los_angeles\",\n      \"varied\": [\"ad\"],\n      \"held_fixed\": [\"region\", \"scope\", \"spend_usd\", \"dates\", \"copy\", \"offer\", \"CTA\", \"placement\"],\n      \"finding\": \"ad_102 achieved 152 outcomes with a cost per outcome of 3.92 USD and a secondary rate of 4.35 percent, while ad_101 achieved 120 outcomes with a cost per outcome of 4.97 USD and a secondary rate of 5.56 percent. Both arms meet the secondary limit of 8 percent. ad_102 wins on cost per outcome and a single element can be credited because the comparison isolates the ad variant.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\"ad_101\", \"ad_102\"],\n      \"varied\": [\"ad\"],\n      \"held_fixed\": [\"region\", \"scope\", \"spend_usd\", \"dates\", \"copy\", \"offer\", \"CTA\", \"placement\"],\n      \"decision_rule\": \"Select the ad with the lowest cost per outcome as long as the paid pickup cancellation rate stays below 8 percent after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_105\",\n      \"element\": \"copy\",\n      \"reference\": \"🪄TRIPLE MINT JOY ❄️ Phép màu chẳng ở đâu xa, nằm ngay trong bộ ba Mint Series vừa trở lại Gong Cha!\",\n      \"proposed_change\": \"Incorporate magical styling elements and series naming conventions into the copy.\",\n      \"reason\": \"To set an engagement target for the next creative test using Gong cha Vietnam as a peer reference.\",\n      \"source_id\": \"peer_ads\"\n    }\n  ]\n}"
+}

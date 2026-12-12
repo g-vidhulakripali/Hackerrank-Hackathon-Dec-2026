@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_18",
+ "key": "d059efc30e920fdbf5d68e02257ce5a9",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 2846,
+  "output_tokens": 722,
+  "thinking_tokens": 0,
+  "latency_s": 2.72,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates $146 across West Midlands and Greater London to maximize attended test drives while maintaining a dealer no-show rate below 18%. Ad 76 is funded for West Midlands and Ad 75 for Greater London, as both meet the secondary limit and objective. Remaining budget is unallocated pending further performance data.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"west_midlands_performance\",\n      \"varied\": [\n        \"ad_76\",\n        \"ad_79\",\n        \"ad_80\"\n      ],\n      \"held_fixed\": [\n        \"West Midlands\",\n        \"scope_12\"\n      ],\n      \"finding\": \"Ad 76 achieved the lowest cost per outcome at 3.85 and a 7.14% no-show rate, meeting the 18% limit. Ad 79 and Ad 80 also met the limit but had higher costs per outcome.\"\n    },\n    {\n      \"comparison_id\": \"greater_london_performance\",\n      \"varied\": [\n        \"ad_75\",\n        \"ad_79\",\n        \"ad_80\"\n      ],\n      \"held_fixed\": [\n        \"Greater London\",\n        \"scope_122\"\n      ],\n      \"finding\": \"Ad 75 met the limit with a 7.69% no-show rate and 5.92 cost per outcome. Ad 80 failed the secondary limit with a 20% no-show rate.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_76 current copy\",\n        \"ad_75 current copy\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"West Midlands\",\n        \"scope_12\",\n        \"CTA: Book Now\"\n      ],\n      \"decision_rule\": \"Select the ad with the lowest cost per outcome provided the no-show rate remains <= 18%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.\",\n      \"proposed_change\": \"Maintain current copy to emphasize fleet utility.\",\n      \"reason\": \"This copy aligns with the successful conversion rate in West Midlands.\",\n      \"source_id\": \"ad_76\"\n    },\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.\",\n      \"proposed_change\": \"Maintain current copy to drive engagement.\",\n      \"reason\": \"This copy successfully met the secondary limit in Greater London.\",\n      \"source_id\": \"ad_75\"\n    }\n  ]\n}"
+}

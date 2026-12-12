@@ -1,16 +1,8 @@
 {
-  "provider": "gemini",
-  "model": "gemini-3.8-flash",
-  "prompt_version": "v3",
-  "thinking_level": "LOW",
-  "thinking_level_by_task": {"compose": "MEDIUM"},
+  "_comment": "Run-wide LLM settings. Providers, models, limits and task routes live in providers.json. prompt_versions overrides prompt_version per task; bump the version of a task whenever its prompt changes so stored responses are not reused across prompt versions.",
+  "prompt_version": "v4",
   "seed": 20261212,
-  "temperature": 0,
-  "max_output_tokens": 8192,
-  "max_attempts": 3,
-  "price_usd_per_million_tokens": {
-    "input": null,
-    "output": null,
-    "note": "Fill from Google's current Gemini pricing page before the final run; thinking tokens bill as output."
+  "prompt_versions": {
+    "compose": "v5"
   }
 }

@@ -1,0 +1,20 @@
+{
+ "task": "interpret",
+ "case_id": "case_374",
+ "key": "451c9c4ec7fad784ab6e74c28f4db3a5",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 302,
+  "output_tokens": 180,
+  "thinking_tokens": 0,
+  "latency_s": 0.84,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"asks\": [\n    \"Specify the comparison\",\n    \"State what would justify switching\",\n    \"Assess whether budget and review date support it\"\n  ],\n  \"wants_creative\": false,\n  \"wants_test\": true,\n  \"wants_peer\": false,\n  \"wants_booking_order\": false,\n  \"stress_extra_failures\": null,\n  \"min_outcomes\": null,\n  \"unit_values\": {},\n  \"shared_caps\": [],\n  \"test_pricing\": {\n    \"per_arm_usd\": 20.0,\n    \"one_time_fee_usd\": 16.0,\n    \"result_needed_by\": null\n  },\n  \"named_ads\": []\n}"
+}

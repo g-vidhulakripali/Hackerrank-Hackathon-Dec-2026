@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_402",
+ "key": "58f0e747de5b5fff648999c0a1d6d569",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1540,
+  "output_tokens": 475,
+  "thinking_tokens": 0,
+  "latency_s": 1.98,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $135 of the $145 total across Greater London and West Midlands to maximize fulfilled orders while respecting ad caps. Ad 70 is excluded due to failing the secondary limit of 8%. Current evidence supports the existing allocation, and the proposed test will determine if creative adjustments can improve performance.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_67_vs_ad_70\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad 67 meets the secondary limit of 5.33% while Ad 70 fails at 13.04%. Ad 70 has a lower cost per outcome but cannot be used.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"retailer availability first\",\n        \"festive montage first\"\n      ],\n      \"varied\": [\n        \"creative sequence\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend_per_arm\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome is selected provided the secondary metric remains below 8%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_70\",\n      \"element\": \"creative sequence\",\n      \"reference\": \"A season full of plans? Red Bull gives you wiiings to do it all and make the most of every festive moment.\",\n      \"proposed_change\": \"Move retailer availability copy to the beginning of the creative.\",\n      \"reason\": \"The current creative fails the secondary limit; testing sequence may improve stock-related cancellation rates.\",\n      \"source_id\": \"ad_70\"\n    }\n  ]\n}"
+}

@@ -5,5 +5,18 @@
 .temp/
 .tmp/
 
-# Local secrets (Gemini API key); never commit
+# Local secrets (API keys); never commit
 .env
+
+# Development log, staged traces and generated submission files (AGENTS.md: keep out of version control)
+/log.txt
+/output.csv
+/*.partial.csv
+/code.zip
+/code.previous.zip
+/chat_transcript.zip
+/agent-trace/
+/agent-trace.zip
+/submission-stage/
+__pycache__/
+code/llm_usage/

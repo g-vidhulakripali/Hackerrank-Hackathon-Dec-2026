@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_306",
+ "key": "ec55037d1ab6156f9b1b5ca22839fb02",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1316,
+  "output_tokens": 589,
+  "thinking_tokens": 0,
+  "latency_s": 1.64,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates 140 USD to ad_63 in designated area A under scope_1232. This selection fits the cost_per_outcome objective by achieving a lower cost per outcome than ad_64, while keeping the secondary rate within the limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"delivery_2172\",\n      \"varied\": [\n        \"ad copy\",\n        \"ad_63 vs ad_64\"\n      ],\n      \"held_fixed\": [\n        \"region designated area A\",\n        \"scope scope_1232\",\n        \"spend 1292.2 USD\"\n      ],\n      \"finding\": \"ad_63 moved to 266 outcomes at 4.86 USD per outcome with a 2.56 percent secondary rate. ad_64 moved to 210 outcomes at 6.15 USD per outcome with a 2.08 percent secondary rate. Both arms meet the secondary limit of <=5 percent. A single element cannot be credited because multiple elements changed.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\",\n        \"New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.\"\n      ],\n      \"varied\": [\n        \"ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience designated area A\",\n        \"CTA Install Now\",\n        \"offer none\",\n        \"placement scope_1232\",\n        \"dates as of 2026-09-19\",\n        \"spend 1292.2 USD per arm\"\n      ],\n      \"decision_rule\": \"choose the ad with the lower cost_per_outcome provided the secondary rate remains under 5 percent.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"element\": \"ad copy\",\n      \"reference\": \"Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\",\n      \"proposed_change\": \"Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\",\n      \"reason\": \"ad_63 delivered a lower cost per outcome than ad_64.\",\n      \"source_id\": \"ad_63\"\n    }\n  ]\n}"
+}

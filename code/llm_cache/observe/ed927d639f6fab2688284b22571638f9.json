@@ -1,0 +1,20 @@
+{
+ "task": "observe",
+ "case_id": "case_01",
+ "key": "ed927d639f6fab2688284b22571638f9",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 3359,
+  "output_tokens": 80,
+  "thinking_tokens": 0,
+  "latency_s": 1.55,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"on_screen_text\": [\n    \"STARBUCKS REWARDS\",\n    \"[FUNKY MUSIC]\",\n    \"Order ahead in the app\"\n  ],\n  \"visual_description\": \"A person holding a smartphone and keys outdoors on a sunny day.\",\n  \"product_or_action_shown\": \"Starbucks Rewards App\"\n}"
+}

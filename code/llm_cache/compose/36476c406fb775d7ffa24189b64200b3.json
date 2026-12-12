@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_600",
+ "key": "36476c406fb775d7ffa24189b64200b3",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1735,
+  "output_tokens": 484,
+  "thinking_tokens": 0,
+  "latency_s": 1.89,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates $50 to ad_63 in designated area A, leaving $90 unallocated. Ad_63 is selected because it meets the secondary limit of 5% while ad_164 fails. Today's spend remains unchanged as the proposed creative test is pending approval and cannot influence current bookings.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_164_vs_ad_63\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\"\n      ],\n      \"finding\": \"Ad_164 achieved 43.62 outcomes per $100 but failed the secondary limit with a 9.57% rejection rate. Ad_63 achieved 33.04 outcomes per $100 and met the limit at 2.8%. Ad_164 cannot be credited as it violates the secondary constraint.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_63\",\n        \"ad_64\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"CTA\",\n        \"placement\",\n        \"spend\"\n      ],\n      \"decision_rule\": \"Select the ad with the lowest cost per outcome provided the secondary rejection rate remains below 5%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.\",\n      \"proposed_change\": \"Update copy to explain the first session more plainly to test if it improves verified opens.\",\n      \"reason\": \"The current copy for ad_64 is being tested to see if plain language improves performance relative to ad_63.\",\n      \"source_id\": \"ad_64\"\n    }\n  ]\n}"
+}

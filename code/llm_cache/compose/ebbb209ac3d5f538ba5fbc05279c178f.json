@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_383",
+ "key": "ebbb209ac3d5f538ba5fbc05279c178f",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1490,
+  "output_tokens": 526,
+  "thinking_tokens": 0,
+  "latency_s": 2.03,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The remaining $120 budget is allocated to ad_85 and ad_86 based on the current plan to maximize first-order outcomes. Ad_85 receives $70 and ad_86 receives $50, adhering to the $120 shared cap. This plan prioritizes the lower cost-per-outcome of ad_85 while maintaining both variants within the 10% secondary limit for delivery failures.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"PIN_eligibility_check\",\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"finding\": \"The current comparison between ad_85 and ad_86 involves multiple creative differences, preventing isolation of the PIN-code eligibility impact. Both arms meet the secondary limit, with ad_85 at 7.97% and ad_86 at 7.79%.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_86 original copy\",\n        \"ad_86 with explicit PIN-code eligibility callout\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"decision_rule\": \"The variant with the lower cost-per-outcome wins, provided the first-order delivery failure rate remains below 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"element\": \"copy\",\n      \"reference\": \"Check delivery to your PIN code and review the first-order offer in the Flipkart app.\",\n      \"proposed_change\": \"Add 'Confirm your PIN code eligibility before ordering' to the start of the copy.\",\n      \"reason\": \"To test if explicitly highlighting PIN-code eligibility reduces mismatched clicks and improves order success rates.\",\n      \"source_id\": \"ad_86\"\n    }\n  ]\n}"
+}

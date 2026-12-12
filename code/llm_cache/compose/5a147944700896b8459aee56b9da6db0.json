@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_521",
+ "key": "5a147944700896b8459aee56b9da6db0",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1386,
+  "output_tokens": 514,
+  "thinking_tokens": 0,
+  "latency_s": 1.49,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad 75 earns the next $155 budget allocation because it delivers a lower cost per outcome of 4.4 compared to ad 76 at 5.7. Both options meet the dealer no-show rate limit of 18%, with ad 75 at 18% and ad 76 at 16%. Ad 75 successfully optimizes for attended eligible Kangoo E-Tech test drives within the Greater London scope cap of 155.0 USD.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comparison_75_76\",\n      \"varied\": [\n        \"ad_copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"dates\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad 75 achieved a lower cost per outcome of 4.4 and 110 outcomes, while ad 76 reached 5.7 cost per outcome and 85 outcomes. Both arms meet the secondary limit of 18%.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_75 copy with Learn More CTA\",\n        \"ad_75 copy with Book Now CTA\"\n      ],\n      \"varied\": [\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"ad_copy\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend_usd\"\n      ],\n      \"decision_rule\": \"Choose the CTA with the lowest cost per outcome as long as the dealer no-show rate stays at or below 18%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"element\": \"on_screen_text\",\n      \"reference\": \"still image\",\n      \"proposed_change\": \"RENAULT KANGOO VAN\",\n      \"reason\": \"Ad 75 performs better on cost per outcome and meets the secondary limit.\",\n      \"source_id\": \"ad_75\"\n    }\n  ]\n}"
+}

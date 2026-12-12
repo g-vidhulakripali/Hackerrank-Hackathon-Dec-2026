@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_48",
+ "key": "28758d26f224f30434de3da4b350dd10",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1486,
+  "output_tokens": 467,
+  "thinking_tokens": 0,
+  "latency_s": 1.53,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"We funded ad_160 with $130 under scope_173 in the Northeast region because it achieved a lower cost per outcome of $3.42 compared to ad_54 at $7.78, while keeping the secondary qualified demo no show rate at 19.2%, which is within the 20% limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_48\",\n      \"varied\": [\n        \"Added an opening line to the existing ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"arm_01 (ad_54): $342.36 spend, 44 qualifying outcomes, $7.78 per outcome; 18.75% qualified demo no show rate (33 of 176), meets the <= 20% limit. arm_02 (ad_160): $342.36 spend, 100 qualifying outcomes, $3.42 per outcome; 19.2% qualified demo no show rate (24 of 125), meets the <= 20% limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_160\",\n      \"element\": \"opening line\",\n      \"reference\": \"See which team owns a charge before your next AI-spend review.\",\n      \"proposed_change\": \"Use the opening line See which team owns a charge before your next AI-spend review.\",\n      \"reason\": \"This added line isolates the single creative edit credited for the improvement in attended qualified demos.\",\n      \"source_id\": \"ad_160\"\n    }\n  ]\n}"
+}

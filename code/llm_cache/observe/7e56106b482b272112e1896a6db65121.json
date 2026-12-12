@@ -1,0 +1,20 @@
+{
+ "task": "observe",
+ "case_id": "case_86",
+ "key": "7e56106b482b272112e1896a6db65121",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 3284,
+  "output_tokens": 63,
+  "thinking_tokens": 0,
+  "latency_s": 2.45,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"on_screen_text\": [],\n  \"visual_description\": \"A blonde woman wearing glasses and a yellow top stands on a subway train, holding a chocolate bar and dancing while looking at the camera.\",\n  \"product_or_action_shown\": \"chocolate bar\"\n}"
+}

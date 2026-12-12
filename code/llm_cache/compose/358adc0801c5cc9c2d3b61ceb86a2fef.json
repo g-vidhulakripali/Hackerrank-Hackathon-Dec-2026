@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_64",
+ "key": "358adc0801c5cc9c2d3b61ceb86a2fef",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1380,
+  "output_tokens": 367,
+  "thinking_tokens": 0,
+  "latency_s": 1.64,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad 132 is funded under the scope cap of scope_1089 with a spend of $120 because it meets the objective and secondary limit. Ad 131 is also eligible and meets the limit but is not funded. Keep the views-without-conversions creative and copy visible.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_131_vs_ad_132\",\n      \"varied\": [\n        \"ad_copy\",\n        \"cta\",\n        \"secondary_counts\",\n        \"secondary_rate_pct\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\",\n        \"outcomes\",\n        \"cost_per_outcome\"\n      ],\n      \"finding\": \"Ad 132 has a lower secondary rate of 6.35 percent compared to ad 131 at 7.84 percent. Both arms meet the secondary limit of 10 percent. A single element cannot be credited because multiple elements changed.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"element\": \"on_screen_text\",\n      \"reference\": \"still image\",\n      \"proposed_change\": \"Cut the bull$pend.\",\n      \"reason\": \"Placement approval requires the shipped creative to use views-without-conversions creative and copy.\",\n      \"source_id\": \"ad_132\"\n    }\n  ]\n}"
+}

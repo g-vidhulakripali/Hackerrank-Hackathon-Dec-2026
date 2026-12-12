@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_178",
+ "key": "5be80eda6d7dbde93f379d9f2ed1d1a3",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1573,
+  "output_tokens": 520,
+  "thinking_tokens": 0,
+  "latency_s": 2.1,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $120 to ad_46 in the Northeast for scope_744, as it delivers the most efficient cost per outcome at $4.71. This selection meets the secondary limit of 8% for failed guide delivery rates. Other regions and scopes are either ineligible or lack spend caps.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"scope_744_ad_comparison\",\n      \"varied\": [\n        \"ad_46\",\n        \"ad_47\"\n      ],\n      \"held_fixed\": [\n        \"Northeast\",\n        \"scope_744\",\n        \"spend_usd 320.44\"\n      ],\n      \"finding\": \"ad_46 achieved a lower cost per outcome of $4.71 compared to $8.90 for ad_47. Both arms met the secondary limit of 8%, with ad_46 at 4.76% and ad_47 at 6.25%. ad_46 is credited with the most efficient delivery.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_46\",\n        \"ad_47\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"Northeast\",\n        \"scope_745\",\n        \"spend_usd 320.44\"\n      ],\n      \"decision_rule\": \"Select the ad with the lowest cost per outcome provided the failed guide delivery rate remains below 8%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"element\": \"copy\",\n      \"reference\": \"Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.\",\n      \"proposed_change\": \"Maintain current copy as it demonstrates superior efficiency in the Northeast region.\",\n      \"reason\": \"ad_46 achieved a cost per outcome of $4.71, outperforming ad_47.\",\n      \"source_id\": \"ad_46\"\n    }\n  ]\n}"
+}

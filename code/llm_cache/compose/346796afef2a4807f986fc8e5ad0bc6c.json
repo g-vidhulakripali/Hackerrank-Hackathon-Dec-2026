@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_395",
+ "key": "346796afef2a4807f986fc8e5ad0bc6c",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1345,
+  "output_tokens": 319,
+  "thinking_tokens": 0,
+  "latency_s": 1.11,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad 86 earns the next $120 because it meets the secondary limit of 10% with a rate of 8%, whereas ad 85 fails the secondary limit at 11% in scope 530. Ad 86 operates within Hyderabad under scope 530 with a spend of $120.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_ad_85_vs_ad_86\",\n      \"varied\": [\n        \"ad_85\",\n        \"ad_86\"\n      ],\n      \"held_fixed\": [\n        \"scope_530\",\n        \"Hyderabad\"\n      ],\n      \"finding\": \"Ad 86 meets the secondary limit at 8% while ad 85 fails at 11%.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"element\": \"visual_description\",\n      \"reference\": \"still image\",\n      \"proposed_change\": \"A red, circular waist-twisting exercise disc with textured foot patterns and small magnetic nodes on a white background.\",\n      \"reason\": \"Meets the secondary limit and earns the budget allocation.\",\n      \"source_id\": \"ad_86\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_109",
+ "key": "f8398a73ca6788f31e304bf76f3326af",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1159,
+  "output_tokens": 199,
+  "thinking_tokens": 0,
+  "latency_s": 1.07,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"We commit the budget based on confirmed outcomes and limits available by the cutoff. Ad_61 meets the primary objective for cost per outcome while keeping the secondary rate within the limit. Unallocated spend remains at 135 USD.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Schedule a test post\\nOpen on the calendar\",\n      \"proposed_change\": \"Schedule a test post\\nOpen on the scheduled post preview\\nScheduling checklist\",\n      \"reason\": \"Account note recommends a follow-up creative test for ad_58 only if the current cohort has a settled count of zero.\",\n      \"source_id\": \"ad_58\"\n    }\n  ]\n}"
+}

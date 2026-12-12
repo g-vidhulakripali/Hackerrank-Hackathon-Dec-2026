@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_635",
+ "key": "859f08a685fa516504e42f98dc82185e",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1216,
+  "output_tokens": 402,
+  "thinking_tokens": 0,
+  "latency_s": 2.24,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan commits the remaining $130 to ad_139, which achieved a lower cost per outcome of $5.09 compared to $8.91 for ad_140. Both ads meet the secondary limit of 12% for workflow verification failure rates. Ad_139 is the optimal choice to maximize outcomes within the scope cap.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_139_vs_ad_140\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\",\n        \"cta\"\n      ],\n      \"finding\": \"Ad_139 achieved 21 outcomes at $5.09 per outcome, while ad_140 achieved 12 outcomes at $8.91 per outcome. Both arms meet the secondary limit of 12% with failure rates of 10.53% and 9.82% respectively. Ad_139 is the superior performer for the primary objective.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\",\n      \"proposed_change\": \"Maintain current copy as it is driving the lowest cost per outcome.\",\n      \"reason\": \"Ad_139 is the most efficient variant for the primary objective.\",\n      \"source_id\": \"ad_139\"\n    }\n  ]\n}"
+}

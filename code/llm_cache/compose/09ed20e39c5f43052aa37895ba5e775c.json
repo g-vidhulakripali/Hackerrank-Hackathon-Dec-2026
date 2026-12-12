@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_218",
+ "key": "09ed20e39c5f43052aa37895ba5e775c",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1229,
+  "output_tokens": 397,
+  "thinking_tokens": 0,
+  "latency_s": 1.33,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad 81 earns the next $160 because it achieves a lower cost per outcome of $5.08 compared to Ad 82 at $7.20. Both ads meet the secondary limit of a substitution rate at or below 10%. Ad 81 receives the full $160 budget allocation under scope_429 in Atlanta.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comparison_1\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"CTA\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"finding\": \"Ad 81 achieves 136 outcomes at a cost per outcome of $5.08 and a substitution rate of 10%. Ad 82 achieves 96 outcomes at a cost per outcome of $7.20 and a substitution rate of 8%. Both arms meet the secondary limit of <=10%. Ad 81 is the winner.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.\",\n      \"proposed_change\": \"Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.\",\n      \"reason\": \"Ad 81 delivers a lower cost per outcome while keeping the substitution rate at the 10% limit.\",\n      \"source_id\": \"ad_81\"\n    }\n  ]\n}"
+}

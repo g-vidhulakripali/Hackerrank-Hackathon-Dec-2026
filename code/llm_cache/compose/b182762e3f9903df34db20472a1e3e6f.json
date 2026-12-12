@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_88",
+ "key": "b182762e3f9903df34db20472a1e3e6f",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1530,
+  "output_tokens": 206,
+  "thinking_tokens": 0,
+  "latency_s": 1.02,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates a total of $149 across New York City and Chicago to maximize confirmed eligible kit requests while respecting scope and ad caps. Ad 01 runs in New York City with $81 and ad 05 runs in Chicago with $68, leaving $17 unallocated because the balance cannot buy the model-check opening test in New York City. Both funded arms meet the secondary limit.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_01\",\n      \"element\": \"on_screen_text\",\n      \"reference\": \"still image\",\n      \"proposed_change\": \"Anchoring furniture keeps homes safer\",\n      \"reason\": \"Uses the confirmed observation text from ad 01.\",\n      \"source_id\": \"ad_01\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_418",
+ "key": "ab521ffc0c469d9de24c423bb6c2ac78",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1207,
+  "output_tokens": 424,
+  "thinking_tokens": 0,
+  "latency_s": 1.53,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"We commit the last $150 today to ad_72 in Parbhani because it achieved a lower cost per outcome of $3.78 compared to ad_71 at $7.18. Both arms meet the secondary limit of under 10 percent invalid campaign code rate, with ad_72 at 7.56 percent and ad_71 at 7.96 percent. Ad_72 is fully funded up to the scope cap of $150 to maximize receipt-verified eligible in-store purchases.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_ad_71_ad_72\",\n      \"varied\": [\n        \"ad copy\",\n        \"region\"\n      ],\n      \"held_fixed\": [\n        \"cta\",\n        \"spend\"\n      ],\n      \"finding\": \"Ad_72 in Parbhani achieved 19 outcomes at $3.78 per outcome with a 7.56 percent invalid campaign code rate, while ad_71 in Nashik achieved 10 outcomes at $7.18 per outcome with a 7.96 percent invalid campaign code rate. Both arms meet the secondary limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"element\": \"copy\",\n      \"reference\": \"Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.\",\n      \"proposed_change\": \"Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.\",\n      \"reason\": \"Parbhani copy delivers a lower cost per outcome than Nashik.\",\n      \"source_id\": \"ad_72\"\n    }\n  ]\n}"
+}

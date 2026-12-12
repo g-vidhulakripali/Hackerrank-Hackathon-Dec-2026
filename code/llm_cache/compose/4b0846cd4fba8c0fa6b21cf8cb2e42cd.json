@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_213",
+ "key": "4b0846cd4fba8c0fa6b21cf8cb2e42cd",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1330,
+  "output_tokens": 492,
+  "thinking_tokens": 0,
+  "latency_s": 1.71,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates $135 to ad_58 in scope_774 because it achieves the lowest cost per outcome of 3.67. Both ad_58 and ad_61 meet the secondary limit of 12% for two-channel publication failure rates. Ad_58 is the most efficient choice for the objective.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_58_vs_ad_61_scope_774\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad_58 outperformed ad_61 with a cost per outcome of 3.67 versus 6.33. Both arms meet the secondary limit of 12%, with ad_58 at 9.71% and ad_61 at 10.53%. No single element can be credited as the copy changed entirely.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_58\",\n        \"ad_61\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"cta\",\n        \"spend_usd\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome wins, provided the two-channel publication failure rate remains below 12%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Schedule a test post\\nOpen on the calendar\",\n      \"proposed_change\": \"Maintain current copy as it yields 27.27 outcomes per 100 USD.\",\n      \"reason\": \"This variant is the most efficient performer in the current scope.\",\n      \"source_id\": \"ad_58\"\n    }\n  ]\n}"
+}

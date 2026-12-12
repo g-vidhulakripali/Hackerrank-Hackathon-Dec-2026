@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_15",
+ "key": "ecbcc9e5942fcbd08a165f1631a2f899",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 2463,
+  "output_tokens": 487,
+  "thinking_tokens": 0,
+  "latency_s": 1.98,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The current plan funds ad_63 in designated area B under scope_99, which meets the secondary limit of 5% with a 4% rate. Other area B candidates are excluded due to failing the secondary limit or pending metrics. Area A inventory remains unbooked as the current focus is on the confirmed area B slot.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"area_b_performance\",\n      \"varied\": [\n        \"ad_63\",\n        \"ad_64\",\n        \"ad_65\",\n        \"ad_66\"\n      ],\n      \"held_fixed\": [\n        \"region: designated area B\",\n        \"scope: scope_99\"\n      ],\n      \"finding\": \"Ad_63 is the only eligible ad meeting the secondary limit of 5%. Ad_64 and ad_66 failed the secondary limit, while ad_65 has a pending secondary metric.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_65\",\n        \"ad_66\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: designated area B\",\n        \"scope: scope_99\",\n        \"dates: post-2026-09-21\"\n      ],\n      \"decision_rule\": \"Select the ad with the lowest cost_per_outcome provided the secondary_rate_pct is <= 5%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"element\": \"on-screen text\",\n      \"reference\": \"INTRODUCING BATTLE ROYALE\",\n      \"proposed_change\": \"Maintain current messaging as it aligns with the successful performance of ad_63.\",\n      \"reason\": \"Ad_63 is the only variant currently meeting all performance and secondary metrics for the designated area B slot.\",\n      \"source_id\": \"ad_63\"\n    }\n  ]\n}"
+}

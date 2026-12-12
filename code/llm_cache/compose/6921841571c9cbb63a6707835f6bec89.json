@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_89",
+ "key": "6921841571c9cbb63a6707835f6bec89",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1395,
+  "output_tokens": 579,
+  "thinking_tokens": 0,
+  "latency_s": 1.96,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The current plan allocates $150 to ad_33 in Mumbai to maintain the cost per outcome objective. We cannot apply the creative edit from ad_153 today because its secondary metric, the eligible case return rate, is pending until 2026-05-19. Only evidence available by the cutoff counts for today's booking.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_89\",\n      \"varied\": [\n        \"Added an opening line to the existing ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"ad_153 achieved 138 outcomes at $4.97 per outcome, while ad_33 achieved 84 outcomes at $8.17 per outcome. ad_33 meets the 10% secondary limit with an 8.74% return rate, but ad_153's return rate is pending.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_33\",\n        \"ad_153\"\n      ],\n      \"varied\": [\n        \"Added an opening line to the existing ad copy\"\n      ],\n      \"held_fixed\": [\n        \"Mumbai region\",\n        \"scope_154\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"spend\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome wins, provided the eligible case return rate remains <= 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_153\",\n      \"element\": \"opening line\",\n      \"reference\": \"Check your iPhone model before choosing a Stack Leatherette color.\",\n      \"proposed_change\": \"Retain the opening line to test if it improves outcome volume without exceeding the 10% return rate limit.\",\n      \"reason\": \"The opening line is the only variable changed in the comparison, and ad_153 shows a lower cost per outcome of $4.97 compared to $8.17 for ad_33.\",\n      \"source_id\": \"ad_153\"\n    }\n  ]\n}"
+}

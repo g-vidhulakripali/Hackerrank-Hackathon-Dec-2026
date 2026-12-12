@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_256",
+ "key": "761302d3363d6a886854953b695afa5e",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1440,
+  "output_tokens": 367,
+  "thinking_tokens": 0,
+  "latency_s": 1.77,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan prioritizes ad_86 due to its lower cost per outcome compared to ad_85. We are funding ad_86 in Hyderabad and Pune to maximize outcomes within the scope caps. Both regions meet the secondary limit of 10% for first-order delivery failure rates.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_85_vs_ad_86_hyderabad\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"ad_86 outperformed ad_85 with a cost per outcome of 4.08 versus 5.71. Both arms met the secondary limit. ad_86 is credited for the superior performance.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Start with something for your home. Check delivery to your PIN code and review the first-order offer in the Flipkart app.\",\n      \"proposed_change\": \"Maintain current copy as it achieved 24.52 outcomes per 100 USD in Hyderabad.\",\n      \"reason\": \"This copy version resulted in a lower cost per outcome and a secondary failure rate of 7.14%, which is well within the 10% limit.\",\n      \"source_id\": \"ad_86\"\n    }\n  ]\n}"
+}

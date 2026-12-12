@@ -1,0 +1,20 @@
+{
+ "task": "interpret",
+ "case_id": "case_470",
+ "key": "21467ffb0ffd99ad914dfe41944d2fca",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 316,
+  "output_tokens": 97,
+  "thinking_tokens": 0,
+  "latency_s": 1.04,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\"asks\": [\"Compare signed whole-order contribution\", \"Say whether either is worth reserving\"], \"wants_creative\": false, \"wants_test\": false, \"wants_peer\": false, \"wants_booking_order\": false, \"stress_extra_failures\": null, \"min_outcomes\": null, \"unit_values\": {}, \"shared_caps\": [], \"test_pricing\": null, \"named_ads\": []}"
+}

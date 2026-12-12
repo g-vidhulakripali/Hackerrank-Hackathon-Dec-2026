@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_386",
+ "key": "9e3f63e48ecd21adaa5adf06529c8f00",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1279,
+  "output_tokens": 556,
+  "thinking_tokens": 0,
+  "latency_s": 1.6,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget for next week allocates $140 to support first completed assigned test-mode checkouts based on the unallocated amount. ad_107 is selected for the current rollout allocation as it yields a better cost per outcome of $3.47 compared to ad_108 at $4.57. Both arms meet the secondary limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_ad_107_vs_ad_108\",\n      \"varied\": [\n        \"ad copy\",\n        \"region\",\n        \"scope\"\n      ],\n      \"held_fixed\": [\n        \"dates\",\n        \"spend per arm\",\n        \"CTA\",\n        \"offer\",\n        \"placement\"\n      ],\n      \"finding\": \"ad_107 achieved 125 outcomes at a cost per outcome of $3.47, while ad_108 achieved 95 outcomes at $4.57. Both met the secondary limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current opening 00:00-00:03\",\n        \"opens with the 00:03-00:04 phone shot\"\n      ],\n      \"varied\": [\n        \"test mode placement\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Select the arm with the lower cost_per_outcome, provided live_mode_misrouting_rate remains below 2 percent after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_108\",\n      \"element\": \"copy\",\n      \"reference\": \"Start with a Payment Link instead of building a checkout page. Create a link and try a payment in Stripe test mode.\",\n      \"proposed_change\": \"Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.\",\n      \"reason\": \"ad_107 achieved a better cost per outcome than ad_108.\",\n      \"source_id\": \"ad_108\"\n    }\n  ]\n}"
+}

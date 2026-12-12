@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_233",
+ "key": "84efb0d6dc0aed1ddc85b9b1aac526e6",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1584,
+  "output_tokens": 519,
+  "thinking_tokens": 0,
+  "latency_s": 3.22,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan funds rollout placements in Dallas–Fort Worth and Houston to their respective caps, totaling $171. The remaining $44 is insufficient for the proposed $64 test, and the estimated result date of 2026-03-27 falls after the 2026-03-15 decision deadline. Therefore, the budget and review date do not support the test.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_28_vs_ad_29_dfw\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: Dallas–Fort Worth\",\n        \"spend: $93\"\n      ],\n      \"finding\": \"Ad 28 meets the secondary limit of 10% with a 7.55% failure rate, while Ad 29 fails at 13.11%. Ad 28 is the winner for the Dallas–Fort Worth rollout.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current copy\",\n        \"varied copy: Check eligibility for fewer than four phones\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: Dallas–Fort Worth\",\n        \"spend: $32 per arm\",\n        \"CTA: Shop Now\"\n      ],\n      \"decision_rule\": \"Switch to the new copy if cost per outcome is lower and the number transfer failure rate remains below 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Moving four lines to AT&T? Check which of your household's unlocked phones work with the offer before you switch.\",\n      \"proposed_change\": \"Update copy to: Check which of your household's phones work with the offer before you switch, even if you have fewer than four lines.\",\n      \"reason\": \"To address interest from households with fewer than four eligible phones and qualify them earlier.\",\n      \"source_id\": \"ad_29\"\n    }\n  ]\n}"
+}

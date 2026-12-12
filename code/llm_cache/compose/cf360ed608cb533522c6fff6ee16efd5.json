@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_490",
+ "key": "cf360ed608cb533522c6fff6ee16efd5",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1576,
+  "output_tokens": 487,
+  "thinking_tokens": 0,
+  "latency_s": 4.68,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan funds ad_75 in Greater London and ad_76 in West Midlands up to their respective caps to optimize cost per outcome. The remaining budget of $41 is insufficient for the proposed $56 test, and the estimated result date of 2026-05-06 falls after the 2026-04-26 decision deadline. Therefore, the test cannot be supported by the current budget or review date.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"Greater London ad_75 vs ad_76\",\n      \"varied\": [\n        \"ad_copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"ad_75 meets the secondary limit of 18% with a 16% rate, while ad_76 fails at 20.69%. ad_75 is the only eligible arm for rollout in this region.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_75\",\n        \"ad_76\"\n      ],\n      \"varied\": [\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"ad_copy\",\n        \"spend_usd\"\n      ],\n      \"decision_rule\": \"Switch to the arm with the lower cost per outcome, provided the dealer no-show rate remains at or below 18%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"element\": \"cta\",\n      \"reference\": \"Book Now\",\n      \"proposed_change\": \"Test a more descriptive CTA such as 'Book Dealer Drive' to clarify the booking cue.\",\n      \"reason\": \"The current CTA 'Book Now' is associated with a higher dealer no-show rate in Greater London.\",\n      \"source_id\": \"ad_76\"\n    }\n  ]\n}"
+}

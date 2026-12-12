@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_28",
+ "key": "3851f2271e275554dd9a12f40499f284",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 2575,
+  "output_tokens": 463,
+  "thinking_tokens": 0,
+  "latency_s": 1.58,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"We commit the budget to the strongest eligible placements for Northeast and Midwest Creme Bar buys: ad_127 in Northeast scope_81 and ad_128 in Midwest scope_22. Both fit the objective of cost per outcome while keeping the secondary rate at or below the 9 percent limit. Pending secondary metrics for ad_130 cannot change today's booking because only evidence available by the cutoff counts.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comparison_1\",\n      \"varied\": [\"ad\"],\n      \"held_fixed\": [\"region\", \"scope\", \"dates\", \"spend per arm\"],\n      \"finding\": \"ad_127 in Northeast scope_81 meets the limit with 4.76 percent secondary rate, whereas ad_128 fails with 18.52 percent.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\"current opening 00:00-00:03\", \"opens with the 00:03-00:04 phone shot\"],\n      \"varied\": [\"video segment\"],\n      \"held_fixed\": [\"audience or region\", \"copy\", \"CTA\", \"offer\", \"placement\", \"dates\", \"spend per arm\"],\n      \"decision_rule\": \"Switch on cost per outcome and require the secondary metric to stay within its limit after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"element\": \"visual_description\",\n      \"reference\": \"00:03–00:04\",\n      \"proposed_change\": \"Three young women in stylish outfits dance enthusiastically inside a moving subway car, holding onto poles and moving to the rhythm.\",\n      \"reason\": \"Leverages the highest CTA clicks per 100 playbacks in video-segment_366.\",\n      \"source_id\": \"video-segment_366\"\n    }\n  ]\n}"
+}

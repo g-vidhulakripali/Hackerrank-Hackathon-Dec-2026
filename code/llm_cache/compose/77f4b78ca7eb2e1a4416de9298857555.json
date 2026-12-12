@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_300",
+ "key": "77f4b78ca7eb2e1a4416de9298857555",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1361,
+  "output_tokens": 536,
+  "thinking_tokens": 0,
+  "latency_s": 1.97,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates 140 USD to ad_107 in US Eastern under scope_1223 because it achieved a lower cost per outcome of 4.35 USD compared to ad_108 at 5.60 USD. Both arms meet the secondary limit of live_mode_misrouting_rate <= 2%. This fits the objective of optimizing cost_per_outcome while respecting the scope cap.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comparison_107_108\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\",\n        \"cta\"\n      ],\n      \"finding\": \"ad_107 achieved 108 outcomes at 4.35 USD per outcome, while ad_108 achieved 84 outcomes at 5.60 USD per outcome. Both arms meet the secondary limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_107\",\n        \"ad_108\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"cta\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend_usd\"\n      ],\n      \"decision_rule\": \"Select the arm with the lower cost_per_outcome, provided the live_mode_misrouting_rate stays within 2% after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_110\",\n      \"element\": \"copy\",\n      \"reference\": \"Square makes it easy to get your business set up and ready to take payments. Sign up and start selling today.\",\n      \"proposed_change\": \"Square makes it easy to get your business set up and ready to take payments. Sign up and start selling today.\",\n      \"reason\": \"Adopt ease-of-setup messaging from peer creative ad_110 to test if clarity improves first completed assigned test-mode checkouts.\",\n      \"source_id\": \"ad_110\"\n    }\n  ]\n}"
+}

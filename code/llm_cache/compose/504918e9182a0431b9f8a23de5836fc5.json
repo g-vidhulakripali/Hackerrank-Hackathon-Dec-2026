@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_290",
+ "key": "504918e9182a0431b9f8a23de5836fc5",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1212,
+  "output_tokens": 479,
+  "thinking_tokens": 0,
+  "latency_s": 1.71,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $80 to ad_128 in the Midwest to drive retained orders. This selection prioritizes the current objective while maintaining the secondary substitution rate below the 10% limit. Remaining funds cannot be deployed until the next operating cycle.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"case_290_comparison\",\n      \"varied\": [\n        \"ad_copy\",\n        \"region\"\n      ],\n      \"held_fixed\": [\n        \"CTA\",\n        \"spend_usd\",\n        \"scope_cap\"\n      ],\n      \"finding\": \"ad_127 achieved a lower cost per outcome of 5.41 compared to 7.21 for ad_128. Both arms meet the secondary limit of 10% with rates of 6.38% and 7.59% respectively. No single element can be credited due to multiple variations.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_127 copy\",\n        \"ad_128 copy\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"CTA\",\n        \"spend_usd\",\n        \"scope_cap\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome wins, provided the featured_bar_substitution_rate remains below 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order.\",\n      \"proposed_change\": \"Maintain current copy as it yielded a lower cost per outcome.\",\n      \"reason\": \"The current copy is associated with a cost per outcome of 5.41.\",\n      \"source_id\": \"ad_127\"\n    }\n  ]\n}"
+}

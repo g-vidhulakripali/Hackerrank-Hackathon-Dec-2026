@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_554",
+ "key": "41a463364fe0b2bd4ef8660296a32c0e",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1167,
+  "output_tokens": 264,
+  "thinking_tokens": 0,
+  "latency_s": 1.33,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad 114 achieves a lower cost per outcome of $4.79 compared to ad 113 at $7.18 within the 10 percent secondary limit. Therefore, the next $145 is allocated to ad 114 to maximize verified first published working projects under scope 617 in the Northeast region. Starter projects and final results diverge because ad 114 focuses on building a working version from the example brief, yielding 144 outcomes versus 96 for ad 113.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_114\",\n      \"element\": \"copy\",\n      \"reference\": \"Start with the example brief and build a working version in Lovable. Check the starter workflow before you publish.\",\n      \"proposed_change\": \"Keep copy focused on the example brief and starter workflow check.\",\n      \"reason\": \"Yields a lower cost per outcome of $4.79 and meets the secondary limit.\",\n      \"source_id\": \"ad_114\"\n    }\n  ]\n}"
+}

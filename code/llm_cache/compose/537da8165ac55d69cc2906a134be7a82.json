@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_10",
+ "key": "537da8165ac55d69cc2906a134be7a82",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 2351,
+  "output_tokens": 552,
+  "thinking_tokens": 0,
+  "latency_s": 1.84,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad_41 is committed for California and Texas under scope caps and budget limits to minimize the cost per outcome. Both bookings meet the secondary limit of under 8 percent. No pending evidence or new bookings can be made today since only evidence available by the cutoff counts.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_texas_ad41_ad43\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"placement\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"finding\": \"In Texas, ad_41 moved to 4.92 cost per outcome with 13 outcomes and a 7.14 percent secondary rate, meeting the limit. Ad_43 moved to 3.65 cost per outcome with 17 outcomes and a 19.05 percent secondary rate, failing the limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\",\n        \"Switch teams, not group chats. Keep your crew and the conversations going on Galaxy Z Fold8. The all-new Galaxy Z Fold8 It’s time to switch\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"decision_rule\": \"Select the arm with the lowest cost per outcome provided its secondary rate stays at or below 8 percent after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\",\n      \"proposed_change\": \"Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\",\n      \"reason\": \"Ad_41 meets the secondary return rate limit across markets.\",\n      \"source_id\": \"ad_41\"\n    }\n  ]\n}"
+}

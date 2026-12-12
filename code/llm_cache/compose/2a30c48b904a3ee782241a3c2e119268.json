@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_342",
+ "key": "2a30c48b904a3ee782241a3c2e119268",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1591,
+  "output_tokens": 560,
+  "thinking_tokens": 0,
+  "latency_s": 4.36,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $135 to ad_101 in scope_860 to maximize fulfilled paid featured-drink orders. This selection prioritizes the lowest cost per outcome while maintaining the secondary metric below the 8% limit. Future spend will target the most efficient qualified delivery based on these performance metrics.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"scope_860_performance\",\n      \"varied\": [\n        \"ad_101\",\n        \"ad_102\"\n      ],\n      \"held_fixed\": [\n        \"region: Los Angeles\",\n        \"scope: scope_860\",\n        \"spend_usd: 1006.48\"\n      ],\n      \"finding\": \"Ad_101 achieved a cost per outcome of 6.62 compared to 20.97 for ad_102. Both arms meet the secondary limit of 8%. Ad_101 is the more efficient choice for this scope.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_101\",\n        \"ad_102\"\n      ],\n      \"varied\": [\n        \"ad_variant_id\"\n      ],\n      \"held_fixed\": [\n        \"region: Los Angeles\",\n        \"scope: scope_860\",\n        \"copy: Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\",\n        \"spend_usd: 1006.48\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome wins, provided the paid_pickup_cancellation_rate remains below 8%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"element\": \"copy\",\n      \"reference\": \"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\",\n      \"proposed_change\": \"Maintain current copy as it is associated with the most efficient outcome delivery in scope_860.\",\n      \"reason\": \"Ad_101 delivered the lowest cost per outcome of 6.62 in the selected scope.\",\n      \"source_id\": \"ad_101\"\n    }\n  ]\n}"
+}

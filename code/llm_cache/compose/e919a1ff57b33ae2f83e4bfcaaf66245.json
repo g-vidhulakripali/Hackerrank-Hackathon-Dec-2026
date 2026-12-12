@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_68",
+ "key": "e919a1ff57b33ae2f83e4bfcaaf66245",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1420,
+  "output_tokens": 562,
+  "thinking_tokens": 0,
+  "latency_s": 2.17,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad 92 is funded with $125 under the scope cap because it achieved a lower cost per outcome of $4.54 compared to ad 93 at $6.19. Both ads meet the secondary limit of <=10 percent for eligible Air Monarch IV return rate, with ad 92 at 6.25 percent and ad 93 at 7.35 percent. New Balance cannot be used to set an engagement target because peer data does not establish an outcome baseline for our objective.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comparison_1\",\n      \"varied\": [\n        \"ad copy\",\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend\"\n      ],\n      \"finding\": \"Ad 92 achieved a lower cost per outcome of $4.54 and a lower secondary rate of 6.25 percent compared to ad 93 at $6.19 and 7.35 percent, and both met the secondary limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\",\n        \"Get the gear not afraid to put in the work. Nike Air Monarch IV\"\n      ],\n      \"varied\": [\n        \"ad copy\",\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Choose the ad copy and CTA that yield the lower cost per outcome, provided the eligible Air Monarch IV return rate remains at or below 10 percent after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_95\",\n      \"element\": \"offer copy\",\n      \"reference\": \"Take up to 40% off select styles. Valid in participating stores now through December 28, 2026.\",\n      \"proposed_change\": \"Incorporate a discount promotion and expiration date into the Nike Air Monarch IV copy.\",\n      \"reason\": \"Peer ad 95 uses a clear promotional discount and deadline to drive engagement.\",\n      \"source_id\": \"ad_95\"\n    }\n  ]\n}"
+}

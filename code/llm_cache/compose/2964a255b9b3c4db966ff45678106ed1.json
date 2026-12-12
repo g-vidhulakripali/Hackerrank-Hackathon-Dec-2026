@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_217",
+ "key": "2964a255b9b3c4db966ff45678106ed1",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1308,
+  "output_tokens": 389,
+  "thinking_tokens": 0,
+  "latency_s": 1.96,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates 120 USD to ad_131 in scope_1172 for Texas. This fits the primary objective of minimizing cost per outcome because ad_131 achieved a lower cost per outcome of 7.18 USD compared to ad_132 at 9.23 USD. Both arms meet the secondary limit of 10 percent.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comparison_131_132\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"dates\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad_131 changed the cost per outcome to 7.18 USD and secondary rate to 8.33 percent. Ad_132 changed the cost per outcome to 9.23 USD and secondary rate to 7.69 percent. Both arms meet the secondary limit. A single element can be credited because copy was the only change.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"element\": \"copy\",\n      \"reference\": \"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\",\n      \"proposed_change\": \"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\",\n      \"reason\": \"Matches the winning ad copy for ad_131.\",\n      \"source_id\": \"ad_131\"\n    }\n  ]\n}"
+}

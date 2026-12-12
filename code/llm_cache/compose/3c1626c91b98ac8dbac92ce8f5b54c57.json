@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_372",
+ "key": "3c1626c91b98ac8dbac92ce8f5b54c57",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1275,
+  "output_tokens": 531,
+  "thinking_tokens": 0,
+  "latency_s": 1.65,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates 150.0 USD to ad_118 in California for scope_886, fitting the cost per outcome goal and keeping the secondary rate at 6 percent against a 10 percent limit. This ensures the most efficient qualified delivery for retained Soundgear Clips orders.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comparison_ad_117_ad_118\",\n      \"varied\": [\n        \"ad\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"ad_118 achieved 209 outcomes at 4.69 USD per outcome, while ad_117 achieved 66 outcomes at 14.84 USD per outcome. Both arms met the secondary limit. Ad_118 is credited for the improved efficiency.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current opening 00:00-00:03\",\n        \"opens with the 00:03-00:04 phone shot\"\n      ],\n      \"varied\": [\n        \"opening visual\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Switch to the arm with the lower cost_per_outcome, provided the secondary_rate_pct remains below 10 after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"element\": \"ad copy\",\n      \"reference\": \"Heading out for a walk or a workout? See how JBL Soundgear Clips sit on the ear in an everyday setting.\",\n      \"proposed_change\": \"Heading out for a walk or a workout? See how JBL Soundgear Clips sit on the ear in an everyday setting.\",\n      \"reason\": \"Ad_118 is the winning variant for retained Soundgear Clips orders.\",\n      \"source_id\": \"ad_118\"\n    }\n  ]\n}"
+}

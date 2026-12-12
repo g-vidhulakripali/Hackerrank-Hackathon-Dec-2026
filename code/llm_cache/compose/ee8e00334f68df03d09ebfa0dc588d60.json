@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_316",
+ "key": "ee8e00334f68df03d09ebfa0dc588d60",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1355,
+  "output_tokens": 540,
+  "thinking_tokens": 0,
+  "latency_s": 1.74,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $140 to ad_25 in Canada, as it achieves the most efficient cost per outcome at 2.57 while maintaining a failed guide delivery rate of 5%, well within the 8% limit. Ad_24 in scope_840 is excluded due to the lack of a spend cap, and ad_24 in scope_841 is less efficient than the selected option. This plan prioritizes cost-efficiency for unique guide downloads while ensuring delivery quality remains stable.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"efficiency_comparison\",\n      \"varied\": [\n        \"ad_24\",\n        \"ad_25\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad_25 in Canada achieved a cost per outcome of 2.57, outperforming ad_24 in scope_841 at 3.59. Both arms meet the secondary limit of 8% for failed guide delivery. A single element cannot be credited as both copy and region differ.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_24 copy in Canada\",\n        \"ad_25 copy in Canada\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: Canada\",\n        \"spend: 140\",\n        \"dates: 2026-02-21\",\n        \"CTA: Download\"\n      ],\n      \"decision_rule\": \"Select the ad copy with the lowest cost per outcome, provided the failed guide delivery rate remains below 8%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_25\",\n      \"element\": \"copy\",\n      \"reference\": \"Building APIs in financial services? Get the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes.\",\n      \"proposed_change\": \"Maintain current copy as it is performing within the secondary limit.\",\n      \"reason\": \"The current copy is associated with the most efficient cost per outcome in the eligible scope.\",\n      \"source_id\": \"ad_25\"\n    }\n  ]\n}"
+}

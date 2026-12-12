@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_188",
+ "key": "5df0ce28e6a34acc07e9d1798c8da7c7",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1357,
+  "output_tokens": 186,
+  "thinking_tokens": 0,
+  "latency_s": 0.97,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates 150 USD across Mumbai scope_1156, favoring ad_34 and ad_33. Both ads fit the primary cost_per_outcome goal and meet the secondary limit of 10 percent.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"element\": \"visual\",\n      \"reference\": \"still image\",\n      \"proposed_change\": \"Keep the woman wearing a black blazer and dark shirt looking down while holding a burgundy smartphone in a matching case.\",\n      \"reason\": \"Ad 34 meets the secondary limit and fits the product context.\",\n      \"source_id\": \"ad_34\"\n    }\n  ]\n}"
+}

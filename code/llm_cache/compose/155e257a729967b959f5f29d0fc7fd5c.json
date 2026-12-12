@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_25",
+ "key": "155e257a729967b959f5f29d0fc7fd5c",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 2780,
+  "output_tokens": 491,
+  "thinking_tokens": 0,
+  "latency_s": 1.86,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $65 to ad_113 in the West Coast region, as it is the only variant meeting the secondary limit of 94% for published workflow verification. Other variants in this scope either failed the secondary limit or have pending metrics that cannot influence today's decision. This allocation maximizes the objective of lowest cost per outcome while adhering to the scope cap.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"west_coast_performance\",\n      \"varied\": [\n        \"ad_113\",\n        \"ad_114\",\n        \"ad_115\",\n        \"ad_116\"\n      ],\n      \"held_fixed\": [\n        \"region: West Coast\",\n        \"scope: scope_94\"\n      ],\n      \"finding\": \"Ad_113 is the only variant meeting the 94% secondary limit. Ad_115 and ad_116 failed the limit, while ad_114 has pending secondary metrics.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current ad_114\",\n        \"varied ad_114\"\n      ],\n      \"varied\": [\n        \"ad_114 secondary metric verification\"\n      ],\n      \"held_fixed\": [\n        \"region: West Coast\",\n        \"scope: scope_94\",\n        \"spend: $57\"\n      ],\n      \"decision_rule\": \"Select the arm with the lowest cost per outcome provided the secondary metric is >= 94%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_113\",\n      \"element\": \"copy\",\n      \"reference\": \"Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.\",\n      \"proposed_change\": \"None\",\n      \"reason\": \"This copy is associated with the winning variant that meets the secondary limit.\",\n      \"source_id\": \"ad_113\"\n    }\n  ]\n}"
+}

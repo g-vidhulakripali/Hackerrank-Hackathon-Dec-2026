@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_610",
+ "key": "192cb3825f8b31e7a5136654af239acc",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1274,
+  "output_tokens": 576,
+  "thinking_tokens": 0,
+  "latency_s": 1.76,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad 124 is funded under the placement review for New York on scope_1369 with a budget of 155 USD. It meets the objective and secondary limit, ensuring paid, fulfilled orders for a featured Coastal Collection product after accounting for returns. The plan fits the goal, budget, and secondary limit of <=8 percent.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"case_610\",\n      \"varied\": [\n        \"ad_123\",\n        \"ad_124\"\n      ],\n      \"held_fixed\": [\n        \"New York\",\n        \"scope_1369\",\n        \"scope_cap 155.0\",\n        \"dates\",\n        \"spend_usd 518.72\"\n      ],\n      \"finding\": \"Ad 123 and ad 124 both achieved 112 outcomes at a cost per outcome of 4.63 USD and a spend of 518.72 USD. Ad 123 moved to a secondary rate of 5 percent, and ad 124 moved to a secondary rate of 4.84 percent. Both arms meet the secondary limit of <=8 percent.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current opening with collection message first\",\n        \"opens with actual sku availability before the collection message\"\n      ],\n      \"varied\": [\n        \"copy order\"\n      ],\n      \"held_fixed\": [\n        \"New York\",\n        \"scope_1369\",\n        \"scope_cap 155.0\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Switch on net_value and require the coastal_collection_return_rate to stay within <=8 percent after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"element\": \"copy\",\n      \"reference\": \"QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection\",\n      \"proposed_change\": \"Put actual sku availability before the collection message\",\n      \"reason\": \"Placement approval requires the shipped creative to use Coastal Collection open-ear earbuds still.\",\n      \"source_id\": \"ad_124\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_500",
+ "key": "22e76039650ab4a14c97bb5ed4162528",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1369,
+  "output_tokens": 553,
+  "thinking_tokens": 0,
+  "latency_s": 1.82,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The remaining $130 budget is allocated to support ad_139 and ad_140 based on the current $130 shared cap. Ad_139 receives $75 and ad_140 receives $55 to maximize outcomes while maintaining the workflow verification failure rate below the 12% limit. This plan prioritizes the lower cost-per-outcome variant while ensuring both meet secondary performance requirements.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"CTA\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad_139 achieved 19.18 outcomes per $100 compared to 14.39 for ad_140. Both arms meet the secondary limit of 12% with rates of 9.15% and 8.93% respectively. No single element can be credited as both copy and region differ.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_140 original copy\",\n        \"ad_140 with ad_139 copy\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"CTA\",\n        \"spend_usd\",\n        \"dates\"\n      ],\n      \"decision_rule\": \"The arm with the lower cost_per_outcome wins, provided the workflow_verification_failure_rate remains below 12%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_140\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Install the GitHub Copilot app, open the assigned workflow in your practice organization, and verify its output.\",\n      \"proposed_change\": \"Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\",\n      \"reason\": \"To test if the specific instruction to 'check the result' improves verification rates compared to the current 'verify its output' instruction.\",\n      \"source_id\": \"ad_139\"\n    }\n  ]\n}"
+}

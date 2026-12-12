@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_291",
+ "key": "7c8bc70a12efb9059c575bc2daf0fbfa",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1419,
+  "output_tokens": 354,
+  "thinking_tokens": 0,
+  "latency_s": 1.8,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan reserves ad_127 for the Northeast region as it delivers higher historical outcomes per dollar compared to ad_128. Both versions meet the secondary limit for the featured bar substitution rate. This allocation maximizes the projected qualifying outcomes within the $160 budget.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"case_291_comparison\",\n      \"varied\": [\n        \"ad_127\",\n        \"ad_128\"\n      ],\n      \"held_fixed\": [\n        \"Northeast region\",\n        \"scope_475\",\n        \"budget $160\"\n      ],\n      \"finding\": \"ad_127 achieved 29.07 outcomes per $100 while ad_128 achieved 22.84. Both arms meet the secondary limit of 10% with rates of 7.69% and 7.46% respectively.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"element\": \"copy\",\n      \"reference\": \"Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order.\",\n      \"proposed_change\": \"Maintain current copy to support the primary objective.\",\n      \"reason\": \"ad_127 is the winning variant based on historical outcomes per dollar.\",\n      \"source_id\": \"ad_127\"\n    }\n  ]\n}"
+}

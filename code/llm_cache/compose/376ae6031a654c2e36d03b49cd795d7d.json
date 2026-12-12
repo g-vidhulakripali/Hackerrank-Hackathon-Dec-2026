@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_216",
+ "key": "376ae6031a654c2e36d03b49cd795d7d",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1717,
+  "output_tokens": 675,
+  "thinking_tokens": 0,
+  "latency_s": 2.1,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The team funds ad_195 in California under scope_1169 with $160, matching the objective to minimize cost per outcome while keeping the eligible fold8 return rate within the 10 percent limit. Ad_195 achieves 93 outcomes at $8.34 per outcome with a 6.56 percent return rate. Only evidence available by the cutoff counts, so pending results cannot change today's booking.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_216\",\n      \"varied\": [\n        \"Use the ad catalog and the delivery playback window to verify the treatment\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"finding\": \"arm_01 (ad_194): $775.44 spend, 69 qualifying outcomes, $11.24 per outcome; 7.46% eligible fold8 return rate (40 of 536), meets the <= 10% limit. arm_02 (ad_195): $775.44 spend, 93 qualifying outcomes, $8.34 per outcome; 6.56% eligible fold8 return rate (28 of 427), meets the <= 10% limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current opening 00:00-00:02\",\n        \"opens with the window 00:04-00:05 phone shot\"\n      ],\n      \"varied\": [\n        \"video segment opening window\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Choose the arm with the lower cost per outcome, provided its eligible fold8 return rate remains <= 10% after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_195\",\n      \"element\": \"visual description\",\n      \"reference\": \"A woman looks intently at a man who is speaking and gesturing while sitting on a blue couch next to another woman holding a smartphone.\",\n      \"proposed_change\": \"Maintain the visual during the 00:04-00:05 window\",\n      \"reason\": \"Ad_195 achieves a lower cost per outcome of $8.34 compared to ad_194 at $11.24.\",\n      \"source_id\": \"video-segment_524\"\n    }\n  ]\n}"
+}

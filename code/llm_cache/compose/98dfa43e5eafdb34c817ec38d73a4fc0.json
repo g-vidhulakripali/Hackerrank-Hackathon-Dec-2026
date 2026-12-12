@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_165",
+ "key": "98dfa43e5eafdb34c817ec38d73a4fc0",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1385,
+  "output_tokens": 498,
+  "thinking_tokens": 0,
+  "latency_s": 2.28,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget for next week is $125, allocated as $72 to ad_135 and $53 to ad_136. This plan prioritizes the lower cost per outcome of ad_135 while maintaining both variants within the 12% secondary limit for first exercise test failure rates. The allocation is constrained by the current $125 shared cap.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_135_136\",\n      \"varied\": [\n        \"ad_copy\",\n        \"cta\",\n        \"region\"\n      ],\n      \"held_fixed\": [\n        \"spend_usd\"\n      ],\n      \"finding\": \"ad_135 achieved 21.91 outcomes per $100 compared to 13.7 for ad_136. Both arms meet the secondary limit of 12%.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_136_original\",\n        \"ad_136_with_passing_test_result\"\n      ],\n      \"varied\": [\n        \"creative_sequence\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend_per_arm\"\n      ],\n      \"decision_rule\": \"The variant with the lower cost per outcome wins, provided the first exercise test failure rate remains below 12%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"element\": \"creative_sequence\",\n      \"reference\": \"Check that the assigned change passes the exercise tests before submitting your first review.\",\n      \"proposed_change\": \"Insert a visual of a passing test result before the demo preview.\",\n      \"reason\": \"To determine if showing a passing test result improves the conversion rate for first submitted reviews.\",\n      \"source_id\": \"ad_136\"\n    }\n  ]\n}"
+}

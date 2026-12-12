@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_453",
+ "key": "5ce160f4c6d2c84d7b275c18eb5352a5",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1164,
+  "output_tokens": 529,
+  "thinking_tokens": 0,
+  "latency_s": 3.29,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates the next $130 to ad_98 because it is the only variant that meets the 10% secondary limit for the seven-day uninstall rate. Ad_97 is excluded from further spend as its 11% uninstall rate exceeds the client's threshold. This decision prioritizes compliance with the secondary metric while optimizing for fulfilled first app orders.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_97_vs_ad_98\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\",\n        \"cta\"\n      ],\n      \"finding\": \"Ad_97 achieved a lower cost per outcome of 3.89 compared to 5.10 for ad_98, but failed the secondary limit with an 11% uninstall rate. Ad_98 met the secondary limit with an 8% uninstall rate.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_98\",\n        \"ad_99\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"cta\",\n        \"spend_usd\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome wins, provided the seven-day uninstall rate remains at or below 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Shopping PUMA on your phone? Open the app to browse what’s available and place your first app order.\",\n      \"proposed_change\": \"Test variations of the copy that emphasize the 'early-access' benefit found in ad_97 while maintaining the 8% uninstall rate of ad_98.\",\n      \"reason\": \"Ad_98 is the only compliant creative, but its cost per outcome is higher than ad_97. Improving the copy may lower the cost per outcome.\",\n      \"source_id\": \"ad_98\"\n    }\n  ]\n}"
+}

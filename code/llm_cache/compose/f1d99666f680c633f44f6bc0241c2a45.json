@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_106",
+ "key": "f1d99666f680c633f44f6bc0241c2a45",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1436,
+  "output_tokens": 577,
+  "thinking_tokens": 0,
+  "latency_s": 2.43,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates 150.0 USD to ad_117 in California under scope_1118 because it achieved a lower cost per outcome than ad_118. Both arms meet the secondary limit of less than or equal to 10 percent. The budget stays within the scope cap of 150.0 USD.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comparison_1\",\n      \"varied\": [\n        \"ad copy\"\n      ],\n      \"held_fixed\": [\n        \"region California\",\n        \"CTA Shop now\",\n        \"spend 1003.99 USD\",\n        \"scope scope_1118\"\n      ],\n      \"finding\": \"Ad_117 changed copy from ad_118. Cost per outcome moved from 7.02 to 5.15. Outcomes moved from 143 to 195. Both arms meet the secondary limit. A single element can be credited because copy was the only change.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\",\n        \"Heading out for a walk or a workout? See how JBL Soundgear Clips sit on the ear in an everyday setting.\"\n      ],\n      \"varied\": [\n        \"ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience California\",\n        \"region California\",\n        \"CTA Shop now\",\n        \"offer none\",\n        \"placement feed\",\n        \"dates through 2026-07-18\",\n        \"spend per arm 1003.99 USD\"\n      ],\n      \"decision_rule\": \"Select the arm with the lower cost per outcome, requiring the secondary rate to stay below 10 percent after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_122\",\n      \"element\": \"copy\",\n      \"reference\": \"The world's clearest open-ear clip-on earbuds for calls, Mrwhosetheboss Tested.\",\n      \"proposed_change\": \"Incorporate a third-party review mention such as Mrwhosetheboss Tested into the opening copy line.\",\n      \"reason\": \"Peer creative uses creator validation to drive engagement.\",\n      \"source_id\": \"ad_122\"\n    }\n  ]\n}"
+}

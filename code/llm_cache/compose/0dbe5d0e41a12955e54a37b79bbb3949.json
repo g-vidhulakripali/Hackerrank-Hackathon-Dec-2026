@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_592",
+ "key": "0dbe5d0e41a12955e54a37b79bbb3949",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1581,
+  "output_tokens": 553,
+  "thinking_tokens": 0,
+  "latency_s": 2.47,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan funds ad_75 in Greater London and ad_76 in West Midlands up to their respective caps to optimize cost per outcome. This allocation fits the $204 budget and respects the 18% secondary limit for dealer no-show rates. The remaining $57 balance supports a new test in Greater London, though the estimated result date of 2026-05-06 falls after the 2026-04-26 deadline.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: Greater London\",\n        \"scope: scope_315\",\n        \"spend_usd: 104\"\n      ],\n      \"finding\": \"ad_75 achieved a 16% no-show rate, meeting the 18% limit, while ad_76 failed at 20.69%. ad_75 is the superior performer for the secondary metric.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_75\",\n        \"ad_76\"\n      ],\n      \"varied\": [\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"region: Greater London\",\n        \"scope: scope_315\",\n        \"dates: 2026-04-27 to 2026-05-06\",\n        \"spend_usd: 28 per arm\"\n      ],\n      \"decision_rule\": \"Switch to the arm with the lower cost per outcome, provided the dealer no-show rate remains <= 18%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"element\": \"cta\",\n      \"reference\": \"Book Now\",\n      \"proposed_change\": \"Update CTA to 'Book Now' in ad_75 to test if a more direct booking cue improves outcomes while maintaining the secondary limit.\",\n      \"reason\": \"ad_76 has a higher cost per outcome efficiency but failed the secondary limit; testing the CTA in isolation helps determine if the booking cue drives the performance gap.\",\n      \"source_id\": \"ad_76\"\n    }\n  ]\n}"
+}

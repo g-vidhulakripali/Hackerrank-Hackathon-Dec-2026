@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_44",
+ "key": "4d5806d4065190662295b65d785071f2",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1270,
+  "output_tokens": 534,
+  "thinking_tokens": 0,
+  "latency_s": 1.76,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Allocate the $125 budget to maximize net value by funding ad_50, which yields 25.8 outcomes per $100 compared to ad_51's 20.64. Both ads meet the secondary limit of under 8 percent late_gift_delivery_rate. Ad_50 leads with a lower cost per outcome and higher efficiency.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_50_vs_ad_51\",\n      \"varied\": [\n        \"ad_copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"finding\": \"ad_50 achieved 200 outcomes at 3.88 cost per outcome and a 4.29 percent late_gift_delivery_rate, while ad_51 achieved 160 outcomes at 4.84 cost per outcome and a 4.84 percent rate. Both meet the secondary limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_50\",\n        \"ad_51\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"dates\",\n        \"spend\",\n        \"cta\",\n        \"offer\",\n        \"placement\"\n      ],\n      \"decision_rule\": \"Select the arm that maximizes outcomes while keeping the late_gift_delivery_rate below 8 percent.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.\",\n      \"proposed_change\": \"Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.\",\n      \"reason\": \"Ad_50 is the winning arm for delivering higher net value and lower cost per outcome.\",\n      \"source_id\": \"ad_50\"\n    }\n  ]\n}"
+}

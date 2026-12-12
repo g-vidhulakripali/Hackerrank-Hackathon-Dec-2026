@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_443",
+ "key": "9eea4966aa83f446be238e1a46f7cf29",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1173,
+  "output_tokens": 403,
+  "thinking_tokens": 0,
+  "latency_s": 1.92,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates 140 USD to ad_63 in scope_923, which meets the cost per outcome objective and stays within the 5 percent secondary limit with a rate of 2.54 percent. Ad_63 achieves 23.42 outcomes per 100 USD with a limit cushion of 2.46 percentage points. The allocation respects the scope cap of 140 USD.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_63_64\",\n      \"varied\": [\n        \"ad\",\n        \"region\",\n        \"scope\"\n      ],\n      \"held_fixed\": [\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad_63 delivered 231 outcomes at 4.27 USD per outcome and a secondary rate of 2.54 percent, meeting the limit. Ad_64 delivered 165 outcomes at 5.98 USD per outcome and a secondary rate of 1.92 percent, meeting the limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"element\": \"copy\",\n      \"reference\": \"Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\",\n      \"proposed_change\": \"Keep copy as Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\",\n      \"reason\": \"Ad_63 delivers a lower cost per outcome of 4.27 USD compared to ad_64.\",\n      \"source_id\": \"ad_63\"\n    }\n  ]\n}"
+}

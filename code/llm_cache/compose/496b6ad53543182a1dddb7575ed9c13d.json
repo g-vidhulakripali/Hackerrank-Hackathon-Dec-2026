@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_347",
+ "key": "496b6ad53543182a1dddb7575ed9c13d",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1462,
+  "output_tokens": 538,
+  "thinking_tokens": 0,
+  "latency_s": 2.38,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $155 to ad_155 in California to maximize qualifying outcomes. This decision is based on ad_155 achieving a lower cost per outcome of $3.17 compared to $7.21 for ad_37, while maintaining an invalid estimate rate of 6.8%, well within the 8% limit. The plan prioritizes the most efficient creative variant identified in the completed comparison.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_347\",\n      \"varied\": [\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"The CTA change from 'Check trade-in value' to 'Learn More' improved outcomes from 66 to 150 and reduced cost per outcome from $7.21 to $3.17. Both arms met the 8% invalid estimate rate limit. The improvement is credited to the CTA change as it was the only varied element.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_155\",\n        \"ad_37\"\n      ],\n      \"varied\": [\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"decision_rule\": \"Select the arm with the lowest cost per outcome, provided the invalid estimate rate remains below 8%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_155\",\n      \"element\": \"CTA\",\n      \"reference\": \"Learn More\",\n      \"proposed_change\": \"Retain 'Learn More' as the primary CTA.\",\n      \"reason\": \"The 'Learn More' CTA resulted in 150 outcomes compared to 66 with 'Check trade-in value', significantly lowering the cost per outcome.\",\n      \"source_id\": \"ad_155\"\n    }\n  ]\n}"
+}

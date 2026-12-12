@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_305",
+ "key": "40ff364162f66985485020e87ca1a8ce",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1623,
+  "output_tokens": 632,
+  "thinking_tokens": 0,
+  "latency_s": 2.06,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad_213 is funded with $120.00 for the New York City placement under scope_1229 because it achieves a lower cost per outcome of $14.07 compared to ad_212's $19.15. Both arms meet the secondary limit of <= 12% for the kit eligibility rejection rate. This fits the objective of optimizing for cost per outcome while respecting the secondary limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_305\",\n      \"varied\": [\n        \"Use the served ad catalog and export to verify the treatment\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"finding\": \"arm_01 (ad_213): $689.43 spend, 49 qualifying outcomes, $14.07 per outcome; 8.82% kit eligibility rejection rate (42 of 476), meets the <= 12% limit. arm_02 (ad_212): $689.43 spend, 36 qualifying outcomes, $19.15 per outcome; 9.8% kit eligibility rejection rate (35 of 357), meets the <= 12% limit.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current opening with power drill\",\n        \"opens with alternate visual detail\"\n      ],\n      \"varied\": [\n        \"Use the served ad catalog and export to verify the treatment\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Choose the arm with the lowest cost per outcome, provided its kit eligibility rejection rate remains <= 12% after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_213\",\n      \"element\": \"visual detail\",\n      \"reference\": \"A woman stands with her arms crossed holding a power drill, while a young child plays with wooden blocks on the floor in front of a white dresser.\",\n      \"proposed_change\": \"Anchoring furniture keeps homes safer\",\n      \"reason\": \"The safety artwork and trafficking note support going live with the winning ad_213 creative.\",\n      \"source_id\": \"ad_213\"\n    }\n  ]\n}"
+}

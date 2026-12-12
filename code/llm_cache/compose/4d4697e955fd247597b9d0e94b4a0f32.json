@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_13",
+ "key": "4d4697e955fd247597b9d0e94b4a0f32",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1809,
+  "output_tokens": 502,
+  "thinking_tokens": 0,
+  "latency_s": 1.6,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The Northeast candidates are blocked because they fail the secondary limit. The West Coast candidates and one Northeast candidate (ad_56) are blocked because their secondary metric is pending. The pending Northeast candidate ad_56 cannot clear today because its secondary metric is expected on 2026-01-20, which is after the as-of date but before the deadline, and $0 can be committed today because all candidates are currently blocked.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_northeast\",\n      \"varied\": [\n        \"ad_54\",\n        \"ad_55\",\n        \"ad_57\"\n      ],\n      \"held_fixed\": [\n        \"Northeast\",\n        \"scope_105\"\n      ],\n      \"finding\": \"Ad_54, ad_55, and ad_57 are blocked because they fail the secondary limit of <=15%.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_56\"\n      ],\n      \"varied\": [\n        \"ad_56 secondary metric\"\n      ],\n      \"held_fixed\": [\n        \"Northeast\",\n        \"scope_105\",\n        \"ad_56 copy and spend\"\n      ],\n      \"decision_rule\": \"If the secondary metric for ad_56 settles at or below 15% by 2026-01-20, then approve the candidate.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_56\",\n      \"element\": \"copy\",\n      \"reference\": \"Bring clearer ownership to connected AI spend. Ramp Token Spend Management helps teams investigate cost by team, project or key where available.\",\n      \"proposed_change\": \"Bring clearer ownership to connected AI spend. Ramp Token Spend Management helps teams investigate cost by team, project or key where available.\",\n      \"reason\": \"Ad_56 is the pending Northeast candidate that the buyer could revisit once its secondary metric arrives.\",\n      \"source_id\": \"ad_56\"\n    }\n  ]\n}"
+}

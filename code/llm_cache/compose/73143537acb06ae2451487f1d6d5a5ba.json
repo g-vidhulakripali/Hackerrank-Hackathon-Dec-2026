@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_510",
+ "key": "73143537acb06ae2451487f1d6d5a5ba",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1260,
+  "output_tokens": 547,
+  "thinking_tokens": 0,
+  "latency_s": 1.74,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad 132 receives the next $120 because Ad 131 fails the secondary limit in Texas. Ad 132 meets the secondary limit of 10% with a rate of 8%, while Ad 131 reaches 11%.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_131_132_texas\",\n      \"varied\": [\n        \"ad_copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"audience or region\",\n        \"dates\",\n        \"spend per arm\",\n        \"placement\",\n        \"offer\"\n      ],\n      \"finding\": \"Ad 131 changed copy and CTA, moving cost_per_outcome from 6.05 to 4.54 and secondary rate from 8% to 11%. Ad 132 meets the secondary limit while Ad 131 fails. A single element cannot be credited because multiple elements changed.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\",\n        \"3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"audience or region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Choose the arm with the lower cost_per_outcome as long as the first_sandbox_publish_failure_rate stays at or below 10% after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\",\n      \"proposed_change\": \"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\",\n      \"reason\": \"Lower cost per outcome but fails secondary limit.\",\n      \"source_id\": \"ad_131\"\n    }\n  ]\n}"
+}

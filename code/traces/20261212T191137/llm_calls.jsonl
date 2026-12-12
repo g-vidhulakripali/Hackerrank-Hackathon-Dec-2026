@@ -1,0 +1,1 @@
+{"case_id": "case_03", "task": "compose", "key": "298934826ee8e4a7fdc7e64c826096d4", "provider": "gemini", "model": "gemini-3.5-flash-lite", "model_ref": "gemini:flash-lite-3.5", "model_version": "gemini-3.5-flash-lite", "input_tokens": 2634, "output_tokens": 431, "thinking_tokens": 0, "latency_s": 1.79, "fallbacks": [], "cache_hit": false, "attempt": 1}

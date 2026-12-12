@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_348",
+ "key": "c8497e7d5b36e80323df923fe96fe806",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1141,
+  "output_tokens": 325,
+  "thinking_tokens": 0,
+  "latency_s": 1.43,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates the remaining $150 to ad_33. This variant is selected because it achieves a lower cost per outcome of 6.16 compared to 10.43 for ad_34. Both variants meet the secondary limit of 10% for the eligible case return rate.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ad_33_vs_ad_34\",\n      \"varied\": [\n        \"ad_variant\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"copy\"\n      ],\n      \"finding\": \"ad_33 achieved 22 outcomes at a cost of 6.16 per outcome, while ad_34 achieved 13 outcomes at 10.43 per outcome. Both arms meet the secondary limit of 10%.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"element\": \"copy\",\n      \"reference\": \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\",\n      \"proposed_change\": \"None\",\n      \"reason\": \"This variant is the current top performer for cost per outcome.\",\n      \"source_id\": \"ad_33\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_80",
+ "key": "23aa6d55f82ebead714f5664e7f4c3e5",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1480,
+  "output_tokens": 424,
+  "thinking_tokens": 0,
+  "latency_s": 1.41,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad 178 is funded for the plan with $140 USD under scope_221 in US Eastern, fitting the objective of minimizing cost per outcome. It achieved 84 outcomes at $4.4 per outcome while meeting the secondary limit of <= 2%.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_80\",\n      \"varied\": [\n        \"The CTA changed from “Sign Up” to “Learn More”\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"arm_01 (ad_107): $369.9 spend, 42 qualifying outcomes, $8.81 per outcome; 0.99% live mode misrouting rate (3 of 303), meets the <= 2% limit. arm_02 (ad_178): $369.9 spend, 84 qualifying outcomes, $4.4 per outcome; 0.95% live mode misrouting rate (3 of 315), meets the <= 2% limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_178\",\n      \"element\": \"cta\",\n      \"reference\": \"Learn More\",\n      \"proposed_change\": \"Learn More\",\n      \"reason\": \"The CTA change from “Sign Up” to “Learn More” contributed to the improvement in first completed assigned test-mode checkouts.\",\n      \"source_id\": \"ad_178\"\n    }\n  ]\n}"
+}

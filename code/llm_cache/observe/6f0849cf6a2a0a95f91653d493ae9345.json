@@ -1,0 +1,20 @@
+{
+ "task": "observe",
+ "case_id": "case_09",
+ "key": "6f0849cf6a2a0a95f91653d493ae9345",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1140,
+  "output_tokens": 82,
+  "thinking_tokens": 0,
+  "latency_s": 1.77,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"on_screen_text\": [],\n  \"visual_description\": \"An image showing two white smartphones side by side against a plain white background, with one showing the back featuring three camera lenses and an Apple logo, and the other showing the front screen with a dynamic island and a geometric background pattern.\",\n  \"product_or_action_shown\": \"Smartphones\"\n}"
+}

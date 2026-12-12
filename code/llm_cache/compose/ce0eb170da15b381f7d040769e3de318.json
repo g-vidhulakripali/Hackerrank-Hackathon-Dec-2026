@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_11",
+ "key": "ce0eb170da15b381f7d040769e3de318",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 2982,
+  "output_tokens": 288,
+  "thinking_tokens": 0,
+  "latency_s": 1.4,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget allocates 200 USD across Northeast and West Coast placements, funding ad_47 in scope_17 and ad_48 in scope_96 based on confirmed cost evidence and delivery-success compliance. Ad_47 is the volume leader in the Northeast with 15 confirmed downloads and meets the 92 percent secondary limit with a limit cushion of 1.75 percentage points. Unallocated spend of 56 USD remains because candidate ad_46 has a pending secondary metric expected on 2026-08-08, which cannot change today's booking.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"element\": \"copy\",\n      \"reference\": \"Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.\",\n      \"proposed_change\": \"Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.\",\n      \"reason\": \"Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.\",\n      \"source_id\": \"ad_47\"\n    }\n  ]\n}"
+}

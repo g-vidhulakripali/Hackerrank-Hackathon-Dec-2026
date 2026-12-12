@@ -1,0 +1,20 @@
+{
+ "task": "observe",
+ "case_id": "case_127",
+ "key": "6ef39e78c50e9b06683f72ea9dea970c",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 3334,
+  "output_tokens": 171,
+  "thinking_tokens": 0,
+  "latency_s": 1.84,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"on_screen_text\": [\n    \"AT&T\",\n    \"Learn how to get\",\n    \"AT&T unlimited\",\n    \"starting at\",\n    \"$25 mo per line\",\n    \"for 4 lines\",\n    \"AT&T may temporarily slow data speeds if the network is busy. Taxes & fees extra.\",\n    \"Terms & rest's apply.\"\n  ],\n  \"visual_description\": \"Against a bright blue background, several hands reach into the center of the frame, each holding a smartphone with a unique, colorful case. The text above the phones promotes an AT&T unlimited plan starting at $25 per line for 4 lines.\",\n  \"product_or_action_shown\": \"AT&T unlimited plan\"\n}"
+}

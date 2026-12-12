@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_12",
+ "key": "20846153fa65b343192effd55590518e",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 2899,
+  "output_tokens": 231,
+  "thinking_tokens": 0,
+  "latency_s": 1.08,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad 53 is funded for Midwest scope_101 and Northeast scope_46 to maximize net value while respecting the playset return rate limit under 13 percent. Ad 52 cannot change today's booking because its secondary metric is pending and arrives after the cutoff. The buyer should reserve Midwest scope_101 first and Northeast scope_46 second.\",\n  \"analyzed\": [],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_53\",\n      \"element\": \"copy\",\n      \"reference\": \"Welcome to imaginative learning! 🏠 The Red Roof Country Home playset inspires creative storytelling, nurturing social skills & emotional intelligence.\",\n      \"proposed_change\": \"Welcome to imaginative learning! 🏠 The Red Roof Country Home playset inspires creative storytelling, nurturing social skills & emotional intelligence.\",\n      \"reason\": \"Top performing bookable winner copy.\",\n      \"source_id\": \"ad_53\"\n    }\n  ]\n}"
+}

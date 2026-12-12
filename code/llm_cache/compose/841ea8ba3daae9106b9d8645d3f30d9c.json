@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_149",
+ "key": "841ea8ba3daae9106b9d8645d3f30d9c",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1199,
+  "output_tokens": 388,
+  "thinking_tokens": 0,
+  "latency_s": 1.62,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates the remaining $120 to ad_131, which achieved a lower cost per outcome of 5.82 compared to 11.05 for ad_132. Both ads meet the secondary limit of 10% for first_sandbox_publish_failure_rate, but ad_131 is the only option that meets the requirement of 8 confirmed outcomes while maintaining superior efficiency. This plan is finalized before the August 28 deadline.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region: Texas\",\n        \"scope: scope_393\",\n        \"spend_usd: 110.51\"\n      ],\n      \"finding\": \"ad_131 achieved 19 outcomes at 5.82 cost per outcome, while ad_132 achieved 10 outcomes at 11.05 cost per outcome. Both arms meet the secondary limit of 10%.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"element\": \"copy\",\n      \"reference\": \"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\",\n      \"proposed_change\": \"Maintain current copy as it is driving the primary objective efficiently.\",\n      \"reason\": \"This variant is the top performer for cost per outcome.\",\n      \"source_id\": \"ad_131\"\n    }\n  ]\n}"
+}

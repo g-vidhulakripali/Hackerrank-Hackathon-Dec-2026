@@ -1,0 +1,20 @@
+{
+ "task": "observe",
+ "case_id": "case_131",
+ "key": "29401eaac7463720a4ca888126714335",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1151,
+  "output_tokens": 166,
+  "thinking_tokens": 0,
+  "latency_s": 2.87,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"on_screen_text\": [\n    \"New\",\n    \"The most accurate heart rate sensing in a wearable.\",\n    \"WATCH SERIES 12\",\n    \"Apple Watch Series 12 requires iPhone 11 or later with iOS 27 or later Apple-conducted study of heart rate accuracy, July-Aug. 2026, using wearables commercially available as of June 2026. Visit http://apple.com/HRAccuracy\"\n  ],\n  \"visual_description\": \"An advertisement for Apple Watch Series 12 featuring two brown smartwatches floating against a white background, displaying heart rate data on the screen.\",\n  \"product_or_action_shown\": \"Apple Watch Series 12\"\n}"
+}

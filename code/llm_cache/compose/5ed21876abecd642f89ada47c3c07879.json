@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_606",
+ "key": "5ed21876abecd642f89ada47c3c07879",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1345,
+  "output_tokens": 429,
+  "thinking_tokens": 0,
+  "latency_s": 1.52,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan allocates 125 USD to ad_50 in scope_1364 because it achieves a lower cost per outcome of 7.34 and meets the secondary limit. Ad_50 yields 13.63 outcomes per 100 USD with a late gift delivery rate of 4.44 percent, staying well below the 8 percent limit. The past report does not provide a usable benchmark under current scope conditions.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_ad_50_ad_51\",\n      \"varied\": [\n        \"ad_50\",\n        \"ad_51\"\n      ],\n      \"held_fixed\": [\n        \"Northeast\",\n        \"scope_1364\",\n        \"spend_usd 1320.5\"\n      ],\n      \"finding\": \"Ad_50 achieved 180 outcomes at 7.34 USD per outcome with a 4.44 percent late gift delivery rate. Ad_51 achieved 140 outcomes at 9.43 USD per outcome with a 6.52 percent late gift delivery rate. Both arms meet the secondary limit under 8 percent.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"element\": \"copy\",\n      \"reference\": \"Shopping for a Calico Critters fan? Take a closer role at the Cozy Cottage playset and check delivery before you order.\",\n      \"proposed_change\": \"Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.\",\n      \"reason\": \"Fix typo in copy to ensure clear communication.\",\n      \"source_id\": \"ad_50\"\n    }\n  ]\n}"
+}

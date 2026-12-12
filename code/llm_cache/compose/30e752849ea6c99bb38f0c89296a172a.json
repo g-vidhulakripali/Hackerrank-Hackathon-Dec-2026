@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_438",
+ "key": "30e752849ea6c99bb38f0c89296a172a",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1465,
+  "output_tokens": 442,
+  "thinking_tokens": 0,
+  "latency_s": 1.84,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad_163 is funded with $135 under the scope cap to maximize outcomes while meeting the cost per outcome goal and secondary limit. The comparison shows ad_163 achieved 156 outcomes at $3.83 each with a 10.81% failure rate, outperforming ad_58. Both arms meet the <= 12% secondary limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_438\",\n      \"varied\": [\n        \"The CTA changed from “Schedule a test post” to “Learn More”\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"arm_01 (ad_58): $597.9 spend, 72 qualifying outcomes, $8.3 per outcome; 11.24% two channel publication failure rate (60 of 534), meets the <= 12% limit. arm_02 (ad_163): $597.9 spend, 156 qualifying outcomes, $3.83 per outcome; 10.81% two channel publication failure rate (72 of 666), meets the <= 12% limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_163\",\n      \"element\": \"cta\",\n      \"reference\": \"Learn More\",\n      \"proposed_change\": \"Learn More\",\n      \"reason\": \"Ad_163 improves outcomes and lowers cost per outcome.\",\n      \"source_id\": \"ad_163\"\n    }\n  ]\n}"
+}

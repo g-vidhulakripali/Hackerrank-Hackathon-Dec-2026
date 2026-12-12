@@ -1,0 +1,20 @@
+{
+ "task": "interpret",
+ "case_id": "case_122",
+ "key": "8ae6984f32db9cba4bf50ee7026b463a",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 307,
+  "output_tokens": 202,
+  "thinking_tokens": 0,
+  "latency_s": 0.86,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"asks\": [\n    \"Design a test for the next pickup flight comparing product crop sizes\",\n    \"Fund approved rollout placements in Los Angeles and Orange County\",\n    \"Assess a separate test slot in Los Angeles using remaining balance\"\n  ],\n  \"wants_creative\": true,\n  \"wants_test\": true,\n  \"wants_peer\": false,\n  \"wants_booking_order\": false,\n  \"stress_extra_failures\": null,\n  \"min_outcomes\": null,\n  \"unit_values\": {},\n  \"shared_caps\": [],\n  \"test_pricing\": {\n    \"per_arm_usd\": 27,\n    \"one_time_fee_usd\": null,\n    \"result_needed_by\": \"2026-07-24\"\n  },\n  \"named_ads\": []\n}"
+}

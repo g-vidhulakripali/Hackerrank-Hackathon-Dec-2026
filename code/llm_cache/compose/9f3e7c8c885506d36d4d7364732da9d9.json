@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_495",
+ "key": "9f3e7c8c885506d36d4d7364732da9d9",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1542,
+  "output_tokens": 515,
+  "thinking_tokens": 0,
+  "latency_s": 1.63,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The $120 budget is allocated with $70 to ad_131 and $50 to ad_132 to maximize verified sandbox publications. This plan respects the $120 shared cap and maintains the secondary failure rate below the 10% limit. Ad_131 is capped by its ad limit, while ad_132 is limited by the remaining budget.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"draft_creative_test\",\n      \"varied\": [\n        \"placement of draft-to-publish step\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"finding\": \"No comparison is currently available to isolate the draft-to-publish step versus high-level benefit, as existing variants differ in multiple creative elements.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current ad_132\",\n        \"ad_132 with draft-to-publish step first\"\n      ],\n      \"varied\": [\n        \"order of creative elements\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Select the arm with the lowest cost_per_outcome, provided the secondary failure rate remains below 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"element\": \"creative structure\",\n      \"reference\": \"3M+ views and no conversions? Smells a lot like bullspend.\",\n      \"proposed_change\": \"Move the draft-to-publish instructional step to appear before the high-level benefit statement.\",\n      \"reason\": \"To test if clarifying the sandbox process improves conversion outcomes compared to the current benefit-led approach.\",\n      \"source_id\": \"ad_132\"\n    }\n  ]\n}"
+}

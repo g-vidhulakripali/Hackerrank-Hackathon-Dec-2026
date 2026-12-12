@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_425",
+ "key": "00138026d5f3ec249cff2879e5e2654e",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1314,
+  "output_tokens": 538,
+  "thinking_tokens": 0,
+  "latency_s": 1.64,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget allocates $130 to ad_97 in Colorado under scope_1287 to optimize for cost per outcome while keeping the secondary rate below the 10 percent limit. Ad_97 achieves a lower cost per outcome than ad_98 in the same region and scope. Both arms meet the secondary limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"delivery_2248\",\n      \"varied\": [\n        \"ad_97\",\n        \"ad_98\"\n      ],\n      \"held_fixed\": [\n        \"Colorado\",\n        \"scope_1287\",\n        \"Install Now\",\n        \"dates\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad_97 yielded 168 outcomes at 5.66 cost per outcome and an 8.51 percent secondary rate. Ad_98 yielded 120 outcomes at 7.93 cost per outcome and a 7.84 percent secondary rate. Both arms meet the secondary limit of <=10 percent.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_97\",\n        \"ad_98\"\n      ],\n      \"varied\": [\n        \"ad_97\",\n        \"ad_98\"\n      ],\n      \"held_fixed\": [\n        \"Colorado\",\n        \"scope_1287\",\n        \"Install Now\",\n        \"dates\",\n        \"spend_usd\"\n      ],\n      \"decision_rule\": \"Select the arm with the lower cost_per_outcome, provided its secondary_rate_pct stays below 10 after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"element\": \"copy\",\n      \"reference\": \"Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.\",\n      \"proposed_change\": \"Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.\",\n      \"reason\": \"Ad_97 outperforms ad_98 under the primary objective.\",\n      \"source_id\": \"ad_97\"\n    }\n  ]\n}"
+}

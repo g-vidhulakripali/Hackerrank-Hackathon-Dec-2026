@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_294",
+ "key": "9dde2f21f31c6062f76634c084edba90",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1508,
+  "output_tokens": 515,
+  "thinking_tokens": 0,
+  "latency_s": 1.77,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan prioritizes ad_152 to maximize outcomes within the scope cap of $145. This variant achieved a lower cost per outcome of $3.84 compared to $7.97 for ad_28. Both variants maintain a number transfer failure rate below the 10% limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_294\",\n      \"varied\": [\n        \"CTA\",\n        \"introductory copy\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"ad_152 outperformed ad_28 with 162 outcomes versus 78. Both arms meet the secondary limit of <= 10% failure rate. Because the test varied both the CTA and the introductory copy, a single element cannot be credited for the improvement.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_152 (Learn More)\",\n        \"ad_28 (Shop Now)\"\n      ],\n      \"varied\": [\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend\"\n      ],\n      \"decision_rule\": \"The variant with the lowest cost per outcome wins, provided the number transfer failure rate remains <= 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_152\",\n      \"element\": \"introductory copy\",\n      \"reference\": \"Check all four devices before you start switching your household.\",\n      \"proposed_change\": \"Test this specific instructional line against a control without it to isolate the impact on four-line household conversion.\",\n      \"reason\": \"The current data varies both the CTA and this copy, preventing attribution of the performance gain to a single element.\",\n      \"source_id\": \"ad_152\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "observe",
+ "case_id": "case_28",
+ "key": "0cf6f0b67574eae19540f76b4417be84",
+ "prompt_version": "v4",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 3286,
+  "output_tokens": 59,
+  "thinking_tokens": 0,
+  "latency_s": 1.52,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"on_screen_text\": [],\n  \"visual_description\": \"Three young women in stylish outfits dance enthusiastically inside a moving subway car, holding onto poles and moving to the rhythm.\",\n  \"product_or_action_shown\": \"none\"\n}"
+}

@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_111",
+ "key": "d6ef23c326a68375fb216ff53ab4efd3",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1280,
+  "output_tokens": 373,
+  "thinking_tokens": 0,
+  "latency_s": 1.21,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad 140 earns the next $130 because ad 139 fails the secondary limit of 12%. Ad 140 meets the limit with a 10% workflow verification failure rate. The plan allocates $130 to ad 140 under scope_370.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_1\",\n      \"varied\": [\n        \"ad_copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"region Northeast\",\n        \"scope scope_370\",\n        \"dates 2026-11-15\",\n        \"spend $440.05\"\n      ],\n      \"finding\": \"Ad 139 achieved a cost per outcome of $4.19 with a 13% workflow verification failure rate, failing the secondary limit. Ad 140 achieved $5.50 with a 10% rate, meeting the limit.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_140\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Install the GitHub Copilot app, open the assigned workflow in your practice organization, and verify its output.\",\n      \"proposed_change\": \"Keep current text\",\n      \"reason\": \"Ad 140 meets the secondary limit of 12% while ad 139 fails.\",\n      \"source_id\": \"ad_140\"\n    }\n  ]\n}"
+}

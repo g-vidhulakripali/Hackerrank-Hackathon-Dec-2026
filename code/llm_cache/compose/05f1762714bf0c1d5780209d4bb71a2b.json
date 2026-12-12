@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_124",
+ "key": "05f1762714bf0c1d5780209d4bb71a2b",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1217,
+  "output_tokens": 502,
+  "thinking_tokens": 0,
+  "latency_s": 1.42,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The current plan allocates $72 to ad_114 in the Northeast, which is the only eligible ad meeting the cost-per-outcome objective within the secondary failure rate limit of 10%. Ad_113 is currently blocked due to no qualifying outcomes, so it cannot be committed to the budget at this time. The remaining $73 is unallocated as we await further performance data.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"spend_usd\"\n      ],\n      \"finding\": \"Ad_114 achieved 50 outcomes at a cost of 9.1 per outcome with a failure rate of 7.48%. Ad_113 had no qualifying outcomes. Both arms meet the secondary limit of 10%.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_113\",\n        \"ad_114\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"region\",\n        \"scope\",\n        \"dates\",\n        \"spend_usd\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost_per_outcome wins, provided the post_publish_verification_failure_rate remains <= 10%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_113\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.\",\n      \"proposed_change\": \"Revise copy to emphasize the verification step as the primary action to improve outcome conversion.\",\n      \"reason\": \"Ad_113 currently has no qualifying outcomes, necessitating a test to determine if copy adjustments can drive verified first published working projects.\",\n      \"source_id\": \"ad_113\"\n    }\n  ]\n}"
+}

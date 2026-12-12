@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_318",
+ "key": "f53b0ac477f4289a828c0c6ea13fe0b8",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1460,
+  "output_tokens": 532,
+  "thinking_tokens": 0,
+  "latency_s": 1.56,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The budget plan allocates $155 to ad_154 for California, as it achieved a lower cost per outcome of $3.83 compared to $8.71 for ad_37. Both ads met the secondary limit of 8% for invalid estimate rates. This allocation maximizes outcomes within the scope cap.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"ab-test_318\",\n      \"varied\": [\n        \"Added an opening line to the existing ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"The addition of the opening line in ad_154 improved cost per outcome from $8.71 to $3.83 while maintaining an invalid estimate rate of 6.9%, which is below the 8% limit. Because the test isolated the opening line, this element is credited for the performance gain.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_154\",\n        \"ad_37\"\n      ],\n      \"varied\": [\n        \"opening line\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"The arm with the lowest cost per outcome wins, provided the invalid estimate rate remains below 8%.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_154\",\n      \"element\": \"opening line\",\n      \"reference\": \"Check whether your Android model qualifies before starting an estimate.\",\n      \"proposed_change\": \"Retain the opening line to maintain the lower cost per outcome.\",\n      \"reason\": \"The opening line correlates with a reduction in cost per outcome from $8.71 to $3.83.\",\n      \"source_id\": \"ad_154\"\n    }\n  ]\n}"
+}

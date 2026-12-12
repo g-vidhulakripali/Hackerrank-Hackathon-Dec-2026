@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_24",
+ "key": "41f33d1e5e772c30e593e88c1544dcf5",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 2812,
+  "output_tokens": 781,
+  "thinking_tokens": 0,
+  "latency_s": 2.63,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"The plan funds ad_107 in US Eastern and ad_108 in US Pacific to optimize cost per outcome while maintaining secondary metric compliance. Ad_107 in US Eastern and ad_108 in US Pacific are the only eligible, funded options meeting the secondary limit. Other candidates are either blocked by secondary limit failures or have pending data that cannot inform today's decision.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"US_Eastern_Performance\",\n      \"varied\": [\n        \"ad_107\",\n        \"ad_108\",\n        \"ad_111\",\n        \"ad_112\"\n      ],\n      \"held_fixed\": [\n        \"US Eastern\",\n        \"scope_38\"\n      ],\n      \"finding\": \"Ad_107 is the only variant meeting the secondary limit of 4%. Ad_108 and ad_111 failed the limit, while ad_112 has a pending secondary metric. Ad_107 achieved a 0% misrouting rate.\"\n    },\n    {\n      \"comparison_id\": \"US_Pacific_Performance\",\n      \"varied\": [\n        \"ad_107\",\n        \"ad_108\",\n        \"ad_111\",\n        \"ad_112\"\n      ],\n      \"held_fixed\": [\n        \"US Pacific\",\n        \"scope_66\"\n      ],\n      \"finding\": \"Ad_108 is the only variant meeting the secondary limit with a 3.57% rate. Ad_111 and ad_112 failed the limit, and ad_107 has a pending secondary metric.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"ad_107 pending status\",\n        \"ad_112 pending status\"\n      ],\n      \"varied\": [\n        \"ad_variant_id\"\n      ],\n      \"held_fixed\": [\n        \"US Eastern\",\n        \"US Pacific\",\n        \"budget\",\n        \"dates\"\n      ],\n      \"decision_rule\": \"Select the variant with the lowest cost per outcome provided the secondary misrouting rate is <= 4% once data is confirmed.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_107\",\n      \"element\": \"copy\",\n      \"reference\": \"Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.\",\n      \"proposed_change\": \"Maintain current copy as it successfully drives test-mode checkouts within the secondary limit.\",\n      \"reason\": \"This copy is associated with the winning performance in US Eastern.\",\n      \"source_id\": \"ad_107\"\n    },\n    {\n      \"ad_variant_id\": \"ad_108\",\n      \"element\": \"copy\",\n      \"reference\": \"Start with a Payment Link instead of building a checkout page. Create a link and try a payment in Stripe test mode.\",\n      \"proposed_change\": \"Maintain current copy as it successfully drives test-mode checkouts within the secondary limit.\",\n      \"reason\": \"This copy is associated with the winning performance in US Pacific.\",\n      \"source_id\": \"ad_108\"\n    }\n  ]\n}"
+}

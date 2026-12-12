@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_212",
+ "key": "6aa4ff8094401f59816114a6db0c386f",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_ref": "gemini:flash-lite-3.5",
+  "model_version": "gemini-3.5-flash-lite",
+  "input_tokens": 1544,
+  "output_tokens": 450,
+  "thinking_tokens": 0,
+  "latency_s": 1.96,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad_123 is the top performing creative version, and we fund it in New York with 77 USD based on delivery-level results. Ad_124 is funded in Massachusetts with 35 USD, utilizing available room in approved markets where results support it. Both meet the secondary limit.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_123_124\",\n      \"varied\": [\n        \"ad_123\",\n        \"ad_124\"\n      ],\n      \"held_fixed\": [\n        \"New York\",\n        \"scope_772\"\n      ],\n      \"finding\": \"Ad_123 achieved 176 outcomes at a cost per outcome of 7.01 USD, while ad_124 achieved 110 outcomes at 11.22 USD in New York.\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"current opening ad_123\",\n        \"ad_124\"\n      ],\n      \"varied\": [\n        \"ad creative\"\n      ],\n      \"held_fixed\": [\n        \"audience or region\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"placement\",\n        \"dates\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Switch on net value and require coastal_collection_return_rate to stay within <= 8 after both arms settle.\"\n    }\n  ],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"element\": \"on_screen_text\",\n      \"reference\": \"still image\",\n      \"proposed_change\": \"Flex a cool hue\",\n      \"reason\": \"Top performing creative version for net contribution.\",\n      \"source_id\": \"creative_observations\"\n    }\n  ]\n}"
+}

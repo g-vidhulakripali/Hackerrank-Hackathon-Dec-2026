@@ -1,0 +1,20 @@
+{
+ "task": "compose",
+ "case_id": "case_591",
+ "key": "fcedccc987e144bb8e53199536c76bfd",
+ "prompt_version": "v5",
+ "meta": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "model_ref": "gemini:flash-lite-3.1",
+  "model_version": "gemini-3.1-flash-lite",
+  "input_tokens": 1464,
+  "output_tokens": 388,
+  "thinking_tokens": 0,
+  "latency_s": 1.98,
+  "fallbacks": [],
+  "cache_hit": false,
+  "attempt": 1
+ },
+ "response_text": "{\n  \"rationale\": \"Ad 124 is the top performer for net contribution and is funded in New York and Massachusetts. The budget allocation follows the scope caps for each region to maximize retained orders while maintaining return rates below the 8% limit. Remaining unallocated funds are held as the delivery-level results do not support further expansion under current constraints.\",\n  \"analyzed\": [\n    {\n      \"comparison_id\": \"comp_001\",\n      \"varied\": [\n        \"ad_123\",\n        \"ad_124\"\n      ],\n      \"held_fixed\": [\n        \"region: New York\",\n        \"scope: scope_1039\"\n      ],\n      \"finding\": \"Ad 124 outperformed ad 123 with 176 outcomes versus 110 and a lower cost per outcome of 7.28 versus 11.65. Both arms met the secondary limit of 8% return rate, with ad 124 at 5.56% and ad 123 at 6.25%.\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"creative\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"element\": \"copy\",\n      \"reference\": \"QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection\",\n      \"proposed_change\": \"Remove the redundant second mention of Limited-edition Coastal Collection to improve clarity.\",\n      \"reason\": \"The current copy repeats the phrase, which may impact user experience despite the strong performance.\",\n      \"source_id\": \"ad_124\"\n    }\n  ]\n}"
+}
