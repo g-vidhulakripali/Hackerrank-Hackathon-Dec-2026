@@ -138,12 +138,12 @@
       "api_key_env": "NVIDIA_API_KEY",
       "reset_timezone": "UTC",
       "limits": {
-        "rpm": 35,
+        "rpm": 12,
         "rpd": null,
         "tpm": null,
         "tpd": null
       },
-      "note": "Free hosted API, about 40 requests/min per account (unpublished; 35 used here). Model lineup checked 2026-12-12 (Nemotron, GLM, Mistral Large). NVIDIA's API trial terms allow testing and evaluation use, not production.",
+      "note": "Free hosted API. Observed on 2026-12-12: about 10-11 successful Nemotron Ultra calls/min before HTTP 429 (not the ~40/min often quoted), Mistral Large timeouts over 120 s, GLM empty outputs on long JSON. Limit set to 12/min. NVIDIA's API trial terms allow testing and evaluation use, not production.",
       "models": {
         "ultra": {
           "match": "^nvidia/nemotron-3-ultra-550b",
@@ -306,13 +306,13 @@
         "image"
       ],
       "min_quality": 2,
-      "max_output_tokens": 500,
+      "max_output_tokens": 1500,
       "order": [
         "gemini:flash-lite-3.5",
         "gemini:flash-lite-3.1",
         "nvidia:vision",
-        "mistral:small",
         "openrouter:free-vision",
+        "mistral:small",
         "gemini:flash-3.8"
       ]
     },
@@ -334,15 +334,25 @@
         "text"
       ],
       "min_quality": 2,
-      "max_output_tokens": 3000,
+      "max_output_tokens": 4000,
       "order": [
         "nvidia:ultra",
-        "nvidia:mistral-large",
-        "nvidia:glm-flash",
-        "openrouter:free-text",
         "gemini:flash-lite-3.5",
         "gemini:flash-lite-3.1",
-        "mistral:medium"
+        "openrouter:free-text"
+      ]
+    },
+    "agent_finish": {
+      "needs": [
+        "text"
+      ],
+      "min_quality": 2,
+      "max_output_tokens": 4000,
+      "order": [
+        "nvidia:ultra",
+        "gemini:flash-lite-3.5",
+        "gemini:flash-lite-3.1",
+        "openrouter:free-text"
       ]
     }
   }

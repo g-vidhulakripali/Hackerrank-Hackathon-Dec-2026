@@ -1,0 +1,299 @@
+{
+ "resolved": {
+  "gemini:flash-lite-3.5": "gemini-3.5-flash-lite",
+  "gemini:flash-lite-3.1": "gemini-3.1-flash-lite",
+  "gemini:flash-3.8": "gemini-3.8-flash",
+  "nvidia:ultra": "nvidia/nemotron-3-ultra-550b-a55b",
+  "nvidia:mistral-large": "mistralai/mistral-large-4-1t-a52b",
+  "nvidia:lightning": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "nvidia:glm-flash": "z-ai/glm-5.3-flash",
+  "nvidia:vision": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "openrouter:free-text": "meta/muse-ember-1.1:free",
+  "openrouter:free-vision": "meta/muse-ember-1.1:free"
+ },
+ "notes": [],
+ "models": {
+  "gemini:flash-3.8": {
+   "model": "gemini-3.8-flash",
+   "tests": {
+    "structured": {
+     "pass": false,
+     "error": "quota_day: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on"
+    },
+    "reasoning": {
+     "pass": false,
+     "error": "quota_day: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on"
+    },
+    "tool_choice": {
+     "pass": false,
+     "error": "quota_day: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on"
+    },
+    "vision": {
+     "pass": false,
+     "error": "quota_day: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on"
+    }
+   }
+  },
+  "gemini:flash-lite-3.1": {
+   "model": "gemini-3.1-flash-lite",
+   "tests": {
+    "structured": {
+     "pass": true,
+     "seconds": 3.5,
+     "in": 1084,
+     "out": 196,
+     "answer": "{\"notes\":\"Ad A exceeds the secondary metric limit (12% > 10%). Ad C is pending and cannot be used for today's allocation. Ad B is the only confirmed candidate m"
+    },
+    "reasoning": {
+     "pass": true,
+     "seconds": 4.4,
+     "in": 255,
+     "out": 65,
+     "answer": "{\"fund\":\"B\",\"reason\":\"Ad A exceeds the secondary metric limit of 10% return rate, and Ad C has pending results which cannot be used. Ad B is the only candidate "
+    },
+    "tool_choice": {
+     "pass": true,
+     "seconds": 2.4,
+     "in": 934,
+     "out": 93,
+     "answer": "{\"notes\":\"I need to verify if the opening line change in ab-test_41 is the cause of the lift in confirmed claims by checking the test results.\",\"tool_calls\":[{\""
+    },
+    "vision": {
+     "pass": true,
+     "seconds": 3.8,
+     "in": 1128,
+     "out": 46,
+     "answer": "{\"on_screen_text\":[\"STARBUCKS REWARDS\",\"[FUNKY MUSIC]\",\"Order ahead\",\"in the app\"]}"
+    }
+   }
+  },
+  "gemini:flash-lite-3.5": {
+   "model": "gemini-3.5-flash-lite",
+   "tests": {
+    "structured": {
+     "pass": true,
+     "seconds": 1.2,
+     "in": 1084,
+     "out": 201,
+     "answer": "{\"notes\":\"Ad A exceeds the secondary limit of 10 percent (12 percent confirmed). Ad C is pending until June 9, past the as_of date of June 5, so its secondary s"
+    },
+    "reasoning": {
+     "pass": true,
+     "seconds": 0.8,
+     "in": 255,
+     "out": 77,
+     "answer": "{\"fund\":\"B\",\"reason\":\"Candidate A fails the secondary constraint with a return rate of 12 percent which is greater than the limit of 10 percent. Candidate C has"
+    },
+    "tool_choice": {
+     "pass": true,
+     "seconds": 0.9,
+     "in": 934,
+     "out": 102,
+     "answer": "{\"notes\":\"Checking completed comparison ab-test_41 to verify whether the new opening line can be credited for the lift.\",\"tool_calls\":[{\"name\":\"get_ab_test\",\"ar"
+    },
+    "vision": {
+     "pass": true,
+     "seconds": 1.2,
+     "in": 1128,
+     "out": 42,
+     "answer": "{\"on_screen_text\":[\"STARBUCKS REWARDS\",\"[FUNKY MUSIC]\",\"Order ahead in the app\"]}"
+    }
+   }
+  },
+  "nvidia:glm-flash": {
+   "model": "z-ai/glm-5.3-flash",
+   "tests": {
+    "structured": {
+     "pass": false,
+     "error": "ValidationError: 1 validation error for AgentStep\n  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]\n    For furthe"
+    },
+    "reasoning": {
+     "pass": true,
+     "seconds": 57.3,
+     "in": 286,
+     "out": 154,
+     "answer": "{\"fund\":\"B\",\"reason\":\"B is the lowest cost_per_outcome among ads with confirmed return_rate within the hard 10% limit; A exceeds the limit and C's secondary res"
+    },
+    "tool_choice": {
+     "pass": true,
+     "seconds": 49.2,
+     "in": 1524,
+     "out": 607,
+     "answer": "{\"notes\":\"The question asks what we can credit to the new opening line for the lift in confirmed claims. The fact sheet only hints that ab-test_41 is a complete"
+    }
+   },
+   "rate_headers": {}
+  },
+  "nvidia:lightning": {
+   "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+   "tests": {
+    "structured": {
+     "pass": false,
+     "error": "ValidationError: 1 validation error for AgentStep\n  Invalid JSON: EOF while parsing a string at line 1 column 499 [type=json_invalid, input_value='{\"notes\": \"With the evid...too"
+    },
+    "reasoning": {
+     "pass": true,
+     "seconds": 13.7,
+     "in": 319,
+     "out": 1062,
+     "answer": "{\"fund\":\"B\",\"reason\":\"Ad B satisfies the secondary constraint (6.0% <= 10%) with confirmed status; Ad A violates the limit at 12.0%, and Ad C is pending and exc"
+    },
+    "tool_choice": {
+     "pass": true,
+     "seconds": 2.5,
+     "in": 1650,
+     "out": 246,
+     "answer": "{\"notes\":\"Need to understand the campaign brief and the completed AB test ab-test_41 to evaluate what can be claimed about the opening line's impact on confirme"
+    }
+   },
+   "rate_headers": {}
+  },
+  "nvidia:mistral-large": {
+   "model": "mistralai/mistral-large-4-1t-a52b",
+   "tests": {
+    "structured": {
+     "pass": true,
+     "seconds": 105.0,
+     "in": 1703,
+     "out": 1056,
+     "answer": "{\"notes\":\"Question asks which ad gets the $100 under cost_per_outcome objective with return_rate <= 10% as a hard limit, as of 2026-06-05. Fact sheet already co"
+    },
+    "reasoning": {
+     "pass": true,
+     "seconds": 77.3,
+     "in": 312,
+     "out": 940,
+     "answer": "{\"fund\":\"B\",\"reason\":\"Ad B is the only eligible candidate: it has a confirmed return rate of 6.0%, which satisfies the hard constraint of <= 10%. Ad A is disqua"
+    },
+    "tool_choice": {
+     "pass": true,
+     "seconds": 11.6,
+     "in": 1579,
+     "out": 210,
+     "answer": "{\"notes\":\"Question asks what can be claimed about the new opening line driving confirmed claims. Need to check the completed comparison ab-test_41 to see if the"
+    }
+   },
+   "rate_headers": {}
+  },
+  "nvidia:ultra": {
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "tests": {
+    "structured": {
+     "pass": true,
+     "seconds": 16.5,
+     "in": 1796,
+     "out": 745,
+     "answer": "{\"notes\":\"The fact sheet provides all needed evidence. Ad A has confirmed return_rate 12% > 10% limit, so it violates the hard constraint. Ad C's return_rate is"
+    },
+    "reasoning": {
+     "pass": true,
+     "seconds": 6.0,
+     "in": 319,
+     "out": 254,
+     "answer": "{\"fund\":\"B\",\"reason\":\"Ad B is the only candidate with a confirmed secondary metric (return_rate 6%) that satisfies the hard constraint of <=10%. Among eligible "
+    },
+    "tool_choice": {
+     "pass": true,
+     "seconds": 6.5,
+     "in": 1650,
+     "out": 245,
+     "answer": "{\"notes\":\"The question asks what we can claim about the new opening line's impact on confirmed claims lift. The fact sheet indicates a completed comparison ab-t"
+    }
+   },
+   "rate_headers": {}
+  },
+  "nvidia:vision": {
+   "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+   "tests": {
+    "structured": {
+     "pass": false,
+     "error": "ValidationError: 1 validation error for AgentStep\n  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]\n    For furthe"
+    },
+    "reasoning": {
+     "pass": true,
+     "seconds": 3.0,
+     "in": 319,
+     "out": 434,
+     "answer": "{\"fund\":\"B\",\"reason\":\"Ad A is excluded because its confirmed return_rate of 12% exceeds the hard limit of 10%. Ad C is excluded because its secondary result is "
+    },
+    "tool_choice": {
+     "pass": true,
+     "seconds": 4.0,
+     "in": 1650,
+     "out": 440,
+     "answer": "{\"notes\":\"The question asks whether we can credit the new opening line for the lift in confirmed claims. I need the campaign brief (primary/secondary metrics, g"
+    },
+    "vision": {
+     "pass": true,
+     "seconds": 3.5,
+     "in": 386,
+     "out": 496,
+     "answer": "{\"on_screen_text\":[\"STARBUCKS REWARDS\",\"[FUNKY MUSIC]\",\"Order ahead\",\"in the app\"]}"
+    }
+   },
+   "rate_headers": {}
+  },
+  "openrouter:free-text": {
+   "model": "meta/muse-ember-1.1:free",
+   "tests": {
+    "structured": {
+     "pass": false,
+     "error": "ValidationError: 1 validation error for AgentStep\n  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]\n    For furthe"
+    },
+    "reasoning": {
+     "pass": true,
+     "seconds": 2.6,
+     "in": 285,
+     "out": 561,
+     "answer": "{\"fund\":\"B\",\"reason\":\"A exceeds the hard 10% return_rate limit at 12.0%, and C's secondary result is pending (expected 2026-06-09, after 2026-06-05) so cannot b"
+    },
+    "tool_choice": {
+     "pass": true,
+     "seconds": 3.1,
+     "in": 1513,
+     "out": 676,
+     "answer": "{\"notes\":\"Question asks what can be claimed about new opening line causing lift in confirmed claims. Fact sheet only lists completed comparison ab-test_41, no a"
+    }
+   },
+   "rate_headers": {}
+  },
+  "openrouter:free-vision": {
+   "model": "meta/muse-ember-1.1:free",
+   "tests": {
+    "structured": {
+     "pass": false,
+     "error": "ValidationError: 1 validation error for AgentStep\n  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]\n    For furthe"
+    },
+    "reasoning": {
+     "pass": true,
+     "seconds": 1.8,
+     "in": 285,
+     "out": 534,
+     "answer": "{\"fund\":\"B\",\"reason\":\"B is the only eligible ad: A violates the hard secondary limit (12.0% > 10%), C is pending and cannot be used as of 2026-06-05, while B is"
+    },
+    "tool_choice": {
+     "pass": true,
+     "seconds": 3.2,
+     "in": 1513,
+     "out": 676,
+     "answer": "{\"notes\":\"Question asks what can be claimed about new opening line causing lift in confirmed claims. Fact sheet only lists completed comparison ab-test_41, no a"
+    },
+    "vision": {
+     "pass": true,
+     "seconds": 2.5,
+     "in": 391,
+     "out": 635,
+     "answer": "{\"on_screen_text\":[\"STARBUCKS REWARDS\",\"[FUNKY MUSIC]\",\"Order ahead in the app\"]}"
+    }
+   },
+   "rate_headers": {}
+  }
+ },
+ "fallback": {
+  "pass": true,
+  "used": "nvidia:glm-flash",
+  "skipped": [
+   "nvidia:does-not-exist"
+  ]
+ }
+}

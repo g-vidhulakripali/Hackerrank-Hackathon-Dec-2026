@@ -4,6 +4,7 @@
   "seed": 20261212,
   "prompt_versions": {
     "compose": "v5",
-    "agent": "v1"
+    "agent": "v3",
+    "agent_finish": "v1"
   }
 }

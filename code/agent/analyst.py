@@ -32,6 +32,11 @@ class ToolCall(BaseModel):
     args: dict[str, Any] = Field(default_factory=dict)
 
 
+class FinalStep(BaseModel):
+    final: Composition
+    use_plan: Literal["baseline", "last_allocate"] = "baseline"
+
+
 class AgentStep(BaseModel):
     notes: str = Field(description="Short working notes: what you know, what is missing, why these tools")
     tool_calls: list[ToolCall] = Field(default_factory=list, description="Tools to run now; empty when finishing")
@@ -57,7 +62,9 @@ TOOL_DOCS = """Tools (all read-only, cutoff-enforced; args as JSON):
   [{"ads":[...],"cap_usd":n}]; unit_values: {"ad_x": usd}. Numbers must appear in the question.
 - stress_test(ad, scope, extra_failures): the secondary rate if that many more failures occur.
 - test_feasibility(per_arm_usd, one_time_fee_usd?, result_needed_by?): cost of a two-arm test versus the
-  budget left after rollout, and whether results settle in time. Numbers must appear in the question."""
+  budget left after rollout, and whether results settle in time. Numbers must appear in the question.
+- calculate(expression, label): exact arithmetic (+ - * / and parentheses) on numbers you have seen, for
+  any combined or ratio figure the question needs (pooled cost, shares, rates, differences)."""
 
 SYSTEM = f"""You are a marketing analyst deciding where a client's remaining budget goes. You get a fact sheet
 built from evidence available at the cutoff date, with a baseline plan from a certified optimizer.
@@ -73,7 +80,13 @@ Rules:
 - Keep the baseline plan unless the question states a constraint it does not reflect; then call allocate
   with that constraint and set use_plan to "last_allocate".
 - Credit a creative element only if a completed comparison isolates it.
-- Do no arithmetic yourself: quote numbers from the fact sheet or tool results.
+- Do no arithmetic yourself: quote numbers from the fact sheet or tool results, and use calculate for any
+  figure that is not already there.
+- Add a proposed test or a creative recommendation only when the question asks for one, or when an
+  unsettled result could change the decision. Otherwise leave proposed_tests and creative empty.
+- When a proposed test changes a creative element, also add a creative recommendation for the new variant:
+  the element, a reference to the current copy line, image detail or timestamp, and the exact change.
+  Name test arms by what the viewer sees, never "A"/"B" alone.
 - When finishing, fill "final": the rationale answers every ask in order; analyzed findings use per-arm
   results; proposed tests name arms by what the viewer sees, vary one element, hold the rest fixed, and
   switch on the primary metric with the secondary limit; creative notes cite a timestamp, image detail
@@ -114,6 +127,26 @@ class Toolbox:
             return {"error": f"bad arguments for {call.name}: {exc}"}
 
     # ---- tools ----------------------------------------------------------------------------------
+    def t_calculate(self, expression, label=""):
+        """Safe arithmetic on numbers taken from the fact sheet or tool results (+ - * / and parentheses)."""
+        import ast
+        import operator as op
+        ops = {ast.Add: op.add, ast.Sub: op.sub, ast.Mult: op.mul, ast.Div: op.truediv, ast.USub: op.neg}
+
+        def ev(node):
+            if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
+                return float(node.value)
+            if isinstance(node, ast.BinOp) and type(node.op) in ops:
+                return ops[type(node.op)](ev(node.left), ev(node.right))
+            if isinstance(node, ast.UnaryOp) and type(node.op) in ops:
+                return ops[type(node.op)](ev(node.operand))
+            raise ValueError("only numbers, + - * / and parentheses are allowed")
+        try:
+            value = ev(ast.parse(str(expression), mode="eval").body)
+        except (ValueError, SyntaxError, ZeroDivisionError) as exc:
+            return {"error": str(exc)}
+        return {"label": label, "expression": str(expression), "value": report.num(value, 2)}
+
     def t_get_brief(self):
         text = self.store.briefs.get(self.req["campaign_id"], "")
         return {"brief": re.sub(r"\n{2,}", "\n", re.sub(r"[#*`]", "", text)).strip()[:1500]}
@@ -290,6 +323,7 @@ def investigate(store, llm, ev: CaseEvidence, spec: RequestSpec, plan, left, fac
     tools = Toolbox(store, llm, ev, spec, plan, left)
     tools.feasibility = facts.get("test_feasibility") or {}
     sheet = json.dumps(_compact(facts), ensure_ascii=False, sort_keys=True, default=str, separators=(",", ":"))
+    trace.append({"step": "fact_sheet", "sheet": sheet})
     history: list[str] = []
     for rnd in range(1, MAX_ROUNDS + 1):
         last = rnd == MAX_ROUNDS
@@ -315,6 +349,20 @@ def investigate(store, llm, ev: CaseEvidence, spec: RequestSpec, plan, left, fac
             result = tools.run(call)
             text = json.dumps(_compact(result), ensure_ascii=False, default=str, separators=(",", ":"))
             history.append(f"[round {rnd}] {call.name}({json.dumps(call.args, ensure_ascii=False)}) -> {text[:1800]}")
+            trace.append({"step": "tool_result", "round": rnd, "name": call.name, "args": call.args,
+                          "result": text[:1800]})
         if not calls:
             history.append(f"[round {rnd}] no tools called and no final answer")
-    return None, plan, left, tools
+    # Round limit reached without a final answer: one finish-only call whose schema requires the write-up.
+    parts = ["Fact sheet (JSON):\n" + sheet, "Investigation so far:\n" + "\n".join(history),
+             "The investigation is over. Write the final answer now from the evidence above."]
+    done = llm.generate("agent_finish", SYSTEM, parts, FinalStep, case_id=ev.req["case_id"])
+    trace.append({"step": "agent", "round": MAX_ROUNDS + 1, "notes": "finish-only call after the round limit",
+                  "tool_calls": [], "finished": done is not None})
+    if done is None:
+        return None, plan, left, tools
+    if done.use_plan == "last_allocate" and tools.last_allocate:
+        p, l, cert, _, excl = tools.last_allocate
+        trace.append({"step": "agent", "plan_choice": "last_allocate", "excluded": excl, "certificate": cert})
+        return done.final, p, l, tools
+    return done.final, plan, left, tools

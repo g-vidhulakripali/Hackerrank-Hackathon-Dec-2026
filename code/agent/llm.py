@@ -156,14 +156,16 @@ class LLMClient:
         est = sum(len(p) // 3 for p in api_parts if isinstance(p, str)) + 600 * sum(isinstance(p, Image) for p in api_parts) \
             + len(system) // 3 + len(json.dumps(schema.model_json_schema())) // 3
         last = None
+        failed_models: list[str] = []
         for attempt in range(2):
             text, meta = self.router.call(task, system, api_parts, schema.model_json_schema(), est,
-                                          seed=self.cfg.get("seed"))
+                                          seed=self.cfg.get("seed"), exclude=failed_models)
             try:
                 obj = schema.model_validate_json(text)
             except ValidationError as exc:
                 last = exc
                 self._record(task, case_id, key, {**meta, "cache_hit": False, "invalid_json": True})
+                failed_models.append(meta["model_ref"])
                 api_parts = api_parts + [f"Your previous reply was not valid for the schema ({exc.errors()[:2]}). "
                                          "Reply again with only the JSON object."]
                 continue

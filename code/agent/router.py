@@ -37,6 +37,7 @@ class Router:
         self.margin = float(config.get("safety_margin", 0.9))
         self.adapters = adapters if adapters is not None else self._make_adapters()
         self.minute: dict[str, deque] = {}
+        self.cooldown: dict[str, float] = {}   # scope -> time until which it is paused after a 429
         self.state = self._load_state()
         self.models: dict[str, dict] = {}   # "provider:alias" -> {"id", "caps", "quality", "limits"}
         self.resolve_notes: list[str] = []
@@ -171,6 +172,9 @@ class Router:
 
     def _available(self, ref: str, est: int) -> tuple[bool, float]:
         provider = ref.split(":")[0]
+        pause = max(self.cooldown.get(ref, 0), self.cooldown.get(provider, 0)) - self.clock()
+        if pause > 0:
+            return False, pause
         until = self.state["exhausted"].get(ref) or self.state["exhausted"].get(provider)
         if until and until == self._day(provider):
             return False, float("inf")
@@ -179,11 +183,14 @@ class Router:
         return ok_p and ok_m, max(wait_p, wait_m)
 
     def call(self, task: str, system: str, parts: list, schema: dict, est_tokens: int,
-             seed: int | None = None) -> tuple[str, dict]:
+             seed: int | None = None, exclude: list[str] | None = None) -> tuple[str, dict]:
         route = self.cfg["routes"][task]
         max_out = route.get("max_output_tokens", 1500)
         est = est_tokens + max_out
-        tried: list[str] = []
+        tried: list[str] = list(exclude or [])
+        if not [c for c in self.candidates(task) if c not in tried]:
+            raise AllQuotasExhausted(f"every model for task '{task}' failed or is excluded: {tried}") if tried else \
+                RuntimeError(f"no configured model can serve task '{task}'")
         if not self.candidates(task):
             raise RuntimeError(f"no configured model can serve task '{task}': check API keys and --probe "
                                f"(resolved: {sorted(self.models)}; notes: {self.resolve_notes[:3]})")
@@ -203,7 +210,7 @@ class Router:
                 if soonest == float("inf"):
                     raise AllQuotasExhausted(f"no free-tier model left today for task '{task}' (tried {tried})")
                 time.sleep(min(soonest + 1, MAX_WAIT_S))
-                tried = []
+                tried = list(exclude or [])
                 continue
             provider = chosen.split(":")[0]
             model_id = self.models[chosen]["id"]
@@ -234,11 +241,10 @@ class Router:
         elif exc.kind == "gone":
             self.models.pop(ref, None)
         elif exc.kind == "rate_minute":
-            # Fill the minute window so the router waits or moves on.
-            w = self._window(ref)
-            lim = self.models.get(ref, {}).get("limits", {}).get("rpm") or 30
-            for _ in range(int(lim)):
-                w.append((self.clock(), 0))
+            # Pause the model (and its provider, whose limits are usually account-wide) instead of retrying it.
+            pause = exc.retry_after or 20.0
+            self.cooldown[ref] = self.clock() + pause
+            self.cooldown[provider] = self.clock() + pause / 2
         self.state.setdefault("errors", []).append(
             {"at": datetime.utcnow().isoformat(timespec="seconds"), "ref": ref, "kind": exc.kind, "msg": str(exc)[:160]})
         self.state["errors"] = self.state["errors"][-200:]

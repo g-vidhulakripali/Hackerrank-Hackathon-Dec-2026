@@ -72,7 +72,7 @@ def extract_json(text: str) -> str:
 
 
 class OpenAICompatAdapter:
-    def __init__(self, name: str, base_url: str, api_key: str, timeout: float = 120):
+    def __init__(self, name: str, base_url: str, api_key: str, timeout: float = 90):
         self.name, self.base, self.key, self.timeout = name, base_url.rstrip("/"), api_key, timeout
         self._no_json_mode: set[str] = set()
         self._no_seed: set[str] = set()
@@ -138,6 +138,9 @@ class OpenAICompatAdapter:
                 raise
         choice = (data.get("choices") or [{}])[0]
         text = ((choice.get("message") or {}).get("content")) or ""
+        if not text.strip():
+            raise ProviderError("empty_output", f"no content (finish_reason={choice.get('finish_reason')}); "
+                                                "reasoning likely used the whole output budget")
         usage = data.get("usage") or {}
         details = usage.get("completion_tokens_details") or {}
         return Result(text=extract_json(text), input_tokens=usage.get("prompt_tokens", 0) or 0,
@@ -184,6 +187,8 @@ class GeminiAdapter:
                 return self.generate(model, system, parts, schema, max_tokens, seed)
             raise err from None
         um = resp.usage_metadata
+        if not (resp.text or "").strip():
+            raise ProviderError("empty_output", "Gemini returned no text")
         return Result(text=extract_json(resp.text or ""), input_tokens=(um.prompt_token_count or 0) if um else 0,
                       output_tokens=(um.candidates_token_count or 0) if um else 0,
                       thinking_tokens=(um.thoughts_token_count or 0) if um else 0,

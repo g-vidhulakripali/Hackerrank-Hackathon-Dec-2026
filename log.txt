@@ -346,3 +346,72 @@ Context:
 tool=Claude Code (Claude desktop app, Code tab)
 model=claude-opus-5-5
 Branch main, worktree main. Important: output.csv was produced by the previous pipeline version (interpret/compose); the current code uses the untested analyst loop, so code and output.csv are out of step until a new run. Awaiting user approval of the architecture.
+
+## [2026-12-12T19:52:49Z] Make the agent genuinely LLM-driven and test it for real (in progress)
+
+User Prompt:
+[Pasted request, summarized] Strict requirement: a fully functional, properly tested AI agent; user handles packaging. Verify the LLM genuinely does adaptive investigation, tool selection, evidence interpretation and decisions by testing the whole workflow; test all supplied providers and models (reasoning, structured output, tool orchestration, rate limits, fallback) or explain why not; give an honest evaluation separating internal results from any estimated HackerRank score; fix .gitignore for caches, credentials, temp files while preserving reproducibility files; explain why output.csv does not match the current code and how it will be resolved; test on the 37 samples with real API calls, fix genuine problems, then run and evaluate all 500 within free-tier limits; no optimizing to sample answers, no hardcoding, no score manipulation, no silent deterministic replacement of failed LLM calls; report actual results only.
+
+Agent Response Summary (so far):
+Rewrote .gitignore (credentials incl. .env.*, venv, __pycache__, .tmp/.temp, code/llm_cache, code/traces, code/llm_usage, scratch code/*.csv and *.log, root submission artifacts, editor/OS files; keeps code/.env.example; verified with git check-ignore). Removed silent fallback: a case the LLM analyst does not finish now raises AgentIncomplete and fails visibly; template wording remains only in explicit offline mode. Added evaluator trajectory checks (finished, rounds, tools used versus question needs, plan replacement) and sample-agreement metrics (metric rows, citations, analyzed comparisons, proposed tests and creative recommendations when the worked plan has them, plus over-generation counts). Wrote code/tests/live_providers.py and ran it with real calls: Gemini Flash-Lite 3.1 and 3.5, NVIDIA Nemotron Ultra and NVIDIA Mistral Large passed structured output, reasoning and tool choice; GLM 5.3 Flash, Nemotron Lightning, Nemotron Super VL and OpenRouter Muse Ember passed reasoning and tool choice but returned empty or truncated JSON for the long structured case (reasoning consumed the 1,200-token budget); vision passed on Gemini, NVIDIA VL and OpenRouter; Gemini 3.8 Flash blocked by its exhausted daily quota; live fallback from a nonexistent model to GLM passed; no rate-limit headers were returned by NVIDIA or OpenRouter; latencies about 1-4 s (Gemini), 17 s (Ultra), 105 s (Mistral Large). Fixed the genuine problems found: empty or truncated output is now a provider failure that triggers fallback; schema-invalid retries exclude the failed model; analyst route given 4,000 output tokens and reordered (Ultra, Flash-Lite, Mistral Large, GLM, OpenRouter). Updated code/README.md for the analyst-loop architecture. Started the live 37-sample end-to-end run (code/sample_agent_run.csv, log code/sample_agent_run.log).
+
+Actions:
+- Edited .gitignore, code/agent/pipeline.py, code/agent/providers.py, code/agent/router.py, code/agent/llm.py, code/config/providers.json, code/evaluation/main.py, code/README.md; created code/tests/live_providers.py and code/tests/live_providers_report.json.
+- Router unit tests pass after changes.
+
+Context:
+tool=Claude Code (Claude desktop app, Code tab)
+model=claude-opus-5-5
+Branch main, worktree main. Gemini Flash-Lite used about 765 of roughly 900 safe calls today; NVIDIA carries the analyst. output.csv still reflects the previous pipeline until the new 500 run completes.
+
+## [2026-12-12T20:16:40Z] Addendum: live sample runs v1 and v2, fixes for v3 (no new user prompt)
+
+User Prompt:
+None. Continuation of the previous user request (test the LLM agent on samples, fix genuine problems, then run 500).
+
+Agent Response Summary:
+Agent v1 on 37 samples (live): 37/37 completed, 70 calls (58 Nemotron Ultra, 12 Gemini Flash-Lite), 271,572 input and 99,001 output tokens; numbers unchanged (37/37 allocations, 270/270 metric rows); adaptive rounds {1:15, 2:14, 3:8}; 9 different tools used. Evaluator first reported PASS 13, WARN 24, FAIL 0; inspection showed most creative warnings were evaluator false positives ("still", "creative" meaning the ad), while 3 cases showed the model doing arithmetic itself and it added unrequested tests (14) and creative changes (15). Fixes: calculate tool (safe arithmetic), tool results and fact sheet recorded in traces, rule to add tests or creative only when asked or decision-relevant (from the output contract), evaluator corrections (visual-only creative check, dates and ID lists excluded, tool-result numbers traceable). v1 under corrected evaluator: PASS 22, WARN 15, FAIL 0. Agent v2 (live): 36/37 completed, case_16 failed visibly (Ultra returned invalid JSON twice; Flash-Lite fallback requested tools on the last round); unrequested tests 0 and creative 1; needed tests 7/7, needed creative 5/7; calculate used in 10 cases; one harmless plan re-allocation (identical plan). Evaluator false positives on test/creative asks confirmed against worked plans (all had none) and patterns tightened; v2 rechecked: PASS 31, WARN 5, FAIL 1. Fixes for v3: finish-only call with a schema that requires the final write-up after the round limit; rule that a proposed creative test also yields a creative recommendation for the new variant with descriptive arm names. Started the v3 sample run.
+
+Actions:
+- Edited code/agent/analyst.py, code/config/providers.json (agent_finish route), code/config/llm.json (agent v3, agent_finish v1), code/evaluation/main.py.
+- Runs: code/traces/20261212T205115 (v1), code/traces/20261212T210334 (v2), v3 in progress (code/sample_agent_run_v3.log).
+
+Context:
+tool=Claude Code (Claude desktop app, Code tab)
+model=claude-opus-5-5
+Branch main, worktree main. Evaluator rule changes were made only where worked sample plans showed the flagged item was not required; each change is noted for the final report.
+
+## [2026-12-12T20:25:40Z] Addendum: agent v3 sample results; 500-request agent run started (no new user prompt)
+
+User Prompt:
+None. Continuation of the same request.
+
+Agent Response Summary:
+Agent v3 on 37 samples (live): 37/37 completed, 0 failed; 69 API calls (59 Nemotron Ultra, 10 Gemini Flash-Lite 3.5), 274,327 input and 95,521 output tokens (69,744 reasoning tokens reported). Agreement with worked plans: allocations 37/37, unallocated 37/37, metric rows 270/270, citations 737/752, analyzed comparisons 37/37, needed proposed tests 7/7 (1 unrequested), needed creative recommendations 7/7 (1 unrequested). Adaptive rounds {1:13, 2:16, 3:8}; tools used in cases: get_brief 10, calculate 8, inspect_creative 5, get_ad_limits 5, get_video_segments 2, get_report_history 2, get_ab_test 2, stress_test 1, get_ad 1, get_peer_evidence 1; no plan replacement. Evaluator: PASS 25, WARN 12, FAIL 0. Remaining untraceable numbers were analyzed: the model still does simple arithmetic itself in about 7 cases (sums, differences, ratios, complements; spot-checked values correct) and two were IDs written as bare numbers. The evaluator now labels numbers as traceable, model arithmetic (verified derivable, still a warning) or unexplained; this derivability check is lenient and is reported as such. Started the full 500-request agent run with 10 workers; output.csv is replaced only if every case completes.
+
+Actions:
+- Edited code/evaluation/main.py (split_derived).
+- Runs: code/traces/20261212T211630 (v3 samples); 500 run started (log code/scored_agent_run.log).
+- Quota ledger before the run: gemini 795, nvidia 207, openrouter 7 requests today.
+
+Context:
+tool=Claude Code (Claude desktop app, Code tab)
+model=claude-opus-5-5
+Branch main, worktree main. Risk: NVIDIA's daily cap is unpublished; the run is resumable if it stops.
+
+## [2026-12-12T20:38:39Z] Progress check of the 500-request agent run; rate-limit fix and restart
+
+User Prompt:
+check the progress of the 500 run
+
+Agent Response Summary:
+After about 12 minutes the run had touched 104 of 500 cases with 243 fresh calls, 0 failed cases, 4 invalid-JSON retries. Found a throughput problem: NVIDIA Nemotron Ultra returned 78 HTTP 429 responses at about 10-11 successful calls/min (far below the configured 35/min), Mistral Large timed out 20 times (120 s each), GLM and OpenRouter returned empty outputs, and Gemini Flash-Lite reached its safe daily limit (452/451 of 450 per model after handling 108 analyst calls). Stopped the run (all completed calls are stored and replay on restart), added a cooldown that pauses a model and its provider after a 429 instead of retrying it, set NVIDIA's limit to 12/min with a note of the observed behaviour, removed Mistral Large and GLM from the analyst routes, reduced the HTTP timeout to 90 s, and restarted with 5 workers. Router unit tests pass.
+
+Actions:
+- TaskStop of the running job; edited code/agent/router.py (cooldown), code/agent/providers.py (timeout), code/config/providers.json (NVIDIA limit and note, analyst routes).
+- Restarted: code/main.py --workers 5 (log code/scored_agent_run.log).
+
+Context:
+tool=Claude Code (Claude desktop app, Code tab)
+model=claude-opus-5-5
+Branch main, worktree main. Note for the final report: some cases' analyst steps were answered by Gemini Flash-Lite rather than Nemotron Ultra (mixed-model run).

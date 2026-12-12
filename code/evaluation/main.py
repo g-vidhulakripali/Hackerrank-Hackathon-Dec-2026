@@ -146,8 +146,72 @@ def numbers(text):
     return {f"{float(m.group(1).replace(',', '')):g}" for m in NUM.finditer(text or "")}
 
 
+def split_derived(stray: list[str], pool: set[str]) -> tuple[list[str], list[str]]:
+    """Separate numbers that are a correct sum, difference, ratio, percentage or complement of two
+    traceable numbers (arithmetic the model did itself) from numbers with no traceable source."""
+    vals = sorted({float(x) for x in pool if len(x) < 12})
+
+    def near(target):
+        if not vals:
+            return False
+        import bisect
+        tol = max(0.006, abs(target) * 0.004)
+        i = bisect.bisect_left(vals, target - tol)
+        return i < len(vals) and vals[i] <= target + tol
+
+    derived, unexplained = [], []
+    for s in stray:
+        n = float(s)
+        ok = near(100 - n) or any(
+            near(n - a) or near(a - n) or near(a + n) or (n and (near(100 * a / n) or near(a / n) or near(a * n)))
+            for a in vals if a)
+        (derived if ok else unexplained).append(s)
+    return derived, unexplained
+
+
 def passes(rate, op, limit):
     return rate <= limit + 1e-9 if op == "<=" else rate >= limit - 1e-9
+
+
+# ---- agent trajectory ---------------------------------------------------------------------------
+# Visual asks need an inspection tool; copy asks are covered by the ad copy already in the fact sheet.
+CREATIVE_Q = re.compile(r"timestamp|opening (?:shot|scene|edit|frame|seconds)|video|image detail|photo|"
+                        r"\bframe|scene|\bcrop|visual|playback", re.I)
+CREATIVE_WORK_Q = re.compile(r"timestamp|opening[- ](?:shot|scene|edit|frame)|new creative|creative brief|rewrite|"
+                             r"testable sentence|which still|\bcrop\b|opening edit|single opening", re.I)
+TEST_WORK_Q = re.compile(r"(?:propose|draft|sketch|specify|design|recommend)\W+(?:\w+\W+){0,5}?(?:test|experiment|follow-up)|"
+                         r"finished test|completed (?:boston |la )?comparison|the experiment|follow-up that|"
+                         r"reconstruct the .{0,40}experiment|the .{0,30}test (?:result|arms)", re.I)
+TEST_Q = re.compile(r"\btest\b|experiment|comparison|\barms?\b|credit|claim|lift", re.I)
+PEER_Q = re.compile(r"peer|competitor|benchmark|borrow|rival", re.I)
+
+
+def trajectory(trace: list, question: str) -> dict:
+    """Check how the LLM analyst investigated: did it finish, and did it use the tools the question needs."""
+    agent = [t for t in trace if t.get("step") == "agent" and "round" in t]
+    hints = next((t["hints"] for t in trace if t.get("step") == "tool_hints"), {})
+    out = {"steps": [], "fail": [], "warn": [], "tools": []}
+    if not agent:
+        out["steps"].append("no LLM analyst steps in trace (offline or older run)")
+        return out
+    tools = [c["name"] for t in agent for c in t.get("tool_calls", [])]
+    out["tools"] = tools
+    finished = any(t.get("finished") for t in agent)
+    out["steps"].append(f"analyst rounds {len(agent)}, tool calls {len(tools)}: {', '.join(tools) or 'none'}"
+                        + ("" if finished else "; did not finish"))
+    if not finished:
+        out["fail"].append("LLM analyst did not finish")
+    choice = next((t for t in trace if t.get("plan_choice")), None)
+    if choice:
+        out["steps"].append(f"analyst replaced the baseline plan (excluded {choice.get('excluded')})")
+    if CREATIVE_Q.search(question) and hints.get("ads_with_media") and not \
+            {"inspect_creative", "get_video_segments", "get_ad"} & set(tools):
+        out["warn"].append("creative question but the analyst inspected no creative, segment or copy")
+    if TEST_Q.search(question) and hints.get("completed_comparisons") and "get_ab_test" not in tools:
+        out["warn"].append("question concerns a completed comparison but the analyst did not open it")
+    if PEER_Q.search(question) and hints.get("peer_ads") and not {"get_peer_evidence", "get_ad"} & set(tools):
+        out["warn"].append("peer question but the analyst did not look at the peer ad")
+    return out
 
 
 # ---- per-case review ----------------------------------------------------------------------------
@@ -238,9 +302,10 @@ def review(data: Data, req: dict, row: dict, trace: list | None) -> dict:
             steps.append(f"allocator certificate: greedy {c['greedy_objective']}, exact {c['exact_objective']}, used {c['used']}")
             if c["exact_objective"] - c["greedy_objective"] > 1e-6 and c["used"] != "exact":
                 dc.append("exact optimizer found a better allocation than the one used")
-        spec = next((t.get("spec") for t in trace if t.get("step") == "interpret"), None)
-        if spec:
-            steps.append(f"asks read: {len(spec.get('asks', []))}")
+        traj = trajectory(trace, q)
+        steps.extend(traj["steps"])
+        dc.extend(traj["fail"])
+        rs.extend(traj["warn"])
 
     # Reasoning: recompute every reported metric row.
     for mrow in parsed["decision_metrics_json"]:
@@ -276,13 +341,20 @@ def review(data: Data, req: dict, row: dict, trace: list | None) -> dict:
     pool |= {f"{round(float(x), r):g}" for x in list(pool) for r in (0, 1)}
     prose = row["rationale"] + " " + " ".join(c.get("finding", "") + " " + c.get("decision_rule", "")
                                               for c in parsed["comparisons_json"])
-    prose = re.sub(r"\b(?:ad|scope|case|arm|delivery|ab-test|outcome-report|secondary-report|ad-limit|video-segment)[ _-]?\d+",
-                   " ", prose, flags=re.I)   # IDs written with or without underscores are not figures
+    prose = re.sub(r"\b(?:ad|scope|case|arm|delivery|ab-test|outcome-report|secondary-report|ad-limit|video-segment)[ _-]?\d+"
+                   r"(?:\s*,\s*\d+)*", " ", prose, flags=re.I)   # IDs (and ID lists) are not figures
+    prose = re.sub(r"\b20\d\d-\d\d-\d\d\b", " ", prose)       # dates are not figures
+    for t in trace or []:   # numbers shown to the agent by its fact sheet or tool results are traceable
+        if t.get("step") in ("fact_sheet", "tool_result"):
+            pool |= numbers(t.get("sheet") or t.get("result") or "")
     stray = sorted(n for n in numbers(prose) - pool if not 1900 < float(n) < 2100)
-    if stray:
-        rs.append(f"numbers in the text not traceable to computed fields: {stray}")
-    wants_test = bool(re.search(r"\btest\b|experiment|comparison|\barms?\b", q, re.I))
-    wants_creative = bool(re.search(r"timestamp|opening|video|image|still|copy|wording|sentence|headline|caption|creative", q, re.I))
+    derived, unexplained = split_derived(stray, pool)
+    if derived:
+        rs.append(f"model did its own arithmetic (verified correct, should have used the calculate tool): {derived}")
+    if unexplained:
+        rs.append(f"numbers in the text not traceable or derivable: {unexplained}")
+    wants_test = bool(TEST_WORK_Q.search(q))
+    wants_creative = bool(CREATIVE_WORK_Q.search(q))
     if wants_test and not parsed["comparisons_json"]:
         rs.append("question asks about a test but comparisons_json is empty")
     if wants_creative and not parsed["creative_recommendations_json"] and not parsed["comparisons_json"]:
@@ -312,8 +384,29 @@ def review(data: Data, req: dict, row: dict, trace: list | None) -> dict:
 def worked_comparison(row: dict, worked: dict) -> dict:
     alloc = lambda r: sorted((a["ad_variant_id"], a["scope"]["scope_id"], float(a["allocation_usd"]))
                              for a in json.loads(r["allocations_json"]))
+    def metrics(r):
+        return {(m["ad_variant_id"], m["scope"]["scope_id"]): (m["primary"].get("value"), m["primary"].get("status"),
+                                                              m["secondary"].get("value"), m["secondary"].get("meets_limit"))
+                for m in json.loads(r["decision_metrics_json"])}
+
+    def same(a, b):
+        return all((abs(x - y) <= 0.011) if isinstance(x, (int, float)) and isinstance(y, (int, float)) else x == y
+                   for x, y in zip(a, b))
+
+    em, rm = metrics(worked), metrics(row)
+    e_refs = {x["source_id"] for x in json.loads(worked["evidence_refs_json"])}
+    r_refs = {x["source_id"] for x in json.loads(row["evidence_refs_json"])}
+    e_cmp, r_cmp = json.loads(worked["comparisons_json"]), json.loads(row["comparisons_json"])
     return {"allocation_match": alloc(row) == alloc(worked),
-            "unallocated_match": abs(float(row["unallocated_budget_usd"]) - float(worked["unallocated_budget_usd"])) < 0.011}
+            "unallocated_match": abs(float(row["unallocated_budget_usd"]) - float(worked["unallocated_budget_usd"])) < 0.011,
+            "metric_rows": (sum(1 for k, v in em.items() if k in rm and same(rm[k], v)), len(em)),
+            "refs": (len(e_refs & r_refs), len(e_refs)),
+            "analyzed": ({c.get("comparison_id") for c in e_cmp if c["status"] == "analyzed"} <=
+                         {c.get("comparison_id") for c in r_cmp if c["status"] == "analyzed"}),
+            "proposed_needed": any(c["status"] == "proposed" for c in e_cmp),
+            "proposed_given": any(c["status"] == "proposed" for c in r_cmp),
+            "creative_needed": bool(json.loads(worked["creative_recommendations_json"])),
+            "creative_given": bool(json.loads(row["creative_recommendations_json"]))}
 
 
 def main():
@@ -356,11 +449,37 @@ def main():
              "", "## Summary", "",
              f"- PASS: {counts['PASS']}  WARN: {counts['WARN']}  FAIL: {counts['FAIL']}"]
     if worked:
+        w = [r["worked"] for r in results.values() if "worked" in r]
+        mr = (sum(x["metric_rows"][0] for x in w), sum(x["metric_rows"][1] for x in w))
+        rf = (sum(x["refs"][0] for x in w), sum(x["refs"][1] for x in w))
+        pn = [x for x in w if x["proposed_needed"]]
+        cn = [x for x in w if x["creative_needed"]]
+        lines += ["", "## Agreement with the worked sample plans (measurable accuracy on samples only)", "",
+                  f"- Metric rows matching: {mr[0]}/{mr[1]}",
+                  f"- Worked citations also cited: {rf[0]}/{rf[1]}",
+                  f"- Completed comparisons analyzed when the worked plan analyzes them: {sum(x['analyzed'] for x in w)}/{len(w)}",
+                  f"- Proposed test given when the worked plan proposes one: {sum(x['proposed_given'] for x in pn)}/{len(pn)}"
+                  f" (proposed when the worked plan does not: {sum(x['proposed_given'] for x in w if not x['proposed_needed'])})",
+                  f"- Creative recommendation given when the worked plan has one: {sum(x['creative_given'] for x in cn)}/{len(cn)}"
+                  f" (given when the worked plan has none: {sum(x['creative_given'] for x in w if not x['creative_needed'])})"]
         lines.append(f"- Worked-plan allocation matches: {sum(r['worked']['allocation_match'] for r in results.values() if 'worked' in r)}/{len(worked)}; "
                      f"unallocated matches: {sum(r['worked']['unallocated_match'] for r in results.values() if 'worked' in r)}/{len(worked)}")
     issue_counts = Counter(i.split(':')[0][:70] for r in results.values() for k in ("evidence", "reasoning", "decision") for i in r[k])
     if issue_counts:
         lines += ["", "Most common issues:", ""] + [f"- {n} x {k}" for k, n in issue_counts.most_common(10)]
+    if traces:
+        rounds, tool_use, replaced = Counter(), Counter(), 0
+        for cid in reqs:
+            tr = traces.get(cid) or []
+            agent = [t for t in tr if t.get("step") == "agent" and "round" in t]
+            rounds[len(agent)] += 1
+            for name in {c["name"] for t in agent for c in t.get("tool_calls", [])}:
+                tool_use[name] += 1
+            replaced += any(t.get("plan_choice") for t in tr)
+        lines += ["", "## Agent behaviour (from traces)", "",
+                  f"- Analyst rounds per case: {dict(sorted(rounds.items()))}",
+                  f"- Cases where the analyst replaced the baseline plan: {replaced}",
+                  "- Cases using each tool: " + (", ".join(f"{k} {v}" for k, v in tool_use.most_common()) or "none")]
     lines += ["", "## Verdicts", "", "| case_id | verdict | evidence | reasoning | decision | steps |",
               "|---|---|---|---|---|---|"]
     for cid in reqs:

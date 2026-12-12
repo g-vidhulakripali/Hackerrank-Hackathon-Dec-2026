@@ -49,30 +49,34 @@ Other options: `--samples` (37 sample requests), `--cases case_01 case_02`, `--w
 Writes `code/evaluation/evaluation.md` (one verdict per scored case) and
 `code/evaluation/usage_report.md`. On the samples, add
 `--requests dataset/sample_marketing_requests.csv --worked dataset/sample_output.csv`.
-Router unit tests: `.venv/Scripts/python -m unittest discover -s code/tests -v`.
+Router unit tests: `.venv/Scripts/python -m unittest discover -s code/tests -v`. Live provider tests
+(real calls): `.venv/Scripts/python code/tests/live_providers.py`.
 
 ## How the agent works
 
-Per request (`agent/pipeline.py`):
+Per request (`agent/pipeline.py: run_case`):
 
-1. **Evidence** (`agent/evidence.py`): the case's scopes, deliveries, outcome and secondary
-   reports, ad limits, A/B tests and video segments, keeping only what was reported by `as_of`.
-   Outcome snapshots are chosen by authority (signed/final/reconciled over plain over operational
-   dashboard exports). Ad limits apply only once effective by the cutoff. Deliveries of one ad in one
-   scope are pooled only when the A/B assignment notes show clean, disjoint assignment.
-2. **Constraints** (`agent/spec.py`, `agent/language.py`): rules extract shared caps, minimum
-   outcomes, per-unit values and test prices from the question; a model reads the question only
-   when it states such a constraint, and any number it returns must appear in the question.
-3. **Allocation** (`agent/allocator.py`): gate each ad/scope (eligible, client ad, confirmed
-   outcomes, secondary metric confirmed and within the limit, caps), then fill caps greedily by
-   value per dollar (outcomes per dollar, or net value per dollar for value goals). An exact MILP
-   (scipy HiGHS) certifies every plan and takes over if a constraint ever cuts across scopes.
-4. **Probes**: completed A/B tests are recomputed per arm; for creative questions the video segment
-   with the most CTA clicks per 100 playbacks (compared with the opening) is found and its keyframes
-   are described by a vision model once, then reused by every case that needs them.
-5. **Wording** (`agent/language.py`): a model writes the rationale, test findings, proposed tests
-   and creative notes from a compact fact sheet of computed values.
-6. **Validation**: budget reconciliation, caps, eligibility, known source IDs, JSON shape.
+1. **Baseline (deterministic)** - `pipeline.baseline()`: `evidence.build()` gathers the case's scopes,
+   deliveries, outcome and secondary reports, ad limits, A/B tests and video segments, keeping only
+   what was reported by `as_of` (snapshots chosen by authority: signed/final/reconciled over plain
+   over dashboard exports; ad limits only once effective; A/B deliveries pooled only when assignment
+   notes show clean, disjoint assignment). `spec.extract_rules()` reads stated constraints;
+   `allocator.allocate()` gates options (eligible client ad, confirmed outcomes, secondary metric
+   confirmed and within the limit, caps) and fills caps by value per dollar, certified by an exact MILP.
+2. **Fact sheet** - `facts_for()`, `derived_values()` (totals, gaps to the limit, stress figures) and
+   `tool_hints()` (where extra evidence exists: completed comparisons, video segments, peer ads,
+   superseded snapshots, ad-limit versions, pending results).
+3. **LLM analyst loop** - `agent/analyst.py: investigate()`. The model reads the question and fact
+   sheet and, for up to 3 rounds, chooses tools from `Toolbox` (`get_brief`, `get_report_history`,
+   `get_ad_limits`, `get_ab_test`, `get_video_segments`, `inspect_creative` (vision model),
+   `get_ad`, `get_peer_evidence`, `allocate` (re-run the certified allocator with constraints stated
+   in the question), `stress_test`, `test_feasibility`). It stops when evidence is sufficient and
+   returns the write-up plus which plan to use (baseline or its constrained re-allocation). Numbers
+   it passes to tools must appear in the question; every plan comes from the certified allocator.
+   If the analyst does not finish, the case fails visibly (no template substitution); template
+   wording exists only in the explicit `--llm-mode offline`.
+4. **Row assembly and validation** - `report.*`, `guard_rule()` (proposed tests must name the primary
+   metric and the secondary limit), `fix_source()`, `validate()`.
 
 ### How comparisons are used
 
@@ -96,8 +100,8 @@ or decision violation, WARN for reasoning or coverage gaps, PASS otherwise.
 
 ## Free-tier model routing
 
-`agent/router.py` with `config/providers.json`. Providers: Gemini (Flash-Lite models; reserved for
-image work), NVIDIA NIM (testing and evaluation use under NVIDIA's trial terms), OpenRouter
+`agent/router.py` with `config/providers.json`. Providers: NVIDIA NIM (Nemotron Ultra leads the analyst
+route), Gemini (Flash-Lite; vision first, analyst fallback), NVIDIA NIM vision (testing and evaluation use under NVIDIA's trial terms), OpenRouter
 (`:free` models), Mistral (used only if its live probe succeeds). Groq and Cerebras are disabled:
 Cerebras no longer has a permanent free tier, and Groq was not free for the account used here. The
 submitted run used only Gemini Flash-Lite (see `evaluation/usage_report.md`). Model IDs are resolved from each provider's live model list.
@@ -107,8 +111,8 @@ needed capability, disabled providers, and models whose per-minute or per-day re
 and waits when only per-minute windows are full. Usage per provider/model/day is persisted in
 `code/llm_usage/quota_state.json`, so resumed runs respect earlier spending.
 
-Token savings: question reading only when a constraint is stated (about 190 of 500 requests),
-one write-up call per request, compact fact sheets (no nulls, only relevant ads), creative
+Token savings: no separate question-reading call (the analyst reads the question), at most 3
+analyst rounds per request and only the tools it chooses, compact fact sheets (no nulls, only relevant ads), creative
 descriptions reused across cases (about 30 distinct images or video windows for 500 requests),
 keyframes instead of full video, and stored-response replay.
 
