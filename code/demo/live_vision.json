@@ -1,0 +1,103 @@
+[
+ {
+  "what": "image",
+  "ad": "ad_28",
+  "media": "media/att/bring-your-phone-still-1448495016928983.jpg",
+  "ad_copy_in_dataset": "Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.",
+  "model": "gemini:gemma-31b",
+  "latency_s": 26.4,
+  "input_tokens": 329,
+  "output_tokens": 157,
+  "observation": {
+   "on_screen_text": [
+    "AT&T",
+    "Learn how to get",
+    "AT&T unlimited starting at",
+    "$25 mo per line",
+    "for 4 lines",
+    "AT&T may temporarily slow data speeds if the network is busy.",
+    "Taxes & fees extra. Terms & rest's apply."
+   ],
+   "visual_description": "A bright blue background featuring the AT&T logo and promotional text for an unlimited plan. Below the text, four hands hold smartphones in various colors: yellow, white, teal, and orange.",
+   "product_or_action_shown": "AT&T unlimited wireless plan",
+   "moments": []
+  }
+ },
+ {
+  "what": "video window 2-4 s",
+  "ad": "ad_52",
+  "media": "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4",
+  "ad_copy_in_dataset": "Discover the Calico Critters Red Roof Cozy Cottage—your new home-sweet-home in Calico Village! 🏡✨",
+  "model": "gemini:gemma-31b",
+  "latency_s": 29.8,
+  "input_tokens": 894,
+  "output_tokens": 207,
+  "observation": {
+   "on_screen_text": [
+    "Actual product may differ in design and specifications"
+   ],
+   "visual_description": "Two children, a girl and a boy, are playing with a toy dollhouse and small animal figures.",
+   "product_or_action_shown": "toy dollhouse and animal figures",
+   "moments": [
+    {
+     "at": "00:02.1",
+     "shows": "A girl and a boy look with excitement at a toy dollhouse with a red roof and white walls."
+    },
+    {
+     "at": "00:03.0",
+     "shows": "A boy opens the door of the dollhouse to reveal a small rabbit figure in a red dress. Text at the bottom reads: 'Actual product may differ in design and specifications'"
+    },
+    {
+     "at": "00:03.9",
+     "shows": "A girl looks with excitement at a small rabbit figure standing on the balcony of the dollhouse. Text at the bottom reads: 'Actual product may differ in design and specifications'"
+    }
+   ]
+  }
+ },
+ {
+  "what": "whole video",
+  "ad": "ad_52",
+  "media": "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4",
+  "ad_copy_in_dataset": "Discover the Calico Critters Red Roof Cozy Cottage—your new home-sweet-home in Calico Village! 🏡✨",
+  "model": "gemini:gemma-31b",
+  "latency_s": 44.1,
+  "input_tokens": 1694,
+  "output_tokens": 464,
+  "observation": {
+   "on_screen_text": [
+    "Calico Critters",
+    "Actual product may differ in design and specifications",
+    "Red Roof Cozy Cottage Starter Home",
+    "Premier chalet douillet au toit rouge"
+   ],
+   "visual_description": "A promotional video for Calico Critters featuring a toy dollhouse and small animal figures, showing them in a stylized outdoor setting and being played with by children.",
+   "product_or_action_shown": "Calico Critters Red Roof Cozy Cottage Starter Home",
+   "moments": [
+    {
+     "at": "00:00.1",
+     "shows": "A group of Calico Critters animal figures standing in front of a toy house with a red roof, with the 'Calico Critters' logo on a wooden sign."
+    },
+    {
+     "at": "00:03.1",
+     "shows": "A young boy playing with the toy house, placing a rabbit figure inside the open door. Text at the bottom reads 'Actual product may differ in design and specifications'."
+    },
+    {
+     "at": "00:06.0",
+     "shows": "A single rabbit figure in a red dress standing in front of the toy house in a stylized outdoor setting."
+    },
+    {
+     "at": "00:09.0",
+     "shows": "Split screen showing a rabbit figure in a bed and another rabbit figure next to a toy bathtub."
+    },
+    {
+     "at": "00:11.9",
+     "shows": "A young girl smiling and holding a rabbit figure to her cheek. Text at the bottom reads 'Actual product may differ in design and specifications'."
+    },
+    {
+     "at": "00:14.9",
+     "shows": "The product packaging and the open-back view of the toy house, with the 'Calico Critters' logo and the text 'Red Roof Cozy Cottage Starter Home / Premier chalet douillet au toit rouge'."
+    }
+   ]
+  }
+ }
+]

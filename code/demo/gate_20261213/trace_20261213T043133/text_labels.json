@@ -1,0 +1,13 @@
+{
+ "measurement_definitions": {
+  "Planning deck labels this result as ad_42 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+   "label": "standard",
+   "reason": "It is an ordinary planning attribution awaiting confirmation from delivery and outcome reports."
+  },
+  "Planning deck labels this result as ad_51 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+   "label": "standard",
+   "reason": "It is an ordinary planning attribution awaiting confirmation from delivery and outcome reports."
+  }
+ },
+ "assignment_notes": {}
+}

@@ -1,72 +1,179 @@
-"""Request specification: what the question asks and any constraints stated only in its text.
+"""Plan constraints: what the LLM analyst reads from the client's request, and how Python checks it.
 
-`extract_rules` reads the constraints the dataset states in fixed phrasings. Anything phrased
-differently is left to the LLM analyst, which can re-run the allocator with a constraint it finds
-in the question (analyst.t_allocate checks that every number it passes appears in the question).
+The LLM interprets the question; Python never parses its wording. The analyst states each
+constraint it finds as structured data with the exact words of the question it relies on (or, for an
+exclusion based on evidence, the ID of the record that supports it). `validate_constraints` accepts a
+constraint only if it can be verified:
+
+- a client instruction must quote the question verbatim, and every number in the constraint must
+  appear in that quote;
+- an evidence-based exclusion must cite a record of this case, visible at the cutoff, about that ad
+  or market;
+- ad and scope IDs must belong to the case.
+
+Constraints can only narrow the plan (exclude options, require a minimum number of outcomes, cap ads
+together) or set the per-unit value the client states. They can never fund an option that fails the
+mandatory checks (eligibility, confirmed outcomes, the secondary limit, scope and ad caps), because
+those checks run inside the optimizer for every plan.
 """
 from __future__ import annotations
 
 import re
+import unicodedata
+from typing import Literal
 
 from pydantic import BaseModel, Field
 
 
+# ---- what the optimizer uses ----------------------------------------------------------------------
 class SharedCap(BaseModel):
-    ads: list[str] = Field(description="Ad IDs covered together by the shared cap")
-    cap_usd: float = Field(description="Shared cap in USD that is effective by the request cutoff")
-
-
-class TestPricing(BaseModel):
-    per_arm_usd: float | None = Field(None, description="Minimum media per test arm in USD, if stated")
-    one_time_fee_usd: float | None = Field(None, description="One-time setup fee in USD, if stated")
-    result_needed_by: str | None = Field(None, description="Date (YYYY-MM-DD) the test result is needed by, if stated")
+    ads: list[str]
+    cap_usd: float
 
 
 class RequestSpec(BaseModel):
-    wants_creative: bool = Field(description="Question asks about creative content: copy, image, video, timestamp or a new creative brief")
-    wants_test: bool = Field(description="Question asks to analyze a completed comparison or propose a future test")
-    wants_peer: bool = Field(description="Question refers to a peer or competitor ad")
-    wants_booking_order: bool = Field(description="Question asks for the order in which to place bookings")
-    stress_extra_failures: int | None = Field(None, description="Extra secondary-metric failures to stress-test, if asked (e.g. one more return = 1)")
-    min_outcomes: int | None = Field(None, description="Minimum confirmed outcomes required before funding an option, if stated")
-    unit_values: dict[str, float] = Field(default_factory=dict, description="Per-ad value or contribution per qualifying unit in USD, keyed by ad ID, if stated")
+    """Validated constraints applied by the optimizer (empty = no client-specific constraint)."""
+    min_outcomes: int | None = None
+    unit_values: dict[str, float] = Field(default_factory=dict)
     shared_caps: list[SharedCap] = Field(default_factory=list)
-    test_pricing: TestPricing | None = None
-    named_ads: list[str] = Field(default_factory=list, description="Ad IDs named in the question")
+    excluded: list[tuple[str, str | None]] = Field(default_factory=list)   # (ad, scope or None = all scopes)
+
+    def excludes(self, ad: str, scope: str) -> bool:
+        return any(a == ad and s in (None, scope) for a, s in self.excluded)
 
 
-CREATIVE = re.compile(r"timestamp|opening|segment|video|frame|playback|scene|image|still|photo|copy|wording|"
-                      r"sentence|headline|caption|creative brief|crop|message", re.I)
-TEST = re.compile(r"\btest\b|experiment|comparison|\barms?\b|finished test|completed", re.I)
-PEER = re.compile(r"peer|competitor|benchmark|borrow|rival|another brand", re.I)  # brand names come from the data
-ORDER = re.compile(r"\border\b in which|spending order|sequence|reserve .* first|which .* first", re.I)
+# ---- what the LLM states (part of its reply schema) -----------------------------------------------
+class Exclusion(BaseModel):
+    ad: str = Field(description="Ad ID to leave out")
+    scope: str | None = Field(None, description="Scope ID; null = every scope of this ad")
+    basis: Literal["client_instruction", "evidence"]
+    quote: str = Field("", description="client_instruction: the exact words of the question that rule it out")
+    source_id: str = Field("", description="evidence: the record ID that shows why (ad limit, report, test, segment, ad)")
+    reason: str
 
 
-def extract_rules(req: dict) -> RequestSpec:
-    q = req["question"]
-    as_of = req["as_of"]
-    spec = RequestSpec(wants_creative=bool(CREATIVE.search(q)), wants_test=bool(TEST.search(q)),
-                       wants_peer=bool(PEER.search(q)), wants_booking_order=bool(ORDER.search(q)),
-                       named_ads=sorted(set(re.findall(r"ad_\d+", q))))
-    m = re.search(r"at least (\d+) (?:confirmed|qualifying|settled)", q, re.I)
-    if m:
-        spec.min_outcomes = int(m.group(1))
-    vals = {ad: float(v) for v, ad in re.findall(r"\$(\d+(?:\.\d+)?) per qualifying unit for (ad_\d+)", q)}
-    vals.update({ad: float(v) for v, ad in re.findall(r"and \$(\d+(?:\.\d+)?) for (ad_\d+)", q)})
-    spec.unit_values = vals
-    m = re.search(r"shared cap covers ((?:ad_\d+(?:, | and )?)+) together", q)
-    if m:
-        caps = re.findall(r"shared cap published and effective on (\d{4}-\d\d-\d\d) (?:was|is) \$(\d+(?:\.\d+)?)", q)
-        eff = [float(v) for d, v in sorted(caps) if d <= as_of]
-        if eff:
-            spec.shared_caps = [SharedCap(ads=sorted(set(re.findall(r"ad_\d+", m.group(1)))), cap_usd=eff[-1])]
-    arm = re.search(r"\$(\d+(?:\.\d+)?) (?:of media )?(?:per|for each|each) arm", q, re.I) or \
-        re.search(r"(?:per|each) arm[^$]{0,20}\$(\d+(?:\.\d+)?)", q, re.I)
-    fee = re.search(r"one-time \$(\d+(?:\.\d+)?)", q, re.I) or re.search(r"\$(\d+(?:\.\d+)?) (?:one-time |setup )?fee", q, re.I)
-    if arm or fee:
-        spec.test_pricing = TestPricing(per_arm_usd=float(arm.group(1)) if arm else None,
-                                        one_time_fee_usd=float(fee.group(1)) if fee else None)
-    if re.search(r"one (?:additional|more) (?:return|cancellation|failure|no-show|uninstall|rejection)|"
-                 r"second (?:substitution|return)|if one .* (?:failed|reversed|returned)", q, re.I):
-        spec.stress_extra_failures = 1
-    return spec
+class MinOutcomes(BaseModel):
+    value: int
+    quote: str = Field(description="The exact words of the question that state this minimum")
+
+
+class UnitValue(BaseModel):
+    ad: str
+    usd: float = Field(description="Value or contribution per qualifying unit, in USD")
+    quote: str = Field(description="The exact words of the question that state it")
+
+
+class SharedCapStated(BaseModel):
+    ads: list[str]
+    cap_usd: float = Field(description="The cap in force at the cutoff")
+    quote: str = Field(description="The exact words of the question that state this cap")
+
+
+class PlanConstraints(BaseModel):
+    """Every constraint from the question (or from evidence) that the booked plan must respect."""
+    exclusions: list[Exclusion] = Field(default_factory=list)
+    min_outcomes: MinOutcomes | None = None
+    unit_values: list[UnitValue] = Field(default_factory=list)
+    shared_caps: list[SharedCapStated] = Field(default_factory=list)
+
+
+# ---- validation -------------------------------------------------------------------------------------
+def _norm(text: str) -> str:
+    t = unicodedata.normalize("NFKC", text or "").lower()
+    t = t.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
+    t = re.sub(r"[‐-―]", "-", t)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def quoted(quote: str, question: str) -> bool:
+    """The quote is a verbatim (whitespace- and case-insensitive) part of the question."""
+    q = _norm(quote).strip(" .,;:\"'")
+    return len(q) >= 6 and q in _norm(question)
+
+
+def number_in(value: float, text: str) -> bool:
+    """The number appears as a whole number token in the text ("5" does not match "15" or "2025")."""
+    tokens = {float(t.replace(",", "")) for t in re.findall(r"(?<![\w.])\d[\d,]*(?:\.\d+)?(?![\w])", text or "")}
+    return any(abs(t - float(value)) < 1e-9 for t in tokens)
+
+
+def evidence_ids(store, ev, ad: str, scope: str | None) -> set[str]:
+    """Record IDs of this case, visible at the cutoff, about this ad (in this scope when given)."""
+    as_of = ev.req["as_of"]
+    ids = {ad}
+    for c in ev.cells:
+        if c.ad != ad or (scope and c.scope != scope):
+            continue
+        ids |= set(c.deliveries) | set(c.outcome_reports) | set(c.superseded_reports) | set(c.secondary_reports)
+        ids |= {r["limit_id"] for r in store.limits_by.get((c.scope, c.ad), []) if r["reported_on"] <= as_of}
+        for did in c.deliveries:
+            ids |= {r["report_id"] for r in store.outcomes_by_delivery.get(did, []) if r["reported_on"] <= as_of}
+            ids |= {s["segment_report_id"] for s in ev.segments.get(did, [])}
+            ids |= {a["comparison_id"] for a in store.ab_by_delivery.get(did, []) if a["reported_on"] <= as_of}
+    return ids
+
+
+def validate_constraints(pc: PlanConstraints, store, ev) -> tuple[RequestSpec, list[dict], list[str]]:
+    """Return (spec for the optimizer, accepted constraints with how each was verified, rejections)."""
+    q = ev.req["question"]
+    ads = {c.ad for c in ev.cells if c.ad_source == "campaign"}
+    scopes = {s["scope_id"] for s in ev.scopes}
+    region = {s["scope_id"]: (s["region"] or "") for s in ev.scopes}
+    spec, accepted, rejected = RequestSpec(), [], []
+
+    for e in pc.exclusions:
+        where = f"exclusion {e.ad}{'/' + e.scope if e.scope else ''}"
+        if e.ad not in ads:
+            rejected.append(f"{where}: {e.ad} is not a client ad in this case")
+            continue
+        if e.scope and e.scope not in scopes:
+            rejected.append(f"{where}: {e.scope} is not a scope of this case")
+            continue
+        if e.basis == "client_instruction":
+            if not quoted(e.quote, q):
+                rejected.append(f"{where}: quote {e.quote!r} is not verbatim text of the question")
+                continue
+            named = [e.ad, e.scope or ""] + ([region[e.scope]] if e.scope else [region[s] for s in scopes])
+            relevance = "quote names the ad, scope or region" if any(
+                n and _norm(n) in _norm(e.quote) for n in named) else "quote does not name the ad, scope or region"
+            verified = f"verbatim client instruction; {relevance}"
+        else:
+            if e.source_id not in evidence_ids(store, ev, e.ad, e.scope):
+                rejected.append(f"{where}: {e.source_id!r} is not a record of this ad"
+                                f"{' in ' + e.scope if e.scope else ''} visible at the cutoff")
+                continue
+            verified = f"cites {e.source_id}, a visible record of this option"
+        spec.excluded.append((e.ad, e.scope))
+        accepted.append({"type": "exclusion", "ad": e.ad, "scope": e.scope, "basis": e.basis, "quote": e.quote,
+                         "source_id": e.source_id, "reason": e.reason, "verified": verified})
+
+    if pc.min_outcomes is not None:
+        m = pc.min_outcomes
+        if not quoted(m.quote, q):
+            rejected.append(f"min_outcomes {m.value}: quote {m.quote!r} is not verbatim text of the question")
+        elif not number_in(m.value, m.quote):
+            rejected.append(f"min_outcomes {m.value}: the number is not in the quoted words")
+        else:
+            spec.min_outcomes = int(m.value)
+            accepted.append({"type": "min_outcomes", "value": m.value, "quote": m.quote, "verified": "verbatim"})
+
+    for u in pc.unit_values:
+        if u.ad not in ads:
+            rejected.append(f"unit value for {u.ad}: not a client ad in this case")
+        elif not quoted(u.quote, q) or not number_in(u.usd, u.quote):
+            rejected.append(f"unit value {u.usd} for {u.ad}: quote not verbatim or the number is not in it")
+        else:
+            spec.unit_values[u.ad] = float(u.usd)
+            accepted.append({"type": "unit_value", "ad": u.ad, "usd": u.usd, "quote": u.quote, "verified": "verbatim"})
+
+    for sc in pc.shared_caps:
+        bad = [a for a in sc.ads if a not in ads]
+        if bad or len(sc.ads) < 2:
+            rejected.append(f"shared cap {sc.ads}: needs two or more client ads of this case")
+        elif not quoted(sc.quote, q) or not number_in(sc.cap_usd, sc.quote):
+            rejected.append(f"shared cap {sc.cap_usd} for {sc.ads}: quote not verbatim or the number is not in it")
+        else:
+            spec.shared_caps.append(SharedCap(ads=sorted(set(sc.ads)), cap_usd=float(sc.cap_usd)))
+            accepted.append({"type": "shared_cap", "ads": sorted(set(sc.ads)), "cap_usd": sc.cap_usd,
+                             "quote": sc.quote, "verified": "verbatim"})
+    return spec, accepted, rejected

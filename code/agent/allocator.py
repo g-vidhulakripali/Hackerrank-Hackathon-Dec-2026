@@ -54,6 +54,8 @@ def gate(cell: Cell, spec: RequestSpec) -> str | None:
         return "fails secondary limit"
     if cell.ad_cap is not None and cell.ad_cap <= 0:
         return "ad cap is zero"
+    if spec.excludes(cell.ad, cell.scope):
+        return "excluded by a validated constraint"
     if spec.min_outcomes and cell.outcomes < spec.min_outcomes:
         return f"fewer than {spec.min_outcomes} confirmed outcomes"
     if spec.unit_values and cell.ad not in spec.unit_values:

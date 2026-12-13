@@ -1,0 +1,21 @@
+{
+ "run_id": "20261213T034030",
+ "requests": 1,
+ "llm_mode": "live",
+ "api_calls": 0,
+ "cache_hits": 0,
+ "input_tokens": 0,
+ "output_tokens": 0,
+ "thinking_tokens": 0,
+ "by_task": {},
+ "by_model": {},
+ "rows_with_problems": 0,
+ "failed_cases": [
+  "case_36"
+ ],
+ "failure_reasons": [
+  "RuntimeError: no configured model can serve task 'agent': no usable API key or model (set one of ['GEMINI_API_KEY', 'NVIDIA_API_KEY', 'OPENROUTER_API_KEY', 'MISTRAL_API_KEY']"
+ ]
+}
+wrote a_out.partial.csv and traces in D:\01_Coding_Projects\Git_Hub_Projects\hackerrank-orchestrate-december26\.tmp\error_demo\code\traces\20261213T034030
+INCOMPLETE: 1 case(s) failed (see failure_reasons); no output for them was written to a_out.csv. Rerun with --llm-mode resume to keep the answers already stored.

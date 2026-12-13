@@ -1,0 +1,21 @@
+{
+ "run_id": "20261213T034013",
+ "requests": 1,
+ "llm_mode": "replay",
+ "api_calls": 0,
+ "cache_hits": 0,
+ "input_tokens": 0,
+ "output_tokens": 0,
+ "thinking_tokens": 0,
+ "by_task": {},
+ "by_model": {},
+ "rows_with_problems": 0,
+ "failed_cases": [
+  "case_36"
+ ],
+ "failure_reasons": [
+  "StoredResponseMissing: --llm-mode replay: no stored response for task 'agent' of case_36 (key f6ed8738fe457e2956643cef99fc0310); run with --llm-mode live to call the models"
+ ]
+}
+wrote b_out.partial.csv and traces in D:\01_Coding_Projects\Git_Hub_Projects\hackerrank-orchestrate-december26\.tmp\error_demo\code\traces\20261213T034013
+INCOMPLETE: 1 case(s) failed (see failure_reasons); no output for them was written to b_out.csv. Rerun with --llm-mode resume to keep the answers already stored.

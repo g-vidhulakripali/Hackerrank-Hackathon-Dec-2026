@@ -1,10 +1,9 @@
 """Deterministic assembly of the output fields, plus template wording used when no model text exists.
 
-All numbers in the output come from here. The Gemini composer may only replace prose fields.
+All numbers in the output come from here; the LLM analyst writes only the prose fields.
 """
 from __future__ import annotations
 
-import re
 from datetime import date
 
 from .allocator import Funding, gate
@@ -83,22 +82,13 @@ def decision_metrics_json(ev: CaseEvidence, spec: RequestSpec) -> list[dict]:
 
 
 # ---- A/B comparisons ----------------------------------------------------------------------------
-def _split_fixed(text: str) -> list[str]:
-    m = re.search(r"Both arms shared ([^.]+)\.", text or "")
-    if not m:
-        return []
-    parts = re.split(r",\s*(?:and\s+)?|\s+and\s+", m.group(1))
-    return [p.strip() for p in parts if p.strip()]
-
-
-def _changed(text: str) -> str:
-    sentences = [s.strip() for s in re.split(r"(?<=\.)\s+", text or "") if s.strip()]
-    return sentences[-1].rstrip(".") if sentences else ""
-
-
 def arm_results(store, ev: CaseEvidence, comparison_id: str) -> list[dict]:
-    """Pool each arm's deliveries using the same snapshot rules as the evidence builder."""
-    from .evidence import assignment_quality, select_outcome, visible
+    """Pool each arm's deliveries using the same snapshot rules as the evidence builder.
+
+    A delivery whose assignment note the LLM labelled contaminated is left out of its arm, unless it
+    is the arm's only delivery."""
+    from .evidence import labels_of, select_outcome, visible
+    labels = labels_of(store)
     arms: dict[str, list[dict]] = {}
     for row in ev.ab_tests[comparison_id]:
         arms.setdefault(row["arm_id"], []).append(row)
@@ -106,17 +96,20 @@ def arm_results(store, ev: CaseEvidence, comparison_id: str) -> list[dict]:
     for arm_id, rows in sorted(arms.items()):
         res = {"arm_id": arm_id, "deliveries": [], "excluded": [], "spend": 0.0, "outcomes": 0, "num": 0,
                "den": 0, "status": "confirmed", "sec_status": "confirmed", "ads": set(), "sources": []}
-        for row in sorted(rows, key=lambda r: r["delivery_id"]):
+        rows = sorted(rows, key=lambda r: r["delivery_id"])
+        bad = {r["delivery_id"] for r in rows if labels.assignment(r["assignment_method"]) == "contaminated"}
+        if len(bad) == len(rows):
+            bad = set()
+        for row in rows:
             did = row["delivery_id"]
-            if assignment_quality(row["assignment_method"]) == "tainted" and \
-                    row["assignment_method"].lower().startswith(("refill", "second")):
+            if did in bad:
                 res["excluded"].append(did)
                 continue
             d = store.delivery_by_id[did]
             res["deliveries"].append(did)
             res["ads"].add(d["ad_id"])
             res["spend"] += d["spend_usd"]
-            o, _ = select_outcome(store.outcomes_by.get((did, ev.req["success_event"]), []), ev.req["as_of"])
+            o, _ = select_outcome(store.outcomes_by.get((did, ev.req["success_event"]), []), ev.req["as_of"], labels)
             if o is None or o["count"] is None:
                 res["status"] = "pending" if o is not None else "unavailable"
             else:
@@ -157,33 +150,14 @@ def analyzed_comparisons(store, ev: CaseEvidence) -> list[dict]:
             parts.append(f"{label}: ${num(a['spend'])} spend, {a['outcomes']} qualifying outcomes, "
                          f"${num(a['cpo'])} per outcome{pooled}{excl}; {sec}")
         out.append({"status": "analyzed", "comparison_id": cid, "arms": [a["arm_id"] for a in arms],
-                    "varied": [_changed(treat["changed_element"])] if _changed(treat["changed_element"]) else [],
-                    "held_fixed": _split_fixed(treat["held_fixed"]),
+                    # The recorded design text; the analyst's own reading replaces these in the output.
+                    "varied": [treat["changed_element"]] if treat["changed_element"] else [],
+                    "held_fixed": [treat["held_fixed"]] if treat["held_fixed"] else [],
                     "finding": ". ".join(parts) + ".",
                     "_arms": arms})
     return out
 
 
-# ---- creative -----------------------------------------------------------------------------------
-def best_segment(ev: CaseEvidence, candidates: list[Cell]) -> dict | None:
-    """Segment with the most CTA clicks per 100 playbacks that is not already the opening."""
-    best = None
-    for c in candidates:
-        for did in c.deliveries:
-            segs = ev.segments.get(did, [])
-            if len(segs) < 2:
-                continue
-            opening = segs[0]
-            for s in segs[1:]:
-                rate = 100.0 * s["cta_clicks"] / s["playbacks_at_start"] if s["playbacks_at_start"] else 0
-                open_rate = 100.0 * opening["cta_clicks"] / opening["playbacks_at_start"] if opening["playbacks_at_start"] else 0
-                if rate > open_rate and (best is None or rate > best["rate"]):
-                    best = {"cell": c, "delivery": did, "segment": s, "opening": opening, "rate": rate,
-                            "open_rate": open_rate}
-    return best
-
-
-# ---- evidence references ------------------------------------------------------------------------
 def discussed_cells(ev: CaseEvidence, plan: list[Funding]) -> list[Cell]:
     """Funded cells plus the ones an analyst must explain: cheaper but failing, pending rivals."""
     funded = {f.cell.key for f in plan}
@@ -201,7 +175,7 @@ def discussed_cells(ev: CaseEvidence, plan: list[Funding]) -> list[Cell]:
     return out
 
 
-def evidence_refs(ev: CaseEvidence, spec: RequestSpec, plan: list[Funding], comparisons: list[dict],
+def evidence_refs(ev: CaseEvidence, plan: list[Funding], comparisons: list[dict],
                   extra: list[dict], store_deliveries: dict) -> list[dict]:
     req = ev.req
     goal = {"cost_per_outcome": "Lower cost per", "net_value": "Maximize net value from",
@@ -247,11 +221,6 @@ def evidence_refs(ev: CaseEvidence, spec: RequestSpec, plan: list[Funding], comp
             d = store_deliveries[did]
             add(did, f"{c.ad} ran in {c.region} on {short_date(d['delivery_date'])}. ${num(d['spend_usd'])} spent, "
                      f"{d['impressions']:,} impressions, {d['clicks']:,} clicks.")
-    if spec.wants_creative or spec.wants_peer:
-        for f in plan:
-            add(f.cell.ad, f"{f.cell.ad} ad copy, CTA and linked creative used for the creative recommendation.")
-        for a in ev.peer_ads if spec.wants_peer else []:
-            add(a["ad_id"], f"{a['brand']} peer ad copy and creative; benchmark only if goal, audience and window match.")
     for comp in comparisons:
         if comp.get("comparison_id"):
             add(comp["comparison_id"], "Completed comparison visible at the cutoff; arms and results in comparisons_json.")

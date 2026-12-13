@@ -1,14 +1,18 @@
-"""Per-request pipeline: bounded investigation loop, allocation, wording and validation."""
+"""Per-request pipeline: evidence at the cutoff, LLM analyst loop, executed plan, assembly and checks.
+
+Python builds the evidence and the plan the optimizer books without client-specific constraints, the
+LLM analyst investigates and states the constraints (analyst.py), Python executes them, and the row
+is assembled from computed numbers plus the analyst's text. Nothing the analyst writes is edited.
+"""
 from __future__ import annotations
 
 import json
-from datetime import date, timedelta
 
 from . import report
 from .allocator import allocate, gate
+from .analyst import investigate
 from .data import Store
 from .evidence import build
-from .analyst import investigate
 from .llm import LLMClient
 from .spec import RequestSpec
 
@@ -21,12 +25,13 @@ def _plan_key(plan) -> list:
 
 
 def tool_hints(store: Store, ev) -> dict:
-    """Where extra evidence exists, so the analyst can decide which tools are worth calling."""
+    """Where extra evidence exists in the data, so the analyst can decide which tools are worth calling."""
     as_of = ev.req["as_of"]
     return {
         "completed_comparisons": sorted(ev.ab_tests),
         "video_segments_for_ads": sorted({c.ad for c in ev.cells for d in c.deliveries if ev.segments.get(d)}),
-        "ads_with_media": sorted({c.ad for c in ev.cells if store.ads[c.ad]["media_path"] and c.ad_source == "campaign"}),
+        "ads_with_media": sorted({a["ad_id"] for a in store.ads.values()
+                                  if a["campaign_id"] == ev.req["campaign_id"] and a["media_path"]}),
         "peer_ads": [a["ad_id"] for a in ev.peer_ads],
         "cells_with_superseded_snapshots": sorted({f"{c.ad}/{c.scope}" for c in ev.cells if c.superseded_reports}),
         "cells_with_several_ad_limit_versions": sorted({f"{c.ad}/{c.scope}" for c in ev.cells
@@ -37,77 +42,12 @@ def tool_hints(store: Store, ev) -> dict:
 
 
 def baseline(store: Store, req: dict, trace: list) -> tuple:
-    """Deterministic baseline: cutoff-filtered evidence, rule-extracted constraints, certified plan."""
-    from .spec import extract_rules
+    """Evidence at the cutoff and the optimizer's plan with no client-specific constraint."""
     ev = build(store, req)
-    spec = extract_rules(req)
-    peer_brands = {a["brand"].lower() for a in ev.peer_ads}
-    if any(b and b in req["question"].lower() for b in peer_brands):   # data-driven, no hardcoded names
-        spec.wants_peer = True
-    plan, left, cert = allocate(ev, spec)
+    plan, left, cert = allocate(ev, RequestSpec())
     trace.append({"round": 0, "step": "baseline", "plan": _plan_key(plan), "certificate": cert,
                   "evidence_notes": ev.notes})
-    return ev, spec, plan, left, cert
-
-
-def _test_feasibility(ev, spec: RequestSpec, plan, left: float) -> dict:
-    tp = spec.test_pricing
-    if not tp or tp.per_arm_usd is None:
-        return {}
-    cost = 2 * tp.per_arm_usd + (tp.one_time_fee_usd or 0)
-    out = {"estimated_cost_usd": report.num(cost), "available_for_test_usd": report.num(left),
-           "fits_budget": left + 1e-9 >= cost}
-    if tp.result_needed_by:
-        # Both arms run from the decision deadline; the result settles after the secondary
-        # metric's review window plus a reporting lag observed in the data (~3 days).
-        window = max((c.sec_window_days or 0) for c in ev.cells) if ev.cells else 7
-        ready = date.fromisoformat(ev.req["decision_deadline"]) + timedelta(days=1 + window + 3)
-        out["fits_deadline"] = ready.isoformat() <= tp.result_needed_by
-        out["estimated_result_date"] = ready.isoformat()
-    return out
-
-
-def fix_source(rec: dict, store: Store, ev, seg: dict | None) -> dict:
-    """Map a fact-sheet section name used as source_id to the record it came from."""
-    import re
-    sid = rec.get("source_id") or ""
-    known = sid in store.ads or sid in store.delivery_by_id or sid in store.scope_by_id or \
-        any(sid == s["segment_report_id"] for segs in ev.segments.values() for s in segs) or sid in ev.ab_tests
-    if known:
-        return rec
-    text = " ".join(str(rec.get(k) or "") for k in ("reference", "proposed_change", "reason"))
-    if sid in ("creative_observations", "best_video_segment") and seg:
-        rec["source_id"] = seg["segment_id"]
-    elif sid == "peer_ads" and ev.peer_ads:
-        named = [a["ad_id"] for a in ev.peer_ads if a["ad_id"] in text or a["brand"].lower() in text.lower()]
-        rec["source_id"] = named[0] if named else ev.peer_ads[0]["ad_id"]
-    elif rec.get("ad_variant_id") in store.ads:
-        rec["source_id"] = rec["ad_variant_id"]
-    else:
-        ids = re.findall(r"ad_\d+", text)
-        rec["source_id"] = ids[0] if ids else None
-    return rec
-
-
-PRIMARY_WORDS = {"cost_per_outcome": "cost per", "net_value": "net value", "max_confirmed_outcomes": "confirmed"}
-
-
-def guard_rule(rule: str, req: dict) -> str:
-    """Make sure a proposed test's decision rule names the primary metric and the secondary limit."""
-    import re
-    rule = rule.strip().rstrip(".")
-    limit = report.num(float(req["secondary_limit_pct"]))
-    needs_limit = not re.search(rf"\b{re.escape(str(limit))}\s*%", rule)
-    needs_primary = PRIMARY_WORDS[req["objective"]] not in rule.lower()
-    if needs_primary:
-        metric = {"cost_per_outcome": f"lower cost per {report.human(req['success_event'])}",
-                  "net_value": "higher net value per dollar",
-                  "max_confirmed_outcomes": f"more confirmed {report.human(req['success_event'])} outcomes"}[req["objective"]]
-        rule += f"; the winning arm must show {metric}"
-    if needs_limit:
-        rule += (f"; {report.human(req['secondary_metric'])} must stay {req['secondary_operator']} {limit}% "
-                 "after both arms settle")
-    return rule + "."
+    return ev, plan, left, cert
 
 
 def derived_values(ev, plan, left) -> dict:
@@ -135,91 +75,51 @@ def derived_values(ev, plan, left) -> dict:
     return out
 
 
-def facts_for(ev, spec, plan, left, comparisons, seg, observations) -> dict:
+def facts_for(store: Store, ev, plan, left, comparisons) -> dict:
+    spec = RequestSpec()
     cells = []
     funded = {f.cell.key for f in plan}
     for c in ev.cells:
         if c.ad_source != "campaign":
             continue
-        if c.eligible != 1 and not (c.cpo and plan and c.cpo < min(f.cell.cpo for f in plan)):
-            # Ineligible scopes matter only when they look better than what was funded (the trap to explain).
+        if c.eligible != 1:
             cells.append({"ad": c.ad, "scope": c.scope, "region": c.region, "eligible": False,
                           "blocked_because": gate(c, spec)})
             continue
-        cells.append({"ad": c.ad, "scope": c.scope, "region": c.region, "eligible": c.eligible == 1,
-                      "funded": c.key in funded,
+        cells.append({"ad": c.ad, "scope": c.scope, "region": c.region, "eligible": True,
+                      "funded_without_constraints": c.key in funded,
                       "spend_usd": report.num(c.spend), "outcomes": c.outcomes, "outcome_status": c.outcome_status,
                       "cost_per_outcome": report.num(c.cpo), "secondary_rate_pct": report.num(c.rate),
                       "secondary_counts": [c.sec_num, c.sec_den], "secondary_status": c.sec_status,
                       "secondary_expected": c.sec_settles_on, "meets_limit": c.meets_limit,
                       "scope_cap": c.scope_cap, "ad_cap": c.ad_cap, "blocked_because": gate(c, spec)})
-    stress = []
-    if spec.stress_extra_failures:
-        k = spec.stress_extra_failures
-        for f in plan:
-            c = f.cell
-            if c.sec_den:
-                new = 100.0 * ((c.sec_num + k) if ev.operator == "<=" else (c.sec_num - k)) / c.sec_den
-                stress.append({"ad": c.ad, "scope": c.scope, "extra_failures": k, "rate_pct": report.num(new),
-                               "still_meets_limit": ev.passes(new)})
+    ads = {a["ad_id"]: a for a in store.ads.values() if a["campaign_id"] == ev.req["campaign_id"]}
     return {
         "request": {k: ev.req[k] for k in ("case_id", "question", "as_of", "decision_deadline", "budget_usd",
-                                          "objective", "success_event", "secondary_metric",
-                                          "secondary_operator", "secondary_limit_pct")},
-        "plan": [{"ad": f.cell.ad, "scope": f.cell.scope, "region": f.cell.region, "usd": report.num(f.usd),
-                  "limited_by": f.stopped_by} for f in plan],
-        "unallocated_usd": report.num(left),
+                                          "objective", "success_event", "outcome_value_usd", "incentive_cost_usd",
+                                          "secondary_metric", "secondary_operator", "secondary_limit_pct")},
+        "plan_without_client_constraints": [{"ad": f.cell.ad, "scope": f.cell.scope, "region": f.cell.region,
+                                             "usd": report.num(f.usd), "limited_by": f.stopped_by} for f in plan],
+        "unallocated_usd_without_constraints": report.num(left),
         "candidates": cells,
         "completed_comparisons": [{k: v for k, v in c.items() if k != "_arms"} for c in comparisons],
-        "best_video_segment": seg,
-        "creative_observations": observations,
-        "ad_copy": {},
-        "peer_ads": [{"ad_id": a["ad_id"], "brand": a["brand"], "copy": a["ad_copy"], "cta": a["cta"]}
-                     for a in ev.peer_ads] if spec.wants_peer else [],
-        "stress_tests": stress,
+        "ads": {k: {"source": a["ad_source"], "brand": a["brand"], "copy": a["ad_copy"], "cta": a["cta"],
+                    "media": a["media_path"].rsplit(".", 1)[-1] if a["media_path"] else "none"}
+                for k, a in sorted(ads.items())},
         "derived": derived_values(ev, plan, left),
-        "test_feasibility": _test_feasibility(ev, spec, plan, left),
+        "available_tools_hint": tool_hints(store, ev),
     }
 
 
 def run_case(store: Store, llm: LLMClient, req: dict) -> tuple[dict, list]:
     trace: list = []
-    ev, spec, plan, left, cert = baseline(store, req, trace)
+    ev, plan, left, _ = baseline(store, req, trace)
     comparisons = report.analyzed_comparisons(store, ev)
-
-    # Creative probe: only when the question asks about creative content.
-    seg = None
-    observations = []
-    extra_refs = []
-    if spec.wants_creative:
-        funded = [f.cell for f in plan] or [c for c in ev.cells if c.ad_source == "campaign" and c.eligible == 1]
-        best = report.best_segment(ev, funded)
-        if best:
-            s, o = best["segment"], best["opening"]
-            seg = {"ad": best["cell"].ad, "delivery": best["delivery"], "segment_id": s["segment_report_id"],
-                   "window": f"{report.mmss(s['segment_start_ms'])}–{report.mmss(s['segment_end_ms'])}",
-                   "cta_clicks_per_100_playbacks": report.num(best["rate"]),
-                   "opening_window": f"{report.mmss(o['segment_start_ms'])}–{report.mmss(o['segment_end_ms'])}",
-                   "opening_cta_clicks_per_100_playbacks": report.num(best["open_rate"])}
-            extra_refs.append({"source_id": s["segment_report_id"],
-                               "detail": f"{seg['window']}: {s['cta_clicks']} CTA clicks from "
-                                         f"{s['playbacks_at_start']} playbacks ({seg['cta_clicks_per_100_playbacks']} per 100)."})
-            extra_refs.append({"source_id": o["segment_report_id"],
-                               "detail": f"Opening {seg['opening_window']}: {o['cta_clicks']} CTA clicks from "
-                                         f"{o['playbacks_at_start']} playbacks."})
-    trace.append({"step": "probes", "creative": bool(seg or observations), "comparisons": len(comparisons)})
-
-    facts = facts_for(ev, spec, plan, left, comparisons, seg, observations)
-    # Copy only for ads the write-up may discuss: funded, eligible candidates, or named in the question.
-    relevant = {c.ad for c in ev.cells if c.ad_source == "campaign" and c.eligible == 1} | set(spec.named_ads)
-    for ad in sorted(relevant & set(store.ads)):
-        facts["ad_copy"][ad] = {"copy": store.ads[ad]["ad_copy"], "cta": store.ads[ad]["cta"]}
-    facts["available_tools_hint"] = tool_hints(store, ev)
+    facts = facts_for(store, ev, plan, left, comparisons)
     trace.append({"step": "tool_hints", "hints": facts["available_tools_hint"]})
-    # The LLM analyst investigates and writes the answer; any LLM failure raises (no substitute answer).
-    composition, plan, left, tools = investigate(store, llm, ev, spec, plan, left, facts, trace)
-    observations = tools.observations
-    extra_refs += tools.extra_refs
+    # The LLM analyst investigates, states the constraints and writes the answer; Python executes the
+    # constraints. Any LLM failure raises: there is no substitute answer.
+    final, spec, plan, left, tools, unresolved = investigate(store, llm, ev, plan, left, facts, trace)
 
     comparisons_out = []
     for comp in comparisons:
@@ -235,29 +135,26 @@ def run_case(store: Store, llm: LLMClient, req: dict) -> tuple[dict, list]:
             "secondary_denominator": a["den"] if a["sec_status"] == "confirmed" else None,
             "secondary_rate_pct": report.num(a["rate"]), "secondary_status": a["sec_status"],
             "meets_limit": a["meets"]} for a in comp["_arms"]]
-        text = next((a for a in composition.analyzed if a.comparison_id == comp["comparison_id"]), None)
+        text = next((a for a in final.analyzed if a.comparison_id == comp["comparison_id"]), None)
         if text:
             row.update(varied=text.varied or row["varied"], held_fixed=text.held_fixed or row["held_fixed"],
                        finding=text.finding)
         comparisons_out.append(row)
-    feas = tools.feasibility or facts["test_feasibility"]
-    for t in composition.proposed_tests:
-        comparisons_out.append({"status": "proposed", "comparison_id": None, "arms": t.arms,
-                                "varied": t.varied, "held_fixed": t.held_fixed,
-                                "decision_rule": guard_rule(t.decision_rule, req), **feas})
-    creative_out = [fix_source(c.model_dump(), store, ev, seg) for c in composition.creative]
-    rationale = composition.rationale
+    for t in final.proposed_tests:
+        comparisons_out.append({"status": "proposed", "comparison_id": None, "arms": t.arms, "varied": t.varied,
+                                "held_fixed": t.held_fixed, "decision_rule": t.decision_rule, **tools.feasibility})
+
     row = {
         "case_id": req["case_id"],
         "allocations_json": report.allocations_json(plan),
         "unallocated_budget_usd": report.num(left),
         "decision_metrics_json": report.decision_metrics_json(ev, spec),
-        "creative_recommendations_json": creative_out,
+        "creative_recommendations_json": [c.model_dump() for c in final.creative],
         "comparisons_json": comparisons_out,
-        "evidence_refs_json": report.evidence_refs(ev, spec, plan, comparisons, extra_refs, store.delivery_by_id),
-        "rationale": rationale,
+        "evidence_refs_json": report.evidence_refs(ev, plan, comparisons, tools.extra_refs, store.delivery_by_id),
+        "rationale": final.rationale,
     }
-    problems = validate(store, ev, spec, row)
+    problems = validate(store, ev, spec, row) + [f"analyst: {p}" for p in unresolved]
     trace.append({"step": "validate", "problems": problems, "composed_by": "agent"})
     return row, trace
 

@@ -1,0 +1,58 @@
+{
+ "run_id": "20261213T033138",
+ "requests": 5,
+ "llm_mode": "live",
+ "api_calls": 18,
+ "cache_hits": 0,
+ "input_tokens": 59500,
+ "output_tokens": 26189,
+ "thinking_tokens": 20804,
+ "by_task": {
+  "agent": {
+   "calls": 14,
+   "cache_hits": 0,
+   "invalid_attempts": 0,
+   "input_tokens": 46242,
+   "output_tokens": 25850,
+   "thinking_tokens": 20804
+  },
+  "observe": {
+   "calls": 4,
+   "cache_hits": 0,
+   "invalid_attempts": 0,
+   "input_tokens": 13258,
+   "output_tokens": 339,
+   "thinking_tokens": 0
+  }
+ },
+ "by_model": {
+  "nvidia/nvidia/nemotron-3-ultra-550b-a55b": {
+   "calls": 8,
+   "cache_hits": 0,
+   "invalid_attempts": 0,
+   "input_tokens": 25395,
+   "output_tokens": 12429,
+   "thinking_tokens": 10475
+  },
+  "gemini/gemini-3.5-flash-lite": {
+   "calls": 5,
+   "cache_hits": 0,
+   "invalid_attempts": 0,
+   "input_tokens": 15906,
+   "output_tokens": 571,
+   "thinking_tokens": 0
+  },
+  "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free": {
+   "calls": 5,
+   "cache_hits": 0,
+   "invalid_attempts": 0,
+   "input_tokens": 18199,
+   "output_tokens": 13189,
+   "thinking_tokens": 10329
+  }
+ },
+ "rows_with_problems": 0,
+ "failed_cases": [],
+ "failure_reasons": []
+}
+wrote code\demo\live_output.csv and traces in D:\01_Coding_Projects\Git_Hub_Projects\hackerrank-orchestrate-december26\.tmp\live_clean\code\traces\20261213T033138

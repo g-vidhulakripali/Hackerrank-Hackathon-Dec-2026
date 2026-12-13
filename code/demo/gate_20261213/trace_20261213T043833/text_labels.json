@@ -1,0 +1,9 @@
+{
+ "measurement_definitions": {
+  "Planning deck labels this result as ad_42 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+   "label": "unreliable",
+   "reason": "The count is preliminary and requires confirmation in delivery and outcome reports."
+  }
+ },
+ "assignment_notes": {}
+}

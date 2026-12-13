@@ -95,7 +95,10 @@ def main():
     lines += ["", "## By task", "", "| Task | Calls | Input tokens | Output tokens | Purpose |", "|---|---|---|---|---|"]
     purpose = {"agent": "analyst loop: choose tools, read their results, decide, and write the final answer",
                "agent_finish": "finish-only call when the analyst used all rounds without a final answer",
-               "observe": "vision: describe a creative still or video window (reused across cases)"}
+               "agent_correct": "correction after Python's answer check found a mismatch (at most 2 per case)",
+               "classify_definitions": "read report measurement definitions: how far each count can be trusted",
+               "classify_assignments": "read A/B assignment notes: clean, contaminated or unclear",
+               "observe": "vision: describe an ad image or time-labelled video frames"}
     for task, t in sorted(by_task.items()):
         lines.append(f"| {task} | {t['calls']} | {t['in']:,} | {t['out']:,} | {purpose.get(task, '')} |")
     lines += ["", "## Free-tier limits relied on", "",

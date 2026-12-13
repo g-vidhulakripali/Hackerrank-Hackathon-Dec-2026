@@ -18,7 +18,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from .providers import GeminiAdapter, OpenAICompatAdapter, ProviderError
+from .providers import GeminiAdapter, OpenAICompatAdapter, ProviderError, cloudflare_account_id
 
 MAX_WAIT_S = 90          # longest single sleep while waiting for a per-minute window
 MAX_CALL_S = 15 * 60     # give up on one call after this long (waits included)
@@ -43,24 +43,45 @@ class Router:
         self.sleep = sleep
         self.lock = threading.Lock()
         self.margin = float(config.get("safety_margin", 0.9))
+        self.resolve_notes: list[str] = []
+        self.state = self._load_state()
         self.adapters = adapters if adapters is not None else self._make_adapters()
         self.minute: dict[str, deque] = {}
         self.cooldown: dict[str, float] = {}   # scope -> time until which it is paused after a 429
-        self.state = self._load_state()
         self.models: dict[str, dict] = {}   # "provider:alias" -> {"id", "caps", "quality", "limits"}
-        self.resolve_notes: list[str] = []
 
     # ---- setup ----------------------------------------------------------------------------------
+    def _forget_if_key_changed(self, provider: str, key: str) -> None:
+        """Usage counts belong to a key: when a provider's key changes, its saved counts no longer apply."""
+        import hashlib
+        fp = hashlib.sha256(key.strip().encode()).hexdigest()[:12]   # a fingerprint, never the key itself
+        prints = self.state.setdefault("key_fingerprints", {})
+        if prints.get(provider) not in (None, fp):
+            for bucket in ("usage", "exhausted", "disabled"):
+                for scope in [k for k in self.state[bucket] if k == provider or k.startswith(provider + ":")]:
+                    del self.state[bucket][scope]
+            self.resolve_notes.append(f"{provider}: API key changed; its saved usage and exhaustion were reset")
+        prints[provider] = fp
+
     def _make_adapters(self) -> dict:
         out = {}
         for name, p in self.cfg["providers"].items():
             key = os.environ.get(p.get("api_key_env", ""), "")
             if not p.get("enabled") or not key:
                 continue
+            self._forget_if_key_changed(name, key)
             if p["kind"] == "gemini":
                 out[name] = GeminiAdapter(key)
-            else:
-                out[name] = OpenAICompatAdapter(name, p["base_url"], key)
+                continue
+            base = p["base_url"]
+            if "{account_id}" in base:
+                try:
+                    account = os.environ.get(p.get("account_env", ""), "") or cloudflare_account_id(key)
+                except ProviderError as exc:
+                    self.resolve_notes.append(f"{name}: could not find the account ({exc.kind}); provider skipped")
+                    continue
+                base = base.replace("{account_id}", account)
+            out[name] = OpenAICompatAdapter(name, base, key, model_list=p.get("model_list", "openai"))
         return out
 
     def _load_state(self) -> dict:
@@ -196,12 +217,13 @@ class Router:
         max_out = route.get("max_output_tokens", 1500)
         est = est_tokens + max_out
         tried: list[str] = list(exclude or [])
-        if not [c for c in self.candidates(task) if c not in tried]:
-            raise AllQuotasExhausted(f"every model for task '{task}' failed or is excluded: {tried}") if tried else \
-                RuntimeError(f"no configured model can serve task '{task}'")
         if not self.candidates(task):
-            raise RuntimeError(f"no configured model can serve task '{task}': check API keys and --probe "
-                               f"(resolved: {sorted(self.models)}; notes: {self.resolve_notes[:3]})")
+            keys = [p["api_key_env"] for p in self.cfg["providers"].values() if p.get("enabled") and p.get("api_key_env")]
+            raise RuntimeError(f"no configured model can serve task '{task}': no usable API key or model "
+                               f"(set one of {keys} in .env, then check with --probe; resolved models: "
+                               f"{sorted(self.models)}; disabled: {sorted(self.state['disabled'])})")
+        if not [c for c in self.candidates(task) if c not in tried]:
+            raise AllQuotasExhausted(f"every model for task '{task}' failed or is excluded: {tried}")
         errors: list[str] = []
         max_errors = max(MIN_ERRORS, 3 * len(self.candidates(task)))
         deadline = self.clock() + MAX_CALL_S

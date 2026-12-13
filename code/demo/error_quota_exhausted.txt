@@ -1,0 +1,22 @@
+{
+ "run_id": "20261213T034034",
+ "requests": 2,
+ "llm_mode": "live",
+ "api_calls": 0,
+ "cache_hits": 0,
+ "input_tokens": 0,
+ "output_tokens": 0,
+ "thinking_tokens": 0,
+ "by_task": {},
+ "by_model": {},
+ "rows_with_problems": 0,
+ "failed_cases": [
+  "case_36",
+  "case_37"
+ ],
+ "failure_reasons": [
+  "AllQuotasExhausted: no free-tier model left today for task 'agent' (tried []; errors [])"
+ ]
+}
+wrote c_out.partial.csv and traces in D:\01_Coding_Projects\Git_Hub_Projects\hackerrank-orchestrate-december26\.tmp\error_demo\code\traces\20261213T034034
+INCOMPLETE: 2 case(s) failed (see failure_reasons); no output for them was written to c_out.csv. Rerun with --llm-mode resume to keep the answers already stored.

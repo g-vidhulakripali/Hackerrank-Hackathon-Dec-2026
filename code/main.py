@@ -27,6 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from agent.data import DATASET_DIR, REPO_ROOT, Store, read_requests  # noqa: E402
 from agent.llm import MODES, AllQuotasExhausted, LLMClient  # noqa: E402
 from agent.pipeline import COLUMNS, run_case, to_csv_row  # noqa: E402
+from agent.semantics import label_texts  # noqa: E402
 
 
 def probe(llm: LLMClient) -> int:
@@ -81,6 +82,20 @@ def main() -> int:
     store = Store()
     llm = LLMClient(mode=args.llm_mode, trace_path=trace_dir / "llm_calls.jsonl")
     stop = {"reason": None}
+
+    # The LLM reads the data's free-text fields that decide which evidence counts (measurement definitions,
+    # A/B assignment notes) before any case runs. A failure here stops the run with an explicit error.
+    try:
+        store.labels = label_texts(store, llm, requests)
+    except Exception as exc:
+        (trace_dir / "run_summary.json").write_text(json.dumps(
+            {"run_id": run_id, "requests": len(requests), "llm_mode": args.llm_mode, "failed_cases": [r["case_id"] for r in requests],
+             "failure_reasons": [f"text labelling failed: {type(exc).__name__}: {str(exc)[:300]}"]}, indent=1), encoding="utf-8")
+        print(f"FAILED before any case: the LLM could not label the data's text fields: {type(exc).__name__}: {exc}")
+        return 1
+    with open(trace_dir / "text_labels.json", "w", encoding="utf-8", newline="\n") as fh:
+        json.dump({"measurement_definitions": store.labels.definitions,
+                   "assignment_notes": store.labels.assignments}, fh, ensure_ascii=False, indent=1)
 
     def work(req):
         if stop["reason"]:

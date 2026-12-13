@@ -1,4 +1,6 @@
-# Submission-readiness audit: "Are the Campaigns Working?"
+# Submission-readiness audit
+
+> Superseded by `technical_report.md` (2026-12-13, after the agent rework and the final 500 run).: "Are the Campaigns Working?"
 
 Audit date: 2026-12-13. Scope: the working tree at the repository root, the submitted run `code/traces/20261212T215040`, and `output.csv`. No code was changed for this audit.
 
@@ -8,6 +10,35 @@ Audit date: 2026-12-13. Scope: the working tree at the repository root, the subm
 - the source code, cited by file and line.
 
 Anything that could not be measured is marked **UNVERIFIED**. The weighted score in Section 3 is my own proposal. HackerRank has not published its scoring method, so no figure here predicts the official score.
+
+## 0. Update after the live-mode work (later on 2026-12-13)
+
+This update supersedes the sections below where they disagree.
+
+**Changes made:**
+
+| Change | Detail |
+|---|---|
+| Live is the default | `--llm-mode live` calls the APIs for every request. `resume` and a strict `replay` are opt-in; a replay miss raises `StoredResponseMissing`. The `offline`/template path was removed, along with the dead interpreter and composer code (`language.py`, `spec.py`, `pipeline.py`, `report.py`, config routes) |
+| M3 fixed | Router retries are bounded: `ProviderUnavailable` after max(6, 3 × candidates) errors or 15 minutes for one call |
+| M4 fixed | Failed schema-invalid attempts are now counted. The regenerated `usage_report.md` for the submitted run shows 1,357 calls and 4,815,176 tokens (was 1,336 and 4,675,639) |
+| C1, C2 fixed | README corrected; `tzdata` added to `requirements.txt` |
+| Tests | 25 unit tests, all passing, now covering bounded retries and the three modes |
+| Reproduction | After all of these changes, strict replay still reproduces `output.csv` byte for byte (0 API calls, clean copy, no `.env`) |
+| Packaging | `package_submission.py` now keeps `code/demo/*.csv` |
+
+**Live check on 5 modified requests** (clean copy, no stored responses; full detail in `code/demo/live_demo_results.md`):
+- **Completion:** 5 of 5 completed with 18 live calls and 85,689 tokens.
+- **Where it worked:** the LLM chose its own tools per request and interpreted new constraints correctly. In 3 of 3 requests that needed only investigation, it met the expectations written beforehand.
+- **Where it failed:** in **2 of 2 requests that needed a revised plan, the revision was not applied**. The rationale says "do not fund X" while `allocations_json` funds X. One request's `allocate` call was rejected over a stray argument; in the other, the model never called `allocate` before the tool-free last round.
+- **Same defect in the submitted run:** case_236. The LLM excluded ad_12 through `allocate` and described the new plan, but did not adopt it.
+- **Evaluator:** it had passed these contradictions. A new check now fails them, so the submitted run's verdicts are **428 PASS, 71 WARN, 1 FAIL**.
+
+**Revised verdict: CONDITIONALLY READY**, with one more condition. The decision-application weakness must either be:
+- **accepted and documented**, as it now is in the README and `evaluation.md`; or
+- **fixed.** A robust fix changes the analyst protocol: the final answer would carry the constraints the model endorses, and Python would always re-run the allocator with them. That changes the prompt and schema, so every stored response becomes invalid, and keeping `output.csv` consistent with the code would need a full live rerun of all 500 requests (about 2 hours, most of a day's free quota).
+
+**Revised score: 80/100.** B drops from 19 to 18 (one confirmed contradiction in the submitted output). G drops from 7 to 6, because the evaluator missed it until this check was added. J rises from 3 to 4 (M3, M4, C1 and C2 fixed; dead code removed; tests added).
 
 ## 1. Executive summary
 

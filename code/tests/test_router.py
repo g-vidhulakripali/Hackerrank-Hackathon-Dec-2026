@@ -2,6 +2,7 @@
 
 Run: .venv/Scripts/python -m unittest discover -s code/tests -v
 """
+import json
 import sys
 import tempfile
 import unittest
@@ -106,6 +107,34 @@ class RouterTests(unittest.TestCase):
         self.assertEqual(refs[-1], "b:mid")
 
 
+class KeyChangeTests(RouterTests):
+    def test_new_key_resets_that_providers_saved_usage_only(self):
+        import os
+        cfg = config(rpd=1)
+        cfg["routes"]["compose"]["order"] = ["a:big"]
+        cfg["providers"]["a"]["api_key_env"] = "FAKE_A_KEY"
+        self.tmp = tempfile.TemporaryDirectory()
+        os.environ["FAKE_A_KEY"] = "first"
+        try:
+            r = Router(cfg, Path(self.tmp.name), adapters={"a": FakeAdapter(["big", "eye"])})
+            r._forget_if_key_changed("a", "first")
+            r.resolve()
+            r.call("compose", "s", ["x"], {}, 10)
+            r._save()
+            same = Router(cfg, Path(self.tmp.name), adapters={"a": FakeAdapter(["big", "eye"])})
+            same._forget_if_key_changed("a", "first")
+            same.resolve()
+            with self.assertRaises(AllQuotasExhausted):      # same key: yesterday's usage still counts
+                same.call("compose", "s", ["x"], {}, 10)
+            new = Router(cfg, Path(self.tmp.name), adapters={"a": FakeAdapter(["big", "eye"])})
+            new._forget_if_key_changed("a", "second")
+            new.resolve()
+            self.assertEqual(new.call("compose", "s", ["x"], {}, 10)[1]["model_ref"], "a:big")
+            self.assertNotIn("second", json.dumps(new.state))   # only a fingerprint is stored
+        finally:
+            os.environ.pop("FAKE_A_KEY", None)
+
+
 class CooldownTests(RouterTests):
     def test_waits_for_paused_model_instead_of_giving_up(self):
         clock = [1000.0]
@@ -129,8 +158,11 @@ class CooldownTests(RouterTests):
         self.assertEqual(meta["model_ref"], "a:big")
 
 
-class BoundedRetryTests(RouterTests):
+class BoundedRetryTests(unittest.TestCase):
     """A persistent provider fault must end in an explicit error, never an endless retry loop."""
+
+    def tearDown(self):
+        self.tmp.cleanup()
 
     def _router(self, fail_kind):
         clock = [1000.0]

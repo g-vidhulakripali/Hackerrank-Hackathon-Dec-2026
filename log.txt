@@ -501,3 +501,275 @@ Context:
 tool=Claude Code (Claude desktop app, Code tab)
 model=claude-opus-5-5
 No code or output changes.
+
+## [2026-12-13T02:43:44Z] Submission-readiness audit
+
+User Prompt:
+(Pasted request, summarized.) Strict, independent submission-readiness audit: reproducibility; a requirement-by-requirement check with a weighted rubric that separates official criteria from proposed ones; whether this is a genuine agent; code quality; measured performance; submission readiness; a final report and verdict. No code changes to improve scores, no full rerun, no zips, no commits.
+
+Agent Response Summary:
+I extracted the requirements from problem_statement.md, README.md, SUBMISSION.md and AGENTS.md, reviewed every agent, router, provider and evaluator source file, measured performance from the submitted run's traces, and ran reproduction tests in clean copies (committed plus non-ignored files only). I wrote submission_audit.md at the repository root. Score 81/100 (my rubric); verdict CONDITIONALLY READY. The conditions were: README statements that were false, tzdata missing from requirements, and the cache and scored trace to be included in code.zip.
+
+Actions:
+- Clean-copy replay of all 500 with no .env: 0 API calls, output byte-identical to output.csv, 37-105 s, peak working set 113 MB.
+- Clean-copy fresh live run of case_36, case_71 and case_83, twice: allocations and metrics identical across runs; case_71's proposed test differed every run; rationales always differed.
+- Verified that tzdata is missing (ZoneInfoNotFoundError without it); 15 router unit tests passed; independent output.csv format check passed; no key patterns found in code, log or output.
+- Measured: 2 h 01 m 50 s wall time for the final run; call latency median 17.7 s, P95 56.5 s, max 146 s; 9,351 tokens per request; 21 failed attempts (139,537 tokens) not counted in the usage report.
+- Found an unbounded retry loop in router.call, dead code, and duplicated logic.
+
+Context:
+tool=Claude Code (Claude desktop app, Code tab)
+model=claude-opus-5-5
+Branch main, no commits. Temporary copies under .tmp/ (git-ignored), since removed.
+
+## [2026-12-13T02:43:44Z] Live mode as default and verification on modified requests
+
+User Prompt:
+(Pasted request, summarized; it arrived during the audit.) Make live LLM execution the default with replay opt-in; test unseen or modified requests without stored responses; show the LLM choosing tools, interpreting constraints and making or revising decisions; keep Python for calculations and validation; give real logs, latency, tokens and evaluation; make unavailable APIs or used-up quotas fail with explicit errors; verify a clean run with keys and no cache. Do not rerun all 500 or overwrite output.csv.
+
+Agent Response Summary:
+- **Modes:** live is now the default; resume and a strict replay (a miss raises StoredResponseMissing) are opt-in. The offline/template fallback and the dead interpreter/composer code are removed. Router retries are bounded (ProviderUnavailable). Failed-attempt tokens are now counted. tzdata was added, the README corrected, and unit tests went from 15 to 25.
+- **Replay still exact:** strict replay still reproduces output.csv byte for byte.
+- **Live check:** 5 modified requests, with expected behaviour written beforehand, ran live from a clean copy with no stored responses. 5/5 completed with 18 calls and 85,689 tokens. The LLM chose and used tools appropriately; 3/3 investigation-only expectations were met.
+- **Defect found:** in 2/2 requests that needed a revised plan, the revision was not applied, so the rationale contradicts allocations_json. The same defect is in submitted case_236.
+- **Evaluator:** a new evaluator check flags such contradictions. The submitted run's evaluation.md is regenerated (428 PASS, 71 WARN, 1 FAIL) and usage_report.md regenerated (4,815,176 tokens).
+- **Not done:** no protocol fix, because it would invalidate the stored responses and require a full 500 rerun; this is left as the user's decision.
+
+Actions:
+- Edited code/agent/llm.py, router.py, analyst.py, pipeline.py, language.py, spec.py, report.py; code/main.py; code/config/providers.json and llm.json; code/evaluation/main.py and usage_report.py; code/package_submission.py (keeps code/demo CSVs); code/requirements.txt; code/README.md.
+- Added code/tests/test_llm_modes.py and BoundedRetryTests; ran 25 tests, all OK.
+- Added code/evaluation/trace_summary.py and code/demo/ (modified_requests.csv, README with prior expectations, live run trace 20261213T033138, output, evaluation, trace summary, results, logs of the error cases).
+- Error cases: no keys gives exit 1 with a RuntimeError naming the key variables; replay miss gives exit 1 with StoredResponseMissing; quotas marked exhausted give exit 1 with AllQuotasExhausted and 0 calls. output.csv was never written in these cases.
+- Added an update section to submission_audit.md: revised score 80/100, still CONDITIONALLY READY.
+
+Context:
+tool=Claude Code (Claude desktop app, Code tab)
+model=claude-opus-5-5
+Branch main, no commits; output.csv not modified. Live demo calls used NVIDIA, OpenRouter and Gemini free tiers. Open question for the user: fix the decision-application protocol (needs a full 500 rerun) or document it as a known limitation.
+
+## [2026-12-13T02:52:00Z] Explanation of the agent, the proposed fix, and a strict assessment
+
+User Prompt:
+Fix and rerun 500 (the user has the next 2 hours; consistency matters more than submitting unfinished). Before that, explain exactly what was built, what the fix is and why, the full AI agent, and how it was assessed for submission, judged strictly rather than leniently.
+
+Agent Response Summary:
+I explained the architecture: evidence, rules, baseline optimizer, LLM analyst loop with 12 tools, assembly and validation, router, and evaluator. I explained who decides what (Python versus the LLM) and the root cause of the decision-application flaw across its three observed failure modes. The proposed fix: the final answer carries the plan constraints the model endorses; Python always re-applies them with the certified allocator; one rewrite call runs when the plan changed; tool arguments are tolerated. I listed verification gates (unit tests, the 5 modified requests, the 37 samples, then the full 500 live) and a run-time estimate of 2 to 2.5 hours, which may exceed the window and would then be finished with resume. Strict verdict as of now: NOT READY until the fix is verified. I asked for confirmation before starting.
+
+Actions:
+- None (explanation only). No code or output changes in this turn.
+
+Context:
+tool=Claude Code (Claude desktop app, Code tab)
+model=claude-opus-5-5
+Waiting for the user's go-ahead on the fix plan and the full live rerun, which will overwrite output.csv after the gates pass.
+
+## [2026-12-13T03:26:45Z] Agent rework (LLM constraint reading, decision execution, tests) and live runs started
+
+User Prompt:
+(Several messages, summarized.) A systematic review and rework: (1) check the HackerRank requirements; (2) remove regex/keyword interpretation of client requirements and let the LLM extract constraints while Python only validates and executes; (3) explain the custom agent architecture versus frameworks; (4) explain and show image and video analysis; (5) fix the P0 defect where LLM decisions did not reach the plan; (6) LLM autonomy; (7) the risks of the proposed fixes (explicit tool-argument errors, verifiable exclusions, rationale/plan consistency, bounded loops); (8) unit, integration and live tests, and a less assumption-sharing evaluator; (9) performance and quality; (10) gates before the 500 run; (11) a final report. Also: the challenge URL; "check the page yourself now what are the constraints"; "keep a copy of the output.csv and then generate the newer one"; "do we need any other models"; "I can use open ai and mistral you can check them".
+
+Agent Response Summary:
+- **Challenge page:** I read it in the built-in browser after the user signed in. It confirms the requirements: read the CSVs and media, exact schema, evaluation workflow, no hardcoded labels, and "avoid having just deterministic or regex based code". I had earlier said that sentence was not in problem_statement.md; the page does contain it.
+- **Rework, part 1:** the LLM now labels measurement definitions and A/B assignment notes (semantics.py, replacing keyword lists), and states plan constraints (spec.py, regex removed) with verbatim quotes or record IDs that Python validates.
+- **Rework, part 2:** Python executes the constraints with the certified optimizer every round. Tools are available in every round. Tool arguments are schema-validated, with explicit errors. A final answer must list funded_options, which must match the booked plan (check_answer), with at most 2 correction calls; unresolved problems are recorded and evaluated, never patched. Silent post-edits (fix_source, guard_rule) are removed.
+- **Rework, part 3:** video frames are time-labelled; the evaluator verifies the LLM's constraints itself and no longer contains city names; the README is rewritten.
+- **Tests:** 56 offline tests pass (unit, integration with a scripted LLM, media). The live vision test passed (Gemma 4 31B read on-screen text that is not in the dataset copy).
+- **Runs:** output.csv backed up to output.previous.csv, then the full 500 live run and a 9-request live gate were started in the background.
+- **Models:** the Mistral key is valid, but chat returns 402 "You need a subscription", so the Experiment plan is not active. The OpenAI key is valid (model list only); its calls are paid, so I asked the user before using it.
+
+Actions:
+- New: code/agent/semantics.py, code/tests/fakes.py, test_core.py, test_integration.py, live_vision.py, code/demo/rephrased_requests.csv, code/demo/live_vision.json.
+- Rewritten: code/agent/analyst.py and spec.py.
+- Edited: evidence.py, report.py, pipeline.py, allocator.py, language.py, llm.py (frames), main.py (labelling step), config/providers.json and llm.json (new tasks, Mistral in routes, prompt versions agent v4), evaluation/main.py, evaluation/usage_report.py, README.md, .gitignore (/output.previous.csv).
+- An auto-mode block correctly stopped a wrongly built command that would have run a full live job and overwritten output.csv.
+- Background runs: 500 run trace 20261213T041709 (log code/scored_live_v2.log); gate trace in .tmp/gate_clean.
+
+Context:
+tool=Claude Code (Claude desktop app, Code tab)
+model=claude-opus-5-5
+Providers today: NVIDIA MiniMax DEGRADED (400), Gemma 4 31B 503s, Gemini Flash-Lite near its daily limit, so NVIDIA Ultra carries most calls. Submission closes about 9 hours after 03:10 UTC. Pending: the user's decision on paid OpenAI usage.
+
+## [2026-12-13T03:27:31Z] Decision: keep the run free-only
+
+User Prompt:
+Keep it free-only
+
+Agent Response Summary:
+Confirmed: no OpenAI calls. The router configuration has no OpenAI provider, so nothing changes. Mistral stays in the routes but is unusable until the free Experiment plan is activated (it currently returns 402). The background runs continue unchanged.
+
+Actions:
+- None (decision recorded).
+
+Context:
+tool=Claude Code (Claude desktop app, Code tab)
+model=claude-opus-5-5
+Waiting for the live gate (.tmp/gate_clean) and the full 500 run (trace 20261213T041709).
+
+## [2026-12-13T03:31:05Z] Live gate results; two defects fixed; 500 run restarted
+
+User Prompt:
+(No new user message; continuing after the live gate finished.)
+
+Agent Response Summary:
+- **Gate results (9 requests, clean copy, live, 38 calls, 0 failures):** the evaluator gave 4 PASS, 2 WARN, 0 FAIL. Decisions now reach the plan:
+  - case_150 rephrased: Northeast excluded;
+  - case_201 "a hundred": Texas excluded, via a verbatim client quote;
+  - case_236: ad_12 excluded on evidence ad-limit_629, so the plan became ad_13 at $105.
+- **Harness defect (mine):** reusing case_ids in one request file overwrote results; 3 variants were lost and are re-run separately.
+- **Agent defect 1:** the decision-rule check failed "cost_per_outcome" (underscores), which caused 2 wasted corrections and a false warning in case_236.
+- **Agent defect 2:** the model often called get_ad_limits or get_report_history without scope (7 argument errors in case_150).
+- **Fixes:** both fixed (separators normalised; scope optional, returning all scopes of the ad). Prompt versions bumped to agent v5, agent_finish v3, agent_correct v2. Tests updated plus a regression test; 57 pass.
+- **500 run:** I stopped my own run (9 cases in; output.csv untouched) and restarted it with --llm-mode resume, so the 15 stored labelling replies are reused.
+
+Actions:
+- Stopped background task byqscypyu; edited code/agent/analyst.py, config/llm.json, tests/test_core.py.
+- Started the 500 run (log code/scored_live_v3.log) and re-run gates in .tmp/gate2.
+
+Context:
+tool=Claude Code (Claude desktop app, Code tab)
+model=claude-opus-5-5
+Free-only providers (the user's decision). Remaining gate: the 37 samples.
+
+## [2026-12-13T03:41:00Z] More free models: Cloudflare Workers AI added
+
+User Prompt:
+"any other model?" then "got cloudflare"
+
+Agent Response Summary:
+- **Options listed:** GitHub Models (recommended; a personal access token is needed), Mistral (the Experiment plan is not yet active), Cerebras (unclear whether it is free), Cloudflare (small), and the Gemini reset at about 08:00 UTC.
+- **Cloudflare key:** the user added it. The token resolves one account and 26 text models.
+- **Model comparison (cost per order: A $4 vs B $5):** gpt-oss-120b and Mistral Small 3.1 answered A, correctly; Llama 3.3 70B and Llama 4 Scout answered B, wrongly.
+- **Provider added:** Cloudflare's OpenAI-compatible endpoint needs the account ID in the URL and has no /models list, so the account is looked up from the token and models come from ai/models/search. gpt-oss-120b sits second in the analyst routes; Mistral Small 3.1 is in the labelling routes. A "neurons" error is treated as daily quota.
+- **Cost:** the free allocation is 10,000 neurons/day; tpd is set to 200,000 as a conservative estimate. Assumption: the account is on the Workers Free plan, where overage fails rather than bills.
+- **Checks:** a router call through Cloudflare works; 57 offline tests pass.
+- **Runs:** the earlier gate-variant launch failed because of my command error, before any model call, and was relaunched. The 500 run was restarted with --llm-mode resume and 6 workers so it can use Cloudflare; the 58 stored replies are reused and output.csv is untouched.
+
+Actions:
+- Edited code/agent/providers.py (Cloudflare model list, account lookup, "neurons" marker), code/agent/router.py (account placeholder), code/config/providers.json (cloudflare provider and routes), code/.env.example.
+- Stopped bd5ppw7jz; started the 500 run (log code/scored_live_v4.log).
+
+Context:
+tool=Claude Code (Claude desktop app, Code tab)
+model=claude-opus-5-5
+Throughput before Cloudflare was about 6.4 calls/min (NVIDIA Ultra plus OpenRouter, which is near its 50/day). Open: GitHub Models token, Mistral plan activation.
+
+## [2026-12-13T03:45:50Z] New Gemini key; quota state now follows key changes; gate variants pass
+
+User Prompt:
+I have update gemini api key
+
+Agent Response Summary:
+- **New Gemini key:** three tiny live calls show fresh quota (Gemini 3.5 Flash-Lite, 3.5 Flash and Gemma 4 31B all answer; 3.5 Flash had been used up under the old key).
+- **Router fix:** the saved usage belonged to the old key, so the router now stores a SHA-256 fingerprint of each provider's key (12 hex characters, never the key) and resets only that provider's usage, exhaustion and disabled entries when the key changes. A unit test was added; 65 tests pass.
+- **One-off migration:** the saved state predates fingerprints, so Gemini's stored fingerprint was set to a placeholder to trigger one reset on the next start; other providers are untouched.
+- **500 run:** stopped and restarted with --llm-mode resume (log code/scored_live_v5.log). Before the stop, 45 cases had been touched with 61 fresh calls in that segment, mostly Cloudflare gpt-oss-120b (39). output.csv is still untouched.
+- **Re-run gate variants (live, clean copy):** all executed the LLM's decision. Original Northeast wording: exclusion executed. "100 kept switcher orders": min_outcomes 100 plus a Texas exclusion. "no fewer than 100 settled": min_outcomes 100 plus an evidence exclusion citing outcome-report_3109. Evaluations: run 1 4 PASS 2 WARN 0 FAIL; run 2 2/0/0; run 3 1/0/0.
+- **Gate evidence:** saved to code/demo/gate_20261213/.
+
+Actions:
+- Edited code/agent/router.py (key fingerprints, init order) and code/tests/test_router.py (KeyChangeTests).
+- Edited code/llm_usage/quota_state.json (gemini fingerprint placeholder).
+- Stopped bpfhv6rmn; started b5089bn7a.
+
+Context:
+tool=Claude Code (Claude desktop app, Code tab)
+model=claude-opus-5-5
+Free-only providers: NVIDIA, Cloudflare (Workers Free assumed), Gemini (new key), OpenRouter. Pending: the 37-sample gate, the final 500 evaluation and the report.
+
+## [2026-12-13T03:50:13Z] Muse key checked; model-agnostic and multimodal design confirmed
+
+User Prompt:
+I have added muse just check for the free plan and make my ai agent -- to work not based on any one particular model but to be multimodal I hope its like that only
+
+Agent Response Summary:
+- **Muse key:** MUSE_API_KEY is valid for Meta's direct API (api.meta.ai/v1). The free model listing shows 11 models (muse-ember-1.1/1.0, muse-spark-1.3, muse-wonder-1.0 and others). Public sources price this API per token and no free plan could be confirmed, so no chat call was made and the provider was added to the config disabled. The free Muse is on OpenRouter (meta/muse-ember-1.1:free), which already failed our structured-output test.
+- **Model-agnostic and multimodal design:** confirmed: no model is hardcoded in agent logic; routes and limits live in config; models are resolved from live lists; the router falls back across providers; the cache key excludes the model; vision covers images and time-labelled video frames.
+- **500 run:** the Gemini reset worked (usage restarted at 120 requests). 96/500 cases were touched at about 30 calls/min, mostly Gemini Flash-Lite after Flash hit its daily limit.
+
+Actions:
+- Edited code/config/providers.json (meta provider, disabled) and code/.env.example.
+- Model listing calls only; no billable calls.
+
+Context:
+tool=Claude Code (Claude desktop app, Code tab)
+model=claude-opus-5-5
+Open: the user should confirm in the dev.meta.ai billing/usage page whether a free plan applies.
+
+## [2026-12-13T03:50:47Z] Muse confirmed not free
+
+User Prompt:
+yes muse is not free
+
+Agent Response Summary:
+The Meta Muse provider stays disabled; its config note now records the owner's confirmation. No Muse calls were made. The run continues on the free providers only.
+
+Actions:
+- Edited the note of the meta provider in code/config/providers.json.
+
+Context:
+tool=Claude Code (Claude desktop app, Code tab)
+model=claude-opus-5-5
+
+## [2026-12-13T04:29:26Z] 500 run evaluated; samples gate; three defects found and fixed; resume rerun
+
+User Prompt:
+(No new user message; continuing after the 500 run and the samples run finished.)
+
+Agent Response Summary:
+- **500 run (trace 20261213T044537):** completed with 0 failed cases. Evaluator after its own fixes: 373 PASS, 114 WARN, 13 FAIL (previous output: 428/71/1 with the same evaluator).
+- **Model mix:** Gemini Flash-Lite answered 404/500 cases because the stronger models were rate-limited or out of quota, and investigation was shallow (221 cases took 1 round; 44 opened an A/B test).
+- **LLM constraints:** they changed 31 plans, mostly "placement approval requires creative X" checks, some using vision. 19 allocations differ from the previous output.csv.
+- **37 samples, live:** 36/37 allocations match the worked plans, 270/270 metric rows, tests 7/7, creatives 7/7 (+3 unrequested); 33 PASS, 4 WARN, 0 FAIL. The one miss (case_25) is an LLM reasoning error: it excluded an option on a reviewer remark that the question overrides ("Apply the operator in the request").
+- **Defects found and fixed:**
+  - Correction feedback did not say why an option could not be booked, so the model repeated the mismatch (12 FAILs); it now gives the gate reason.
+  - A concurrency race: two cases inspected the same video window at the same time, the store kept one answer and case_331 used the other, so the replay missed. One model call per identical input within a run is now enforced, with a test.
+  - The evaluator raised false positives on hypotheticals and on negations attributed across ad IDs or clauses; it now checks clause by clause, skips conditionals and stops a negation at another ad ID. The "replaced plan" stat now reads decision steps.
+- **Tests:** 66 offline tests pass.
+- **Rerun:** a resume rerun of all 500 was started (log code/scored_live_v6.log). Unchanged prompts reuse their stored answers; only the changed correction prompts and case_331 call models. The intermediate output was saved to .tmp/output.run_20261213T044537.csv; the original is still output.previous.csv.
+
+Actions:
+- Edited code/agent/analyst.py (check_answer reasons), code/agent/llm.py (single model call per identical input), code/evaluation/main.py (false positives, stats), code/tests/test_llm_modes.py.
+- Saved code/demo/samples_live_output.csv and samples_live_evaluation.md.
+- Measurements, run 20261213T044537: 940 live calls; latency median 2.0 s, P95 46.3 s, max 114 s; 7,779 tokens per request; 14 schema-invalid replies; 18% of calls needed a fallback; $0.00.
+
+Context:
+tool=Claude Code (Claude desktop app, Code tab)
+model=claude-opus-5-5
+Pending: verify the rerun completes, a strict replay byte-identical check, final evaluation and usage report, final report and diagram.
+
+## [2026-12-13T04:36:27Z] Final run verified and technical report written
+
+User Prompt:
+(No new user message; finishing the requested final report after the resume rerun.)
+
+Agent Response Summary:
+- **Final run (trace 20261213T052916):** completed with 0 failures, 63 new calls and 1,063 stored answers reused (unchanged prompts).
+- **Replay:** strict replay in a clean copy without .env reproduces output.csv byte for byte (0 calls, 10.5 s, 122 MB).
+- **Final evaluation:** 383 PASS, 115 WARN, 2 FAIL (case_103 real; case_138 evaluator false positive). The usage report was regenerated (1,041 calls behind the outputs, 3,731,721 tokens, $0).
+- **Report:** technical_report.md written with a mermaid architecture diagram, requirement matrix, regex inventory, issues and fixes, changed files, results, performance and a rubric score of 81/100 (mine, not HackerRank's). Verdict: CONDITIONALLY READY (packaging conditions). submission_audit.md is marked superseded.
+- **Docs:** README routing section corrected; code/analysis/README.md added (design-time scripts, not used by the agent).
+
+Actions:
+- Ran the evaluator and usage report on the final trace; strict replay (.tmp/replay_v3); format check; per-model verdicts.
+- 66 offline test runs pass.
+
+Context:
+tool=Claude Code (Claude desktop app, Code tab)
+model=claude-opus-5-5
+No commits and no zips (the user handles packaging). The original submission output is kept as output.previous.csv.
+
+## [2026-12-13T09:32:40Z] Clarify who makes allocation decisions
+
+User Prompt:
+"Decisions now reach the plan. -- LLM takes the decision or python?"
+
+Agent Response Summary:
+Explained the split: the LLM decides what to exclude, minimum outcomes, unit values and shared caps (with a quoted client instruction or a cited record as support), which tools to use, and the written answer. Python checks that support, enforces the hard rules (budget, eligibility, ad limits), and computes the exact dollar split with the optimizer under the LLM's constraints. Python can reject an unsupported or conflicting constraint, and then reports it to the LLM; it never adds a decision of its own. Noted honestly that in 473 of 500 cases the LLM's constraints did not change the optimizer's data-driven plan.
+
+Actions:
+- No code or output changes. Answer based on the existing implementation (code/agent/analyst.py, code/agent/spec.py, code/agent/allocator.py).
+
+Context:
+tool=Claude Code (Claude desktop app, Code tab)
+model=claude-opus-5-5
+Branch: main; worktree: main. No commits, no zips.

@@ -40,7 +40,7 @@ def main():
             continue
         if rel.parts[0] == "traces" and (CODE / "traces" / rel.parts[1]).resolve() != scored:
             continue
-        if path.suffix == ".csv":  # scratch runs; the submission CSV is output.csv at the root
+        if path.suffix == ".csv" and len(rel.parts) == 1:  # scratch runs in code/; keep code/demo inputs/outputs
             continue
         dest = STAGE / rel
         dest.parent.mkdir(parents=True, exist_ok=True)

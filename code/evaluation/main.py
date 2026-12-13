@@ -180,10 +180,18 @@ CREATIVE_Q = re.compile(r"timestamp|opening (?:shot|scene|edit|frame|seconds)|vi
 CREATIVE_WORK_Q = re.compile(r"timestamp|opening[- ](?:shot|scene|edit|frame)|new creative|creative brief|rewrite|"
                              r"testable sentence|which still|\bcrop\b|opening edit|single opening", re.I)
 TEST_WORK_Q = re.compile(r"(?:propose|draft|sketch|specify|design|recommend)\W+(?:\w+\W+){0,5}?(?:test|experiment|follow-up)|"
-                         r"finished test|completed (?:boston |la )?comparison|the experiment|follow-up that|"
+                         r"finished test|completed (?:\w+ )?comparison|the experiment|follow-up that|"
                          r"reconstruct the .{0,40}experiment|the .{0,30}test (?:result|arms)", re.I)
 TEST_Q = re.compile(r"\btest\b|experiment|comparison|\barms?\b|credit|claim|lift", re.I)
 PEER_Q = re.compile(r"peer|competitor|benchmark|borrow|rival", re.I)
+# "Do not fund ad_42", "exclude ad_42", "no money for ad_42" ...
+NOT_FUND = re.compile(r"\b(?:do not|don't|not|never|cannot|can't|won't|will not|should not|must not)\s+"
+                      r"(?:fund|allocate (?:to|for)|book|buy|back|spend on)\s+(ad_\d+)|"
+                      r"\bexclud\w*\s+(?:the\s+)?(ad_\d+)|\bno (?:new )?(?:money|spend|budget|funding) (?:for|to|on)\s+(ad_\d+)", re.I)
+# "ad_42 ... should not be funded", "ad_42 ... is excluded", "ad_42 ... receives nothing"
+# (the gap may not contain another ad ID, so "ad_1 is funded as ad_2 is excluded" blames only ad_2)
+NOT_FUNDED = re.compile(r"(ad_\d+)(?:(?!ad_\d)[^.;]){0,60}?\b(?:should not|must not|cannot|can't|will not|won't|is not|isn't)\s+"
+                        r"(?:be\s+)?(?:funded|receive|get|booked)|(ad_\d+)(?:(?!ad_\d)[^.;]){0,40}?\b(?:is|are|stays?|remains?) excluded", re.I)
 
 
 def trajectory(trace: list, question: str) -> dict:
@@ -201,9 +209,20 @@ def trajectory(trace: list, question: str) -> dict:
                         + ("" if finished else "; did not finish"))
     if not finished:
         out["fail"].append("LLM analyst did not finish")
-    choice = next((t for t in trace if t.get("plan_choice")), None)
-    if choice:
-        out["steps"].append(f"analyst replaced the baseline plan (excluded {choice.get('excluded')})")
+    decision = next((t for t in trace if t.get("step") == "decision"), None)
+    if decision:
+        if decision["plan"] != decision["baseline_plan"]:
+            out["steps"].append(f"analyst's constraints changed the plan from {decision['baseline_plan']} to {decision['plan']}")
+        for c in decision["constraints"]:
+            out["steps"].append(f"constraint {c['type']}: {json.dumps({k: v for k, v in c.items() if k != 'type'}, ensure_ascii=False)[:220]}")
+        for p in decision["unresolved_problems"]:
+            (out["fail"] if p.startswith("funded_options") else out["warn"]).append(f"analyst answer check: {p[:200]}")
+        if decision.get("tool_argument_errors"):
+            out["steps"].append(f"{decision['tool_argument_errors']} tool call(s) rejected for invalid arguments")
+        out["constraints"] = decision["constraints"]
+    checks = [t for t in trace if t.get("step") == "answer_check"]
+    if len(checks) > 1:
+        out["steps"].append(f"answer corrected {len(checks) - 1} time(s) after Python's check")
     if CREATIVE_Q.search(question) and hints.get("ads_with_media") and not \
             {"inspect_creative", "get_video_segments", "get_ad"} & set(tools):
         out["warn"].append("creative question but the analyst inspected no creative, segment or copy")
@@ -295,6 +314,22 @@ def review(data: Data, req: dict, row: dict, trace: list | None) -> dict:
         for (ad, scope), cell in funded_cells.items():
             if (cell["outcomes"] or 0) < int(m.group(1)):
                 dc.append(f"{ad}/{scope} has {cell['outcomes']} outcomes, below the stated minimum {m.group(1)}")
+    # The written decision must match the booked plan: a sentence telling the client not to fund an ad
+    # (in a scope or region it names, or anywhere if it names none) contradicts an allocation to it.
+    # Checked clause by clause, skipping hypotheticals ("if a constraint excluded ad_x ..."), so that a
+    # place named in another clause of the same sentence is not attributed to the negation.
+    clauses = re.split(r"(?<=[.;!?])\s+|,\s*(?:while|but|whereas|and)\s+|\s+while\s+", row["rationale"])
+    for sentence in clauses:
+        if re.search(r"\b(?:if|would|unless|should .{0,20} change)\b", sentence, re.I):
+            continue
+        told_not = {g for rx in (NOT_FUND, NOT_FUNDED) for m in rx.findall(sentence) for g in m if g}
+        named_places = {s for s in data.scopes if re.search(rf"\b{re.escape(s)}\b", sentence)} | \
+            {s for s, v in data.scopes.items() if v["case_id"] == req["case_id"] and v.get("region")
+             and re.search(rf"\b{re.escape(v['region'])}\b", sentence)}
+        for ad, scope in funded_cells:
+            if ad in told_not and (not named_places or scope in named_places):
+                dc.append(f"rationale says not to fund {ad} ({data.scopes[scope].get('region')}) but the plan funds "
+                          f"{ad}/{scope}: \"{sentence.strip()[:160]}\"")
     if trace:
         certs = [t.get("certificate") for t in trace if t.get("certificate")]
         if certs:
@@ -306,6 +341,16 @@ def review(data: Data, req: dict, row: dict, trace: list | None) -> dict:
         steps.extend(traj["steps"])
         dc.extend(traj["fail"])
         rs.extend(traj["warn"])
+        # Every constraint the LLM used must be supported: re-verified here with the evaluator's own logic.
+        qn = " ".join(q.lower().split())
+        for c in traj.get("constraints", []):
+            quote = " ".join((c.get("quote") or "").lower().split()).strip(" .,;:\"'")
+            if c.get("basis") == "evidence":
+                sid = c.get("source_id")
+                if sid not in known or (sid in data.reported_on and data.reported_on[sid] > as_of):
+                    dc.append(f"exclusion of {c.get('ad')} cites {sid}, not a record visible at the cutoff")
+            elif not quote or quote not in qn:
+                dc.append(f"{c['type']} constraint relies on words not in the question: {c.get('quote')!r}")
 
     # Reasoning: recompute every reported metric row.
     for mrow in parsed["decision_metrics_json"]:
@@ -468,17 +513,21 @@ def main():
     if issue_counts:
         lines += ["", "Most common issues:", ""] + [f"- {n} x {k}" for k, n in issue_counts.most_common(10)]
     if traces:
-        rounds, tool_use, replaced = Counter(), Counter(), 0
+        rounds, tool_use, replaced, corrections, unresolved = Counter(), Counter(), 0, 0, 0
         for cid in reqs:
             tr = traces.get(cid) or []
             agent = [t for t in tr if t.get("step") == "agent" and "round" in t]
             rounds[len(agent)] += 1
             for name in {c["name"] for t in agent for c in t.get("tool_calls", [])}:
                 tool_use[name] += 1
-            replaced += any(t.get("plan_choice") for t in tr)
+            dec = next((t for t in tr if t.get("step") == "decision"), None)
+            replaced += bool(dec and dec["plan"] != dec["baseline_plan"]) or any(t.get("plan_choice") for t in tr)
+            corrections += max(0, sum(1 for t in tr if t.get("step") == "answer_check") - 1)
+            unresolved += bool(dec and dec["unresolved_problems"])
         lines += ["", "## Agent behaviour (from traces)", "",
                   f"- Analyst rounds per case: {dict(sorted(rounds.items()))}",
-                  f"- Cases where the analyst replaced the baseline plan: {replaced}",
+                  f"- Cases where the analyst's constraints changed the plan from the unconstrained optimum: {replaced}",
+                  f"- Correction calls after Python's answer check: {corrections}; cases still unresolved: {unresolved}",
                   "- Cases using each tool: " + (", ".join(f"{k} {v}" for k, v in tool_use.most_common()) or "none")]
     lines += ["", "## Verdicts", "", "| case_id | verdict | evidence | reasoning | decision | steps |",
               "|---|---|---|---|---|---|"]

@@ -3,12 +3,15 @@
 Recommends which ads to fund, where, and how much for each marketing request, with metrics,
 creative recommendations, A/B findings or proposed tests, cited evidence and a rationale.
 
-All numbers come from deterministic Python over the SQLite inputs. Language models (free tiers only)
-read question text, describe creatives and write the explanations; they never set a number.
+An LLM analyst (free-tier cloud APIs only) investigates each request with tools, reads the client's
+constraints from the question, decides, and writes the answer. A vision model looks at ad images and
+time-labelled video frames on request. Python does what must be exact: it filters evidence to the
+cutoff, computes every metric, runs the budget optimizer, verifies each constraint the LLM states,
+executes it, and checks that the written answer matches the plan that was booked.
 
 ## Setup
 
-Python 3.11. From the repository root:
+Python 3.11 (3.10+ should work). From the repository root:
 
 ```bash
 python -m venv .venv
@@ -23,21 +26,44 @@ Keys (all optional; the router skips providers without one): `GEMINI_API_KEY`,
 .venv/Scripts/python code/main.py --probe
 ```
 
-## Reproduce output.csv
+## Run the agent
 
 ```bash
-.venv/Scripts/python code/main.py
+.venv/Scripts/python code/main.py                     # live (default): calls the models for every request
 ```
 
-This reads `dataset/marketing_requests.csv` and writes `output.csv` at the repository root, plus
-traces in `code/traces/<run_id>/`. Every model response is stored in `code/llm_cache/` and is
-replayed on later runs, so the command reproduces the submitted file exactly **without any API key
-or network access**. Use `--llm-mode refresh` to call the models again, or `--llm-mode offline` to
-run with template wording only. If free-tier quotas run out mid-run, the agent writes
-`output.partial.csv`, exits non-zero, and the same command resumes later from stored responses.
+This reads `dataset/marketing_requests.csv`, calls the LLM APIs, and writes `output.csv` at the
+repository root plus traces in `code/traces/<run_id>/`. All 500 requests take about 2 hours and
+1,100-1,400 calls, which is most of a day's free quota across NVIDIA, Gemini and OpenRouter.
 
-Other options: `--samples` (37 sample requests), `--cases case_01 case_02`, `--workers N`,
-`--quota-status`.
+LLM modes (`--llm-mode`):
+
+| Mode | What it does |
+|---|---|
+| `live` (default) | Every model call goes to a live API. Responses are also stored in `code/llm_cache/` for later replay, never read back in this mode. |
+| `resume` | Reuses stored responses where they exist and calls the APIs for the rest. Use it to finish a run that stopped on free-tier quotas. |
+| `replay` | Stored responses only; no keys or network needed. A missing response fails that case with `StoredResponseMissing`. |
+
+Failures are explicit; no answer is ever substituted for a model's:
+- **No usable key:** `RuntimeError`.
+- **Quotas used up:** `AllQuotasExhausted`; no new cases are started.
+- **A provider keeps failing:** `ProviderUnavailable` after max(6, 3 × candidate models) errors, or 15 minutes for one call.
+- **Schema-invalid reply twice:** `RuntimeError`.
+
+Failed cases are listed in `run_summary.json`. The run exits with code 1 and writes only `<out>.partial.csv`, never `output.csv`.
+
+### Reproduce the submitted output.csv exactly
+
+```bash
+.venv/Scripts/python code/main.py --llm-mode replay
+```
+
+This needs the stored responses of the submitted run in `code/llm_cache/` (shipped in `code.zip`;
+git-ignored). It makes 0 API calls and reproduces `output.csv` byte for byte. This was verified on
+2026-12-13 in a clean copy without `.env`.
+
+Other options: `--samples` (37 sample requests), `--requests <csv>`, `--cases case_01 case_02`,
+`--workers N`, `--probe`, `--quota-status`.
 
 ## Evaluate
 
@@ -49,80 +75,152 @@ Other options: `--samples` (37 sample requests), `--cases case_01 case_02`, `--w
 Writes `code/evaluation/evaluation.md` (one verdict per scored case) and
 `code/evaluation/usage_report.md`. On the samples, add
 `--requests dataset/sample_marketing_requests.csv --worked dataset/sample_output.csv`.
-Router unit tests: `.venv/Scripts/python -m unittest discover -s code/tests -v`. Live provider tests
-(real calls): `.venv/Scripts/python code/tests/live_providers.py`.
+`code/evaluation/trace_summary.py --trace-dir ... --out ...` writes a readable account of each case:
+the LLM's notes, the tools it chose, their results, the plan it adopted, and every model call with
+its latency and tokens.
+
+Unit tests (no network; router limits and fallback, bounded retries, and the live/resume/replay
+modes): `.venv/Scripts/python -m unittest discover -s code/tests -v`. Live provider tests (real
+calls): `.venv/Scripts/python code/tests/live_providers.py`.
+
+## Live check on modified requests
+
+`code/demo/` contains 5 requests the agent had never seen, with the expected behaviour written before
+the run, and the results of a live run in a clean copy with no stored responses (`live_demo_results.md`).
 
 ## How the agent works
 
-Per request (`agent/pipeline.py: run_case`):
+Custom agent loop in plain Python (no agent framework; see "Why no framework" below).
 
-1. **Baseline (deterministic)** - `pipeline.baseline()`: `evidence.build()` gathers the case's scopes,
-   deliveries, outcome and secondary reports, ad limits, A/B tests and video segments, keeping only
-   what was reported by `as_of` (snapshots chosen by authority: signed/final/reconciled over plain
-   over dashboard exports; ad limits only once effective; A/B deliveries pooled only when assignment
-   notes show clean, disjoint assignment). `spec.extract_rules()` reads stated constraints;
-   `allocator.allocate()` gates options (eligible client ad, confirmed outcomes, secondary metric
-   confirmed and within the limit, caps) and fills caps by value per dollar, certified by an exact MILP.
-2. **Fact sheet** - `facts_for()`, `derived_values()` (totals, gaps to the limit, stress figures) and
-   `tool_hints()` (where extra evidence exists: completed comparisons, video segments, peer ads,
-   superseded snapshots, ad-limit versions, pending results).
-3. **LLM analyst loop** - `agent/analyst.py: investigate()`. The model reads the question and fact
-   sheet and, for up to 3 rounds, chooses tools from `Toolbox` (`get_brief`, `get_report_history`,
-   `get_ad_limits`, `get_ab_test`, `get_video_segments`, `inspect_creative` (vision model),
-   `get_ad`, `get_peer_evidence`, `allocate` (re-run the certified allocator with constraints stated
-   in the question), `stress_test`, `test_feasibility`). It stops when evidence is sufficient and
-   returns the write-up plus which plan to use (baseline or its constrained re-allocation). Numbers
-   it passes to tools must appear in the question; every plan comes from the certified allocator.
-   If the analyst does not finish, the case fails visibly (no template substitution); template
-   wording exists only in the explicit `--llm-mode offline`.
-4. **Row assembly and validation** - `report.*`, `guard_rule()` (proposed tests must name the primary
-   metric and the secondary limit), `fix_source()`, `validate()`.
+```
+marketing_requests.csv + SQLite tables + briefs + media
+        |
+        v
+[LLM] semantics.label_texts      reads every measurement definition and A/B assignment note the run can reach
+        |                        (trust: authoritative / standard / unreliable; assignment: clean / contaminated / unclear)
+        v
+[Py ] evidence.build             evidence visible at as_of; most trusted snapshot; effective ad caps; no contaminated pooling
+[Py ] allocator.allocate         plan with no client-specific constraint (gates + greedy, certified by an exact MILP)
+[Py ] pipeline.facts_for         fact sheet: every option, why it is blocked, metrics, A/B arm results, tool hints
+        |
+        v
+[LLM] analyst.investigate        up to 3 rounds; each round: state/revise plan_constraints, call up to 5 tools, or finish
+        |   ^                    tools: brief, report history, ad limits, A/B test, video segments, inspect_creative [VLM],
+        |   |                           ad copy, peer evidence, stress test, test feasibility, calculator
+        |   +-- [Py] spec.validate_constraints -> allocator.allocate (booked plan shown back every round)
+        v
+[Py ] analyst.check_answer       funded_options == booked plan? cited IDs real? every finished test analyzed?
+        |                        decision rules name the primary metric and the limit?
+        +-- problems -> [LLM] correction (at most 2), then any remaining problem is recorded and reported
+        v
+[Py ] pipeline.run_case          assemble output row from computed numbers + the analyst's text; validate()
+        v
+output.csv + code/traces/<run_id>/ (cases.jsonl, llm_calls.jsonl, text_labels.json, run_summary.json)
+```
+
+### Who decides what
+
+| Decision | Made by | Checked by |
+|---|---|---|
+| Which evidence counts at the cutoff (dates, effective caps) | Python | evaluator recomputation |
+| How far a report's count can be trusted; whether an A/B delivery is contaminated | LLM (`semantics.py`) | evaluator's own rule reading (a different method) |
+| What the question asks, which constraints the client states | LLM analyst | Python: verbatim quote, numbers in the quote, IDs in the case |
+| Excluding an option because of evidence | LLM analyst | Python: the cited record must be visible and about that option |
+| Which tools to call, which creative frames to look at | LLM analyst | bounded rounds and calls; argument schemas |
+| Budget amounts | Python optimizer under the accepted constraints | MILP certificate, `validate()`, evaluator |
+| Interpretation of A/B results, proposed tests, creative briefs, rationale | LLM analyst | `check_answer`, evaluator |
+
+The LLM cannot fund an option that fails eligibility, confirmed outcomes, the secondary limit or a
+cap: constraints can only narrow the plan or set the per-unit values the client states.
+
+### Images and video
+
+`inspect_creative(ad, start_s?, end_s?)` sends the media itself to a vision model (route `observe`:
+Gemini Flash-Lite, Gemini Flash, Gemma 4 31B, NVIDIA Nemotron VL, OpenRouter free vision models; only
+image-capable models are eligible). Images go as one JPEG (longest side 640 px). Videos go as frames
+read with OpenCV, each preceded by its time label: 3 frames for a window the analyst chooses (usually
+from `get_video_segments`), or up to 6 evenly spaced frames for the whole video. The model returns
+on-screen text, a description and a per-frame timeline the analyst can cite. Audio is not analysed.
+Peer ads of the campaign can be inspected the same way. A missing file is reported to the analyst as
+an error. `code/tests/live_vision.py` runs the vision path on its own and saves what the model saw.
+
+### Why no framework
+
+The loop is about 150 lines (`analyst.investigate`): state is a small dict (accepted constraints,
+booked plan, history), tools are methods with pydantic argument schemas, termination is a round
+limit plus one finish call, and every step is written to the trace. Free-tier models are reached
+through JSON-mode requests rather than native function calling, because several of the free models
+do not support function calling reliably. LangGraph would add graph state, checkpointing and
+visualisation, but the failures seen in this project (a decision not reaching the plan, provider
+rate limits) are solved by the execution contract and the router, not by orchestration. It was not
+added.
 
 ### How comparisons are used
 
 A completed comparison is used only if it was reported by the cutoff. Each arm's spend, qualifying
-outcomes and secondary counts are recomputed (contaminated refill deliveries are excluded) and
-reported in `arm_results`. A single element gets credit only when the test changed only that
-element; otherwise the follow-up test varies exactly the claimed element and holds the rest fixed.
-Proposed tests switch on the client's primary metric with the secondary limit, and when the request
-gives prices, the cost of both arms plus fees is compared with the budget left after rollout.
+outcomes and secondary counts are recomputed, leaving out deliveries whose assignment note the LLM
+labelled contaminated (unless that is the arm's only delivery), and reported in `arm_results`. The
+analyst must write an analyzed entry for every completed comparison (checked). A single element gets
+credit only when the test changed only that element. Proposed tests must name the primary metric and
+the secondary limit in their decision rule (checked); when the question gives prices,
+`test_feasibility` compares the cost of both arms plus fees with the budget left after the booked plan,
+and the timing with a reporting lag measured from the data.
 
 ### How the evaluator reviews decisions
 
-`code/evaluation/main.py` does not import the agent's evidence or allocation code. It recomputes
-metrics from the raw SQLite files and checks, per case: citations exist, belong to the case and were
-reported by the cutoff; every allocation is an eligible client ad with confirmed outcomes and a
-passing secondary metric, within scope caps, effective ad caps, shared caps and minimum-outcome
-rules; the budget reconciles; reported metrics match the recomputation; numbers in the written text
-trace back to computed fields; asks for tests, creative work, pending results and test costs are
-answered; and the optimizer certificate shows no better allocation. Verdict: FAIL for any evidence
-or decision violation, WARN for reasoning or coverage gaps, PASS otherwise.
+`code/evaluation/main.py` does not import the agent's code. It recomputes metrics from the raw SQLite
+files with its own rules, including its own reading of report trust and A/B contamination, which is a
+different method from the agent's LLM labels; disagreements show up as failed recomputations. Per case
+it checks: citations exist, belong to the case and were reported by the cutoff; every allocation is an
+eligible client ad with confirmed outcomes and a passing secondary metric, within scope caps,
+effective ad caps, shared caps and minimum-outcome rules (its own reading of the question); the budget
+reconciles; every constraint the analyst used is supported by the question's words or a visible
+record; the rationale does not tell the client not to fund something the plan funds; reported metrics
+match the recomputation; numbers in the text trace back to computed fields; asks for tests, creative
+work, pending results and test costs are answered; and the optimizer certificate shows no better
+allocation. Verdict: FAIL for any evidence or decision violation, WARN for reasoning or coverage gaps,
+PASS otherwise. Its question-intent checks (does the question ask for a test, a creative, a peer
+comparison) are keyword heuristics and can raise false WARNs.
 
 ## Free-tier model routing
 
-`agent/router.py` with `config/providers.json`. Providers: NVIDIA NIM (Nemotron Ultra leads the analyst
-route), Gemini (Flash-Lite; vision first, analyst fallback), NVIDIA NIM vision (testing and evaluation use under NVIDIA's trial terms), OpenRouter
-(`:free` models), Mistral (used only if its live probe succeeds). Groq and Cerebras are disabled:
-Cerebras no longer has a permanent free tier, and Groq was not free for the account used here. The
-submitted run used only Gemini Flash-Lite (see `evaluation/usage_report.md`). Model IDs are resolved from each provider's live model list.
-For every call the router takes the task's ordered model list and skips models without a key or a
-needed capability, disabled providers, and models whose per-minute or per-day request/token limits
-(with a 10% margin) would be exceeded; it falls back on rate-limit, quota, auth or server errors
-and waits when only per-minute windows are full. Usage per provider/model/day is persisted in
-`code/llm_usage/quota_state.json`, so resumed runs respect earlier spending.
+`agent/router.py` with `config/providers.json`. Enabled free providers: NVIDIA NIM (Nemotron Ultra, MiniMax
+and others), Google Gemini (Flash, Flash-Lite, Gemma 4), Cloudflare Workers AI (gpt-oss-120b, Mistral Small
+3.1; 10,000 free neurons a day on the Workers Free plan) and OpenRouter (`:free` models only). Mistral is
+configured but returns 402 until its free Experiment plan is activated. Meta Muse and OpenAI are not used
+(not free). Groq and Cerebras are disabled (not free for this account / no permanent free tier). No model is
+hard-coded in the agent: each task (analyst, finish, correction, text labelling, vision) has an ordered
+model list in the config, model IDs are resolved from each provider's live catalogue, and the router takes
+the first model with quota. The run that produced `output.csv` used 8 models for the analyst; Gemini
+Flash-Lite answered most cases because the stronger models were rate-limited or out of daily quota that
+morning (per-model results are in `evaluation/usage_report.md` and the final report).
 
-Token savings: no separate question-reading call (the analyst reads the question), at most 3
-analyst rounds per request and only the tools it chooses, compact fact sheets (no nulls, only relevant ads), creative
-descriptions reused across cases (about 30 distinct images or video windows for 500 requests),
-keyframes instead of full video, and stored-response replay.
+For every call the router skips models without a key or a needed capability, disabled providers, and
+models whose per-minute or per-day request/token limits (with a 10% margin) would be exceeded; it falls
+back on rate-limit, quota, auth, server and empty-output errors, pauses a model after a 429, waits when
+only per-minute windows are full, and gives up on a call with an explicit error after max(6, 3 x
+candidates) provider errors or 15 minutes. Usage per provider/model/day is persisted in
+`code/llm_usage/quota_state.json` together with a fingerprint of each key, so resumed runs respect earlier
+spending and a replaced key starts with fresh counts. Identical inputs within one run get one model call.
+
+Token savings: no separate question-reading call (the analyst reads the question and states its
+constraints in the same reply), at most 3 analyst rounds and 5 tools per round, data texts labelled once per
+run in batches of 25, compact fact sheets (no nulls), one model call per identical creative window in a run,
+keyframes instead of full video, and `--llm-mode resume` after interruptions.
 
 ## Reproducibility and limitations
 
-- Free-tier models do not guarantee identical output for identical input, and which provider
-  answers depends on quotas at run time. The stored responses make the submitted run exactly
-  reproducible; `--llm-mode refresh` will produce different wording (never different numbers).
+- A live run is not deterministic. `temperature=0` and a fixed seed are sent, but hosted free-tier
+  models do not guarantee identical output, and which model answers depends on the quota left at run
+  time. Tool choices, constraints, wording, proposed tests and creative notes vary between runs, and so
+  can allocations where the analyst states a constraint. `--llm-mode replay` reproduces a finished run.
+- The LLM labels for report trust and A/B contamination decide which evidence counts. A mislabel changes
+  the evidence; the labels are saved in `text_labels.json` per run and the evaluator's independent
+  reading flags disagreements.
+- Numeric grounding checks digits: a constraint stated only in words ("a hundred") is rejected unless
+  the quote also contains the digits.
+- Shared caps published on several dates: the analyst picks the cap in force at the cutoff; Python
+  verifies the number is quoted, not that the date logic is right (the evaluator checks it).
 - Spend is assumed to scale linearly with past results (no diminishing-returns curve in the data).
-- Snapshot authority, contamination and constraint detection rely on the dataset's wording.
-- Test timing feasibility uses the secondary metric's review window plus a 3-day reporting lag.
 - Free-tier limits are taken from public sources (checked 2026-12-12) and may change; edit
   `config/providers.json` to match your account's limits pages.

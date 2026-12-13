@@ -67,30 +67,53 @@ class MediaPart:
         return {"media_sha256": hashlib.sha256(self.path.read_bytes()).hexdigest(),
                 "start_s": self.start_s, "end_s": self.end_s}
 
-    def images(self, max_side: int = 640) -> list[Image]:
+    @property
+    def is_video(self) -> bool:
+        return self.path.suffix.lower() in (".mp4", ".mov", ".webm")
+
+    def frames(self, max_side: int = 640) -> list[tuple[float | None, Image]]:
+        """(time in seconds, JPEG) pairs: the image itself, or video frames from the window.
+
+        A window gives 3 frames (just after its start, its middle, just before its end); the whole
+        video gives up to 6 evenly spaced frames. Times are from the start of the original video."""
         from PIL import Image as PILImage
         frames = []
-        if self.path.suffix.lower() in (".mp4", ".mov", ".webm"):
+        if self.is_video:
             import cv2
             cap = cv2.VideoCapture(str(self.path))
             dur = cap.get(cv2.CAP_PROP_FRAME_COUNT) / (cap.get(cv2.CAP_PROP_FPS) or 30)
-            s = self.start_s or 0.0
+            s = max(0.0, self.start_s or 0.0)
             e = min(self.end_s if self.end_s is not None else dur, dur)
-            times = sorted({round(s + 0.1, 2), round((s + e) / 2, 2), round(max(s, e - 0.1), 2)})
+            if self.start_s is None and self.end_s is None:
+                n = max(2, min(6, int(dur // 2) + 1))
+                times = [round(s + 0.1 + (e - s - 0.2) * k / (n - 1), 2) for k in range(n)]
+            else:
+                times = sorted({round(s + 0.1, 2), round((s + e) / 2, 2), round(max(s, e - 0.1), 2)})
             for t in times:
                 cap.set(cv2.CAP_PROP_POS_MSEC, t * 1000)
                 ok, frame = cap.read()
                 if ok:
-                    frames.append(PILImage.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)))
+                    frames.append((t, PILImage.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))))
             cap.release()
+            if not frames:
+                raise RuntimeError(f"no frames could be read from {self.path.name} {s:g}-{e:g}s")
         else:
-            frames.append(PILImage.open(self.path).convert("RGB"))
+            frames.append((None, PILImage.open(self.path).convert("RGB")))
         out = []
-        for im in frames:
+        for t, im in frames:
             im.thumbnail((max_side, max_side))
             buf = io.BytesIO()
             im.save(buf, format="JPEG", quality=80)
-            out.append(Image(buf.getvalue()))
+            out.append((t, Image(buf.getvalue())))
+        return out
+
+    def api_parts(self) -> list:
+        """Image parts for the model, each video frame preceded by its time label."""
+        out: list = []
+        for t, img in self.frames():
+            if t is not None:
+                out.append(f"Frame at {int(t // 60):02d}:{t % 60:04.1f}")
+            out.append(img)
         return out
 
 
@@ -134,6 +157,8 @@ class LLMClient:
         self.usage = Usage()
         self._lock = threading.Lock()
         self._router = router
+        self._key_locks: dict[str, threading.Lock] = {}
+        self._answered: dict[str, tuple[str, dict]] = {}   # key -> (response text, meta), this run only
 
     @property
     def router(self) -> Router:
@@ -153,11 +178,26 @@ class LLMClient:
 
     def generate(self, task: str, system: str, parts: list, schema: type[BaseModel],
                  case_id: str | None = None) -> BaseModel:
-        """Return the model's validated answer. Raises instead of ever returning a substitute."""
+        """Return the model's validated answer. Raises instead of ever returning a substitute.
+
+        Identical inputs within one run (e.g. two cases inspecting the same video window at the same time)
+        get one model call: the others wait for it and reuse its answer, so every case of a run sees the
+        same answer and the stored response is the one the run used."""
         key = self.cache_key(task, system, parts, schema)
+        with self._lock:
+            key_lock = self._key_locks.setdefault(key, threading.Lock())
+        with key_lock:
+            if key in self._answered:
+                text, meta = self._answered[key]
+                self._record(task, case_id, key, {**meta, "cache_hit": True, "reused_in_run": True})
+                return schema.model_validate_json(text)
+            return self._generate(task, system, parts, schema, case_id, key)
+
+    def _generate(self, task, system, parts, schema, case_id, key):
         path = CACHE_DIR / task / f"{key}.json"
         if self.mode in ("resume", "replay") and path.exists():
             stored = json.loads(path.read_text(encoding="utf-8"))
+            self._answered[key] = (stored["response_text"], stored["meta"])
             self._record(task, case_id, key, {**stored["meta"], "cache_hit": True})
             return schema.model_validate_json(stored["response_text"])
         if self.mode == "replay":
@@ -166,7 +206,7 @@ class LLMClient:
 
         api_parts: list = []
         for p in parts:
-            api_parts.extend(p.images() if isinstance(p, MediaPart) else [p])
+            api_parts.extend(p.api_parts() if isinstance(p, MediaPart) else [p])
         est = sum(len(p) // 3 for p in api_parts if isinstance(p, str)) + 600 * sum(isinstance(p, Image) for p in api_parts) \
             + len(system) // 3 + len(json.dumps(schema.model_json_schema())) // 3
         last = None
@@ -190,6 +230,7 @@ class LLMClient:
                                         "prompt_version": payload_version(self.cfg, task), "meta": meta,
                                         "response_text": text}, ensure_ascii=False, indent=1),
                             encoding="utf-8", newline="\n")
+            self._answered[key] = (text, meta)
             self._record(task, case_id, key, meta)
             return obj
         raise RuntimeError(f"{task} for {case_id}: invalid JSON twice: {last}")

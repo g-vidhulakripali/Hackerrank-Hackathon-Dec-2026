@@ -1,0 +1,38 @@
+{
+ "measurement_definitions": {
+  "Final attributed outcome for the randomized placement pilot. Deduplicated within the assignment roster and counted under the campaign’s qualifying outcome rule.": {
+   "label": "authoritative",
+   "reason": "The text states the outcome is final and deduplicated."
+  },
+  "Planning deck labels this result as ad_42 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+   "label": "standard",
+   "reason": "It is a planning attribution requiring confirmation from reports."
+  },
+  "Planning deck labels this result as ad_51 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+   "label": "standard",
+   "reason": "It is a planning attribution requiring confirmation from reports."
+  },
+  "Planning deck labels this result as ad_97 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+   "label": "standard",
+   "reason": "It is a planning attribution requiring confirmation from reports."
+  }
+ },
+ "assignment_notes": {
+  "Account experiment export. Owner-signed pilot audit. Eligibility was established before randomization. Subjects were assigned to mutually exclusive arms; the settlement counted each eligible event once. The delivered payload follows delivery_1978 and its ad ID.": {
+   "label": "clean",
+   "reason": "Eligibility was fixed beforehand and subjects were assigned to mutually exclusive arms."
+  },
+  "Account experiment export. Owner-signed pilot audit. Eligibility was established before randomization. Subjects were assigned to mutually exclusive arms; the settlement counted each eligible event once. The delivered payload follows delivery_1996 and its ad ID.": {
+   "label": "clean",
+   "reason": "Eligibility was fixed beforehand and subjects were assigned to mutually exclusive arms."
+  },
+  "Owner-signed pilot audit. Eligibility was established before randomization. Subjects were assigned to mutually exclusive arms; the settlement counted each eligible event once. The delivered payload follows delivery_1979 and its ad ID.": {
+   "label": "clean",
+   "reason": "Eligibility was fixed beforehand and subjects were assigned to mutually exclusive arms."
+  },
+  "Owner-signed pilot audit. Eligibility was established before randomization. Subjects were assigned to mutually exclusive arms; the settlement counted each eligible event once. The delivered payload follows delivery_1995 and its ad ID.": {
+   "label": "clean",
+   "reason": "Eligibility was fixed beforehand and subjects were assigned to mutually exclusive arms."
+  }
+ }
+}

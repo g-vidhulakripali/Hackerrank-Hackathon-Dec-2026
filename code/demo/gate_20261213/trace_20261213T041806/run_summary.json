@@ -1,0 +1,89 @@
+{
+ "run_id": "20261213T041806",
+ "requests": 9,
+ "llm_mode": "live",
+ "api_calls": 38,
+ "cache_hits": 0,
+ "input_tokens": 183644,
+ "output_tokens": 48152,
+ "thinking_tokens": 32019,
+ "by_task": {
+  "classify_definitions": {
+   "calls": 1,
+   "cache_hits": 0,
+   "invalid_attempts": 0,
+   "input_tokens": 275,
+   "output_tokens": 110,
+   "thinking_tokens": 0
+  },
+  "classify_assignments": {
+   "calls": 1,
+   "cache_hits": 0,
+   "invalid_attempts": 0,
+   "input_tokens": 334,
+   "output_tokens": 120,
+   "thinking_tokens": 0
+  },
+  "agent": {
+   "calls": 23,
+   "cache_hits": 0,
+   "invalid_attempts": 0,
+   "input_tokens": 106460,
+   "output_tokens": 35318,
+   "thinking_tokens": 25240
+  },
+  "observe": {
+   "calls": 5,
+   "cache_hits": 0,
+   "invalid_attempts": 0,
+   "input_tokens": 31240,
+   "output_tokens": 2041,
+   "thinking_tokens": 0
+  },
+  "agent_correct": {
+   "calls": 7,
+   "cache_hits": 0,
+   "invalid_attempts": 3,
+   "input_tokens": 40095,
+   "output_tokens": 8673,
+   "thinking_tokens": 5349
+  },
+  "agent_finish": {
+   "calls": 1,
+   "cache_hits": 0,
+   "invalid_attempts": 0,
+   "input_tokens": 5240,
+   "output_tokens": 1890,
+   "thinking_tokens": 1430
+  }
+ },
+ "by_model": {
+  "gemini/gemini-3.5-flash-lite": {
+   "calls": 12,
+   "cache_hits": 0,
+   "invalid_attempts": 0,
+   "input_tokens": 53654,
+   "output_tokens": 4922,
+   "thinking_tokens": 0
+  },
+  "nvidia/nvidia/nemotron-3-ultra-550b-a55b": {
+   "calls": 18,
+   "cache_hits": 0,
+   "invalid_attempts": 2,
+   "input_tokens": 85759,
+   "output_tokens": 29358,
+   "thinking_tokens": 22705
+  },
+  "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free": {
+   "calls": 8,
+   "cache_hits": 0,
+   "invalid_attempts": 1,
+   "input_tokens": 44231,
+   "output_tokens": 13872,
+   "thinking_tokens": 9314
+  }
+ },
+ "rows_with_problems": 1,
+ "failed_cases": [],
+ "failure_reasons": []
+}

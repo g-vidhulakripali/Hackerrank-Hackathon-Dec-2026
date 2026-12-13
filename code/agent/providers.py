@@ -1,6 +1,6 @@
 """Provider adapters behind one interface: list_models() and generate().
 
-- OpenAICompatAdapter: Groq, NVIDIA NIM, OpenRouter, Mistral (chat/completions, stdlib HTTP).
+- OpenAICompatAdapter: NVIDIA NIM, OpenRouter, Mistral, Cloudflare Workers AI (chat/completions, stdlib HTTP).
 - GeminiAdapter: google-genai SDK.
 All vision input arrives as JPEG images (video windows are turned into keyframes upstream), so any
 image-capable model can serve a creative inspection.
@@ -40,7 +40,7 @@ class ProviderError(Exception):
 
 
 DAILY_MARKERS = ("per day", "perday", "rpd", "tpd", "daily", "free-models-per-day", "tokens per day",
-                 "requests per day", "quota exceeded")
+                 "requests per day", "quota exceeded", "neurons")
 
 
 def classify(status: int, body: str, headers: dict) -> ProviderError:
@@ -72,8 +72,9 @@ def extract_json(text: str) -> str:
 
 
 class OpenAICompatAdapter:
-    def __init__(self, name: str, base_url: str, api_key: str, timeout: float = 90):
+    def __init__(self, name: str, base_url: str, api_key: str, timeout: float = 90, model_list: str = "openai"):
         self.name, self.base, self.key, self.timeout = name, base_url.rstrip("/"), api_key, timeout
+        self.model_list = model_list
         self._no_json_mode: set[str] = set()
         self._no_seed: set[str] = set()
 
@@ -94,6 +95,17 @@ class OpenAICompatAdapter:
             raise ProviderError("network", str(exc)) from None
 
     def list_models(self) -> list[dict]:
+        if self.model_list == "cloudflare":
+            # Workers AI has no OpenAI-style /models; its catalogue is under the account's ai/models/search.
+            base, self.base = self.base, self.base.rsplit("/v1", 1)[0]
+            try:
+                data, _ = self._request("GET", "/models/search?task=Text%20Generation&per_page=200")
+            finally:
+                self.base = base
+            return [{"id": m["name"], "context": None,
+                     "inputs": ["text", "image"] if any("vision" in str(p.get("value", "")).lower() or
+                                                         p.get("property_id") == "vision" for p in m.get("properties", []))
+                     else ["text"], "free": True} for m in data.get("result") or []]
         data, _ = self._request("GET", "/models")
         out = []
         for m in data.get("data", []):
@@ -203,3 +215,17 @@ def _gemini_error(exc: Exception) -> ProviderError:
     if code:
         return classify(int(code), text, {})
     return ProviderError("network", text[:300])
+
+
+def cloudflare_account_id(token: str) -> str:
+    """The single Cloudflare account the API token belongs to (Workers AI URLs need it)."""
+    req = urllib.request.Request("https://api.cloudflare.com/client/v4/accounts",
+                                 headers={"Authorization": f"Bearer {token}", "User-Agent": "campaign-allocation-agent/1.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            result = json.loads(resp.read().decode("utf-8")).get("result") or []
+    except urllib.error.HTTPError as exc:
+        raise classify(exc.code, exc.read().decode("utf-8", "replace") if exc.fp else "", {}) from None
+    if len(result) != 1:
+        raise ProviderError("auth", f"the Cloudflare token sees {len(result)} accounts; set CLOUDFLARE_ACCOUNT_ID")
+    return result[0]["id"]

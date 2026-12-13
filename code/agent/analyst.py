@@ -1,116 +1,188 @@
-"""LLM analyst: a bounded tool-using investigation loop.
+"""LLM analyst: a bounded, tool-using investigation loop whose decisions Python executes and checks.
 
-The model receives the baseline fact sheet (cutoff-filtered evidence, gates and a certified plan) and
-the question. In each round it may call read-only tools to fill evidence gaps, re-run the allocator
-with constraints it found in the question, stress-test a limit, or price a test. It stops when it
-has enough evidence (or after MAX_ROUNDS) and returns the final write-up plus which plan to use.
+State carried through the loop (all of it is shown to the model every round):
+- the fact sheet (evidence at the cutoff, every option and why it can or cannot be funded);
+- the plan constraints the model has stated, as Python verified them (accepted and rejected);
+- the booked plan: always the certified optimizer's plan under the accepted constraints;
+- the investigation history (tool calls and their results, argument errors included).
 
-Tools are deterministic and enforce the cutoff; every number the model sees comes from them.
-Numeric constraints the model passes to `allocate` or `test_feasibility` must appear verbatim in the
-question, otherwise they are rejected. Every plan comes from the certified allocator.
+Each round the model may state or revise `plan_constraints`, call up to MAX_CALLS_PER_ROUND tools, or
+finish. Tools are available in every round. If the rounds run out, one finish-only call follows.
+A finished answer is checked against the booked plan (`check_answer`); when it disagrees, the model
+gets the problems and up to MAX_CORRECTIONS chances to fix its constraints or its text. Problems
+that remain are returned to the caller, recorded in the trace and reported by the evaluator; they
+are never patched over.
 """
 from __future__ import annotations
 
 import json
 import re
-from typing import Any, Literal
+from datetime import date, timedelta
+from typing import Any
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
 from . import report
-from .allocator import allocate, gate
-from .evidence import CaseEvidence, authority, visible
+from .allocator import allocate
+from .evidence import CaseEvidence, labels_of, visible
 from .language import Composition, _compact, observe
-from .spec import RequestSpec, SharedCap
+from .spec import PlanConstraints, RequestSpec, number_in, validate_constraints
 
 MAX_ROUNDS = 3
 MAX_CALLS_PER_ROUND = 5
+MAX_CORRECTIONS = 2
 
 
+# ---- reply schemas ------------------------------------------------------------------------------------
 class ToolCall(BaseModel):
     name: str
     args: dict[str, Any] = Field(default_factory=dict)
 
 
-class FinalStep(BaseModel):
-    final: Composition
-    use_plan: Literal["baseline", "last_allocate"] = "baseline"
-
-
 class AgentStep(BaseModel):
     notes: str = Field(description="Short working notes: what you know, what is missing, why these tools")
+    plan_constraints: PlanConstraints | None = Field(
+        None, description="The full set of constraints the booked plan must respect; null = keep the current set")
     tool_calls: list[ToolCall] = Field(default_factory=list, description="Tools to run now; empty when finishing")
     final: Composition | None = Field(None, description="Set only when finishing")
-    use_plan: Literal["baseline", "last_allocate"] = Field(
-        "baseline", description="'last_allocate' to adopt the plan from your last allocate call")
 
 
-TOOL_DOCS = """Tools (all read-only, cutoff-enforced; args as JSON):
+class FinalStep(BaseModel):
+    plan_constraints: PlanConstraints | None = Field(None, description="null = keep the current set")
+    final: Composition
+
+
+# ---- tool argument schemas (extra arguments are errors, reported back to the model) -------------------
+class _Args(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class NoArgs(_Args):
+    pass
+
+
+class AdScope(_Args):
+    ad: str
+    scope: str | None = Field(None, description="Scope ID; omit for every scope of the ad in this case")
+
+
+class AdOnly(_Args):
+    ad: str
+
+
+class ComparisonArgs(_Args):
+    comparison_id: str
+
+
+class InspectArgs(_Args):
+    ad: str
+    start_s: float | None = Field(None, ge=0)
+    end_s: float | None = Field(None, ge=0)
+
+
+class StressArgs(_Args):
+    ad: str
+    scope: str
+    extra_failures: int = Field(1, ge=1, le=1000)
+
+
+class FeasibilityArgs(_Args):
+    per_arm_usd: float = Field(gt=0)
+    one_time_fee_usd: float = Field(0, ge=0)
+    result_needed_by: str | None = None
+
+    @field_validator("result_needed_by")
+    @classmethod
+    def _iso(cls, v):
+        if v is not None:
+            date.fromisoformat(v)
+        return v
+
+
+class CalcArgs(_Args):
+    expression: str
+    label: str = ""
+
+
+TOOL_ARGS: dict[str, type[_Args]] = {
+    "get_brief": NoArgs, "get_report_history": AdScope, "get_ad_limits": AdScope,
+    "get_ab_test": ComparisonArgs, "get_video_segments": AdOnly, "inspect_creative": InspectArgs,
+    "get_ad": AdOnly, "get_peer_evidence": AdOnly, "stress_test": StressArgs,
+    "test_feasibility": FeasibilityArgs, "calculate": CalcArgs,
+}
+
+TOOL_DOCS = """Tools (read-only, cutoff-enforced). Arguments are checked; a wrong argument returns an error.
 - get_brief(): the campaign brief (goal, audience, qualifying outcome, budget, deadline).
-- get_report_history(ad, scope): every visible outcome/funnel snapshot with dates and measurement definitions,
-  and secondary-metric snapshots. Use when counts were superseded, pending, or a funnel proxy matters.
-- get_ad_limits(ad, scope): every ad-limit version reported by the cutoff with effective dates and reasons.
+- get_report_history(ad, scope?): every visible outcome/funnel snapshot with dates, measurement definitions
+  and how trustworthy each definition is, plus secondary-metric snapshots (all scopes of the ad if omitted).
+- get_ad_limits(ad, scope?): every ad-limit version reported by the cutoff, with effective dates and reasons
+  (all scopes of the ad if omitted).
 - get_ab_test(comparison_id): arms, deliveries, assignment notes, what changed and what was held fixed, and
   recomputed per-arm results. Use before crediting any creative element.
 - get_video_segments(ad): timestamp windows with playbacks and CTA clicks per 100 playbacks.
-- inspect_creative(ad, start_s?, end_s?): a vision model's description of the ad's image or video window.
+- inspect_creative(ad, start_s?, end_s?): a vision model looks at the ad's image, or at time-labelled frames
+  of its video (a window if given, else the whole video). Works for client and peer ads of this campaign.
 - get_ad(ad): copy, CTA, media type and source (client or peer) of any ad in this campaign.
-- get_peer_evidence(ad): a peer ad's own deliveries and outcomes, with region, audience and dates, to judge
-  whether it is a fair benchmark.
-- allocate(exclude?, min_outcomes?, shared_caps?, unit_values?): re-run the certified allocator.
-  exclude: [{"ad","scope","reason"}] for options the question rules out; min_outcomes: int; shared_caps:
-  [{"ads":[...],"cap_usd":n}]; unit_values: {"ad_x": usd}. Numbers must appear in the question.
+- get_peer_evidence(ad): a peer ad's deliveries and outcomes, with region, audience and dates.
 - stress_test(ad, scope, extra_failures): the secondary rate if that many more failures occur.
-- test_feasibility(per_arm_usd, one_time_fee_usd?, result_needed_by?): cost of a two-arm test versus the
-  budget left after rollout, and whether results settle in time. Numbers must appear in the question.
-- calculate(expression, label): exact arithmetic (+ - * / and parentheses) on numbers you have seen, for
-  any combined or ratio figure the question needs (pooled cost, shares, rates, differences)."""
+- test_feasibility(per_arm_usd, one_time_fee_usd?, result_needed_by?): cost of a two-arm test against the
+  budget left after the booked plan, and whether results settle in time. Prices must be stated in the
+  question.
+- calculate(expression, label): exact arithmetic (+ - * / and parentheses) for any figure you need."""
 
-SYSTEM = f"""You are a marketing analyst deciding where a client's remaining budget goes. You get a fact sheet
-built from evidence available at the cutoff date, with a baseline plan from a certified optimizer.
+SYSTEM = f"""You are a marketing analyst deciding where a client's budget goes. Python built the fact sheet from
+the evidence available at the cutoff date: every ad/market option with its metrics and, if it cannot be funded,
+why; and the plan a certified optimizer books when no client-specific constraint applies.
 
-Work like an analyst: check what the question asks, find evidence gaps that could change the plan or an
-answer, call tools to close them, and stop as soon as the evidence is sufficient. Do not call tools whose
-answer is already in the fact sheet. At most {MAX_ROUNDS} rounds and {MAX_CALLS_PER_ROUND} calls per round.
+How decisions are executed:
+- You decide the constraints; Python executes them. Put every constraint the booked plan must respect in
+  "plan_constraints": an option the client rules out or that evidence rules out (exclusions), a minimum
+  number of confirmed outcomes, a value per qualifying unit, or a cap shared by several ads.
+- Each constraint needs support Python can verify: the exact words of the question (copy them verbatim into
+  "quote"; every number in the constraint must be in the quote), or for an evidence-based exclusion the ID
+  of a visible record about that option ("source_id"). Unsupported constraints are rejected and you are told why.
+- The booked plan is always the optimizer's plan under your accepted constraints. You never set amounts. You
+  cannot fund an option that fails eligibility, confirmed outcomes, the secondary limit or a cap.
+- When finishing, "funded_options" must list exactly the ad/scope pairs of the booked plan you recommend. If
+  you disagree with the booked plan, change plan_constraints first; you will see the new plan before finishing.
+
+Work like an analyst: read what the question asks, find evidence gaps that could change the plan or an answer,
+call tools to close them, and stop when the evidence is sufficient. Do not call tools whose answer is already
+in the fact sheet. At most {MAX_ROUNDS} rounds of up to {MAX_CALLS_PER_ROUND} tool calls.
 
 Rules:
 - Only evidence reported by the cutoff counts. Pending results cannot change today's booking.
 - Judge options on the client's primary metric; the secondary metric limit is a hard constraint.
 - Use funnel counts (installs, clicks, form submissions, orders started) only to explain, never to fund.
-- Keep the baseline plan unless the question states a constraint it does not reflect; then call allocate
-  with that constraint and set use_plan to "last_allocate".
 - Credit a creative element only if a completed comparison isolates it.
-- Do no arithmetic yourself: quote numbers from the fact sheet or tool results, and use calculate for any
-  figure that is not already there.
-- Add a proposed test or a creative recommendation only when the question asks for one, or when an
-  unsettled result could change the decision. Otherwise leave proposed_tests and creative empty.
-- When a proposed test changes a creative element, also add a creative recommendation for the new variant:
-  the element, a reference to the current copy line, image detail or timestamp, and the exact change.
-  Name test arms by what the viewer sees, never "A"/"B" alone.
-- When finishing, fill "final": the rationale answers every ask in order; analyzed findings use per-arm
-  results; proposed tests name arms by what the viewer sees, vary one element, hold the rest fixed, and
-  switch on the primary metric with the secondary limit; creative notes cite a timestamp, image detail
-  or copy line and a real source_id (ad_..., video-segment_..., ab-test_...).
+- Do no arithmetic yourself: quote numbers from the fact sheet or tool results, or use calculate.
+- Add a proposed test or creative recommendation only when the question asks for one, or when an unsettled
+  result could change the decision. When a proposed test changes a creative element, also add a creative
+  recommendation for the new variant (element, the current copy line, image detail or timestamp, the change).
+- The final answer: the rationale answers every ask in order and says what would change the plan; "analyzed"
+  has one entry per completed comparison in the fact sheet, using per-arm results; proposed tests name arms by
+  what the viewer sees, vary one element, hold the rest fixed, and have a decision rule that names the
+  primary metric and the secondary limit (with its % value); creative notes cite a timestamp, image detail or
+  copy line and a real record ID (ad_..., video-segment_..., ab-test_...).
 
 {TOOL_DOCS}
 
-Reply with one JSON object: {{"notes": "...", "tool_calls": [{{"name": "...", "args": {{}}}}], "final": null,
-"use_plan": "baseline"}} while investigating, or with "tool_calls": [] and "final" filled to finish."""
+Reply with one JSON object: {{"notes": "...", "plan_constraints": null or {{...}}, "tool_calls": [...],
+"final": null}} while investigating, or with "tool_calls": [] and "final" filled to finish."""
 
-
-def _in_question(value, question: str) -> bool:
-    return f"{float(value):g}" in question.replace(",", "")
+PRIMARY_WORDS = {"cost_per_outcome": ("cost per", "cpo"), "net_value": ("net value", "contribution", "value per"),
+                 "max_confirmed_outcomes": ("confirmed", "outcomes")}
 
 
 class Toolbox:
-    def __init__(self, store, llm, ev: CaseEvidence, spec: RequestSpec, baseline_plan, baseline_left):
-        self.store, self.llm, self.ev, self.spec = store, llm, ev, spec
+    def __init__(self, store, llm, ev: CaseEvidence):
+        self.store, self.llm, self.ev = store, llm, ev
         self.req = ev.req
-        self.last_allocate = None   # (plan, left, cert, spec)
-        self.baseline = (baseline_plan, baseline_left)
+        self.left = float(ev.req["budget_usd"])   # unallocated budget of the booked plan (kept current)
         self.extra_refs: list[dict] = []
         self.observations: list[dict] = []
         self.feasibility: dict = {}
+        self.arg_errors = 0
 
     def _cell(self, ad, scope=None):
         for c in self.ev.cells:
@@ -119,17 +191,21 @@ class Toolbox:
         return None
 
     def run(self, call: ToolCall) -> dict:
-        fn = getattr(self, "t_" + call.name, None)
-        if fn is None:
-            return {"error": f"unknown tool {call.name}"}
+        schema = TOOL_ARGS.get(call.name)
+        if schema is None:
+            self.arg_errors += 1
+            return {"error": f"unknown tool {call.name!r}", "available_tools": sorted(TOOL_ARGS)}
         try:
-            return fn(**call.args)
-        except TypeError as exc:
-            return {"error": f"bad arguments for {call.name}: {exc}"}
+            args = schema.model_validate(call.args)
+        except ValidationError as exc:
+            self.arg_errors += 1
+            return {"error": f"invalid arguments for {call.name}; the call was not run",
+                    "problems": [f"{'.'.join(map(str, e['loc'])) or 'args'}: {e['msg']}" for e in exc.errors()],
+                    "expected": {k: str(f.annotation) for k, f in schema.model_fields.items()}}
+        return getattr(self, "t_" + call.name)(**args.model_dump())
 
-    # ---- tools ----------------------------------------------------------------------------------
+    # ---- tools ------------------------------------------------------------------------------------------
     def t_calculate(self, expression, label=""):
-        """Safe arithmetic on numbers taken from the fact sheet or tool results (+ - * / and parentheses)."""
         import ast
         import operator as op
         ops = {ast.Add: op.add, ast.Sub: op.sub, ast.Mult: op.mul, ast.Div: op.truediv, ast.USub: op.neg}
@@ -152,17 +228,22 @@ class Toolbox:
         text = self.store.briefs.get(self.req["campaign_id"], "")
         return {"brief": re.sub(r"\n{2,}", "\n", re.sub(r"[#*`]", "", text)).strip()[:1500]}
 
-    def t_get_report_history(self, ad, scope):
-        c = self._cell(ad, scope)
-        if c is None:
-            return {"error": "no such ad in that scope for this case"}
-        as_of, out = self.req["as_of"], []
+    def t_get_report_history(self, ad, scope=None):
+        cells = [c for c in self.ev.cells if c.ad == ad and (scope is None or c.scope == scope)]
+        if not cells:
+            return {"error": f"no {ad} delivery {'in ' + scope + ' ' if scope else ''}for this case",
+                    "options": sorted({f"{c.ad}/{c.scope}" for c in self.ev.cells})}
+        return {c.scope: self._history(c) for c in cells}
+
+    def _history(self, c):
+        as_of, out, labels = self.req["as_of"], [], labels_of(self.store)
         for did in c.deliveries + [d for d, _ in c.excluded_deliveries]:
             for r in sorted(visible(self.store.outcomes_by_delivery.get(did, []), as_of), key=lambda r: r["reported_on"]):
+                d = r["measurement_definition"]
                 out.append({"id": r["report_id"], "delivery": did, "event": r["event"], "stage": r["stage"],
                             "count": r["count"], "reported_on": r["reported_on"], "settles_on": r["settles_on"],
-                            "definition": r["measurement_definition"],
-                            "authority": ["dashboard export", "plain", "signed/final"][authority(r["measurement_definition"])]})
+                            "definition": d, "trust": labels.authority_label(d),
+                            "trust_reason": labels.definitions.get(d, {}).get("reason")})
             for r in visible(self.store.secondary_by.get((did, self.req["secondary_metric"]), []), as_of):
                 out.append({"id": r["report_id"], "delivery": did, "metric": r["metric"], "numerator": r["numerator"],
                             "denominator": r["denominator"], "window_days": r["window_days"],
@@ -170,22 +251,32 @@ class Toolbox:
         return {"snapshots": out, "used_for_plan": c.outcome_reports + c.secondary_reports,
                 "excluded_deliveries": c.excluded_deliveries}
 
-    def t_get_ad_limits(self, ad, scope):
-        rows = [r for r in self.store.limits_by.get((scope, ad), []) if r["reported_on"] <= self.req["as_of"]]
-        c = self._cell(ad, scope)
-        return {"versions": [{"id": r["limit_id"], "max_spend_usd": r["max_spend_usd"], "remaining_units": r["remaining_capacity"],
-                              "effective_on": r["effective_on"], "reported_on": r["reported_on"], "reason": r["reason"]}
-                             for r in sorted(rows, key=lambda r: r["effective_on"])],
-                "applies_today": c.limit_id if c else None}
+    def t_get_ad_limits(self, ad, scope=None):
+        cells = [c for c in self.ev.cells if c.ad == ad and (scope is None or c.scope == scope)]
+        if not cells:
+            return {"error": f"no {ad} delivery {'in ' + scope + ' ' if scope else ''}for this case",
+                    "options": sorted({f"{c.ad}/{c.scope}" for c in self.ev.cells})}
+        out = {}
+        for c in cells:
+            rows = [r for r in self.store.limits_by.get((c.scope, ad), []) if r["reported_on"] <= self.req["as_of"]]
+            out[c.scope] = {"versions": [{"id": r["limit_id"], "max_spend_usd": r["max_spend_usd"],
+                                          "remaining_units": r["remaining_capacity"], "effective_on": r["effective_on"],
+                                          "reported_on": r["reported_on"], "reason": r["reason"]}
+                                         for r in sorted(rows, key=lambda r: r["effective_on"])],
+                            "applies_today": c.limit_id}
+        return out
 
     def t_get_ab_test(self, comparison_id):
         if comparison_id not in self.ev.ab_tests:
-            return {"error": "comparison not visible at the cutoff for this case"}
-        rows = self.ev.ab_tests[comparison_id]
+            return {"error": "comparison not visible at the cutoff for this case",
+                    "visible_comparisons": sorted(self.ev.ab_tests)}
+        rows, labels = self.ev.ab_tests[comparison_id], labels_of(self.store)
         arms = report.arm_results(self.store, self.ev, comparison_id)
-        return {"rows": [{"arm": r["arm_id"], "delivery": r["delivery_id"], "ad": self.store.delivery_by_id[r["delivery_id"]]["ad_id"],
-                          "assignment": r["assignment_method"][:300], "changed": r["changed_element"][:300],
-                          "held_fixed": r["held_fixed"][:200]} for r in rows],
+        return {"rows": [{"arm": r["arm_id"], "delivery": r["delivery_id"],
+                          "ad": self.store.delivery_by_id[r["delivery_id"]]["ad_id"],
+                          "assignment": r["assignment_method"][:300],
+                          "assignment_label": labels.assignment(r["assignment_method"]),
+                          "changed": r["changed_element"][:300], "held_fixed": r["held_fixed"][:200]} for r in rows],
                 "arm_results": [{"arm": a["arm_id"], "ads": a["ads"], "spend_usd": report.num(a["spend"]),
                                  "outcomes": a["outcomes"] if a["status"] == "confirmed" else None,
                                  "cost_per_outcome": report.num(a["cpo"]), "secondary_pct": report.num(a["rate"]),
@@ -215,15 +306,18 @@ class Toolbox:
         if not a or a["campaign_id"] != self.req["campaign_id"]:
             return {"error": "ad not in this campaign"}
         if not a["media_path"]:
-            return {"copy": a["ad_copy"], "cta": a["cta"], "media": "none (text-only ad)"}
+            return {"ad": ad, "copy": a["ad_copy"], "cta": a["cta"], "media": "none (text-only ad)"}
+        if (start_s is None) != (end_s is None) or (start_s is not None and end_s <= start_s):
+            return {"error": "give both start_s and end_s with end_s > start_s, or neither"}
         obs = observe(self.llm, a["media_path"], self.req["case_id"],
-                      int(float(start_s) * 1000) if start_s is not None else None,
-                      int(float(end_s) * 1000) if end_s is not None else None)
+                      int(start_s * 1000) if start_s is not None else None,
+                      int(end_s * 1000) if end_s is not None else None)
         if obs is None:
-            return {"error": "creative inspection unavailable"}
-        rec = {"ad": ad, "window": f"{start_s}-{end_s}s" if start_s is not None else "full", **obs.model_dump()}
+            return {"error": f"media file {a['media_path']} is not available"}
+        rec = {"ad": ad, "window": f"{start_s:g}-{end_s:g}s" if start_s is not None else "full", **obs.model_dump()}
         self.observations.append(rec)
-        self.extra_refs.append({"source_id": ad, "detail": f"{ad} creative inspected: {obs.visual_description[:160]}"})
+        self.extra_refs.append({"source_id": ad, "detail": f"{ad} creative inspected ({rec['window']}): "
+                                                           f"{obs.visual_description[:160]}"})
         return rec
 
     def t_get_ad(self, ad):
@@ -236,7 +330,8 @@ class Toolbox:
     def t_get_peer_evidence(self, ad):
         a = self.store.ads.get(ad)
         if not a or a["ad_source"] != "peer" or a["campaign_id"] != self.req["campaign_id"]:
-            return {"error": "not a peer ad of this campaign"}
+            return {"error": "not a peer ad of this campaign",
+                    "peer_ads": [p["ad_id"] for p in self.ev.peer_ads]}
         out = []
         for d in self.store.deliveries_by_ad.get(ad, []):
             if d["delivery_date"] > self.req["as_of"]:
@@ -250,50 +345,9 @@ class Toolbox:
         return {"ad": ad, "brand": a["brand"], "copy": a["ad_copy"], "deliveries": out,
                 "client_success_event": self.req["success_event"]}
 
-    def t_allocate(self, exclude=None, min_outcomes=None, shared_caps=None, unit_values=None):
-        q = self.req["question"]
-        rejected = []
-        spec = self.spec.model_copy(deep=True)
-        if min_outcomes is not None:
-            if _in_question(min_outcomes, q):
-                spec.min_outcomes = int(min_outcomes)
-            else:
-                rejected.append(f"min_outcomes {min_outcomes} not stated in the question")
-        for sc in shared_caps or []:
-            if _in_question(sc.get("cap_usd", -1), q):
-                spec.shared_caps = [s for s in spec.shared_caps if set(s.ads) != set(sc["ads"])] + \
-                    [SharedCap(ads=sc["ads"], cap_usd=float(sc["cap_usd"]))]
-            else:
-                rejected.append(f"shared cap {sc.get('cap_usd')} not stated in the question")
-        for ad_id, v in (unit_values or {}).items():
-            if _in_question(v, q):
-                spec.unit_values[ad_id] = float(v)
-            else:
-                rejected.append(f"unit value {v} for {ad_id} not stated in the question")
-        excluded = []
-        cells = self.ev.cells
-        for e in exclude or []:
-            for c in cells:
-                if c.ad == e.get("ad") and (e.get("scope") in (None, c.scope)):
-                    excluded.append((c, e.get("reason", "")))
-        saved = [(c, c.eligible) for c, _ in excluded]
-        try:
-            for c, _ in excluded:
-                c.eligible = 0  # temporarily removed from this what-if
-            plan, left, cert = allocate(self.ev, spec)
-        finally:
-            for c, e in saved:
-                c.eligible = e
-        base_obj = sum(f.usd * f.vpd for f in self.baseline[0])
-        self.last_allocate = (plan, left, cert, spec, [(c.ad, c.scope, r) for c, r in excluded])
-        return {"plan": [{"ad": f.cell.ad, "scope": f.cell.scope, "usd": report.num(f.usd), "limited_by": f.stopped_by} for f in plan],
-                "unallocated_usd": report.num(left), "objective": round(cert["exact_objective"], 4),
-                "baseline_objective": round(base_obj, 4), "rejected_args": rejected,
-                "excluded": [f"{c.ad}/{c.scope}: {r}" for c, r in excluded]}
-
     def t_stress_test(self, ad, scope, extra_failures=1):
         c = self._cell(ad, scope)
-        if c is None or not c.sec_den:
+        if c is None or not c.sec_den or c.sec_num is None:
             return {"error": "no confirmed secondary cohort for that ad and scope"}
         k = int(extra_failures)
         new = 100.0 * ((c.sec_num + k) if self.ev.operator == "<=" else (c.sec_num - k)) / c.sec_den
@@ -303,62 +357,186 @@ class Toolbox:
 
     def t_test_feasibility(self, per_arm_usd, one_time_fee_usd=0, result_needed_by=None):
         q = self.req["question"]
-        bad = [v for v in (per_arm_usd, one_time_fee_usd) if v and not _in_question(v, q)]
+        bad = [v for v in (per_arm_usd, one_time_fee_usd) if v and not number_in(v, q)]
         if bad:
             return {"error": f"prices {bad} are not stated in the question"}
-        plan, left = (self.last_allocate[0], self.last_allocate[1]) if self.last_allocate else self.baseline
         cost = 2 * float(per_arm_usd) + float(one_time_fee_usd or 0)
-        out = {"estimated_cost_usd": report.num(cost), "available_for_test_usd": report.num(left),
-               "fits_budget": left + 1e-9 >= cost, "shortfall_usd": report.num(max(0.0, cost - left))}
+        out = {"estimated_cost_usd": report.num(cost), "available_for_test_usd": report.num(self.left),
+               "fits_budget": self.left + 1e-9 >= cost, "shortfall_usd": report.num(max(0.0, cost - self.left))}
         if result_needed_by:
-            from datetime import date, timedelta
+            # Both arms start at the decision deadline; results settle after the secondary metric's review
+            # window plus the reporting lag between a window closing and its report (median in the data).
             window = max((c.sec_window_days or 0) for c in self.ev.cells) if self.ev.cells else 7
-            ready = date.fromisoformat(self.req["decision_deadline"]) + timedelta(days=1 + window + 3)
-            out.update(estimated_result_date=ready.isoformat(), fits_deadline=ready.isoformat() <= str(result_needed_by))
+            ready = date.fromisoformat(self.req["decision_deadline"]) + timedelta(days=1 + window + reporting_lag(self.store))
+            out.update(estimated_result_date=ready.isoformat(), fits_deadline=ready.isoformat() <= result_needed_by)
         self.feasibility = out
         return out
 
 
-def investigate(store, llm, ev: CaseEvidence, spec: RequestSpec, plan, left, facts: dict, trace: list):
-    """Run the bounded loop. Returns (composition, chosen plan, left, toolbox); LLM failures raise."""
-    tools = Toolbox(store, llm, ev, spec, plan, left)
-    tools.feasibility = facts.get("test_feasibility") or {}
+_LAG: dict[int, int] = {}
+
+
+def reporting_lag(store) -> int:
+    """Median days from a secondary window's end to its settled report, measured from the data itself."""
+    if id(store) not in _LAG:
+        gaps = []
+        for r in store.secondary:
+            d = store.delivery_by_id.get(r["delivery_id"])
+            if d and r["settles_on"] and r["window_days"] is not None:
+                end = date.fromisoformat(d["delivery_date"]) + timedelta(days=r["window_days"])
+                gaps.append((date.fromisoformat(r["settles_on"]) - end).days)
+        gaps = sorted(g for g in gaps if g >= 0)
+        _LAG[id(store)] = gaps[len(gaps) // 2] if gaps else 3
+    return _LAG[id(store)]
+
+
+# ---- decision execution and answer checks -------------------------------------------------------------
+def plan_view(plan, left) -> dict:
+    return {"booked": [{"ad": f.cell.ad, "scope": f.cell.scope, "region": f.cell.region, "usd": report.num(f.usd),
+                        "limited_by": f.stopped_by} for f in plan], "unallocated_usd": report.num(left)}
+
+
+def known_ids(store, ev) -> set[str]:
+    ids = {ev.req["case_id"]} | {s["scope_id"] for s in ev.scopes} | set(ev.ab_tests)
+    ids |= {a["ad_id"] for a in store.ads.values() if a["campaign_id"] == ev.req["campaign_id"]}
+    for c in ev.cells:
+        ids |= set(c.deliveries) | set(c.outcome_reports) | set(c.superseded_reports) | set(c.secondary_reports)
+        if c.limit_id:
+            ids.add(c.limit_id)
+        for did in c.deliveries:
+            ids |= {s["segment_report_id"] for s in ev.segments.get(did, [])}
+    return ids
+
+
+def check_answer(final: Composition, plan, store, ev, spec: RequestSpec | None = None) -> list[str]:
+    """Deterministic checks that the written answer matches the executed decision and the contract."""
+    from .allocator import gate
+    problems = []
+    booked = {(f.cell.ad, f.cell.scope) for f in plan}
+    claimed = {(o.ad, o.scope) for o in final.funded_options}
+    if claimed != booked:
+        def why_not(ad, scope):
+            cell = next((c for c in ev.cells if (c.ad, c.scope) == (ad, scope)), None)
+            if cell is None:
+                return "not an ad/scope option of this case"
+            blocked = gate(cell, spec or RequestSpec())
+            return (f"cannot be booked: {blocked}" if blocked else
+                    "fundable, but the optimizer gave the budget and caps to higher-value options")
+        missing = [f"{a}/{s} (booked by the optimizer under your accepted constraints)" for a, s in sorted(booked - claimed)]
+        extra = [f"{a}/{s} ({why_not(a, s)})" for a, s in sorted(claimed - booked)]
+        problems.append("funded_options does not match the booked plan"
+                        + (f"; booked but not listed: {', '.join(missing)}" if missing else "")
+                        + (f"; listed but not booked: {', '.join(extra)}" if extra else "")
+                        + ". An option that cannot be booked cannot be funded: describe it as not funded. Change "
+                          "plan_constraints only if a verifiable constraint is missing; otherwise make funded_options "
+                          "and the rationale match the booked plan.")
+    ids = known_ids(store, ev)
+    for c in final.creative:
+        if c.source_id not in ids:
+            problems.append(f"creative recommendation cites {c.source_id!r}, which is not a record of this case")
+    missing_tests = sorted(set(ev.ab_tests) - {a.comparison_id for a in final.analyzed})
+    if missing_tests:
+        problems.append(f"no analyzed entry for completed comparison(s) {missing_tests}")
+    words = PRIMARY_WORDS[ev.req["objective"]]
+    for t in final.proposed_tests:
+        rule = re.sub(r"[_\-]+", " ", t.decision_rule.lower())   # "cost_per_outcome" names the metric too
+        if not any(w in rule for w in words):
+            problems.append(f"proposed test {t.arms}: the decision rule does not name the primary metric")
+        if not number_in(ev.limit, rule):
+            problems.append(f"proposed test {t.arms}: the decision rule does not state the "
+                            f"{report.num(ev.limit)}% secondary limit")
+    return problems
+
+
+def investigate(store, llm, ev: CaseEvidence, base_plan, base_left, facts: dict, trace: list):
+    """Run the loop. Returns (composition, spec, plan, left, toolbox, unresolved_problems).
+
+    LLM and provider failures raise; the caller reports the case as failed."""
+    tools = Toolbox(store, llm, ev)
+    tools.left = base_left
     sheet = json.dumps(_compact(facts), ensure_ascii=False, sort_keys=True, default=str, separators=(",", ":"))
     trace.append({"step": "fact_sheet", "sheet": sheet})
+    state = {"spec": RequestSpec(), "accepted": [], "rejected": [], "plan": base_plan, "left": base_left}
     history: list[str] = []
+
+    def apply(pc: PlanConstraints | None, rnd) -> bool:
+        """Validate and execute stated constraints. Returns True if the booked plan changed."""
+        if pc is None:
+            return False
+        spec, accepted, rejected = validate_constraints(pc, store, ev)
+        plan, left, cert = allocate(ev, spec)
+        before = sorted((f.cell.ad, f.cell.scope, f.usd) for f in state["plan"])
+        after = sorted((f.cell.ad, f.cell.scope, f.usd) for f in plan)
+        state.update(spec=spec, accepted=accepted, rejected=rejected, plan=plan, left=left)
+        tools.left = left
+        trace.append({"step": "constraints", "round": rnd, "accepted": accepted, "rejected": rejected,
+                      "plan": after, "certificate": cert, "changed": before != after})
+        history.append(f"[round {rnd}] constraints: accepted {json.dumps(accepted, ensure_ascii=False)}; "
+                       f"rejected {rejected}; booked plan now {json.dumps(plan_view(plan, left))}")
+        return before != after
+
+    def state_part() -> str:
+        return ("Current state:\n" + json.dumps({
+            "accepted_constraints": state["accepted"], "rejected_constraints": state["rejected"],
+            **plan_view(state["plan"], state["left"])}, ensure_ascii=False))
+
+    final = None
     for rnd in range(1, MAX_ROUNDS + 1):
-        last = rnd == MAX_ROUNDS
-        parts = ["Fact sheet (JSON):\n" + sheet]
+        parts = ["Fact sheet (JSON):\n" + sheet, state_part()]
         if history:
             parts.append("Investigation so far:\n" + "\n".join(history))
-        parts.append("This is the last round: return final now with tool_calls empty." if last else
-                     f"Round {rnd} of {MAX_ROUNDS}: call tools for missing evidence, or finish if you have enough.")
+        parts.append(f"Round {rnd} of {MAX_ROUNDS}: state or revise plan_constraints, call tools for missing "
+                     "evidence, or finish if you have enough.")
         step = llm.generate("agent", SYSTEM, parts, AgentStep, case_id=ev.req["case_id"])
-        calls = [] if last else step.tool_calls[:MAX_CALLS_PER_ROUND]
+        calls = step.tool_calls[:MAX_CALLS_PER_ROUND]
         trace.append({"step": "agent", "round": rnd, "notes": step.notes[:400],
-                      "tool_calls": [c.model_dump() for c in calls], "finished": step.final is not None and not calls})
-        if step.final is not None and not calls:
-            if step.use_plan == "last_allocate" and tools.last_allocate:
-                p, l, cert, _, excl = tools.last_allocate
-                trace.append({"step": "agent", "plan_choice": "last_allocate", "excluded": excl, "certificate": cert})
-                return step.final, p, l, tools
-            return step.final, plan, left, tools
+                      "tool_calls": [c.model_dump() for c in calls],
+                      "states_constraints": step.plan_constraints is not None,
+                      "finished": step.final is not None and not calls})
+        changed = apply(step.plan_constraints, rnd)
         for call in calls:
             result = tools.run(call)
             text = json.dumps(_compact(result), ensure_ascii=False, default=str, separators=(",", ":"))
             history.append(f"[round {rnd}] {call.name}({json.dumps(call.args, ensure_ascii=False)}) -> {text[:1800]}")
             trace.append({"step": "tool_result", "round": rnd, "name": call.name, "args": call.args,
                           "result": text[:1800]})
-        if not calls:
-            history.append(f"[round {rnd}] no tools called and no final answer")
-    # Round limit reached without a final answer: one finish-only call whose schema requires the write-up.
-    parts = ["Fact sheet (JSON):\n" + sheet, "Investigation so far:\n" + "\n".join(history),
-             "The investigation is over. Write the final answer now from the evidence above."]
-    done = llm.generate("agent_finish", SYSTEM, parts, FinalStep, case_id=ev.req["case_id"])
-    trace.append({"step": "agent", "round": MAX_ROUNDS + 1, "notes": "finish-only call after the round limit",
-                  "tool_calls": [], "finished": True})
-    if done.use_plan == "last_allocate" and tools.last_allocate:
-        p, l, cert, _, excl = tools.last_allocate
-        trace.append({"step": "agent", "plan_choice": "last_allocate", "excluded": excl, "certificate": cert})
-        return done.final, p, l, tools
-    return done.final, plan, left, tools
+        if step.final is not None and not calls:
+            final = step.final
+            break
+        if not calls and step.plan_constraints is None:
+            history.append(f"[round {rnd}] no tools called, no constraints and no final answer")
+        elif changed and step.final is not None:
+            history.append(f"[round {rnd}] your constraints changed the booked plan; finish against the new plan")
+
+    if final is None:
+        # Rounds used up: one finish-only call; it may still revise the constraints.
+        parts = ["Fact sheet (JSON):\n" + sheet, state_part(), "Investigation so far:\n" + "\n".join(history),
+                 "The investigation is over. Write the final answer now from the evidence above."]
+        done = llm.generate("agent_finish", SYSTEM, parts, FinalStep, case_id=ev.req["case_id"])
+        trace.append({"step": "agent", "round": MAX_ROUNDS + 1, "notes": "finish-only call after the round limit",
+                      "tool_calls": [], "states_constraints": done.plan_constraints is not None, "finished": True})
+        apply(done.plan_constraints, MAX_ROUNDS + 1)
+        final = done.final
+
+    problems = check_answer(final, state["plan"], store, ev, state["spec"])
+    trace.append({"step": "answer_check", "attempt": 0, "problems": problems})
+    for attempt in range(1, MAX_CORRECTIONS + 1):
+        if not problems:
+            break
+        parts = ["Fact sheet (JSON):\n" + sheet, state_part(), "Investigation so far:\n" + "\n".join(history),
+                 "Your final answer:\n" + final.model_dump_json(),
+                 "Python checked your answer against the booked plan and the output contract and found:\n- "
+                 + "\n- ".join(problems)
+                 + "\nReturn a corrected final answer. If the booked plan is not what you intend, change "
+                   "plan_constraints (with verifiable support); otherwise make funded_options and the text match it."]
+        fix = llm.generate("agent_correct", SYSTEM, parts, FinalStep, case_id=ev.req["case_id"])
+        apply(fix.plan_constraints, f"correction {attempt}")
+        final = fix.final
+        problems = check_answer(final, state["plan"], store, ev, state["spec"])
+        trace.append({"step": "answer_check", "attempt": attempt, "problems": problems})
+
+    trace.append({"step": "decision", "constraints": state["accepted"], "rejected_constraints": state["rejected"],
+                  "plan": sorted((f.cell.ad, f.cell.scope, f.usd) for f in state["plan"]),
+                  "baseline_plan": sorted((f.cell.ad, f.cell.scope, f.usd) for f in base_plan),
+                  "unresolved_problems": problems, "tool_argument_errors": tools.arg_errors})
+    return final, state["spec"], state["plan"], state["left"], tools, problems

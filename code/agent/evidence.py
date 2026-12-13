@@ -17,42 +17,24 @@ from dataclasses import dataclass, field
 
 from .data import Store
 
-HIGH_AUTHORITY = ("signed", "final", "reconciled")
-LOW_AUTHORITY = ("dashboard export", "rolling", "includes repeated", "at refresh time")
-TAINT_MARKERS = ("unlinked", "cannot be joined", "audience expansion", "never used the", "cannot clear",
-                 "overlap", "repeat shoppers", "still open", "not been signed off", "only households that responded")
-CLEAN_MARKERS = ("one eligible assignment per subject", "disjoint subjects", "passed deduplication",
-                 "eligibility was established before randomization")
-
-
-def authority(definition: str | None) -> int:
-    d = (definition or "").lower()
-    if any(m in d for m in LOW_AUTHORITY):
-        return 0
-    if any(d.startswith(m) or f". {m}" in d for m in HIGH_AUTHORITY):
-        return 2
-    return 1
-
-
-def assignment_quality(text: str) -> str:
-    t = (text or "").lower()
-    if any(m in t for m in TAINT_MARKERS):
-        return "tainted"
-    if any(m in t for m in CLEAN_MARKERS):
-        return "clean"
-    return "neutral"
+def labels_of(store: Store):
+    """The run's LLM text labels (agent.semantics.TextLabels); set by the caller before building evidence."""
+    labels = getattr(store, "labels", None)
+    if labels is None:
+        raise RuntimeError("store.labels is not set: classify the data's text fields first (agent.semantics)")
+    return labels
 
 
 def visible(rows: list[dict], as_of: str) -> list[dict]:
     return [r for r in rows if r["reported_on"] <= as_of]
 
 
-def select_outcome(rows: list[dict], as_of: str) -> tuple[dict | None, list[dict]]:
-    """Return (chosen snapshot, superseded visible snapshots)."""
+def select_outcome(rows: list[dict], as_of: str, labels) -> tuple[dict | None, list[dict]]:
+    """Return (chosen snapshot, superseded visible snapshots): the most trusted, then the latest."""
     vis = visible(rows, as_of)
     if not vis:
         return None, []
-    chosen = max(vis, key=lambda r: (authority(r["measurement_definition"]), r["reported_on"]))
+    chosen = max(vis, key=lambda r: (labels.authority(r["measurement_definition"]), r["reported_on"]))
     return chosen, [r for r in vis if r is not chosen]
 
 
@@ -132,14 +114,14 @@ def resolve_ad_cap(store: Store, scope_id: str, ad_id: str, as_of: str) -> dict 
 
 
 def _pool_group(store: Store, rows: list[dict], as_of: str) -> tuple[list[dict], list[tuple[str, str]]]:
-    """Decide which deliveries of one ad/scope to pool."""
+    """Decide which deliveries of one ad/scope to pool: drop those whose assignment is contaminated."""
     if len(rows) == 1:
         return rows, []
-    notes = {r["delivery_id"]: " ".join(a["assignment_method"] for a in store.ab_by_delivery.get(r["delivery_id"], [])
-                                        if a["reported_on"] <= as_of) for r in rows}
-    if not any(assignment_quality(n) == "tainted" for n in notes.values()):
-        return rows, []
-    keep = [r for r in rows if not notes[r["delivery_id"]].lower().startswith(("refill", "second"))]
+    labels = labels_of(store)
+    bad = {r["delivery_id"] for r in rows
+           if any(labels.assignment(a["assignment_method"]) == "contaminated"
+                  for a in store.ab_by_delivery.get(r["delivery_id"], []) if a["reported_on"] <= as_of)}
+    keep = [r for r in rows if r["delivery_id"] not in bad]
     keep = keep or [min(rows, key=lambda r: (r["delivery_date"], r["delivery_id"]))]
     dropped = [(r["delivery_id"], "assignment note shows contamination; not pooled")
                for r in rows if r not in keep]
@@ -173,7 +155,7 @@ def build(store: Store, req: dict) -> CaseEvidence:
                 cell.spend += d["spend_usd"]
                 cell.impressions += d["impressions"]
                 cell.clicks += d["clicks"]
-                o, superseded = select_outcome(store.outcomes_by.get((did, event), []), as_of)
+                o, superseded = select_outcome(store.outcomes_by.get((did, event), []), as_of, labels_of(store))
                 cell.superseded_reports += [r["report_id"] for r in superseded]
                 if o is None:
                     out_status.append("unavailable")
