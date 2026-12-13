@@ -207,6 +207,13 @@ class Router:
                         break
                     soonest = min(soonest, wait)
             if chosen is None:
+                # Models already tried in this request may only be paused (429 cooldown or minute window):
+                # wait for them rather than declaring the day's quota gone.
+                with self.lock:
+                    for ref in self.candidates(task):
+                        if ref in tried and ref not in (exclude or []):
+                            ok, wait = self._available(ref, est)
+                            soonest = min(soonest, 0.0 if ok else wait)
                 if soonest == float("inf"):
                     raise AllQuotasExhausted(f"no free-tier model left today for task '{task}' (tried {tried})")
                 time.sleep(min(soonest + 1, MAX_WAIT_S))

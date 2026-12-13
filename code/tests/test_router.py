@@ -106,5 +106,33 @@ class RouterTests(unittest.TestCase):
         self.assertEqual(refs[-1], "b:mid")
 
 
+class CooldownTests(RouterTests):
+    def test_waits_for_paused_model_instead_of_giving_up(self):
+        clock = [1000.0]
+        cfg = config(rpd=100)
+        cfg["routes"]["compose"]["order"] = ["a:big"]
+        a = FakeAdapter(["big", "eye"])
+        self.tmp = tempfile.TemporaryDirectory()
+        r = Router(cfg, Path(self.tmp.name), adapters={"a": a}, clock=lambda: clock[0])
+        r.resolve()
+        calls = {"n": 0}
+        real = a.generate
+
+        def flaky(*args):
+            calls["n"] += 1
+            if calls["n"] == 1:
+                raise ProviderError("rate_minute", "429", retry_after=0.01)
+            return real(*args)
+        a.generate = flaky
+        import agent.router as rm
+        rm_sleep = rm.time.sleep
+        rm.time.sleep = lambda s: clock.__setitem__(0, clock[0] + s + 1)
+        try:
+            meta = r.call("compose", "s", ["x"], {}, 10)[1]
+        finally:
+            rm.time.sleep = rm_sleep
+        self.assertEqual(meta["model_ref"], "a:big")
+
+
 if __name__ == "__main__":
     unittest.main()

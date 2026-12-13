@@ -415,3 +415,89 @@ Context:
 tool=Claude Code (Claude desktop app, Code tab)
 model=claude-opus-5-5
 Branch main, worktree main. Note for the final report: some cases' analyst steps were answered by Gemini Flash-Lite rather than Nemotron Ultra (mixed-model run).
+
+## [2026-12-12T20:42:40Z] Run stopped by a router bug; other free models with existing keys
+
+User Prompt:
+is there any other free model which we can test?
+Follow-ups during the turn: "I will get the keys"; "no, I haven;t given any new api key how come you are testing".
+
+Agent Response Summary:
+The resumed 500 run ended after 7 fresh calls: 103 cases complete, 397 skipped with AllQuotasExhausted. Cause was a bug introduced with the 429 cooldown: when every untried model was out for the day, the router raised instead of waiting for a model it had already tried that was only paused. Fixed (router waits for paused, already-tried models) and added a unit test; 15 router tests pass. Listed further free models reachable with the existing keys (Gemini: Gemma 4 31B/26B, Gemini 3.5/3.6/3.7/2.5 Flash with per-model quotas; NVIDIA: Kimi K3.1 Pro, MiniMax M3.1 Flash, Step-5, Inkling-2 Small, Nemotron Bolt; OpenRouter: free Nemotron Ultra and Gemma 4), registered them in providers.json with conservative unverified limits, added a model filter to live_providers.py, and started live tests on them. Clarified to the user that no new key was used: the tests use the existing Gemini, NVIDIA and OpenRouter keys, about 3-4 free calls per model.
+
+Actions:
+- Edited code/agent/router.py, code/tests/test_router.py, code/config/providers.json, code/tests/live_providers.py.
+- Live test run on new models in progress (report: code/tests/live_providers_report_new.json).
+
+Context:
+tool=Claude Code (Claude desktop app, Code tab)
+model=claude-opus-5-5
+Branch main, worktree main. output.csv (root) still the earlier pipeline's file; output.partial.csv holds 103 agent rows.
+
+## [2026-12-12T20:50:28Z] Addendum: results for additional free models; 500 run resumed (no new user prompt)
+
+User Prompt:
+None. Continuation after the live tests of additional models on the existing keys finished.
+
+Agent Response Summary:
+Live results (structured / reasoning / tool choice / vision): Gemini 3.5 Flash pass all; NVIDIA MiniMax M3.1 Flash, Nemotron Bolt, Inkling-2 Small pass all text tests (Inkling slow, 30-75 s); OpenRouter free Nemotron Ultra pass all; Gemini 3.6 Flash passed except a per-minute 429; Gemma 4 31B passed reasoning, tool choice and vision with a 503 on structured; Gemma 4 26B produced overlong truncated JSON; NVIDIA Kimi K3.1 Pro (503 overload) and Step-5 (empty output) failed structured; Gemini 3.7 Flash had zero daily quota; Gemini 2.5 Flash is retired for new users (404); OpenRouter Gemma 4 was rate-limited upstream. Analyst route set to Nemotron Ultra, MiniMax, OpenRouter Ultra (free), Gemini 3.5 Flash, 3.6 Flash, Flash-Lite 3.5/3.1, Gemma 4 31B, Inkling-2 Small; observe route extended with Gemini 3.5 Flash and Gemma 4 31B. Resumed the 500 run (5 workers).
+
+Actions:
+- Edited code/config/providers.json routes; router tests pass.
+- Report: code/tests/live_providers_report_new.json. Run log: code/scored_agent_run.log.
+
+Context:
+tool=Claude Code (Claude desktop app, Code tab)
+model=claude-opus-5-5
+Branch main, worktree main. Mixed-model run: per-case model is recorded in traces for the final breakdown.
+
+## [2026-12-12T21:31:05Z] Progress check of the resumed 500 run
+
+User Prompt:
+check the progress of the 500 run
+
+Agent Response Summary:
+About 40 minutes after resuming: 250 of 500 cases touched (103 replayed from stored replies, about 147 new), 378 fresh calls, 10 invalid-JSON retries, no case failures reported yet (failures are only reported when the run ends). Fresh calls by model: Nemotron Ultra 129, MiniMax M3.1 Flash 126, Gemma 4 31B 80, OpenRouter Ultra (free) 24, Gemini 3.5 Flash 14, Gemini 3.6 Flash 1, NVIDIA vision 4. Daily quotas now used up: Gemini 3.5/3.6/3.8 Flash and OpenRouter. Errors since resume: Gemma 4 31B 503 overload 74, Ultra 429 57, MiniMax 429 14. Estimated about 60-70 more minutes at the current pace, carried by NVIDIA Ultra, MiniMax and Gemma 4 31B. No code changes in this turn.
+
+Actions:
+- Read code/traces/20261212T215040/llm_calls.jsonl and code/llm_usage/quota_state.json.
+
+Context:
+tool=Claude Code (Claude desktop app, Code tab)
+model=claude-opus-5-5
+Branch main, worktree main. Mixed-model run; MiniMax and Gemma answered a large share of analyst steps.
+
+## [2026-12-12T22:53:44Z] Completed 500-request agent run and evaluation
+
+User Prompt:
+(Automated notification that the background 500-request run finished; continuing the user's earlier request to run and evaluate all 500 scored requests.)
+
+Agent Response Summary:
+The resumed run (trace 20261212T215040) completed all 500 requests with no failed cases, and it wrote output.csv at the repository root. The independent evaluator gave PASS 429, WARN 71 and FAIL 0, and the contract checks passed (header, 500 rows, no missing or unexpected case_ids). I broke the verdicts down by the model that produced each case's final analyst step and spot-checked case_83. That warning was too strict: the account-note condition for a test was not met, so leaving comparisons empty was correct. No zip files were created.
+
+Actions:
+- Read the run log and run_summary.json: 1056 fresh calls plus 353 replays from stored responses; failed_cases empty; rows_with_problems 0.
+- Ran code/evaluation/main.py, which wrote code/evaluation/evaluation.md. Warnings: 42 the model did its own arithmetic (values correct); 16 a completed comparison was not opened; 12 the question mentions a test but comparisons_json is empty; 5 creative question without a creative inspection; 3 pending result not addressed; 1 peer ad not inspected.
+- Ran code/evaluation/usage_report.py, which wrote code/evaluation/usage_report.md: 1336 calls behind the outputs, 3,643,612 input and 1,032,027 output tokens, $0.00 (free tiers).
+- Pass rate by final model: Ultra 163/201, MiniMax 112/123, Gemma 4 31B 88/100, Flash-Lite 3.1 25/32, Flash-Lite 3.5 19/20, others 22/24. 334 cases used more than one model.
+
+Context:
+tool=Claude Code (Claude desktop app, Code tab)
+model=claude-opus-5-5
+Branch main, no commits. The evaluator is internal and is not the HackerRank score. Today's Gemini Flash and OpenRouter free quotas are used up, so any further live run would have to wait until they reset.
+
+## [2026-12-13T02:00:34Z] Clarified which report figures came from executed code
+
+User Prompt:
+Asked whether the reported results came from executing the code (the evaluator) or from my own judgement.
+
+Agent Response Summary:
+I explained the source of each figure. The run figures came from code/main.py (run_summary.json). PASS/WARN/FAIL and the warning counts came from code/evaluation/main.py, and the token and cost figures from code/evaluation/usage_report.py. The per-model table came from a temporary script in my scratchpad, not from repository code. The case_83 judgement and the "probably real gaps" reading were my own manual interpretation. I had stated that Ultra's lower pass rate came mostly from arithmetic warnings without checking it; I checked it now (28 of Ultra's 38 warnings are arithmetic) and it holds.
+
+Actions:
+- Ran a scratch query that joins the evaluation.md verdicts with the trace models and counts warning types per model.
+
+Context:
+tool=Claude Code (Claude desktop app, Code tab)
+model=claude-opus-5-5
+No code or output changes.

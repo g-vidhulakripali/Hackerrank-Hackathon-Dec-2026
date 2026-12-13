@@ -82,7 +82,7 @@
         "tpm": null,
         "tpd": null
       },
-      "note": "Free tier, limits per model per project, daily reset at midnight Pacific. gemini-3.8-flash is 20/day (confirmed by a 429 on 2026-12-12). Reserved for image and video work; text tasks use it only as a late fallback.",
+      "note": "Free tier, limits per model per project, daily reset at midnight Pacific. gemini-3.8-flash is 20/day (confirmed by a 429 on 2026-12-12). Reserved for image and video work; text tasks use it only as a late fallback. Gemma 4 and the 3.5/3.6/3.7/2.5 Flash models were added 2026-12-12 with conservative, unverified limits.",
       "models": {
         "flash-lite-3.5": {
           "match": "^(models/)?gemini-3\\.5-flash-lite$",
@@ -126,6 +126,94 @@
             "rpm": 5,
             "rpd": 20,
             "tpm": 250000,
+            "tpd": null
+          }
+        },
+        "flash-3.5": {
+          "match": "^(models/)?gemini-3\\.5-flash$",
+          "caps": [
+            "text",
+            "image",
+            "video"
+          ],
+          "quality": 3,
+          "limits": {
+            "rpm": 5,
+            "rpd": 20,
+            "tpm": 250000,
+            "tpd": null
+          }
+        },
+        "flash-3.6": {
+          "match": "^(models/)?gemini-3\\.6-flash$",
+          "caps": [
+            "text",
+            "image",
+            "video"
+          ],
+          "quality": 3,
+          "limits": {
+            "rpm": 5,
+            "rpd": 20,
+            "tpm": 250000,
+            "tpd": null
+          }
+        },
+        "flash-3.7": {
+          "match": "^(models/)?gemini-3\\.7-flash$",
+          "caps": [
+            "text",
+            "image",
+            "video"
+          ],
+          "quality": 3,
+          "limits": {
+            "rpm": 5,
+            "rpd": 20,
+            "tpm": 250000,
+            "tpd": null
+          }
+        },
+        "flash-2.5": {
+          "match": "^(models/)?gemini-2\\.5-flash$",
+          "caps": [
+            "text",
+            "image",
+            "video"
+          ],
+          "quality": 3,
+          "limits": {
+            "rpm": 5,
+            "rpd": 20,
+            "tpm": 250000,
+            "tpd": null
+          }
+        },
+        "gemma-31b": {
+          "match": "^(models/)?gemma-4-31b-it$",
+          "caps": [
+            "text",
+            "image"
+          ],
+          "quality": 2,
+          "limits": {
+            "rpm": 15,
+            "rpd": 1000,
+            "tpm": 15000,
+            "tpd": null
+          }
+        },
+        "gemma-26b": {
+          "match": "^(models/)?gemma-4-26b-a4b-it$",
+          "caps": [
+            "text",
+            "image"
+          ],
+          "quality": 2,
+          "limits": {
+            "rpm": 15,
+            "rpd": 1000,
+            "tpm": 15000,
             "tpd": null
           }
         }
@@ -185,6 +273,46 @@
           ],
           "quality": 2,
           "limits": {}
+        },
+        "kimi": {
+          "match": "^moonshotai/kimi-k3\\.1-pro",
+          "caps": [
+            "text"
+          ],
+          "quality": 3,
+          "limits": {}
+        },
+        "minimax": {
+          "match": "^minimaxai/minimax-m3\\.1-flash",
+          "caps": [
+            "text"
+          ],
+          "quality": 2,
+          "limits": {}
+        },
+        "step5": {
+          "match": "^stepfun-ai/step-5",
+          "caps": [
+            "text"
+          ],
+          "quality": 3,
+          "limits": {}
+        },
+        "inkling-small": {
+          "match": "^thinkingmachines/inkling-2-small",
+          "caps": [
+            "text"
+          ],
+          "quality": 2,
+          "limits": {}
+        },
+        "bolt": {
+          "match": "^nvidia/nemotron-3\\.5-bolt",
+          "caps": [
+            "text"
+          ],
+          "quality": 1,
+          "limits": {}
         }
       }
     },
@@ -220,6 +348,23 @@
           "quality": 2,
           "limits": {},
           "pick": "image_input"
+        },
+        "ultra-free": {
+          "match": "^nvidia/nemotron-3-ultra-550b-a55b:free$",
+          "caps": [
+            "text"
+          ],
+          "quality": 3,
+          "limits": {}
+        },
+        "gemma-free": {
+          "match": "^google/gemma-4-31b-it:free$",
+          "caps": [
+            "text",
+            "image"
+          ],
+          "quality": 2,
+          "limits": {}
         }
       }
     },
@@ -310,10 +455,10 @@
       "order": [
         "gemini:flash-lite-3.5",
         "gemini:flash-lite-3.1",
+        "gemini:flash-3.5",
+        "gemini:gemma-31b",
         "nvidia:vision",
-        "openrouter:free-vision",
-        "mistral:small",
-        "gemini:flash-3.8"
+        "openrouter:free-vision"
       ]
     },
     "judge": {
@@ -337,9 +482,14 @@
       "max_output_tokens": 4000,
       "order": [
         "nvidia:ultra",
+        "nvidia:minimax",
+        "openrouter:ultra-free",
+        "gemini:flash-3.5",
+        "gemini:flash-3.6",
         "gemini:flash-lite-3.5",
         "gemini:flash-lite-3.1",
-        "openrouter:free-text"
+        "gemini:gemma-31b",
+        "nvidia:inkling-small"
       ]
     },
     "agent_finish": {
@@ -350,9 +500,14 @@
       "max_output_tokens": 4000,
       "order": [
         "nvidia:ultra",
+        "nvidia:minimax",
+        "openrouter:ultra-free",
+        "gemini:flash-3.5",
+        "gemini:flash-3.6",
         "gemini:flash-lite-3.5",
         "gemini:flash-lite-3.1",
-        "openrouter:free-text"
+        "gemini:gemma-31b",
+        "nvidia:inkling-small"
       ]
     }
   }

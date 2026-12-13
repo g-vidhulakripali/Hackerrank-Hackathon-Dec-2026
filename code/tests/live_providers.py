@@ -59,7 +59,10 @@ def main():
     router = llm.router
     frame = MediaPart(DATASET_DIR / "media/starbucks/scheduled-pickup-1094349916323568.mp4", 3.2, 3.9).images()[:1]
     report = {"resolved": {k: v["id"] for k, v in router.models.items()}, "notes": router.resolve_notes, "models": {}}
+    only = [a for a in sys.argv[1:] if not a.startswith("-")]
     for ref in sorted(router.models):
+        if only and not any(o in ref for o in only):
+            continue
         m = router.models[ref]
         r = report["models"][ref] = {"model": m["id"], "tests": {}}
         tests = {
@@ -112,7 +115,7 @@ def main():
         except Exception as exc:
             report["fallback"] = {"pass": False, "error": str(exc)[:200]}
         print("fallback", report["fallback"])
-    out = Path(__file__).with_name("live_providers_report.json")
+    out = Path(__file__).with_name("live_providers_report_new.json" if only else "live_providers_report.json")
     out.write_text(json.dumps(report, indent=1), encoding="utf-8")
     print("wrote", out)
 

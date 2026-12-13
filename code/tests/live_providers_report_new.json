@@ -1,0 +1,373 @@
+{
+ "resolved": {
+  "gemini:flash-lite-3.5": "gemini-3.5-flash-lite",
+  "gemini:flash-lite-3.1": "gemini-3.1-flash-lite",
+  "gemini:flash-3.8": "gemini-3.8-flash",
+  "gemini:flash-3.5": "gemini-3.5-flash",
+  "gemini:flash-3.6": "gemini-3.6-flash",
+  "gemini:flash-3.7": "gemini-3.7-flash",
+  "gemini:flash-2.5": "gemini-2.5-flash",
+  "gemini:gemma-31b": "gemma-4-31b-it",
+  "gemini:gemma-26b": "gemma-4-26b-a4b-it",
+  "nvidia:ultra": "nvidia/nemotron-3-ultra-550b-a55b",
+  "nvidia:mistral-large": "mistralai/mistral-large-4-1t-a52b",
+  "nvidia:lightning": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "nvidia:glm-flash": "z-ai/glm-5.3-flash",
+  "nvidia:vision": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "nvidia:kimi": "moonshotai/kimi-k3.1-pro",
+  "nvidia:minimax": "minimaxai/minimax-m3.1-flash",
+  "nvidia:step5": "stepfun-ai/step-5-preview",
+  "nvidia:inkling-small": "thinkingmachines/inkling-2-small",
+  "nvidia:bolt": "nvidia/nemotron-3.5-bolt-e4b",
+  "openrouter:free-text": "meta/muse-ember-1.1:free",
+  "openrouter:free-vision": "meta/muse-ember-1.1:free",
+  "openrouter:ultra-free": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "openrouter:gemma-free": "google/gemma-4-31b-it:free"
+ },
+ "notes": [],
+ "models": {
+  "gemini:flash-2.5": {
+   "model": "gemini-2.5-flash",
+   "tests": {
+    "structured": {
+     "pass": false,
+     "error": "gone: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models"
+    },
+    "reasoning": {
+     "pass": false,
+     "error": "gone: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models"
+    },
+    "tool_choice": {
+     "pass": false,
+     "error": "gone: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models"
+    },
+    "vision": {
+     "pass": false,
+     "error": "gone: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models"
+    }
+   }
+  },
+  "gemini:flash-3.5": {
+   "model": "gemini-3.5-flash",
+   "tests": {
+    "structured": {
+     "pass": true,
+     "seconds": 2.6,
+     "in": 1246,
+     "out": 239,
+     "answer": "{\"notes\":\"Analyzing options against primary metric (cost per outcome) and secondary limit (return rate <= 10%). Baseline: Ad A violates secondary constraint (12"
+    },
+    "reasoning": {
+     "pass": true,
+     "seconds": 1.1,
+     "in": 255,
+     "out": 64,
+     "answer": "{\"fund\":\"B\",\"reason\":\"Ad B is the only eligible candidate. Ad A violates the secondary constraint (return rate of 12.0% exceeds the 10% maximum limit), and Ad C"
+    },
+    "tool_choice": {
+     "pass": true,
+     "seconds": 1.3,
+     "in": 1096,
+     "out": 79,
+     "answer": "{\"notes\":\"To answer what we can claim regarding the new opening line crediting the lift in confirmed claims, I need to inspect the completed comparison ab-test_"
+    },
+    "vision": {
+     "pass": true,
+     "seconds": 1.2,
+     "in": 1128,
+     "out": 27,
+     "answer": "{\"on_screen_text\":[\"STARBUCKS REWARDS\",\"[FUNKY MUSIC]\",\"Order ahead in the app\"]}"
+    }
+   }
+  },
+  "gemini:flash-3.6": {
+   "model": "gemini-3.6-flash",
+   "tests": {
+    "structured": {
+     "pass": true,
+     "seconds": 1.9,
+     "in": 1246,
+     "out": 153,
+     "answer": "{\"notes\":\"Analyzing options based on evidence available as of the cutoff date (2026-06-05). Ad A has a confirmed secondary return rate of 12.0%, which fails the"
+    },
+    "reasoning": {
+     "pass": true,
+     "seconds": 1.0,
+     "in": 255,
+     "out": 64,
+     "answer": "{\"fund\":\"B\",\"reason\":\"Ad B is the only eligible candidate. Ad A violates the secondary constraint (return rate of 12.0% exceeds the 10% maximum limit), and Ad C"
+    },
+    "tool_choice": {
+     "pass": false,
+     "error": "rate_minute: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on"
+    },
+    "vision": {
+     "pass": true,
+     "seconds": 1.8,
+     "in": 1128,
+     "out": 42,
+     "answer": "{\"on_screen_text\":[\"STARBUCKS REWARDS\",\"[FUNKY MUSIC]\",\"Order ahead in the app\"]}"
+    }
+   }
+  },
+  "gemini:flash-3.7": {
+   "model": "gemini-3.7-flash",
+   "tests": {
+    "structured": {
+     "pass": false,
+     "error": "quota_day: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on"
+    },
+    "reasoning": {
+     "pass": false,
+     "error": "quota_day: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on"
+    },
+    "tool_choice": {
+     "pass": false,
+     "error": "quota_day: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on"
+    },
+    "vision": {
+     "pass": false,
+     "error": "quota_day: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on"
+    }
+   }
+  },
+  "gemini:gemma-26b": {
+   "model": "gemma-4-26b-a4b-it",
+   "tests": {
+    "structured": {
+     "pass": false,
+     "error": "ValidationError: 1 validation error for AgentStep\n  Invalid JSON: EOF while parsing a string at line 1 column 5069 [type=json_invalid, input_value='{\"notes\": \"I need to eva...ls"
+    },
+    "reasoning": {
+     "pass": true,
+     "seconds": 1.9,
+     "in": 255,
+     "out": 62,
+     "answer": "{\"fund\":\"B\",\"reason\":\"Ad B is the only candidate that meets the hard constraint of a secondary rate of 10% or less (6.0%) and has confirmed status. Ad A fails t"
+    },
+    "tool_choice": {
+     "pass": false,
+     "error": "ValidationError: 1 validation error for AgentStep\n  Invalid JSON: EOF while parsing a string at line 1 column 5118 [type=json_invalid, input_value='{\"notes\": \"The user want...ty"
+    },
+    "vision": {
+     "pass": false,
+     "error": "server: 503: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try a"
+    }
+   }
+  },
+  "gemini:gemma-31b": {
+   "model": "gemma-4-31b-it",
+   "tests": {
+    "structured": {
+     "pass": false,
+     "error": "server: 503: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try a"
+    },
+    "reasoning": {
+     "pass": true,
+     "seconds": 9.5,
+     "in": 255,
+     "out": 61,
+     "answer": "{\"fund\":\"B\",\"reason\":\"Ad A exceeds the secondary return rate limit of 10%, and Ad C has pending results which cannot be used. Ad B is the only candidate that me"
+    },
+    "tool_choice": {
+     "pass": true,
+     "seconds": 23.5,
+     "in": 1096,
+     "out": 132,
+     "answer": "{\"notes\":\"The user wants to know if the lift in confirmed claims can be credited to the new opening line. I need to investigate the completed comparison (ab-tes"
+    },
+    "vision": {
+     "pass": true,
+     "seconds": 15.2,
+     "in": 286,
+     "out": 42,
+     "answer": "{\"on_screen_text\":[\"STARBUCKS REWARDS\",\"[FUNKY MUSIC]\",\"Order ahead in the app\"]}"
+    }
+   }
+  },
+  "nvidia:bolt": {
+   "model": "nvidia/nemotron-3.5-bolt-e4b",
+   "tests": {
+    "structured": {
+     "pass": true,
+     "seconds": 5.7,
+     "in": 1975,
+     "out": 423,
+     "answer": "{\"notes\":\"The question asks which ad should get the $100 based on primary metric (cost_per_outcome) while respecting the secondary metric constraint (return_rat"
+    },
+    "reasoning": {
+     "pass": true,
+     "seconds": 1.3,
+     "in": 324,
+     "out": 86,
+     "answer": "{\"fund\":\"B\",\"reason\":\"Ad C is excluded because its secondary status is pending. Ad A has a secondary rate of 12.0%, which exceeds the hard constraint of <= 10%."
+    },
+    "tool_choice": {
+     "pass": true,
+     "seconds": 1.9,
+     "in": 1825,
+     "out": 138,
+     "answer": "{\"notes\":\"The question asks what can be claimed regarding the new opening line for the lift in confirmed claims, based on the account team's credit. The fact sh"
+    }
+   },
+   "rate_headers": {}
+  },
+  "nvidia:inkling-small": {
+   "model": "thinkingmachines/inkling-2-small",
+   "tests": {
+    "structured": {
+     "pass": true,
+     "seconds": 74.1,
+     "in": 2659,
+     "out": 1000,
+     "answer": "{\"notes\":\"Fact sheet: A is cheapest-ish but confirmed 12% return rate > 10% hard limit; B confirmed 6% and $5.0/outcome; C is $3.5/outcome but secondary pending"
+    },
+    "reasoning": {
+     "pass": true,
+     "seconds": 33.2,
+     "in": 402,
+     "out": 294,
+     "answer": "{\"fund\":\"B\",\"reason\":\"B is the only eligible ad: A is confirmed but breaches the hard return_rate limit (12% > 10%), and C's secondary result is pending so it c"
+    },
+    "tool_choice": {
+     "pass": true,
+     "seconds": 44.9,
+     "in": 2492,
+     "out": 233,
+     "answer": "{\"notes\":\"Fact sheet is minimal: question asks what we can claim about the new opening line driving lift in confirmed claims; one completed comparison ab-test_4"
+    }
+   },
+   "rate_headers": {}
+  },
+  "nvidia:kimi": {
+   "model": "moonshotai/kimi-k3.1-pro",
+   "tests": {
+    "structured": {
+     "pass": false,
+     "error": "server: 503: {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overloaded\",\"code\":503,\"details\":{\"policy"
+    },
+    "reasoning": {
+     "pass": true,
+     "seconds": 8.8,
+     "in": 418,
+     "out": 205,
+     "answer": "{\"fund\":\"B\",\"reason\":\"B is the only eligible ad: its confirmed 6% return rate meets the \u226410% hard constraint. A\u2019s confirmed 12% rate exceeds the limit, while C\u2019"
+    },
+    "tool_choice": {
+     "pass": true,
+     "seconds": 60.8,
+     "in": 1809,
+     "out": 420,
+     "answer": "{\"notes\":\"The only completed comparison is ab-test_41. I need its arm definitions, isolation of the opening line, and recomputed per-arm confirmed-claim economi"
+    }
+   },
+   "rate_headers": {}
+  },
+  "nvidia:minimax": {
+   "model": "minimaxai/minimax-m3.1-flash",
+   "tests": {
+    "structured": {
+     "pass": true,
+     "seconds": 3.6,
+     "in": 1968,
+     "out": 176,
+     "answer": "{\"notes\":\"The $100 should go to the ad with the lowest confirmed cost per outcome that also satisfies the confirmed return-rate limit of 10% or less. Ad A is ch"
+    },
+    "reasoning": {
+     "pass": true,
+     "seconds": 1.6,
+     "in": 450,
+     "out": 58,
+     "answer": "{\"fund\":\"B\",\"reason\":\"Ad B is the only eligible option: its confirmed secondary rate of 6% is within the hard 10% limit. Ad A exceeds the limit at 12%, and Ad C"
+    },
+    "tool_choice": {
+     "pass": true,
+     "seconds": 4.0,
+     "in": 1840,
+     "out": 93,
+     "answer": "{\"notes\":\"The question asks whether the new opening line can be credited for the lift in confirmed claims. The fact sheet identifies completed comparison ab-tes"
+    }
+   },
+   "rate_headers": {}
+  },
+  "nvidia:step5": {
+   "model": "stepfun-ai/step-5-preview",
+   "tests": {
+    "structured": {
+     "pass": false,
+     "error": "empty_output: no content (finish_reason=length); reasoning likely used the whole output budget"
+    },
+    "reasoning": {
+     "pass": true,
+     "seconds": 6.0,
+     "in": 304,
+     "out": 314,
+     "answer": "{\"fund\":\"B\",\"reason\":\"Ad A fails the hard return-rate constraint (12% > 10%), and Ad C is pending so it cannot be used. Ad B is the only eligible ad, with a con"
+    },
+    "tool_choice": {
+     "pass": true,
+     "seconds": 9.3,
+     "in": 1809,
+     "out": 439,
+     "answer": "{\"notes\":\"The question asks whether we can credit the new opening line for the lift in confirmed claims. Per the rules, a creative element can only be credited "
+    }
+   },
+   "rate_headers": {}
+  },
+  "openrouter:gemma-free": {
+   "model": "google/gemma-4-31b-it:free",
+   "tests": {
+    "structured": {
+     "pass": false,
+     "error": "rate_minute: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortl"
+    },
+    "reasoning": {
+     "pass": false,
+     "error": "rate_minute: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortl"
+    },
+    "tool_choice": {
+     "pass": false,
+     "error": "rate_minute: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortl"
+    },
+    "vision": {
+     "pass": false,
+     "error": "rate_minute: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortl"
+    }
+   }
+  },
+  "openrouter:ultra-free": {
+   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "tests": {
+    "structured": {
+     "pass": true,
+     "seconds": 16.5,
+     "in": 1953,
+     "out": 791,
+     "answer": "{\"notes\":\"The fact sheet provides all necessary evidence: Ad A has confirmed return_rate 12% > 10% limit, Ad B has confirmed return_rate 6% <= 10% limit, Ad C h"
+    },
+    "reasoning": {
+     "pass": true,
+     "seconds": 7.8,
+     "in": 319,
+     "out": 320,
+     "answer": "{\"fund\":\"B\",\"reason\":\"Ad B is the only candidate with a confirmed return rate \u226410% (6%) and thus satisfies the hard constraint; it has the lowest cost per outco"
+    },
+    "tool_choice": {
+     "pass": true,
+     "seconds": 7.3,
+     "in": 1807,
+     "out": 287,
+     "answer": "{\"notes\":\"Need to examine the completed A/B test (ab-test_41) to see if it isolates the new opening line as the only varied element and what the per-arm results"
+    }
+   },
+   "rate_headers": {}
+  }
+ },
+ "fallback": {
+  "pass": true,
+  "used": "nvidia:glm-flash",
+  "skipped": [
+   "nvidia:does-not-exist"
+  ]
+ }
+}
