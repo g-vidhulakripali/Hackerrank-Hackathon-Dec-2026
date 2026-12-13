@@ -827,3 +827,51 @@ Context:
 tool=Claude Code (Claude desktop app, Code tab)
 model=claude-opus-5-5
 Branch main; no commits. code/analysis/ is included (design-time scripts, documented as unused by the agent). chat_transcript.zip and output.csv upload remain with the user.
+
+## [2026-12-13T12:13:19Z] Explain empty allocations
+
+User Prompt:
+"I have one question here in allocation there are so many 0 budget why?"
+
+Agent Response Summary:
+Checked output.csv: no allocation entry is $0. 56 of 500 rows allocate nothing and 120 fund options but leave some budget. Of the 56: 51 have no option with an approved spend cap (scope cap missing, often also not eligible), 4 had fundable options that the LLM excluded on a client rule or cited evidence, and 1 fails the secondary limit / is not eligible. Partly funded rows stop at scope or ad caps. The worked sample answers never fund a scope without a cap and also leave 2 of 37 rows empty, so this matches the expected behaviour ("leave unsupported spending unallocated").
+
+Actions:
+- Read-only analysis of output.csv, trace 20261213T052916, dataset/case_scopes.sqlite and dataset/sample_output.csv. No files changed.
+
+Context:
+tool=Claude Code (Claude desktop app, Code tab)
+model=claude-opus-5-5
+
+## [2026-12-13T12:21:16Z] Which files to upload
+
+User Prompt:
+"what files to upload?"
+
+Agent Response Summary:
+Listed the three uploads from SUBMISSION.md: code.zip and output.csv (both ready at the repo root) and chat_transcript.zip (not built yet; needs log.txt plus agent-trace.zip from the session export). Named the files not to upload.
+
+Actions:
+- Read SUBMISSION.md and agent_trace_instructions.md; checked which files exist. No files changed.
+
+Context:
+tool=Claude Code (Claude desktop app, Code tab)
+model=claude-opus-5-5
+
+## [2026-12-13T12:23:11Z] Build chat_transcript.zip
+
+User Prompt:
+"build the chat_transcript.zip"
+
+Agent Response Summary:
+Staged the two Claude Code sessions for this challenge (1fe78bf0-338c-49d4-8130-aa90cbfadae4 and 883cd41a-85a4-4796-b47f-b87a2089a3e2) with their subagent files, persisted tool results and titles under agent-trace/claude-code/. Checked the copies for every API key value in .env and for common key formats: none found. Redaction: the participant's email address (6 and 9 occurrences, from session context) was replaced with [redacted-email] in the staged copies; the originals are untouched. Built agent-trace.zip and chat_transcript.zip (log.txt + agent-trace.zip at the root) and verified both.
+
+Actions:
+- Copied session JSONL, subagents/, tool-results/ and custom-title.json from the Claude Code project folder; the memory/ folder was left out (not part of the sessions).
+- Omission: the current session's trace is a snapshot taken at this turn, so the final few messages of this turn are not in it; this log entry records them.
+- py -m zipfile -c agent-trace.zip agent-trace/ ; -t integrity test; then chat_transcript.zip from log.txt and agent-trace.zip.
+
+Context:
+tool=Claude Code (Claude desktop app, Code tab)
+model=claude-opus-5-5
+Earlier session 1fe78bf0-338c-49d4-8130-aa90cbfadae4 was summarized into this one; both are included. agent-trace/, agent-trace.zip and chat_transcript.zip are git-ignored.
