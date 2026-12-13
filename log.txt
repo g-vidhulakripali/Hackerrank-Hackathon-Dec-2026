@@ -773,3 +773,57 @@ Context:
 tool=Claude Code (Claude desktop app, Code tab)
 model=claude-opus-5-5
 Branch: main; worktree: main. No commits, no zips.
+
+## [2026-12-13T11:36:39Z] Make the LLM the strategic decision-maker
+
+User Prompt:
+Make the LLM the primary strategic decision-maker (investigate, interpret requirements, decide what to fund/exclude/prioritize, choose the optimization strategy, review the allocation); Python only retrieves data, optimizes, executes, validates and enforces mandatory rules. Verify with live tests. (Summarized.)
+
+Agent Response Summary:
+Found that Python booked its own optimizer plan before the LLM spoke, showed it in the fact sheet, funded every fundable option by default, ranked options itself, and told the LLM to match its text to that plan. Changed it: the LLM now states a strategy (options to fund in priority order, method maximize_primary_metric or priority_order with cited records); nothing is booked until it does; Python enforces hard rules, computes exact amounts, shows the executed plan with its primary metric and the metric-maximizing reference for review (information only); the LLM signs off via plan_review. Offline tests pass (70). Live gate run (9 requests) completed 6, failed 3 on provider network errors and one invalid finish JSON. In the completed cases every strategy came from the LLM, executed as stated, approved in review. output.csv was not touched; it was produced by the previous version (prompt v5), so the code and output.csv are now out of step.
+
+Actions:
+- Edited code/agent/{spec,allocator,language,analyst,pipeline}.py, code/evaluation/main.py, code/config/llm.json (agent v6, agent_finish v4, agent_correct v3), code/tests/{fakes,test_integration}.py, code/README.md.
+- Live run trace code/traces/20261213T104916; scratch output and evaluation in .tmp/strategy_gate/.
+- Backed up the new version to .tmp/strategy_version_20261213/.
+
+Context:
+tool=Claude Code (Claude desktop app, Code tab)
+model=claude-opus-5-5
+Branch main; no commits, no zips. Open question for the user: which version to submit, given less than an hour before the challenge closes.
+
+## [2026-12-13T11:49:44Z] Restore the version that produced output.csv
+
+User Prompt:
+"Yes, restore it"
+
+Agent Response Summary:
+Restored the previous agent (prompt v5) so code/, output.csv, traces and replay match again. The analyst-as-decision-maker version stays saved in .tmp/strategy_version_20261213/. Found and undid a side effect of the live test: it had overwritten two stored vision answers (shared across cases), which made 5 cases fail strict replay. After restoring them, a strict replay in a clean copy with no keys is byte-identical to output.csv, and code/llm_cache is identical to the verified copy.
+
+Actions:
+- Restored code/agent/{analyst,spec,allocator,language,pipeline}.py, code/evaluation/main.py, code/config/llm.json, code/tests/{fakes,test_integration}.py and code/README.md to the previous version (from this session's transcript and inverse edits).
+- Restored code/llm_cache/observe/1c81203f8da8fc6f448ae8ba94dcecb9.json and 8c48f572f8c9221556c456ff3d184dc9.json from .tmp/replay_v3; kept the overwritten versions in .tmp/observe_from_strategy_test/.
+- Moved the 26 new stored responses and trace 20261213T104916 from the test into .tmp/strategy_version_20261213/.
+- Offline tests: 66 OK. Strict replay (.tmp/replay_r2): BYTE-IDENTICAL.
+
+Context:
+tool=Claude Code (Claude desktop app, Code tab)
+model=claude-opus-5-5
+Branch main; no commits, no zips. Known issue: a live run stores vision answers under a case-independent key, so it can overwrite answers an earlier run used.
+
+## [2026-12-13T11:53:38Z] Build code.zip
+
+User Prompt:
+"run the package script"
+
+Agent Response Summary:
+Ran code/package_submission.py with the trace of the run that wrote output.csv. code.zip: 3,564 files, 4.5 MB, integrity ok; solution files at the archive root as SUBMISSION.md asks; only trace 20261213T052916 included; no .env, virtualenv, dataset or nested zips. Extracted it to a clean folder with the dataset and replayed without keys: output identical to output.csv. The script moved the earlier code.zip (Dec 12) to code.previous.zip, replacing the older code.previous.zip.
+
+Actions:
+- .venv/Scripts/python code/package_submission.py --trace-dir code/traces/20261213T052916
+- Inspected the archive listing; extraction replay check in .tmp/zipcheck.
+
+Context:
+tool=Claude Code (Claude desktop app, Code tab)
+model=claude-opus-5-5
+Branch main; no commits. code/analysis/ is included (design-time scripts, documented as unused by the agent). chat_transcript.zip and output.csv upload remain with the user.
