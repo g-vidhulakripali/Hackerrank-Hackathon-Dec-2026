@@ -35,8 +35,11 @@ def main():
     for c in calls:
         if c.get("skipped"):
             continue
-        if c.get("invalid_json"):
+        if c.get("invalid_json"):  # a real call whose reply failed the schema: its tokens were still spent
             invalid[(c.get("provider"), c.get("model"))] += 1
+            rows.append({"task": c["task"], "provider": c.get("provider", "?"), "model": c.get("model", "?"),
+                         "in": c.get("input_tokens", 0), "out": c.get("output_tokens", 0),
+                         "think": c.get("thinking_tokens", 0), "fresh": True})
             continue
         if (c["task"], c["key"]) in seen:
             continue
@@ -75,7 +78,8 @@ def main():
              f"Run: `{args.trace_dir.name}` over {n} requests (LLM mode `{summary['llm_mode']}`).", "",
              "All model calls used free tiers only (no paid plans, no local models), so the billed cost is "
              "**$0.00**. Output tokens include visible output; reasoning tokens reported by the provider are "
-             "listed separately where available.", "",
+             "listed separately where available. Calls whose reply failed the schema (and were retried on another "
+             "model) are included in the call and token counts, because their tokens were spent.", "",
              "## Totals", "",
              f"- Model calls behind the outputs: **{tot_calls}** ({sum(a['fresh'] for a in agg.values())} made in "
              f"this run, the rest replayed from stored responses of earlier runs)",
@@ -83,16 +87,15 @@ def main():
              f"- Average per request: {tot / max(n, 1):,.0f} tokens, {tot_calls / max(n, 1):.2f} calls",
              "- Estimated cost: **$0.00** total, **$0.00** per request (free tiers)",
              "", "## By provider and model", "",
-             "| Provider | Model | Calls | Input tokens | Output tokens | Reasoning tokens | Invalid-JSON retries | Cost (USD) |",
+             "| Provider | Model | Calls | Input tokens | Output tokens | Reasoning tokens | of which schema-invalid replies | Cost (USD) |",
              "|---|---|---|---|---|---|---|---|"]
     for (p, m), a in sorted(agg.items(), key=lambda kv: -kv[1]["calls"]):
         lines.append(f"| {p} | `{m}` | {a['calls']} | {a['in']:,} | {a['out']:,} | {a['think']:,} | "
                      f"{a.get('invalid_retries', 0)} | 0.00 |")
     lines += ["", "## By task", "", "| Task | Calls | Input tokens | Output tokens | Purpose |", "|---|---|---|---|---|"]
-    purpose = {"interpret": "read constraints stated in the question (only when one is stated)",
-               "observe": "describe a creative still or video window (reused across cases)",
-               "compose": "write the rationale, test findings and creative notes from computed facts",
-               "judge": "optional evaluator spot checks"}
+    purpose = {"agent": "analyst loop: choose tools, read their results, decide, and write the final answer",
+               "agent_finish": "finish-only call when the analyst used all rounds without a final answer",
+               "observe": "vision: describe a creative still or video window (reused across cases)"}
     for task, t in sorted(by_task.items()):
         lines.append(f"| {task} | {t['calls']} | {t['in']:,} | {t['out']:,} | {purpose.get(task, '')} |")
     lines += ["", "## Free-tier limits relied on", "",

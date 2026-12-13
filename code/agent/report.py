@@ -258,20 +258,3 @@ def evidence_refs(ev: CaseEvidence, spec: RequestSpec, plan: list[Funding], comp
     for e in extra:
         add(e["source_id"], e["detail"])
     return refs
-
-
-# ---- template wording (used offline or when the model output is rejected) ------------------------
-def template_rationale(ev: CaseEvidence, spec: RequestSpec, plan: list[Funding], left: float) -> str:
-    if not plan:
-        reasons = sorted({gate(c, spec) for c in ev.cells if c.ad_source == "campaign"} - {None})
-        return (f"No placement can be funded today: {'; '.join(reasons) or 'no eligible evidence'}. "
-                f"Keep the ${num(float(ev.req['budget_usd']))} unallocated until a qualifying result settles.")
-    parts = []
-    for f in plan:
-        rate = f"{num(f.cell.rate)}%" if f.cell.rate is not None else "n/a"
-        parts.append(f"{f.cell.ad} in {f.cell.region} gets ${num(f.usd)} (${num(f.cell.cpo)} per outcome, "
-                     f"{rate} {human(ev.req['secondary_metric'])}, stopped by {f.stopped_by or 'its cap'})")
-    failing = [c for c in ev.cells if c.ad_source == "campaign" and c.eligible == 1 and c.meets_limit is False]
-    tail = (f" Cheaper options that miss the {num(ev.limit)}% limit are excluded: "
-            f"{', '.join(sorted({c.ad for c in failing}))}." if failing else "")
-    return "; ".join(parts) + f". ${num(left)} stays unallocated." + tail

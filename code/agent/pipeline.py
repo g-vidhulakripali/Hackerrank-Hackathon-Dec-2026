@@ -12,13 +12,8 @@ from .analyst import investigate
 from .llm import LLMClient
 from .spec import RequestSpec
 
-MAX_ROUNDS = 3
 COLUMNS = ["case_id", "allocations_json", "unallocated_budget_usd", "decision_metrics_json",
            "creative_recommendations_json", "comparisons_json", "evidence_refs_json", "rationale"]
-
-
-class AgentIncomplete(RuntimeError):
-    """The LLM analyst did not finish a case (no final answer, or invalid output twice)."""
 
 
 def _plan_key(plan) -> list:
@@ -171,7 +166,6 @@ def facts_for(ev, spec, plan, left, comparisons, seg, observations) -> dict:
         "request": {k: ev.req[k] for k in ("case_id", "question", "as_of", "decision_deadline", "budget_usd",
                                           "objective", "success_event", "secondary_metric",
                                           "secondary_operator", "secondary_limit_pct")},
-        "asks": spec.asks,
         "plan": [{"ad": f.cell.ad, "scope": f.cell.scope, "region": f.cell.region, "usd": report.num(f.usd),
                   "limited_by": f.stopped_by} for f in plan],
         "unallocated_usd": report.num(left),
@@ -222,10 +216,8 @@ def run_case(store: Store, llm: LLMClient, req: dict) -> tuple[dict, list]:
         facts["ad_copy"][ad] = {"copy": store.ads[ad]["ad_copy"], "cta": store.ads[ad]["cta"]}
     facts["available_tools_hint"] = tool_hints(store, ev)
     trace.append({"step": "tool_hints", "hints": facts["available_tools_hint"]})
+    # The LLM analyst investigates and writes the answer; any LLM failure raises (no substitute answer).
     composition, plan, left, tools = investigate(store, llm, ev, spec, plan, left, facts, trace)
-    if composition is None and llm.mode != "offline":
-        # No silent substitution: a case the agent did not finish fails visibly and is rerun later.
-        raise AgentIncomplete(f"{req['case_id']}: the analyst did not return a final answer within the round limit")
     observations = tools.observations
     extra_refs += tools.extra_refs
 
@@ -243,40 +235,18 @@ def run_case(store: Store, llm: LLMClient, req: dict) -> tuple[dict, list]:
             "secondary_denominator": a["den"] if a["sec_status"] == "confirmed" else None,
             "secondary_rate_pct": report.num(a["rate"]), "secondary_status": a["sec_status"],
             "meets_limit": a["meets"]} for a in comp["_arms"]]
-        if composition:
-            text = next((a for a in composition.analyzed if a.comparison_id == comp["comparison_id"]), None)
-            if text:
-                row.update(varied=text.varied or row["varied"], held_fixed=text.held_fixed or row["held_fixed"],
-                           finding=text.finding)
+        text = next((a for a in composition.analyzed if a.comparison_id == comp["comparison_id"]), None)
+        if text:
+            row.update(varied=text.varied or row["varied"], held_fixed=text.held_fixed or row["held_fixed"],
+                       finding=text.finding)
         comparisons_out.append(row)
     feas = tools.feasibility or facts["test_feasibility"]
-    if composition:
-        for t in composition.proposed_tests:
-            comparisons_out.append({"status": "proposed", "comparison_id": None, "arms": t.arms,
-                                    "varied": t.varied, "held_fixed": t.held_fixed,
-                                    "decision_rule": guard_rule(t.decision_rule, req), **feas})
-    elif seg or feas:
-        comparisons_out.append({
-            "status": "proposed", "comparison_id": None,
-            "arms": ["current version", f"version opening with {seg['window']}" if seg else "edited version"],
-            "varied": ["opening scene" if seg else "the creative element under test"],
-            "held_fixed": ["audience", "placement", "copy", "CTA", "offer", "spend per arm"],
-            "decision_rule": f"Switch if the edit lowers cost per {report.human(req['success_event'])} and "
-                             f"{report.human(req['secondary_metric'])} stays {req['secondary_operator']} "
-                             f"{report.num(float(req['secondary_limit_pct']))}% after both arms settle.",
-            **feas})
-
-    creative_out = []
-    if composition:
-        creative_out = [fix_source(c.model_dump(), store, ev, seg) for c in composition.creative]
-    elif seg:
-        creative_out = [{"ad_variant_id": seg["ad"], "element": "video opening", "reference": seg["window"],
-                         "proposed_change": f"Test a cut that opens with the {seg['window']} scene.",
-                         "reason": f"That segment drew {seg['cta_clicks_per_100_playbacks']} CTA clicks per 100 "
-                                   f"playbacks versus {seg['opening_cta_clicks_per_100_playbacks']} for the opening.",
-                         "source_id": seg["segment_id"]}]
-
-    rationale = composition.rationale if composition else report.template_rationale(ev, spec, plan, left)
+    for t in composition.proposed_tests:
+        comparisons_out.append({"status": "proposed", "comparison_id": None, "arms": t.arms,
+                                "varied": t.varied, "held_fixed": t.held_fixed,
+                                "decision_rule": guard_rule(t.decision_rule, req), **feas})
+    creative_out = [fix_source(c.model_dump(), store, ev, seg) for c in composition.creative]
+    rationale = composition.rationale
     row = {
         "case_id": req["case_id"],
         "allocations_json": report.allocations_json(plan),
@@ -288,7 +258,7 @@ def run_case(store: Store, llm: LLMClient, req: dict) -> tuple[dict, list]:
         "rationale": rationale,
     }
     problems = validate(store, ev, spec, row)
-    trace.append({"step": "validate", "problems": problems, "composed_by": "agent" if composition else "template"})
+    trace.append({"step": "validate", "problems": problems, "composed_by": "agent"})
     return row, trace
 
 

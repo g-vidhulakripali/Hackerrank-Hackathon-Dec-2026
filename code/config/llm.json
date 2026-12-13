@@ -1,9 +1,8 @@
 {
-  "_comment": "Run-wide LLM settings. Providers, models, limits and task routes live in providers.json. prompt_versions overrides prompt_version per task; bump the version of a task whenever its prompt changes so stored responses are not reused across prompt versions.",
+  "_comment": "Run-wide LLM settings. Providers, models, limits and task routes live in providers.json. prompt_versions overrides prompt_version per task; bump a task's version whenever its prompt changes so stored responses are never reused across prompt versions.",
   "prompt_version": "v4",
   "seed": 20261212,
   "prompt_versions": {
-    "compose": "v5",
     "agent": "v3",
     "agent_finish": "v1"
   }

@@ -414,38 +414,6 @@
     }
   },
   "routes": {
-    "interpret": {
-      "needs": [
-        "text"
-      ],
-      "min_quality": 1,
-      "max_output_tokens": 700,
-      "order": [
-        "nvidia:glm-flash",
-        "nvidia:lightning",
-        "mistral:small",
-        "openrouter:free-text",
-        "gemini:flash-lite-3.1",
-        "gemini:flash-lite-3.5"
-      ]
-    },
-    "compose": {
-      "needs": [
-        "text"
-      ],
-      "min_quality": 2,
-      "max_output_tokens": 1800,
-      "order": [
-        "nvidia:ultra",
-        "nvidia:mistral-large",
-        "nvidia:glm-flash",
-        "mistral:medium",
-        "openrouter:free-text",
-        "gemini:flash-lite-3.5",
-        "gemini:flash-lite-3.1",
-        "gemini:flash-3.8"
-      ]
-    },
     "observe": {
       "needs": [
         "image"
@@ -459,19 +427,6 @@
         "gemini:gemma-31b",
         "nvidia:vision",
         "openrouter:free-vision"
-      ]
-    },
-    "judge": {
-      "needs": [
-        "text"
-      ],
-      "min_quality": 2,
-      "max_output_tokens": 600,
-      "order": [
-        "nvidia:lightning",
-        "nvidia:glm-flash",
-        "mistral:small",
-        "gemini:flash-lite-3.1"
       ]
     },
     "agent": {

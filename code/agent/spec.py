@@ -1,7 +1,8 @@
 """Request specification: what the question asks and any constraints stated only in its text.
 
-The Gemini interpreter fills this; `extract_rules` is the deterministic fallback and the check
-that every number the model returns actually appears in the question.
+`extract_rules` reads the constraints the dataset states in fixed phrasings. Anything phrased
+differently is left to the LLM analyst, which can re-run the allocator with a constraint it finds
+in the question (analyst.t_allocate checks that every number it passes appears in the question).
 """
 from __future__ import annotations
 
@@ -22,7 +23,6 @@ class TestPricing(BaseModel):
 
 
 class RequestSpec(BaseModel):
-    asks: list[str] = Field(description="Each distinct thing the question asks for, as short imperative phrases")
     wants_creative: bool = Field(description="Question asks about creative content: copy, image, video, timestamp or a new creative brief")
     wants_test: bool = Field(description="Question asks to analyze a completed comparison or propose a future test")
     wants_peer: bool = Field(description="Question refers to a peer or competitor ad")
@@ -45,7 +45,7 @@ ORDER = re.compile(r"\border\b in which|spending order|sequence|reserve .* first
 def extract_rules(req: dict) -> RequestSpec:
     q = req["question"]
     as_of = req["as_of"]
-    spec = RequestSpec(asks=[], wants_creative=bool(CREATIVE.search(q)), wants_test=bool(TEST.search(q)),
+    spec = RequestSpec(wants_creative=bool(CREATIVE.search(q)), wants_test=bool(TEST.search(q)),
                        wants_peer=bool(PEER.search(q)), wants_booking_order=bool(ORDER.search(q)),
                        named_ads=sorted(set(re.findall(r"ad_\d+", q))))
     m = re.search(r"at least (\d+) (?:confirmed|qualifying|settled)", q, re.I)
@@ -70,26 +70,3 @@ def extract_rules(req: dict) -> RequestSpec:
                  r"second (?:substitution|return)|if one .* (?:failed|reversed|returned)", q, re.I):
         spec.stress_extra_failures = 1
     return spec
-
-
-def numbers_in_question(spec: RequestSpec, req: dict) -> list[str]:
-    """Numbers in the spec that do not appear in the question text (used to reject model guesses)."""
-    q = req["question"].replace(",", "")
-    bad = []
-
-    def check(v):
-        if v is None:
-            return
-        s = f"{v:g}"
-        if s not in q:
-            bad.append(s)
-
-    check(spec.min_outcomes)
-    for v in spec.unit_values.values():
-        check(v)
-    for sc in spec.shared_caps:
-        check(sc.cap_usd)
-    if spec.test_pricing:
-        check(spec.test_pricing.per_arm_usd)
-        check(spec.test_pricing.one_time_fee_usd)
-    return bad

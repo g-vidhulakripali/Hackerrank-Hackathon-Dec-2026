@@ -113,7 +113,8 @@ class CooldownTests(RouterTests):
         cfg["routes"]["compose"]["order"] = ["a:big"]
         a = FakeAdapter(["big", "eye"])
         self.tmp = tempfile.TemporaryDirectory()
-        r = Router(cfg, Path(self.tmp.name), adapters={"a": a}, clock=lambda: clock[0])
+        r = Router(cfg, Path(self.tmp.name), adapters={"a": a}, clock=lambda: clock[0],
+                   sleep=lambda s: clock.__setitem__(0, clock[0] + s + 1))
         r.resolve()
         calls = {"n": 0}
         real = a.generate
@@ -124,14 +125,51 @@ class CooldownTests(RouterTests):
                 raise ProviderError("rate_minute", "429", retry_after=0.01)
             return real(*args)
         a.generate = flaky
-        import agent.router as rm
-        rm_sleep = rm.time.sleep
-        rm.time.sleep = lambda s: clock.__setitem__(0, clock[0] + s + 1)
-        try:
-            meta = r.call("compose", "s", ["x"], {}, 10)[1]
-        finally:
-            rm.time.sleep = rm_sleep
+        meta = r.call("compose", "s", ["x"], {}, 10)[1]
         self.assertEqual(meta["model_ref"], "a:big")
+
+
+class BoundedRetryTests(RouterTests):
+    """A persistent provider fault must end in an explicit error, never an endless retry loop."""
+
+    def _router(self, fail_kind):
+        clock = [1000.0]
+        cfg = config(rpd=10_000)
+        err = ProviderError(fail_kind, "always failing")
+        a = FakeAdapter(["big", "eye"], fail={"big": err, "eye": err})
+        b = FakeAdapter(["mid"], fail={"mid": err})
+        self.tmp = tempfile.TemporaryDirectory()
+        r = Router(cfg, Path(self.tmp.name), adapters={"a": a, "b": b}, clock=lambda: clock[0],
+                   sleep=lambda s: clock.__setitem__(0, clock[0] + s))
+        r.resolve()
+        return r, a, b
+
+    def test_persistent_server_errors_raise_provider_unavailable(self):
+        from agent.router import MIN_ERRORS, ProviderUnavailable
+        r, a, b = self._router("server")
+        with self.assertRaises(ProviderUnavailable) as ctx:
+            r.call("compose", "s", ["x"], {}, 10)
+        self.assertIn("provider errors", str(ctx.exception))
+        self.assertEqual(len(a.calls) + len(b.calls), max(MIN_ERRORS, 3 * 3))
+
+    def test_persistent_bad_requests_also_stop(self):
+        from agent.router import ProviderUnavailable
+        r, _, _ = self._router("bad_request")
+        with self.assertRaises(ProviderUnavailable):
+            r.call("compose", "s", ["x"], {}, 10)
+
+    def test_endless_rate_limits_hit_the_call_deadline(self):
+        from agent.router import ProviderUnavailable
+        clock = [1000.0]
+        cfg = config(rpd=10_000)
+        cfg["routes"]["compose"]["order"] = ["a:big"]
+        a = FakeAdapter(["big", "eye"], fail={"big": ProviderError("rate_minute", "429", retry_after=60)})
+        self.tmp = tempfile.TemporaryDirectory()
+        r = Router(cfg, Path(self.tmp.name), adapters={"a": a}, clock=lambda: clock[0],
+                   sleep=lambda s: clock.__setitem__(0, clock[0] + s))
+        r.resolve()
+        with self.assertRaises(ProviderUnavailable):
+            r.call("compose", "s", ["x"], {}, 10)
 
 
 if __name__ == "__main__":

@@ -14,25 +14,33 @@ import re
 import threading
 import time
 from collections import deque
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from .providers import GeminiAdapter, OpenAICompatAdapter, ProviderError
 
-MAX_WAIT_S = 90
+MAX_WAIT_S = 90          # longest single sleep while waiting for a per-minute window
+MAX_CALL_S = 15 * 60     # give up on one call after this long (waits included)
+MIN_ERRORS = 6           # and after max(MIN_ERRORS, 3 x candidate models) provider errors
 
 
 class AllQuotasExhausted(RuntimeError):
-    pass
+    """No model with free quota left today for a task. The run stops starting new cases."""
+
+
+class ProviderUnavailable(AllQuotasExhausted):
+    """Every candidate model kept failing (server errors, bad requests, empty output) or the call timed out."""
 
 
 class Router:
-    def __init__(self, config: dict, state_dir: Path, adapters: dict | None = None, clock=time.time):
+    def __init__(self, config: dict, state_dir: Path, adapters: dict | None = None, clock=time.time,
+                 sleep=time.sleep):
         self.cfg = config
         self.state_dir = state_dir
         self.state_path = state_dir / "quota_state.json"
         self.clock = clock
+        self.sleep = sleep
         self.lock = threading.Lock()
         self.margin = float(config.get("safety_margin", 0.9))
         self.adapters = adapters if adapters is not None else self._make_adapters()
@@ -80,7 +88,7 @@ class Router:
             if name in self.state["disabled"]:
                 continue
             try:
-                lists[name] = {"fetched": datetime.utcnow().isoformat(timespec="seconds"), "models": adapter.list_models()}
+                lists[name] = {"fetched": datetime.now(timezone.utc).isoformat(timespec="seconds"), "models": adapter.list_models()}
             except ProviderError as exc:
                 if exc.kind == "auth":
                     self.state["disabled"][name] = f"auth failed listing models: {exc}"[:200]
@@ -194,6 +202,9 @@ class Router:
         if not self.candidates(task):
             raise RuntimeError(f"no configured model can serve task '{task}': check API keys and --probe "
                                f"(resolved: {sorted(self.models)}; notes: {self.resolve_notes[:3]})")
+        errors: list[str] = []
+        max_errors = max(MIN_ERRORS, 3 * len(self.candidates(task)))
+        deadline = self.clock() + MAX_CALL_S
         while True:
             chosen, soonest = None, float("inf")
             with self.lock:
@@ -215,8 +226,12 @@ class Router:
                             ok, wait = self._available(ref, est)
                             soonest = min(soonest, 0.0 if ok else wait)
                 if soonest == float("inf"):
-                    raise AllQuotasExhausted(f"no free-tier model left today for task '{task}' (tried {tried})")
-                time.sleep(min(soonest + 1, MAX_WAIT_S))
+                    raise AllQuotasExhausted(f"no free-tier model left today for task '{task}' (tried {tried}; "
+                                             f"errors {errors[-6:]})")
+                if self.clock() + min(soonest + 1, MAX_WAIT_S) > deadline:
+                    raise ProviderUnavailable(f"task '{task}': no answer within {MAX_CALL_S // 60} min "
+                                              f"(errors {errors[-6:]})")
+                self.sleep(min(soonest + 1, MAX_WAIT_S))
                 tried = list(exclude or [])
                 continue
             provider = chosen.split(":")[0]
@@ -228,6 +243,10 @@ class Router:
                 with self.lock:
                     self._handle_error(chosen, exc)
                 tried.append(chosen)
+                errors.append(f"{chosen}: {exc.kind}")
+                if len(errors) >= max_errors:
+                    raise ProviderUnavailable(f"task '{task}': {len(errors)} provider errors in one call, "
+                                              f"last {errors[-6:]}: {str(exc)[:200]}") from None
                 continue
             with self.lock:
                 self._record(provider, chosen, res.input_tokens + res.output_tokens)
@@ -253,7 +272,7 @@ class Router:
             self.cooldown[ref] = self.clock() + pause
             self.cooldown[provider] = self.clock() + pause / 2
         self.state.setdefault("errors", []).append(
-            {"at": datetime.utcnow().isoformat(timespec="seconds"), "ref": ref, "kind": exc.kind, "msg": str(exc)[:160]})
+            {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "ref": ref, "kind": exc.kind, "msg": str(exc)[:160]})
         self.state["errors"] = self.state["errors"][-200:]
         self._save()
 

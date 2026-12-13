@@ -4,3 +4,4 @@ scipy==1.17.1
 numpy==2.4.6
 opencv-python-headless==5.1.0.95
 pillow==13.0.0
+tzdata>=2024.1  # IANA time zones for quota reset times (Windows and slim images have none)

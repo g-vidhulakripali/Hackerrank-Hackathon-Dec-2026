@@ -110,6 +110,7 @@ class Toolbox:
         self.baseline = (baseline_plan, baseline_left)
         self.extra_refs: list[dict] = []
         self.observations: list[dict] = []
+        self.feasibility: dict = {}
 
     def _cell(self, ad, scope=None):
         for c in self.ev.cells:
@@ -319,7 +320,7 @@ class Toolbox:
 
 
 def investigate(store, llm, ev: CaseEvidence, spec: RequestSpec, plan, left, facts: dict, trace: list):
-    """Run the bounded loop. Returns (composition or None, chosen plan, left, toolbox)."""
+    """Run the bounded loop. Returns (composition, chosen plan, left, toolbox); LLM failures raise."""
     tools = Toolbox(store, llm, ev, spec, plan, left)
     tools.feasibility = facts.get("test_feasibility") or {}
     sheet = json.dumps(_compact(facts), ensure_ascii=False, sort_keys=True, default=str, separators=(",", ":"))
@@ -333,9 +334,6 @@ def investigate(store, llm, ev: CaseEvidence, spec: RequestSpec, plan, left, fac
         parts.append("This is the last round: return final now with tool_calls empty." if last else
                      f"Round {rnd} of {MAX_ROUNDS}: call tools for missing evidence, or finish if you have enough.")
         step = llm.generate("agent", SYSTEM, parts, AgentStep, case_id=ev.req["case_id"])
-        if step is None:
-            trace.append({"step": "agent", "round": rnd, "status": "llm unavailable"})
-            return None, plan, left, tools
         calls = [] if last else step.tool_calls[:MAX_CALLS_PER_ROUND]
         trace.append({"step": "agent", "round": rnd, "notes": step.notes[:400],
                       "tool_calls": [c.model_dump() for c in calls], "finished": step.final is not None and not calls})
@@ -358,9 +356,7 @@ def investigate(store, llm, ev: CaseEvidence, spec: RequestSpec, plan, left, fac
              "The investigation is over. Write the final answer now from the evidence above."]
     done = llm.generate("agent_finish", SYSTEM, parts, FinalStep, case_id=ev.req["case_id"])
     trace.append({"step": "agent", "round": MAX_ROUNDS + 1, "notes": "finish-only call after the round limit",
-                  "tool_calls": [], "finished": done is not None})
-    if done is None:
-        return None, plan, left, tools
+                  "tool_calls": [], "finished": True})
     if done.use_plan == "last_allocate" and tools.last_allocate:
         p, l, cert, _, excl = tools.last_allocate
         trace.append({"step": "agent", "plan_choice": "last_allocate", "excluded": excl, "certificate": cert})

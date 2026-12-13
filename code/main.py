@@ -1,11 +1,16 @@
 """Run the campaign allocation agent over a request file and write output.csv.
 
 Examples (from the repository root):
-  .venv/Scripts/python code/main.py                       # 500 scored requests -> output.csv
+  .venv/Scripts/python code/main.py                        # live: 500 scored requests -> output.csv
   .venv/Scripts/python code/main.py --samples --out code/sample_run.csv
-  .venv/Scripts/python code/main.py --llm-mode offline    # no API calls; template wording on cache misses
+  .venv/Scripts/python code/main.py --llm-mode resume      # finish a run that stopped on free-tier quotas
+  .venv/Scripts/python code/main.py --llm-mode replay      # reproduce a finished run from stored responses
 
-LLM modes: replay (default; stored responses, API only on a miss), refresh, offline.
+LLM modes (see agent/llm.py):
+  live   (default) every model call goes to a live API; responses are stored for later replay
+  resume reuse stored responses where present, call the APIs for the rest
+  replay stored responses only, no keys or network; a missing response fails the case
+A case whose model calls fail is reported as failed; no answer is ever substituted for a model's.
 """
 from __future__ import annotations
 
@@ -20,7 +25,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from agent.data import DATASET_DIR, REPO_ROOT, Store, read_requests  # noqa: E402
-from agent.llm import AllQuotasExhausted, LLMClient  # noqa: E402
+from agent.llm import MODES, AllQuotasExhausted, LLMClient  # noqa: E402
 from agent.pipeline import COLUMNS, run_case, to_csv_row  # noqa: E402
 
 
@@ -52,14 +57,14 @@ def main() -> int:
     ap.add_argument("--requests", type=Path, default=DATASET_DIR / "marketing_requests.csv")
     ap.add_argument("--samples", action="store_true", help="use dataset/sample_marketing_requests.csv")
     ap.add_argument("--out", type=Path, default=REPO_ROOT / "output.csv")
-    ap.add_argument("--llm-mode", choices=["replay", "refresh", "offline"], default="replay")
+    ap.add_argument("--llm-mode", choices=MODES, default="live")
     ap.add_argument("--cases", nargs="*", help="only these case_ids")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--probe", action="store_true", help="check provider keys and models, then exit")
     ap.add_argument("--quota-status", action="store_true", help="print today's usage per provider/model and exit")
     args = ap.parse_args()
     if args.probe or args.quota_status:
-        llm = LLMClient(mode="replay")
+        llm = LLMClient(mode="live")
         if args.probe:
             return probe(llm)
         print(json.dumps(llm.router.status(), indent=1))
@@ -83,8 +88,8 @@ def main() -> int:
         try:
             row, trace = run_case(store, llm, req)
             return req["case_id"], row, trace, None
-        except AllQuotasExhausted as exc:  # stop starting new cases; a later rerun resumes from stored replies
-            stop["reason"] = f"free-tier quotas exhausted: {exc}"
+        except AllQuotasExhausted as exc:  # no model left (quotas or persistent provider errors): stop new cases
+            stop["reason"] = f"{type(exc).__name__}: {exc}"
             return req["case_id"], None, [{"step": "error", "error": str(exc)[:500]}], exc
         except Exception as exc:  # keep going; stored replies make a rerun resume where this stopped
             return req["case_id"], None, [{"step": "error", "error": f"{type(exc).__name__}: {exc}"[:500]}], exc
@@ -126,7 +131,8 @@ def main() -> int:
     print(json.dumps(summary, indent=1))
     print(f"wrote {out_path} and traces in {trace_dir}")
     if failures:
-        print(f"INCOMPLETE: {len(failures)} case(s) failed; rerun the same command to resume from stored replies.")
+        print(f"INCOMPLETE: {len(failures)} case(s) failed (see failure_reasons); no output for them was "
+              f"written to {args.out.name}. Rerun with --llm-mode resume to keep the answers already stored.")
         return 1
     return 0
 

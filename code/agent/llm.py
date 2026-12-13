@@ -1,13 +1,15 @@
 """Provider-independent LLM client: stored-response replay, schema validation, tracing, usage.
 
-Reproducibility: each response is stored under a hash of (prompt version, task, system prompt,
-input parts, schema). The provider and model are NOT part of the key, so a stored answer is reused
-whichever free-tier model produced it; the stored record names that provider and model.
+Every live response is also stored under a hash of (prompt version, task, system prompt, input
+parts, schema), so a finished run can be replayed exactly. The provider and model are NOT part of
+the key; the stored record names the provider and model that produced it.
 
 Modes:
-  replay  - use the stored response; call the router on a miss (default)
-  refresh - always call the router and overwrite the stored response
-  offline - never call; a miss returns None so the caller uses its deterministic fallback
+  live    - call the models for every request (default). Stored responses are written, never read.
+  resume  - reuse stored responses where they exist and call the models for the rest; for finishing
+            a long run that stopped on free-tier quotas.
+  replay  - stored responses only, for reproducing a finished run without keys or network. A missing
+            response raises StoredResponseMissing; nothing is ever substituted for a model answer.
 """
 from __future__ import annotations
 
@@ -16,6 +18,7 @@ import io
 import json
 import os
 import threading
+import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -44,6 +47,13 @@ def load_dotenv(path: Path = REPO_ROOT / ".env") -> None:
         if line and not line.startswith("#") and "=" in line:
             k, v = line.split("=", 1)
             os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+
+MODES = ("live", "resume", "replay")
+
+
+class StoredResponseMissing(RuntimeError):
+    """--llm-mode replay found no stored response for a call (the input differs from the stored run)."""
 
 
 @dataclass
@@ -88,6 +98,7 @@ class MediaPart:
 class Usage:
     calls: int = 0
     cache_hits: int = 0
+    invalid_attempts: int = 0
     input_tokens: int = 0
     output_tokens: int = 0
     thinking_tokens: int = 0
@@ -98,9 +109,11 @@ class Usage:
         model_key = f"{meta.get('provider', '?')}/{meta.get('model', '?')}"
         buckets = [self.__dict__, self.by_task.setdefault(task, {}), self.by_model.setdefault(model_key, {})]
         for b in buckets:
-            for k in ("calls", "cache_hits", "input_tokens", "output_tokens", "thinking_tokens"):
+            for k in ("calls", "cache_hits", "invalid_attempts", "input_tokens", "output_tokens", "thinking_tokens"):
                 b.setdefault(k, 0)
             b["cache_hits" if meta.get("cache_hit") else "calls"] += 1
+            if meta.get("invalid_json"):  # a real API call whose reply failed the schema: tokens still spent
+                b["invalid_attempts"] += 1
             if not meta.get("cache_hit"):
                 b["input_tokens"] += meta.get("input_tokens", 0)
                 b["output_tokens"] += meta.get("output_tokens", 0)
@@ -112,9 +125,9 @@ def payload_version(cfg: dict, task: str) -> str:
 
 
 class LLMClient:
-    def __init__(self, mode: str = "replay", trace_path: Path | None = None, router: Router | None = None):
-        if mode not in ("replay", "refresh", "offline"):
-            raise ValueError(mode)
+    def __init__(self, mode: str = "live", trace_path: Path | None = None, router: Router | None = None):
+        if mode not in MODES:
+            raise ValueError(f"unknown LLM mode {mode!r}; expected one of {MODES}")
         self.mode = mode
         self.cfg = load_json(CONFIG_PATH)
         self.trace_path = trace_path
@@ -139,16 +152,17 @@ class LLMClient:
         return hashlib.sha256(json.dumps(payload, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:32]
 
     def generate(self, task: str, system: str, parts: list, schema: type[BaseModel],
-                 case_id: str | None = None) -> BaseModel | None:
+                 case_id: str | None = None) -> BaseModel:
+        """Return the model's validated answer. Raises instead of ever returning a substitute."""
         key = self.cache_key(task, system, parts, schema)
         path = CACHE_DIR / task / f"{key}.json"
-        if self.mode != "refresh" and path.exists():
+        if self.mode in ("resume", "replay") and path.exists():
             stored = json.loads(path.read_text(encoding="utf-8"))
             self._record(task, case_id, key, {**stored["meta"], "cache_hit": True})
             return schema.model_validate_json(stored["response_text"])
-        if self.mode == "offline":
-            self._record(task, case_id, key, {"cache_hit": False, "skipped": "offline"})
-            return None
+        if self.mode == "replay":
+            raise StoredResponseMissing(f"--llm-mode replay: no stored response for task '{task}' of {case_id} "
+                                        f"(key {key}); run with --llm-mode live to call the models")
 
         api_parts: list = []
         for p in parts:
@@ -164,12 +178,13 @@ class LLMClient:
                 obj = schema.model_validate_json(text)
             except ValidationError as exc:
                 last = exc
-                self._record(task, case_id, key, {**meta, "cache_hit": False, "invalid_json": True})
+                self._record(task, case_id, key, {**meta, "cache_hit": False, "invalid_json": True,
+                                                  "at": time.strftime("%Y-%m-%dT%H:%M:%S%z")})
                 failed_models.append(meta["model_ref"])
                 api_parts = api_parts + [f"Your previous reply was not valid for the schema ({exc.errors()[:2]}). "
                                          "Reply again with only the JSON object."]
                 continue
-            meta = {**meta, "cache_hit": False, "attempt": attempt + 1}
+            meta = {**meta, "cache_hit": False, "attempt": attempt + 1, "at": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(json.dumps({"task": task, "case_id": case_id, "key": key,
                                         "prompt_version": payload_version(self.cfg, task), "meta": meta,
@@ -181,12 +196,11 @@ class LLMClient:
 
     def _record(self, task: str, case_id: str | None, key: str, meta: dict) -> None:
         with self._lock:
-            if not meta.get("skipped") and not meta.get("invalid_json"):
-                self.usage.add(task, meta)
+            self.usage.add(task, meta)
             if self.trace_path:
                 self.trace_path.parent.mkdir(parents=True, exist_ok=True)
                 with open(self.trace_path, "a", encoding="utf-8", newline="\n") as fh:
                     fh.write(json.dumps({"case_id": case_id, "task": task, "key": key, **meta}) + "\n")
 
 
-__all__ = ["LLMClient", "MediaPart", "AllQuotasExhausted", "load_dotenv"]
+__all__ = ["LLMClient", "MediaPart", "AllQuotasExhausted", "StoredResponseMissing", "MODES", "load_dotenv"]
